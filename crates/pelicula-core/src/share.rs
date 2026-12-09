@@ -7,6 +7,7 @@
 use crate::config::{data_dir, write_atomic};
 use crate::library::Kind;
 use crate::random_hex;
+use crate::tr;
 use anyhow::{anyhow, bail, Result};
 use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString};
 use base64::Engine;
@@ -199,10 +200,10 @@ impl Store {
     pub fn create(&self, path: &Path, opts: &LinkOptions) -> Result<Link> {
         let (title, expires_hours, password) = (opts.title.as_str(), opts.expires_hours, opts.password.as_str());
         if !path.is_file() {
-            bail!("fișierul nu există: {}", path.display());
+            bail!("{}", tr!("fișierul nu există: {}", path.display()));
         }
         if crate::crypto::is_encrypted(path) {
-            bail!("fișierul este criptat; decriptați-l înainte de a-l partaja");
+            bail!("{}", tr!("fișierul este criptat; decriptați-l înainte de a-l partaja"));
         }
         let password_hash = if password.is_empty() {
             None
@@ -234,7 +235,7 @@ impl Store {
 
     pub fn revoke(&self, token_prefix: &str) -> Result<()> {
         if token_prefix.len() < 6 {
-            bail!("dați cel puțin primele 6 caractere ale jetonului");
+            bail!("{}", tr!("dați cel puțin primele 6 caractere ale jetonului"));
         }
         crate::config::with_lock(&self.links_path(), || {
             let mut links = self.links();
@@ -244,7 +245,7 @@ impl Store {
                 hit = true;
             }
             if !hit {
-                bail!("nu există niciun link care începe cu „{token_prefix}”");
+                bail!("{}", tr!("nu există niciun link care începe cu „{}”", token_prefix));
             }
             self.save_links(&links)
         })?;
@@ -379,13 +380,14 @@ impl Server {
     pub fn start_with(store: Store, port: u16, lan: bool, tls: Option<&pelicula_tls::Identity>) -> Result<Server> {
         let host = if lan { "0.0.0.0" } else { "127.0.0.1" };
         let inner = if tls.is_some() { ("127.0.0.1", 0) } else { (host, port) };
-        let server = tiny_http::Server::http(inner).map_err(|e| anyhow!("nu pot deschide portul {port}: {e}"))?;
+        let server = tiny_http::Server::http(inner).map_err(|e| anyhow!("{}", tr!("nu pot deschide portul {}: {}", port, e)))?;
         let inner_port = server.server_addr().to_ip().map(|a| a.port()).unwrap_or(port);
         let (front, public_port, fingerprint) = match tls {
             Some(identity) => {
                 let listen: std::net::SocketAddr = format!("{host}:{port}").parse()?;
                 let backend: std::net::SocketAddr = format!("127.0.0.1:{inner_port}").parse()?;
-                let front = pelicula_tls::TlsFront::start(listen, backend, identity).map_err(|e| anyhow!("nu pot deschide portul {port} pentru HTTPS: {e}"))?;
+                let front = pelicula_tls::TlsFront::start(listen, backend, identity)
+                    .map_err(|e| anyhow!("{}", tr!("nu pot deschide portul {} pentru HTTPS: {}", port, e)))?;
                 let public = front.local_addr().port();
                 (Some(front), public, Some(identity.fingerprint_sha256()))
             }

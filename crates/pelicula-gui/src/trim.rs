@@ -6,6 +6,7 @@
 
 use eframe::egui;
 use pelicula_core::config::{self, Settings};
+use pelicula_core::tr;
 use pelicula_core::{ffmpeg, i18n, quiet_command};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
@@ -131,7 +132,7 @@ fn extract_frame(ffmpeg: &Path, src: &Path, at: f64, width: u32, dst: &Path) -> 
     let _ = std::fs::remove_file(dst);
     match img {
         Ok(img) if out.status.success() => Ok(img),
-        _ => anyhow::bail!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim()),
+        _ => anyhow::bail!("{}", tr!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim())),
     }
 }
 

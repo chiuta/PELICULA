@@ -13,6 +13,8 @@ pub mod devices;
 pub mod effects;
 pub mod ffmpeg;
 pub mod i18n;
+pub use pelicula_msg as msg;
+pub use pelicula_msg::tr;
 pub mod library;
 pub mod netcam;
 pub mod post;

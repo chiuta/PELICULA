@@ -310,3 +310,6 @@ Rezoluția și cadența camerei sunt acum reglabile.
 7. Evidențierea clicurilor și a tastelor, captură cu derulare, OCR pe capturi.
 8. Editor vizual de tăiere; pachete PortableApps, AppImage, DMG.
 9. Motor nativ de captură, pentru a nu mai depinde de FFmpeg.
+
+### Runda 5 — încheiere
+Cataloagele `msg/*.tsv` (27 × ≈420 șabloane) au test de paritate (chei și marcaje `{}`); GUI-ul setează limba la fiecare cadru; tiny_http vendorizat are `allow(unused_imports, dead_code)` în `lib.rs`.

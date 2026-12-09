@@ -5,6 +5,7 @@
 
 use crate::config::{data_dir, write_atomic};
 use crate::quiet_command;
+use crate::tr;
 use anyhow::{bail, Result};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
@@ -113,7 +114,7 @@ pub fn current() -> Option<SessionInfo> {
 pub fn ensure_free() -> Result<()> {
     if let Some(s) = current() {
         if s.pid != std::process::id() {
-            bail!("există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`", s.pid);
+            bail!("{}", tr!("există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`", s.pid));
         }
     }
     Ok(())
@@ -122,7 +123,7 @@ pub fn ensure_free() -> Result<()> {
 /// Trimite o comandă procesului care înregistrează.
 pub fn send(cmd: Command) -> Result<()> {
     if current().is_none() {
-        bail!("nu există nicio înregistrare în curs");
+        bail!("{}", tr!("nu există nicio înregistrare în curs"));
     }
     write_atomic(&cmd_path(), cmd.as_str().as_bytes())
 }

@@ -7,6 +7,8 @@
 
 use anyhow::{bail, Context, Result};
 use image::RgbaImage;
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 
@@ -16,10 +18,10 @@ pub const TESSERACT_ENV: &str = "PELICULA_TESSERACT";
 /// Verifică un cod de limbă Tesseract (de exemplu `eng`, `ron`, `chi_sim`).
 pub fn validate_language(code: &str) -> Result<()> {
     if code.is_empty() {
-        bail!("cod de limbă gol");
+        bail!("{}", tr!("cod de limbă gol"));
     }
     if code.len() > 32 || !code.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
-        bail!("cod de limbă nevalid: „{code}” (sunt permise doar litere ASCII, cifre și „_”)");
+        bail!("{}", tr!("cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)", code));
     }
     Ok(())
 }
@@ -68,7 +70,7 @@ impl Tesseract {
     pub fn languages(&self) -> Result<Vec<String>> {
         let out = self.run(&["--list-langs".as_ref()])?;
         if !out.status.success() {
-            bail!("tesseract --list-langs a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
+            bail!("{}", tr!("tesseract --list-langs a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim()));
         }
         // Versiunile vechi scriu lista la ieșirea de erori.
         let mut langs = parse_language_list(&String::from_utf8_lossy(&out.stdout));
@@ -84,14 +86,14 @@ impl Tesseract {
         for l in langs {
             validate_language(l)?;
         }
-        let abs = std::path::absolute(image).with_context(|| format!("cale nevalidă: {}", image.display()))?;
+        let abs = std::path::absolute(image).with_context(|| tr!("cale nevalidă: {}", image.display()).to_string())?;
         if !abs.is_file() {
-            bail!("imaginea nu există: {}", abs.display());
+            bail!("{}", tr!("imaginea nu există: {}", abs.display()));
         }
         if !langs.is_empty() {
             let installed = self.languages()?;
             if let Some(missing) = langs.iter().find(|l| !installed.contains(l)) {
-                bail!("limba „{missing}” nu este instalată pentru tesseract (limbi instalate: {})", installed.join(", "));
+                bail!("{}", tr!("limba „{}” nu este instalată pentru tesseract (limbi instalate: {})", missing, installed.join(", ")));
             }
         }
         let joined = langs.join("+");
@@ -102,9 +104,9 @@ impl Tesseract {
         }
         let out = self.run(&args)?;
         if !out.status.success() {
-            bail!("tesseract a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
+            bail!("{}", tr!("tesseract a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim()));
         }
-        let text = String::from_utf8(out.stdout).context("tesseract a întors text care nu este UTF-8")?;
+        let text = String::from_utf8(out.stdout).context(tr!("tesseract a întors text care nu este UTF-8"))?;
         if !text.trim().is_empty() {
             return Ok(text.trim().to_string());
         }
@@ -125,11 +127,11 @@ impl Tesseract {
         for l in langs {
             validate_language(l)?;
         }
-        let tmp = tempfile::Builder::new().prefix("pelicula-ocr-").suffix(".png").tempfile().context("nu pot crea fișierul temporar pentru OCR")?;
+        let tmp = tempfile::Builder::new().prefix("pelicula-ocr-").suffix(".png").tempfile().context(tr!("nu pot crea fișierul temporar pentru OCR"))?;
         // Capturile de interfață au text mic, adesea deschis pe fond închis: se pregătesc înainte de recunoaștere.
-        prepare_for_ocr(image).save_with_format(tmp.path(), image::ImageFormat::Png).context("nu pot scrie imaginea temporară pentru OCR")?;
+        prepare_for_ocr(image).save_with_format(tmp.path(), image::ImageFormat::Png).context(tr!("nu pot scrie imaginea temporară pentru OCR"))?;
         let text = self.ocr(tmp.path(), langs);
-        tmp.close().context("nu pot șterge fișierul temporar pentru OCR")?;
+        tmp.close().context(tr!("nu pot șterge fișierul temporar pentru OCR"))?;
         text
     }
 }

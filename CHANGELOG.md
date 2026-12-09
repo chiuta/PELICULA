@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- Mesajele din nucleu, linia de comandă, ajutorul și bibliotecile mici (≈420 de șabloane) sunt traduse în toate cele 27 de limbi (crate nou `pelicula-msg`, macro `tr!`); erorile proprii ale clap rămân în engleză. Traduceri asistate de IA, nerevizuite de vorbitori nativi.
+
 - Securitate: o cerere cu `Content-Length` uriaș oprea serverul de partajare; `tiny_http` este inclus în `vendor/` cu corectura. Adnotările cu `radius` sau `size` uriașe nu mai blochează sau opresc procesul.
 - Erorile serverului de partajare sunt în limba vizitatorului (27 de limbi) și `Accept-Language` respectă valorile q.
 - Biblioteca salvează căi absolute (o cale relativă putea duce la ștergerea altui fișier cu `remove --delete-file`); indexurile de partajare și de bibliotecă stricate sunt păstrate înainte de a fi înlocuite; adnotarea `pen` cu multe puncte este plafonată.

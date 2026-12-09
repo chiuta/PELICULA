@@ -9,6 +9,7 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+pelicula-msg = { path = "../pelicula-msg" }
 anyhow.workspace = true
 
 # Numai pe Windows: pe Linux cpal ar cere antetele ALSA.

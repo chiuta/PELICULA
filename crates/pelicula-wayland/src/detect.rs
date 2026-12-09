@@ -2,6 +2,8 @@
 //! Detecția sesiunii grafice și a uneltelor externe care pot consuma un nod video PipeWire.
 
 use anyhow::{Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
@@ -193,9 +195,9 @@ pub fn load_restore_token(path: &Path) -> Option<String> {
 /// Păstrează jetonul de restaurare (portalul dă unul nou la fiecare pornire; cel vechi nu mai e valabil).
 pub fn save_restore_token(path: &Path, token: &str) -> Result<()> {
     if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
-        std::fs::create_dir_all(dir).with_context(|| format!("nu se poate crea dosarul {}", dir.display()))?;
+        std::fs::create_dir_all(dir).with_context(|| tr!("nu se poate crea dosarul {}", dir.display()).to_string())?;
     }
-    std::fs::write(path, token.trim()).with_context(|| format!("nu se poate scrie jetonul de restaurare în {}", path.display()))
+    std::fs::write(path, token.trim()).with_context(|| tr!("nu se poate scrie jetonul de restaurare în {}", path.display()).to_string())
 }
 
 #[cfg(test)]

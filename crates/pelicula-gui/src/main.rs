@@ -12,6 +12,7 @@ use pelicula_core::config::{AudioSource, Container, Corner, Encoder, Quality, Se
 use pelicula_core::ffmpeg::{self, Mode, Rect, Target};
 use pelicula_core::library::{Kind as ItemKind, Library};
 use pelicula_core::recorder::{self, Kind, Recorder, Request, State};
+use pelicula_core::tr;
 use pelicula_core::{control, crypto, devices, i18n, post, screens, screenshot, share, upload, Os};
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver};
@@ -185,12 +186,12 @@ impl App {
                     let hk = HotKey::new(Some(Modifiers::CONTROL | Modifiers::ALT), code);
                     match manager.register(hk) {
                         Ok(()) => hot_ids[i] = hk.id(),
-                        Err(e) => eprintln!("PELICULA: scurtătura globală nu a putut fi înregistrată: {e}"),
+                        Err(e) => eprintln!("{}", tr!("PELICULA: scurtătura globală nu a putut fi înregistrată: {}", e)),
                     }
                 }
                 hotkeys = Some(manager);
             } else {
-                eprintln!("PELICULA: scurtăturile globale nu sunt disponibile în această sesiune");
+                eprintln!("{}", tr!("PELICULA: scurtăturile globale nu sunt disponibile în această sesiune"));
             }
         }
         spawn_watcher(shared.clone(), cc.egui_ctx.clone(), hot_ids);
@@ -394,7 +395,7 @@ impl App {
         let (s, video) = (self.s.clone(), path.to_path_buf());
         self.run_job(ctx, move || {
             let ff = ffmpeg::locate(&s)?;
-            let (Some((w, h)), _) = post::probe_streams(&ff, &video) else { anyhow::bail!("nu pot afla dimensiunea clipului") };
+            let (Some((w, h)), _) = post::probe_streams(&ff, &video) else { anyhow::bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
             let script = pelicula_input::ass_overlay(&events, w, h, origin.0, origin.1, &pelicula_input::OverlayStyle::default());
             let ext = video.extension().and_then(|e| e.to_str()).unwrap_or("mp4").to_string();
             let out = post::derived(&video, "evidentiat", &ext);
@@ -1134,7 +1135,7 @@ impl App {
                                 PathBuf::from(format!("{name}.pelicula"))
                             };
                             if dst.exists() {
-                                anyhow::bail!("{} există deja", dst.display());
+                                anyhow::bail!("{}", tr!("{} există deja", dst.display()));
                             }
                             if enc {
                                 crypto::decrypt_file(&p, &dst, &pass)?;
@@ -1524,7 +1525,7 @@ fn spawn_watcher(shared: Arc<Mutex<Shared>>, ctx: egui::Context, hot_ids: [u32; 
         }
         if let Some(e) = err {
             finish = true;
-            eprintln!("PELICULA: {e}");
+            eprintln!("{}", tr!("PELICULA: {}", e));
         }
         if finish || cancel {
             let rec = g.rec.take().expect("verificat");
@@ -1552,6 +1553,7 @@ fn spawn_watcher(shared: Arc<Mutex<Shared>>, ctx: egui::Context, hot_ids: [u32; 
 
 impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        pelicula_core::msg::set_language(&self.s.language);
         self.poll_background(ctx);
         if self.picker.is_some() {
             self.picker_ui(ctx);

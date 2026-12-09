@@ -9,6 +9,8 @@
 use crate::identity::Identity;
 use crate::peer_map::PeerMap;
 use anyhow::{anyhow, bail, Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use rustls::{ServerConfig, ServerConnection};
 use std::collections::HashMap;
 use std::io::{self, ErrorKind, Read, Write};
@@ -111,11 +113,11 @@ impl TlsFront {
     /// Ca [`TlsFront::start`], cu limite alese de apelant.
     pub fn start_with(listen: SocketAddr, backend: SocketAddr, identity: &Identity, options: TlsFrontOptions) -> Result<TlsFront> {
         if options.max_connections == 0 || options.handshake_timeout.is_zero() || options.idle_timeout.is_zero() {
-            bail!("limitele proxy-ului TLS trebuie să fie mai mari decât zero");
+            bail!("{}", tr!("limitele proxy-ului TLS trebuie să fie mai mari decât zero"));
         }
         let config = identity.server_config()?;
-        let listener = TcpListener::bind(listen).with_context(|| format!("nu pot asculta TLS pe {listen}"))?;
-        let local_addr = listener.local_addr().context("nu pot afla adresa locală a proxy-ului TLS")?;
+        let listener = TcpListener::bind(listen).with_context(|| tr!("nu pot asculta TLS pe {}", listen).to_string())?;
+        let local_addr = listener.local_addr().context(tr!("nu pot afla adresa locală a proxy-ului TLS"))?;
         let shared = Arc::new(Shared {
             config,
             backend,
@@ -130,7 +132,7 @@ impl TlsFront {
         let accept_thread = thread::Builder::new()
             .name("pelicula-tls-accept".into())
             .spawn(move || accept_loop(listener, for_thread))
-            .context("nu pot porni firul de acceptare TLS")?;
+            .context(tr!("nu pot porni firul de acceptare TLS"))?;
         Ok(TlsFront { shared, local_addr, accept_thread: Some(accept_thread) })
     }
 
@@ -211,35 +213,35 @@ fn accept_loop(listener: TcpListener, shared: Arc<Shared>) {
 
 /// Negocierea TLS pe firul conexiunii, cu termen-limită; nu trece niciun octet către backend.
 fn handshake(shared: &Shared, client: &TcpStream) -> Result<ServerConnection> {
-    let mut conn = ServerConnection::new(shared.config.clone()).context("nu pot crea starea TLS")?;
+    let mut conn = ServerConnection::new(shared.config.clone()).context(tr!("nu pot crea starea TLS"))?;
     let deadline = Instant::now() + shared.options.handshake_timeout;
     let mut socket = client;
     while conn.is_handshaking() || conn.wants_write() {
         if shared.stop.load(Ordering::SeqCst) {
-            bail!("proxy-ul se oprește");
+            bail!("{}", tr!("proxy-ul se oprește"));
         }
         if Instant::now() >= deadline {
-            bail!("negocierea TLS a depășit timpul permis");
+            bail!("{}", tr!("negocierea TLS a depășit timpul permis"));
         }
         if conn.wants_write() {
             match conn.write_tls(&mut socket) {
                 Ok(_) => {}
                 Err(e) if is_timeout(&e) => {}
-                Err(e) => return Err(e).context("scriere eșuată în timpul negocierii TLS"),
+                Err(e) => return Err(e).context(tr!("scriere eșuată în timpul negocierii TLS")),
             }
             continue;
         }
         match conn.read_tls(&mut socket) {
-            Ok(0) => bail!("clientul a închis conexiunea în timpul negocierii TLS"),
+            Ok(0) => bail!("{}", tr!("clientul a închis conexiunea în timpul negocierii TLS")),
             Ok(_) => {
                 if let Err(e) = conn.process_new_packets() {
                     // Trimite alerta TLS (dacă există) și renunță; de exemplu cerere HTTP în clar pe portul TLS.
                     let _ = conn.write_tls(&mut socket);
-                    return Err(anyhow!("negociere TLS eșuată: {e}"));
+                    return Err(anyhow!("{}", tr!("negociere TLS eșuată: {}", e)));
                 }
             }
             Err(e) if is_timeout(&e) => {}
-            Err(e) => return Err(e).context("citire eșuată în timpul negocierii TLS"),
+            Err(e) => return Err(e).context(tr!("citire eșuată în timpul negocierii TLS")),
         }
     }
     Ok(conn)
@@ -442,7 +444,7 @@ fn handle_connection(shared: &Shared, client: TcpStream, peer: SocketAddr) -> Re
 
     // Maparea port → IP este înregistrată în timpul conectării, deci înainte de orice octet transmis.
     let (backend, port) =
-        shared.peers.connect_and_register(shared.backend, BACKEND_CONNECT_TIMEOUT, client_ip(peer)).context("backend-ul local nu răspunde")?;
+        shared.peers.connect_and_register(shared.backend, BACKEND_CONNECT_TIMEOUT, client_ip(peer)).context(tr!("backend-ul local nu răspunde"))?;
     let result = (|| -> Result<()> {
         let _ = backend.set_nodelay(true);
         backend.set_read_timeout(Some(POLL))?;

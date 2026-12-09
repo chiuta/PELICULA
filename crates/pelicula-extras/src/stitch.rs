@@ -14,6 +14,8 @@
 
 use anyhow::{bail, Result};
 use image::RgbaImage;
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 
 /// Înălțimea maximă a imaginii rezultate, în pixeli.
 pub const MAX_OUTPUT_HEIGHT: u32 = 60_000;
@@ -201,14 +203,17 @@ pub fn stitch(frames: &[RgbaImage]) -> Result<RgbaImage> {
 /// Lipește capturi succesive ale aceleiași ferestre, făcute în timp ce conținutul se derulează în jos, într-o
 /// singură imagine înaltă; întoarce și raportul cu deplasările găsite și eventualele avertismente.
 pub fn stitch_with_report(frames: &[RgbaImage]) -> Result<(RgbaImage, StitchReport)> {
-    let Some(first) = frames.first() else { bail!("nu există niciun cadru de lipit") };
+    let Some(first) = frames.first() else { bail!("{}", tr!("nu există niciun cadru de lipit")) };
     let (w, h) = first.dimensions();
     if w == 0 || h == 0 {
-        bail!("cadrele au dimensiune zero");
+        bail!("{}", tr!("cadrele au dimensiune zero"));
     }
     for (i, f) in frames.iter().enumerate() {
         if f.dimensions() != (w, h) {
-            bail!("cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune", i + 1, f.width(), f.height(), w, h);
+            bail!(
+                "{}",
+                tr!("cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune", i + 1, f.width(), f.height(), w, h)
+            );
         }
     }
     let hu = h as usize;
@@ -269,13 +274,13 @@ pub fn stitch_with_report(frames: &[RgbaImage]) -> Result<(RgbaImage, StitchRepo
             }
         }
         if total + bottom > MAX_OUTPUT_HEIGHT as usize {
-            bail!("imaginea lipită ar depăși înălțimea maximă de {MAX_OUTPUT_HEIGHT} px (la cadrul {}); folosește mai puține cadre", i + 1);
+            bail!("{}", tr!("imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre", MAX_OUTPUT_HEIGHT, i + 1));
         }
     }
     plan.push((last, bot, bottom));
     total += bottom;
     if total > MAX_OUTPUT_HEIGHT as usize {
-        bail!("imaginea lipită ar depăși înălțimea maximă de {MAX_OUTPUT_HEIGHT} px; folosește mai puține cadre");
+        bail!("{}", tr!("imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre", MAX_OUTPUT_HEIGHT));
     }
 
     // 3. Copierea rândurilor.

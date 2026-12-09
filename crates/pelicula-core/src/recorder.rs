@@ -4,6 +4,7 @@
 
 use crate::config::{AudioSource, Container, Settings};
 use crate::ffmpeg::{self, Mode, Output, RecordPlan, Target};
+use crate::tr;
 use crate::{devices, quiet_command, random_hex, screens, Os};
 use anyhow::{anyhow, bail, Context, Result};
 use std::io::Write;
@@ -150,22 +151,19 @@ pub fn prepare_scene(settings: &Settings, req: &Request, scene: Option<&crate::s
         None => matches!(req.mode, Mode::Screen | Mode::ScreenAndCam),
     };
     if needs_screen && os == Os::Linux && screens::is_wayland() && std::env::var_os("PELICULA_ALLOW_WAYLAND").is_none() {
-        bail!(
-            "sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. \
-             Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum."
-        );
+        bail!("{}", tr!("sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum."));
     }
 
     let monitors = if needs_screen { screens::list_monitors(os, &display, Some(&ffmpeg_path)) } else { Vec::new() };
     let mut target = req.target.clone();
     if let Target::Monitor { index, rect: None } = &target {
-        let m = monitors.iter().find(|m| m.index == *index).ok_or_else(|| anyhow!("monitorul {} nu există", index + 1))?;
+        let m = monitors.iter().find(|m| m.index == *index).ok_or_else(|| anyhow!("{}", tr!("monitorul {} nu există", index + 1)))?;
         target = Target::Monitor { index: *index, rect: m.rect };
     }
     if os == Os::Linux {
         if let Target::Window(title) = &target {
-            let r =
-                screens::linux_window_rect(title, &display).ok_or_else(|| anyhow!("nu am găsit fereastra „{title}” (este nevoie de utilitarul xwininfo)"))?;
+            let r = screens::linux_window_rect(title, &display)
+                .ok_or_else(|| anyhow!("{}", tr!("nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)", title)))?;
             target = Target::Region(r);
         }
     }
@@ -197,7 +195,7 @@ pub fn prepare_scene(settings: &Settings, req: &Request, scene: Option<&crate::s
     if to_disk {
         if let Some(free) = free_space(&settings.output_dir) {
             if free < MIN_FREE_START {
-                bail!("spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire", free / 1024 / 1024);
+                bail!("{}", tr!("spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire", free / 1024 / 1024));
             }
         }
     }
@@ -301,7 +299,7 @@ impl Recorder {
         let Prepared { ffmpeg, plan, final_path, replay_seconds, netcam_port, lan, tls } = prepared;
         let base = final_path.as_ref().and_then(|p| p.parent().map(|d| d.to_path_buf())).unwrap_or_else(std::env::temp_dir);
         let work = base.join(format!(".pelicula-{}", random_hex(4)));
-        std::fs::create_dir_all(&work).with_context(|| format!("nu pot crea {}", work.display()))?;
+        std::fs::create_dir_all(&work).with_context(|| tr!("nu pot crea {}", work.display()))?;
         crate::config::restrict(&work);
         crate::config::clean_private_tmp();
         let log = work.join("ffmpeg.log");
@@ -344,7 +342,7 @@ impl Recorder {
         if plan.max_duration_secs > 0 {
             let left = (plan.max_duration_secs as u64).saturating_sub(self.elapsed.as_secs());
             if left == 0 {
-                bail!("durata maximă a fost atinsă");
+                bail!("{}", tr!("durata maximă a fost atinsă"));
             }
             plan.max_duration_secs = left as u32;
         }
@@ -368,15 +366,15 @@ impl Recorder {
             .stdout(if pipe_out { Stdio::piped() } else { Stdio::null() })
             .stderr(Stdio::from(logf))
             .spawn()
-            .context("nu pot porni FFmpeg")?;
+            .context(tr!("nu pot porni FFmpeg"))?;
         std::thread::sleep(Duration::from_millis(700));
         if let Ok(Some(status)) = child.try_wait() {
             if !status.success() {
-                bail!("FFmpeg s-a oprit imediat:\n{}", self.log_tail());
+                bail!("{}", tr!("FFmpeg s-a oprit imediat:\n{}", self.log_tail()));
             }
         }
         if pipe_out {
-            let stdout = child.stdout.take().ok_or_else(|| anyhow!("FFmpeg nu și-a deschis ieșirea"))?;
+            let stdout = child.stdout.take().ok_or_else(|| anyhow!("{}", tr!("FFmpeg nu și-a deschis ieșirea")))?;
             let identity = if self.netcam_tls { Some(crate::share::tls_identity()?) } else { None };
             match crate::netcam::NetCam::start_with(stdout, self.netcam_cfg.0, self.netcam_cfg.1, identity.as_ref()) {
                 Ok(cam) => self.netcam = Some(cam),
@@ -482,7 +480,7 @@ impl Recorder {
 
     pub fn pause(&mut self) -> Result<()> {
         if !self.can_pause() {
-            bail!("pauza este disponibilă doar la înregistrarea în fișier");
+            bail!("{}", tr!("pauza este disponibilă doar la înregistrarea în fișier"));
         }
         if self.poll() == State::Recording {
             self.stop_child();
@@ -542,7 +540,7 @@ impl Recorder {
         if parts.is_empty() {
             let tail = self.log_tail();
             let _ = std::fs::remove_dir_all(&self.work);
-            bail!("înregistrarea nu a produs date:\n{tail}");
+            bail!("{}", tr!("înregistrarea nu a produs date:\n{}", tail));
         }
         match concat(&self.ffmpeg, &parts, &final_path, &self.work) {
             Ok(()) => {
@@ -609,7 +607,7 @@ pub fn concat(ffmpeg: &Path, parts: &[PathBuf], dest: &Path, work: &Path) -> Res
     let out = cmd.arg(dest).stdin(Stdio::null()).output()?;
     if !out.status.success() {
         let _ = std::fs::remove_file(dest);
-        bail!("finalizarea a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
+        bail!("{}", tr!("finalizarea a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim()));
     }
     Ok(())
 }
@@ -620,7 +618,7 @@ pub fn concat(ffmpeg: &Path, parts: &[PathBuf], dest: &Path, work: &Path) -> Res
 pub fn recover_orphans(settings: &Settings) -> Result<(Vec<PathBuf>, usize)> {
     crate::control::ensure_free()?;
     if crate::control::current().is_some() {
-        bail!("o înregistrare este în curs în acest proces");
+        bail!("{}", tr!("o înregistrare este în curs în acest proces"));
     }
     let ffmpeg_path = ffmpeg::locate(settings)?;
     let mut recovered = Vec::new();

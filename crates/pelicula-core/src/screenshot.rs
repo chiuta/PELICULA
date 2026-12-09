@@ -3,6 +3,7 @@
 
 use crate::config::Settings;
 use crate::ffmpeg::{self, Rect, Target};
+use crate::tr;
 use crate::{quiet_command, random_hex, screens, Os};
 use anyhow::{anyhow, bail, Result};
 use image::RgbaImage;
@@ -14,12 +15,12 @@ fn native_capture(display: &str, target: &Target, cursor: bool) -> Result<RgbaIm
     let region = match target {
         Target::FullScreen => None,
         Target::Region(r) | Target::Monitor { rect: Some(r), .. } => Some((r.x, r.y, r.w, r.h)),
-        _ => bail!("ținta nu poate fi capturată nativ"),
+        _ => bail!("{}", tr!("ținta nu poate fi capturată nativ")),
     };
     let mut grabber = pelicula_native::Grabber::open(display)?;
     grabber.set_draw_cursor(cursor);
     let frame = grabber.grab(region)?;
-    RgbaImage::from_raw(frame.width, frame.height, frame.rgba).ok_or_else(|| anyhow!("cadru nativ invalid"))
+    RgbaImage::from_raw(frame.width, frame.height, frame.rgba).ok_or_else(|| anyhow!("{}", tr!("cadru nativ invalid")))
 }
 
 pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<RgbaImage> {
@@ -37,7 +38,7 @@ pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<Rgb
         Ok(p) => p,
         Err(e) => {
             return if simple {
-                native_capture(&native_display, target, cursor).map_err(|n| anyhow!("{e} Captura nativă a eșuat și ea: {n}"))
+                native_capture(&native_display, target, cursor).map_err(|n| anyhow!("{}", tr!("{} Captura nativă a eșuat și ea: {}", e, n)))
             } else {
                 Err(e)
             };
@@ -47,12 +48,12 @@ pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<Rgb
     let mut target = target.clone();
     if let Target::Monitor { index, rect: None } = &target {
         let mons = screens::list_monitors(os, &display, Some(&ffmpeg_path));
-        let m = mons.iter().find(|m| m.index == *index).ok_or_else(|| anyhow!("monitorul {} nu există", index + 1))?;
+        let m = mons.iter().find(|m| m.index == *index).ok_or_else(|| anyhow!("{}", tr!("monitorul {} nu există", index + 1)))?;
         target = Target::Monitor { index: *index, rect: m.rect };
     }
     if os == Os::Linux {
         if let Target::Window(title) = &target {
-            let r = screens::linux_window_rect(title, &display).ok_or_else(|| anyhow!("nu am găsit fereastra „{title}”"))?;
+            let r = screens::linux_window_rect(title, &display).ok_or_else(|| anyhow!("{}", tr!("nu am găsit fereastra „{}”", title)))?;
             target = Target::Region(r);
         }
     }
@@ -64,7 +65,7 @@ pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<Rgb
     let out = cmd.stdin(std::process::Stdio::null()).output()?;
     if !out.status.success() || !tmp.exists() {
         let _ = std::fs::remove_file(&tmp);
-        bail!("captura a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
+        bail!("{}", tr!("captura a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim()));
     }
     let img = image::open(&tmp).map(|i| i.to_rgba8());
     let _ = std::fs::remove_file(&tmp);
@@ -85,7 +86,7 @@ pub fn camera_photo(settings: &Settings) -> Result<RgbaImage> {
     let out = quiet_command(&ffmpeg_path).args(&args).stdin(std::process::Stdio::null()).output()?;
     if !out.status.success() || !tmp.exists() {
         let _ = std::fs::remove_file(&tmp);
-        bail!("fotografia a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
+        bail!("{}", tr!("fotografia a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim()));
     }
     let img = image::open(&tmp).map(|i| i.to_rgba8());
     let _ = std::fs::remove_file(&tmp);

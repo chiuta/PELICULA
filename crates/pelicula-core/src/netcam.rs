@@ -3,6 +3,7 @@
 //! servită ca MJPEG prin HTTP (`multipart/x-mixed-replace`), pentru mai mulți
 //! clienți simultan — browser, VLC sau orice program care citește MJPEG.
 
+use crate::tr;
 use anyhow::{anyhow, Result};
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -156,14 +157,15 @@ impl NetCam {
     pub fn start_with(mut source: impl Read + Send + 'static, port: u16, lan: bool, tls: Option<&pelicula_tls::Identity>) -> Result<NetCam> {
         let host = if lan { "0.0.0.0" } else { "127.0.0.1" };
         let inner = if tls.is_some() { ("127.0.0.1", 0) } else { (host, port) };
-        let listener = TcpListener::bind(inner).map_err(|e| anyhow!("nu pot deschide portul {port}: {e}"))?;
+        let listener = TcpListener::bind(inner).map_err(|e| anyhow!("{}", tr!("nu pot deschide portul {}: {}", port, e)))?;
         listener.set_nonblocking(true)?;
         let inner_port = listener.local_addr().map(|a| a.port()).unwrap_or(port);
         let (front, port) = match tls {
             Some(identity) => {
                 let listen: std::net::SocketAddr = format!("{host}:{port}").parse()?;
                 let backend: std::net::SocketAddr = format!("127.0.0.1:{inner_port}").parse()?;
-                let front = pelicula_tls::TlsFront::start(listen, backend, identity).map_err(|e| anyhow!("nu pot deschide portul {port} pentru HTTPS: {e}"))?;
+                let front = pelicula_tls::TlsFront::start(listen, backend, identity)
+                    .map_err(|e| anyhow!("{}", tr!("nu pot deschide portul {} pentru HTTPS: {}", port, e)))?;
                 let public = front.local_addr().port();
                 (Some(front), public)
             }

@@ -15,6 +15,7 @@ default = []
 portal = ["dep:ashpd", "dep:libc"]
 
 [dependencies]
+pelicula-msg = { path = "../pelicula-msg" }
 anyhow.workspace = true
 
 # ashpd 0.13 este ultima serie compatibilă cu rust-version = 1.87 al spațiului de lucru (0.14 cere 1.89).

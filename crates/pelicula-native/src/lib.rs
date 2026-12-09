@@ -33,6 +33,8 @@ pub use avi::{is_limit_error, repair, AviLimitReached, AviMjpegWriter};
 pub use backend::Grabber;
 
 use anyhow::{bail, Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -51,7 +53,7 @@ impl Frame {
     pub fn check(&self) -> Result<()> {
         let need = self.width as u64 * self.height as u64 * 4;
         if self.width == 0 || self.height == 0 || self.rgba.len() as u64 != need {
-            bail!("cadru nevalid: {}x{} cu {} octeți (ar trebui {need})", self.width, self.height, self.rgba.len());
+            bail!("{}", tr!("cadru nevalid: {}x{} cu {} octeți (ar trebui {})", self.width, self.height, self.rgba.len(), need));
         }
         Ok(())
     }
@@ -71,7 +73,7 @@ pub fn grab(display: &str, region: Option<(i32, i32, u32, u32)>) -> Result<Frame
 pub fn save_png(frame: &Frame, path: &Path) -> Result<()> {
     frame.check()?;
     image::save_buffer_with_format(path, &frame.rgba, frame.width, frame.height, image::ExtendedColorType::Rgba8, image::ImageFormat::Png)
-        .with_context(|| format!("nu s-a putut salva imaginea PNG în {}", path.display()))
+        .with_context(|| tr!("nu s-a putut salva imaginea PNG în {}", path.display()).to_string())
 }
 
 /// Rezultatul unei înregistrări.

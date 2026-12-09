@@ -3,6 +3,8 @@
 //! data expirării și numele din subjectAltName, cât trebuie pentru a decide regenerarea.
 
 use anyhow::{anyhow, bail, Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 
 const TAG_SEQUENCE: u8 = 0x30;
@@ -27,28 +29,28 @@ pub(crate) struct CertInfo {
 
 /// Citește un element TLV; întoarce (etichetă, conținut, rest).
 fn read_tlv(input: &[u8]) -> Result<(u8, &[u8], &[u8])> {
-    let (&tag, rest) = input.split_first().ok_or_else(|| anyhow!("DER trunchiat: lipsește eticheta"))?;
+    let (&tag, rest) = input.split_first().ok_or_else(|| anyhow!("{}", tr!("DER trunchiat: lipsește eticheta")))?;
     if tag & 0x1F == 0x1F {
-        bail!("DER: etichetele pe mai mulți octeți nu sunt acceptate");
+        bail!("{}", tr!("DER: etichetele pe mai mulți octeți nu sunt acceptate"));
     }
-    let (&first, rest) = rest.split_first().ok_or_else(|| anyhow!("DER trunchiat: lipsește lungimea"))?;
+    let (&first, rest) = rest.split_first().ok_or_else(|| anyhow!("{}", tr!("DER trunchiat: lipsește lungimea")))?;
     let (len, rest) = if first < 0x80 {
         (first as usize, rest)
     } else {
         let n = (first & 0x7F) as usize;
         if n == 0 || n > 4 || rest.len() < n {
-            bail!("DER: lungime invalidă");
+            bail!("{}", tr!("DER: lungime invalidă"));
         }
         (rest[..n].iter().fold(0usize, |acc, b| (acc << 8) | *b as usize), &rest[n..])
     };
     if rest.len() < len {
-        bail!("DER trunchiat: conținut mai scurt decât lungimea declarată");
+        bail!("{}", tr!("DER trunchiat: conținut mai scurt decât lungimea declarată"));
     }
     Ok((tag, &rest[..len], &rest[len..]))
 }
 
 fn expect<'a>(input: &'a [u8], tag: u8, what: &str) -> Result<(&'a [u8], &'a [u8])> {
-    let (found, body, rest) = read_tlv(input).with_context(|| format!("la citirea câmpului {what}"))?;
+    let (found, body, rest) = read_tlv(input).with_context(|| tr!("la citirea câmpului {}", what).to_string())?;
     if found != tag {
         bail!("DER: pentru {what} se aștepta eticheta {tag:#04x}, s-a găsit {found:#04x}");
     }
@@ -82,10 +84,10 @@ pub(crate) fn civil_from_days(days: i64) -> (i32, u8, u8) {
 
 /// Interpretează UTCTime (`YYMMDDHHMMSSZ`) sau GeneralizedTime (`YYYYMMDDHHMMSSZ`).
 pub(crate) fn parse_time(tag: u8, body: &[u8]) -> Result<i64> {
-    let text = std::str::from_utf8(body).context("DER: dată care nu este text ASCII")?;
-    let digits = text.strip_suffix('Z').ok_or_else(|| anyhow!("DER: data nu este în UTC (lipsește „Z”)"))?;
+    let text = std::str::from_utf8(body).context(tr!("DER: dată care nu este text ASCII"))?;
+    let digits = text.strip_suffix('Z').ok_or_else(|| anyhow!("{}", tr!("DER: data nu este în UTC (lipsește „Z”)")))?;
     if !digits.bytes().all(|b| b.is_ascii_digit()) {
-        bail!("DER: dată cu caractere nepermise");
+        bail!("{}", tr!("DER: dată cu caractere nepermise"));
     }
     let num = |range: std::ops::Range<usize>| -> i64 { digits[range].parse::<i64>().unwrap_or(0) };
     let (year, rest) = match (tag, digits.len()) {
@@ -94,12 +96,12 @@ pub(crate) fn parse_time(tag: u8, body: &[u8]) -> Result<i64> {
             (if yy >= 50 { 1900 + yy } else { 2000 + yy }, 2)
         }
         (TAG_GENERALIZED_TIME, 14) => (num(0..4), 4),
-        _ => bail!("DER: format de dată necunoscut"),
+        _ => bail!("{}", tr!("DER: format de dată necunoscut")),
     };
     let (month, day) = (num(rest..rest + 2), num(rest + 2..rest + 4));
     let (hour, minute, second) = (num(rest + 4..rest + 6), num(rest + 6..rest + 8), num(rest + 8..rest + 10));
     if !(1..=12).contains(&month) || !(1..=31).contains(&day) || hour > 23 || minute > 59 || second > 60 {
-        bail!("DER: dată în afara intervalelor permise");
+        bail!("{}", tr!("DER: dată în afara intervalelor permise"));
     }
     Ok(days_from_civil(year, month as u32, day as u32) * 86_400 + hour * 3600 + minute * 60 + second)
 }
@@ -128,12 +130,12 @@ pub(crate) fn cert_info(der: &[u8]) -> Result<CertInfo> {
     let (tbs, _) = expect(cert, TAG_SEQUENCE, "TBSCertificate")?;
     let (tag, _, after_first) = read_tlv(tbs)?;
     // Versiunea ([0] EXPLICIT) este opțională; dacă lipsește, primul câmp era deja numărul de serie.
-    let rest = if tag == TAG_VERSION { read_tlv(after_first).context("la citirea numărului de serie")?.2 } else { after_first };
+    let rest = if tag == TAG_VERSION { read_tlv(after_first).context(tr!("la citirea numărului de serie"))?.2 } else { after_first };
     let (_, rest) = expect(rest, TAG_SEQUENCE, "signature")?;
     let (_, rest) = expect(rest, TAG_SEQUENCE, "issuer")?;
     let (validity, rest) = expect(rest, TAG_SEQUENCE, "validity")?;
-    let (_, _, validity_rest) = read_tlv(validity).context("la citirea notBefore")?;
-    let (time_tag, time_body, _) = read_tlv(validity_rest).context("la citirea notAfter")?;
+    let (_, _, validity_rest) = read_tlv(validity).context(tr!("la citirea notBefore"))?;
+    let (time_tag, time_body, _) = read_tlv(validity_rest).context(tr!("la citirea notAfter"))?;
     let mut info = CertInfo { not_after_unix: parse_time(time_tag, time_body)?, dns_names: Vec::new(), ips: Vec::new() };
     let (_, rest) = expect(rest, TAG_SEQUENCE, "subject")?;
     let (_, mut rest) = expect(rest, TAG_SEQUENCE, "subjectPublicKeyInfo")?;

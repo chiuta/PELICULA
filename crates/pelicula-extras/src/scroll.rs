@@ -4,6 +4,8 @@
 use crate::stitch::{frames_equivalent, stitch_with_report, StitchReport};
 use anyhow::{bail, Context, Result};
 use image::RgbaImage;
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::time::Duration;
 
 /// Adevărat dacă două cadre arată același lucru (identice sau diferite doar printr-un zgomot îngust, de pildă
@@ -22,19 +24,22 @@ pub fn capture_scrolling(
     settle: Duration,
 ) -> Result<(RgbaImage, StitchReport)> {
     if max_frames == 0 {
-        bail!("numărul maxim de cadre trebuie să fie cel puțin 1");
+        bail!("{}", tr!("numărul maxim de cadre trebuie să fie cel puțin 1"));
     }
     let mut frames: Vec<RgbaImage> = Vec::new();
     loop {
-        let frame = grab().with_context(|| format!("captura cadrului {} a eșuat", frames.len() + 1))?;
+        let frame = grab().with_context(|| tr!("captura cadrului {} a eșuat", frames.len() + 1).to_string())?;
         if let Some(prev) = frames.last() {
             if prev.dimensions() != frame.dimensions() {
                 bail!(
-                    "dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})",
-                    prev.width(),
-                    prev.height(),
-                    frame.width(),
-                    frame.height()
+                    "{}",
+                    tr!(
+                        "dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})",
+                        prev.width(),
+                        prev.height(),
+                        frame.width(),
+                        frame.height()
+                    )
                 );
             }
             if same_view(prev, &frame) {
@@ -45,7 +50,7 @@ pub fn capture_scrolling(
         if frames.len() >= max_frames {
             break;
         }
-        scroll().with_context(|| format!("derularea după cadrul {} a eșuat", frames.len()))?;
+        scroll().with_context(|| tr!("derularea după cadrul {} a eșuat", frames.len()).to_string())?;
         if !settle.is_zero() {
             std::thread::sleep(settle);
         }
@@ -66,10 +71,10 @@ fn x11_connect(display: &str) -> Result<(x11rb::rust_connection::RustConnection,
                 tries += 1;
                 std::thread::sleep(Duration::from_millis(150));
             }
-            Err(e) => return Err(e).with_context(|| format!("nu mă pot conecta la serverul X „{display}”")),
+            Err(e) => return Err(e).with_context(|| tr!("nu mă pot conecta la serverul X „{}”", display).to_string()),
         }
     };
-    let root = conn.setup().roots.get(screen).context("serverul X nu are ecranul cerut")?.root;
+    let root = conn.setup().roots.get(screen).context(tr!("serverul X nu are ecranul cerut"))?.root;
     Ok((conn, root))
 }
 
@@ -83,19 +88,19 @@ pub fn x11_scroll(display: &str, x: i32, y: i32, clicks: u32) -> Result<()> {
     const WHEEL_DOWN: u8 = 5;
     let (px, py) = match (i16::try_from(x), i16::try_from(y)) {
         (Ok(px), Ok(py)) if px >= 0 && py >= 0 => (px, py),
-        _ => bail!("coordonate în afara ecranului: ({x}, {y})"),
+        _ => bail!("{}", tr!("coordonate în afara ecranului: ({}, {})", x, y)),
     };
     if clicks > 1000 {
-        bail!("prea mulți pași de rotiță: {clicks} (maximum 1000)");
+        bail!("{}", tr!("prea mulți pași de rotiță: {} (maximum 1000)", clicks));
     }
     let (conn, root) = x11_connect(display)?;
-    conn.xtest_get_version(2, 2).ok().and_then(|c| c.reply().ok()).context("serverul X nu oferă extensia XTEST, necesară pentru derulare")?;
-    conn.xtest_fake_input(MOTION_NOTIFY_EVENT, 0, x11rb::CURRENT_TIME, root, px, py, 0)?.check().context("mutarea indicatorului a eșuat")?;
+    conn.xtest_get_version(2, 2).ok().and_then(|c| c.reply().ok()).context(tr!("serverul X nu oferă extensia XTEST, necesară pentru derulare"))?;
+    conn.xtest_fake_input(MOTION_NOTIFY_EVENT, 0, x11rb::CURRENT_TIME, root, px, py, 0)?.check().context(tr!("mutarea indicatorului a eșuat"))?;
     for _ in 0..clicks {
-        conn.xtest_fake_input(BUTTON_PRESS_EVENT, WHEEL_DOWN, x11rb::CURRENT_TIME, root, 0, 0, 0)?.check().context("trimiterea rotiței a eșuat")?;
-        conn.xtest_fake_input(BUTTON_RELEASE_EVENT, WHEEL_DOWN, x11rb::CURRENT_TIME, root, 0, 0, 0)?.check().context("trimiterea rotiței a eșuat")?;
+        conn.xtest_fake_input(BUTTON_PRESS_EVENT, WHEEL_DOWN, x11rb::CURRENT_TIME, root, 0, 0, 0)?.check().context(tr!("trimiterea rotiței a eșuat"))?;
+        conn.xtest_fake_input(BUTTON_RELEASE_EVENT, WHEEL_DOWN, x11rb::CURRENT_TIME, root, 0, 0, 0)?.check().context(tr!("trimiterea rotiței a eșuat"))?;
     }
-    conn.sync().context("sincronizarea cu serverul X a eșuat")?;
+    conn.sync().context(tr!("sincronizarea cu serverul X a eșuat"))?;
     Ok(())
 }
 
@@ -104,20 +109,20 @@ pub fn x11_scroll(display: &str, x: i32, y: i32, clicks: u32) -> Result<()> {
 pub fn x11_pointer(display: &str) -> Result<(i32, i32)> {
     use x11rb::protocol::xproto::ConnectionExt as _;
     let (conn, root) = x11_connect(display)?;
-    let r = conn.query_pointer(root)?.reply().context("interogarea indicatorului a eșuat")?;
+    let r = conn.query_pointer(root)?.reply().context(tr!("interogarea indicatorului a eșuat"))?;
     Ok((r.root_x as i32, r.root_y as i32))
 }
 
 /// Derularea prin XTEST există deocamdată doar pe Linux/X11.
 #[cfg(not(target_os = "linux"))]
 pub fn x11_scroll(_display: &str, _x: i32, _y: i32, _clicks: u32) -> Result<()> {
-    bail!("derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)")
+    bail!("{}", tr!("derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)"))
 }
 
 /// Poziția indicatorului se poate citi deocamdată doar pe Linux/X11.
 #[cfg(not(target_os = "linux"))]
 pub fn x11_pointer(_display: &str) -> Result<(i32, i32)> {
-    bail!("citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)")
+    bail!("{}", tr!("citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)"))
 }
 
 #[cfg(test)]

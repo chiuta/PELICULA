@@ -5,6 +5,8 @@
 //! putut fi rulat în mediul de dezvoltare (fără compozitor Wayland, PipeWire sau magistrală D-Bus de sesiune).
 //! Pe alte sisteme decât Linux funcțiile există, dar întorc o eroare.
 
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::path::PathBuf;
 
 /// Opțiunile cererii de captură.
@@ -107,7 +109,7 @@ mod linux {
         /// Închide sesiunea portalului (indicatorul de captură al compozitorului dispare).
         pub fn close(mut self) -> Result<()> {
             match self.keepalive.take() {
-                Some((_proxy, session)) => block_on(session.close()).map_err(|e| anyhow!("sesiunea portalului nu a putut fi închisă: {e}")),
+                Some((_proxy, session)) => block_on(session.close()).map_err(|e| anyhow!("{}", tr!("sesiunea portalului nu a putut fi închisă: {}", e))),
                 None => Ok(()),
             }
         }
@@ -115,9 +117,12 @@ mod linux {
 
     fn portal_error(step: &str, e: ashpd::Error) -> anyhow::Error {
         match e {
-            ashpd::Error::Response(ResponseError::Cancelled) => anyhow!("{step}: cererea de captură a fost refuzată sau anulată de utilizator"),
+            ashpd::Error::Response(ResponseError::Cancelled) => anyhow!("{}", tr!("{}: cererea de captură a fost refuzată sau anulată de utilizator", step)),
             ashpd::Error::PortalNotFound(_) => {
-                anyhow!("{step}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)")
+                anyhow!(
+                    "{}",
+                    tr!("{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)", step)
+                )
             }
             other => anyhow!("{step}: {other}"),
         }
@@ -125,7 +130,7 @@ mod linux {
 
     async fn request(opts: &ScreencastOptions) -> Result<ScreencastStream> {
         if !opts.monitor && !opts.window {
-            bail!("trebuie permis cel puțin un tip de sursă: monitor sau fereastră");
+            bail!("{}", tr!("trebuie permis cel puțin un tip de sursă: monitor sau fereastră"));
         }
         let proxy = Screencast::new().await.map_err(|e| portal_error("conectarea la portal", e))?;
 
@@ -163,7 +168,7 @@ mod linux {
         let session = proxy.create_session(Default::default()).await.map_err(|e| portal_error("crearea sesiunii", e))?;
         proxy.select_sources(&session, select).await.and_then(|r| r.response()).map_err(|e| portal_error("alegerea sursei", e))?;
         let streams = proxy.start(&session, None, Default::default()).await.and_then(|r| r.response()).map_err(|e| portal_error("pornirea capturii", e))?;
-        let first = streams.streams().first().ok_or_else(|| anyhow!("portalul nu a întors niciun flux video"))?;
+        let first = streams.streams().first().ok_or_else(|| anyhow!("{}", tr!("portalul nu a întors niciun flux video")))?;
         let node_id = first.pipe_wire_node_id();
         let (width, height) = first.size().map(|(w, h)| (w.max(0) as u32, h.max(0) as u32)).unwrap_or((0, 0));
         let restore_token = streams.restore_token().map(str::to_string);
@@ -197,7 +202,7 @@ mod linux {
                 Ok(())
             });
         }
-        cmd.spawn().with_context(|| format!("nu s-a putut porni `{program}`"))
+        cmd.spawn().with_context(|| tr!("nu s-a putut porni `{}`", program).to_string())
     }
 
     /// Pornește înregistrarea fluxului în fișierul `out` (Matroska, H.264), la `fps` cadre pe secundă.
@@ -211,15 +216,15 @@ mod linux {
 
     /// Oprește înregistrarea: SIGINT (cu `-e`, fișierul este încheiat corect), așteaptă cel mult `grace`, apoi omoară procesul.
     pub fn stop(child: &mut Child, grace: Duration) -> Result<ExitStatus> {
-        if let Some(status) = child.try_wait().context("starea procesului de înregistrare nu a putut fi citită")? {
+        if let Some(status) = child.try_wait().context(tr!("starea procesului de înregistrare nu a putut fi citită"))? {
             return Ok(status);
         }
-        let pid = libc::pid_t::try_from(child.id()).context("identificator de proces nevalid")?;
+        let pid = libc::pid_t::try_from(child.id()).context(tr!("identificator de proces nevalid"))?;
         // SAFETY: `kill` cu un pid pozitiv al unui copil încă neașteptat (deci nereciclat) și un semnal valid.
         unsafe { libc::kill(pid, libc::SIGINT) };
         let deadline = Instant::now() + grace;
         loop {
-            if let Some(status) = child.try_wait().context("așteptarea procesului de înregistrare a eșuat")? {
+            if let Some(status) = child.try_wait().context(tr!("așteptarea procesului de înregistrare a eșuat"))? {
                 return Ok(status);
             }
             if Instant::now() >= deadline {
@@ -229,7 +234,7 @@ mod linux {
         }
         // Nu a răspuns la SIGINT: îl oprim forțat (fișierul poate rămâne neîncheiat).
         let _ = child.kill();
-        child.wait().context("așteptarea procesului de înregistrare a eșuat")
+        child.wait().context(tr!("așteptarea procesului de înregistrare a eșuat"))
     }
 }
 

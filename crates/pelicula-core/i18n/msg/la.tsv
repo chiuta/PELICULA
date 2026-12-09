@@ -1,0 +1,419 @@
+zonă invalidă „{}”; forma este X,Y,LxH	regio invalida “{}”; forma est X,Y,LxH
+monitoarele se numără de la 1	monitoria a 1 numerantur
+fișierul nu există: {}	tabella non exstat: {}
+parola nu poate fi goală	tessera vacua esse non potest
+ora trebuie scrisă HH:MM, de exemplu 14:30	hora scribenda est HH:MM, exempli gratia 14:30
+Link copiat în clipboard.	Nexus in tabulam exscriptorum copiatus est.
+Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.	Nexus praebetur dum servitor operatur: `pelicula serve` vel tabella Communicatio in interfacie graphica.
+FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).	FFmpeg non inventum est: machina nativa utor (imago tantum, AVI).
+nu pot citi {}	legere non possum {}
+Pornesc peste {} (Ctrl+C renunță).	Incipio post {} (Ctrl+C abrogat).
+Evidențierea nu este disponibilă: {}	Illustratio praesto non est: {}
+Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg	Camera retialis: pagina {} · fluxus {}flux.mjpg · tabella {}cadru.jpg
+Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.	Recordatur. Ctrl+C vel `pelicula stop` sistit; `pelicula toggle` intermittit/pergit.
+\nDisc aproape plin: opresc și salvez înregistrarea.	\nDiscus paene plenus: sisto et recordationem servo.
+Înregistrare abandonată.	Recordatio omissa.
+Adăugat în bibliotecă: {}	In bibliothecam additum: {}
+Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.	Recordatio intermissa est, itaque tempora eventuum non iam congruunt: solum {} servavi.
+Nu s-a înregistrat niciun clic sau tastă.	Nullus clic neque clavis recorda est.
+Transmisia s-a încheiat.	Transmissio finita est.
+nu pot afla dimensiunea clipului	magnitudinem clipei cognoscere non possum
+motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)	machina nativa adhuc solam totam tabulam vel regionem (--region) novit
+Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.	Machina nativa recordatur (sine sono). Ctrl+C vel `pelicula stop` sistit.
+Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.	Tabella limitem formae AVI (circiter 1,9 GiB) attigit et recordatio ibi substitit.
+Alegeți în fereastra sistemului ce se înregistrează…	In fenestra systematis elige quid recordetur…
+Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.	Recordatur (Wayland, sine sono). Ctrl+C sistit.
+această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`	haec aedificatio captionem Wayland non includit; iterum compila cum `cargo build --release -p pelicula-cli --features wayland`
+fișierul de adnotări nu este valid	tabella adnotationum valida non est
+{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.	{} directoria laboris intra ultimas 15 secundas mutata sunt et ad recordationem vivam pertinere possunt; post paucas secundas iterum conare.
+Nu am găsit înregistrări întrerupte.	Nullas recordationes interruptas inveni.
+Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).	Monitoria enumerare non potui (in Linux xrandr vel xdpyinfo necessarium est).
+Surse audio:	Fontes soni:
+Camere:	Camerae:
+Scos din bibliotecă: {}	Ex bibliotheca remotum: {}
+{} intrări curățate.	{} introitus purgati.
+{} există deja	{} iam exstat
+parolele nu coincid; nu am criptat nimic	tesserae non congruunt; nihil cryptographavi
+cadru invalid	tabula invalida
+Atenție: {}	Cave: {}
+{} cadre, {}×{} px	{} tabulae, {}×{} px
+Server de partajare la {} (Ctrl+C oprește).	Servitor communicationis apud {} (Ctrl+C sistit).
+HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.	HTTPS cum certificato sibi subscripto: navigatrum primo aperiendo confirmationem petet.
+Amprenta SHA-256 de comparat: {}	Vestigium SHA-256 comparandum: {}
+Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți "share_tls": true în setări.	Nota: nexus a `pelicula share` impressi cum https:// incipiunt tantum si "share_tls": true in optionibus ponitur.
+{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}	{}  {}  visiones: {}  visitatores: {}  tempus: {}{}{}
+link necunoscut	nexus ignotus
+PELICULA {}	PELICULA {}
+Date: {}	Data: {}
+FFmpeg: {}	FFmpeg: {}
+Codec video ales: {}	Codec video electus: {}
+Monitoare găsite: {}	Monitoria inventa: {}
+FFmpeg: LIPSEȘTE — {}	FFmpeg: DEEST — {}
+Afișaj X11: {}	Monstratio X11: {}
+ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.	CAVE: sessio Wayland — captio X11 fenestras nativas Wayland non videt.
+Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):	Wayland (captio per portam: `pelicula record --wayland`, aedificatio cum --features wayland):
+OCR (tesseract): {}	OCR (tesseract): {}
+Transcriere: {}	Transcriptio: {}
+nu pot crea {}	creare non possum {}
+fișierul {} este ținut ocupat de alt proces	tabella {} ab alio processu occupata tenetur
+există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`	recordatio iam in cursu est (processus {}); sisti per `pelicula stop`
+nu există nicio înregistrare în curs	nulla recordatio in cursu est
+derivarea cheii a eșuat: {}	derivatio clavis defecit: {}
+criptarea a eșuat	cryptographatio defecit
+fișierul nu este criptat cu PELICULA	tabella cum PELICULA cryptographata non est
+fișierul criptat este deteriorat sau trunchiat	tabella cryptographata laesa vel truncata est
+parolă greșită sau fișier deteriorat	tessera falsa vel tabella laesa
+nu am găsit niciun microfon	nullum microphonum inveni
+nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)	instrumentum retroactionis pro sono systematis non inveni (Windows: “Stereo Mix” activa vel cablum audio virtuale instrue; macOS: BlackHole instrue)
+efect necunoscut „{}”; vezi `pelicula effects`	effectus ignotus “{}”; vide `pelicula effects`
+FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.	FFmpeg non inventum est. Instrue (ffmpeg.org) vel viam in Optionibus indica.
+pe Linux fereastra trebuie rezolvată întâi într-o zonă	in Linux fenestra primum in regionem resolvenda est
+capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă	captio ex titulo fenestrae in macOS praesto non est; regionem elige
+rezoluția camerei trebuie să fie de forma 1280x720	resolutio camerae formam 1280x720 habere debet
+alegeți o cameră web în Setări	in Optionibus cameram interretialem elige
+camera virtuală și camera de rețea au nevoie de imagine	camera virtualis et camera retialis imaginem requirunt
+pentru înregistrare doar audio activați microfonul sau sunetul sistemului	ad recordationem soni solius microphonum vel sonum systematis activa
+lipsește adresa fluxului	locus fluxus deest
+adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://	locus fluxus cum rtmp:// vel rtmps:// incipere debet
+adresa fluxului conține caractere nepermise ( | [ ] )	locus fluxus signa vetita continet ( | [ ] )
+fluxul RTMP cere H.264; alegeți containerul MP4/MKV	fluxus RTMP H.264 requirit; continens MP4/MKV elige
+camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)	camera virtualis in Linux tantum praesto est (modulus v4l2loopback)
+dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN	instrumentum cameram virtualem formam /dev/videoN habere debet
+identificator invalid „{}” (cel puțin 3 caractere hexazecimale)	identificator invalidus “{}” (minimum 3 signa hexadecimalia)
+nu există niciun element cu identificatorul „{}”	nullum elementum cum identificatore “{}” exstat
+identificatorul „{}” este ambiguu	identificator “{}” ambiguus est
+calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual	via tabellae relativa est (“{}”); non deleo, ne aliam tabellam feriam. Manu dele
+nu pot deschide portul {}: {}	portam {} aperire non possum: {}
+nu pot deschide portul {} pentru HTTPS: {}	portam {} pro HTTPS aperire non possum: {}
+interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)	intervallum invalidum: finis post initium esse debet (valores finiti, in secundis)
+format necunoscut: {}	forma ignota: {}
+viteza trebuie să fie între 0,25 și 4	celeritas inter 0,25 et 4 esse debet
+indicați în Setări executabilul whisper-cli	in Optionibus executabile whisper-cli indica
+indicați în Setări modelul Whisper (.bin)	in Optionibus exemplar Whisper (.bin) indica
+nu pot porni {}: {}	incipere non possum {}: {}
+transcrierea a eșuat: {}	transcriptio defecit: {}
+imaginea nu există: {}	imago non exstat: {}
+am nevoie de un fișier de subtitrări .vtt sau .srt existent	tabella subtitulorum .vtt vel .srt exstans mihi necessaria est
+alegeți cel puțin una dintre reducerea zgomotului și normalizare	elige saltem alterum: reductionem strepitus vel normalizationem
+clipul nu are sunet	clipeus sonum non habet
+culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b	color scribendus est ut RRGGBB, exempli gratia 1e293b
+culoare invalidă	color invalidus
+pentru lipire este nevoie de cel puțin două clipuri	ad iungendum saltem duo clipei necessarii sunt
+primul fișier nu are imagine	prima tabella imaginem non habet
+toate fișierele trebuie să aibă imagine	omnes tabellae imaginem habere debent
+textul nu încape într-un cod QR: {}	textus in codice QR non capitur: {}
+sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum.	sessio in Wayland operatur, ubi captio X11 fenestras nativas non videt. Sessionem X11 (Xorg) incipe vel PELICULA_ALLOW_WAYLAND=1 pone ut tamen temptes.
+monitorul {} nu există	monitorium {} non exstat
+nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)	fenestram “{}” non inveni (instrumentum xwininfo necessarium est)
+spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire	spatium disci non sufficit ({} MiB liberi); spatium libera vel aliud directorium exitus elige
+durata maximă a fost atinsă	duratio maxima attigit
+nu pot porni FFmpeg	FFmpeg incipere non possum
+FFmpeg s-a oprit imediat:\n{}	FFmpeg statim substitit:\n{}
+FFmpeg nu și-a deschis ieșirea	FFmpeg exitum suum non aperuit
+pauza este disponibilă doar la înregistrarea în fișier	intermissio in recordatione in tabellam tantum praesto est
+înregistrarea nu a produs date:\n{}	recordatio nulla data produxit:\n{}
+finalizarea a eșuat: {}	perfectio defecit: {}
+o înregistrare este în curs în acest proces	recordatio in hoc processu in cursu est
+culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b	color invalidus “{}”; forma est RRGGBB, exempli gratia 1e293b
+textul nu poate fi desenat: nu am găsit niciun font de sistem	textus pingi non potest: nullum fontem systematis inveni
+textul este prea mare pentru a fi desenat (cel mult {} pixeli)	textus ad pingendum nimis magnus est (maxime {} pixela)
+textul nu conține nimic de desenat	textus nihil pingendum continet
+fișierul scenei nu este un JSON valid pentru o scenă	tabella scaenae scaena JSON valida non est
+dimensiunile pânzei trebuie să fie între 16 și {} pixeli	dimensiones telae inter 16 et {} pixela esse debent
+dimensiunile pânzei trebuie să fie numere pare	dimensiones telae numeri pares esse debent
+scena nu are niciun strat	scaena nullum stratum habet
+scena are prea multe straturi ({}; cel mult {})	scaena nimis multa strata habet ({}; maxime {})
+stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero	stratum {}: latitudo et altitudo maiores quam nihil esse debent
+stratul {}: dimensiunea depășește {} pixeli	stratum {}: dimensio {} pixela excedit
+stratul {}: înălțimea se poate da doar împreună cu lățimea	stratum {}: altitudo cum latitudine tantum dari potest
+stratul {}: poziția este în afara limitelor (±{})	stratum {}: positio extra limites est (±{})
+stratul {}: opacitatea trebuie să fie între 0 și 1	stratum {}: opacitas inter 0 et 1 esse debet
+stratul {}: un strat de ecran are nevoie de lățime (w)	stratum {}: stratum tabulae latitudinem (w) requirit
+stratul {}: zona de ecran este prea mică	stratum {}: regio tabulae nimis parva est
+stratul {}: un strat de cameră are nevoie de lățime (w)	stratum {}: stratum camerae latitudinem (w) requirit
+stratul {}	stratum {}
+stratul {}: rezoluția camerei trebuie să fie de forma 1280x720	stratum {}: resolutio camerae formam 1280x720 habere debet
+stratul {}: fișierul „{}” nu există	stratum {}: tabella “{}” non exstat
+stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp	stratum {}: imago png, jpg, jpeg, webp vel bmp esse debet
+stratul {}: textul este gol	stratum {}: textus vacuus est
+stratul {}: textul este prea lung (cel mult 2000 de caractere)	stratum {}: textus nimis longus est (maxime 2000 signa)
+stratul {}: mărimea textului trebuie să fie între 6 și 400	stratum {}: magnitudo textus inter 6 et 400 esse debet
+stratul {}: marginea casetei este prea mare (cel mult 400)	stratum {}: margo capsae nimis magna est (maxime 400)
+nu pot scrie {}	scribere non possum {}
+dimensiunile pânzei sunt în afara limitelor	dimensiones telae extra limites sunt
+scena trebuie să aibă între 1 și {} straturi	scaena inter 1 et {} strata habere debet
+stratul {}: dimensiune nepermisă	stratum {}: dimensio vetita
+stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)	stratum {}: strata textus prius praeparanda sunt (Scene::resolve)
+stratul {}: camera rotundă are nevoie de lățime (w)	stratum {}: camera rotunda latitudinem (w) requirit
+ținta nu poate fi capturată nativ	scopus nativo modo capi non potest
+cadru nativ invalid	tabula nativa invalida
+{} Captura nativă a eșuat și ea: {}	{} Captio nativa quoque defecit: {}
+nu am găsit fereastra „{}”	fenestram “{}” non inveni
+captura a eșuat: {}	captio defecit: {}
+fotografia a eșuat: {}	photographia defecit: {}
+fișierul este criptat; decriptați-l înainte de a-l partaja	tabella cryptographata est; decryptographa ante communicationem
+dați cel puțin primele 6 caractere ale jetonului	da saltem prima 6 signa tesserae
+nu există niciun link care începe cu „{}”	nullus nexus cum “{}” incipiens exstat
+cale fără nume de fișier	via sine nomine tabellae
+adresa trebuie să înceapă cu https:// (sau http://)	locus cum https:// (vel http://) incipere debet
+refuz să trimit parola WebDAV necriptat: folosiți o adresă https://	tesseram WebDAV non cryptographatam mittere recuso: locum https:// utere
+serverul WebDAV a răspuns cu {}	servitor WebDAV respondit cum {}
+încărcarea a eșuat: {}	onerare defecit: {}
+serverul a răspuns cu {}	servitor respondit cum {}
+răspunsul nu este JSON	responsum JSON non est
+cheia „{}” lipsește din răspuns	clavis “{}” in responso deest
+cheia „{}” nu este text	clavis “{}” textus non est
+PELICULA: scurtătura globală nu a putut fi înregistrată: {}	PELICULA: brevis via globalis registrari non potuit: {}
+PELICULA: scurtăturile globale nu sunt disponibile în această sesiune	PELICULA: breves viae globales in hac sessione praesto non sunt
+PELICULA: {}	PELICULA: {}
+PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită	PELICULA — recordatio tabulae, captiones adnotatae et communicatio propria
+Înregistrează ecranul, camera și/sau sunetul	Tabulam, cameram et/vel sonum recordat
+Zonă: X,Y,LxH (de exemplu 100,50,1280x720)	Regio: X,Y,LxH (exempli gratia 100,50,1280x720)
+Numărul monitorului (1 = primul)	Numerus monitorii (1 = primum)
+Titlul ferestrei	Titulus fenestrae
+Durata în secunde (implicit: până la oprire)	Duratio in secundis (praeceptum: usque ad sistendum)
+Microfon: off, default sau numele dispozitivului	Microphonum: off, default vel nomen instrumenti
+Sunetul calculatorului: off, default sau numele sursei	Sonus computatri: off, default vel nomen fontis
+Fără numărătoare inversă	Sine retrocomputatione
+Transmite live către o adresă rtmp:// în loc să salveze	Live ad locum rtmp:// transmitte pro servando
+Tampon de reluare: la oprire se salvează doar ultimele secunde	Memoria iterationis: in sistendo solae ultimae secundae servantur
+Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe	Camera virtualis (Linux, v4l2loopback): imaginem ad alia programmata mittit
+Cameră de rețea: servește imaginea ca MJPEG prin HTTP	Camera retialis: imaginem ut MJPEG per HTTP praebet
+Efect pentru cameră (se poate repeta; vezi `pelicula effects`)	Effectus pro camera (repeti potest; vide `pelicula effects`)
+Camera: dispozitiv, fișier video/imagine sau adresă de flux	Camera: instrumentum, tabella video/imago vel locus fluxus
+Camera ca bulă rotundă	Camera ut bulla rotunda
+Reduce zgomotul microfonului	Strepitum microphoni minuit
+Microfonul și sunetul sistemului pe piste separate	Microphonum et sonus systematis in tractibus separatis
+Zona capturată urmărește cursorul (Linux/X11)	Regio capta cursorem sequitur (Linux/X11)
+Desenează chenarul zonei capturate (Linux/X11)	Limbum regionis captae pingit (Linux/X11)
+Oprește când fișierul atinge atâția MiB	Sistit cum tabella tot MiB attingit
+Pornește după atâtea secunde (înregistrare programată)	Incipit post tot secundas (recordatio programmata)
+Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)	Incipit hora data, HH:MM (hodie, vel cras si hora praeteriit)
+Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)	Clicos muris in clipeo effecto illustrat (Linux/X11)
+Arată tastele apăsate: implicit doar scurtăturile și tastele speciale	Claves pressas monstrat: praeceptum solae breves viae et claves speciales
+Arată TOATE tastele, inclusiv textul tastat (atenție la parole)	Omnes claves monstrat, textu typato incluso (cave tesseras)
+Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG	Machina nativa, sine FFmpeg: imago tantum, tabella AVI/MJPEG
+Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)	Captio in Wayland per portam systematis (compilationem cum --features wayland requirit)
+Creează un link de partajare la final	Nexum communicationis in fine creat
+Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)	Compositio libera: tabella JSON cum scaena (vide `pelicula scene-example`)
+Oprește înregistrarea pornită în alt proces	Recordationem in alio processu incohatam sistit
+Pune pe pauză înregistrarea în curs	Recordationem in cursu intermittit
+Reia înregistrarea	Recordationem pergit
+Pauză/reluare (bună de legat la o scurtătură globală)	Intermissio/continuatio (apta ad brevem viam globalem nectendam)
+Renunță la înregistrarea în curs	Recordationem in cursu omittit
+Face o captură de ecran	Captionem tabulae facit
+Întârziere în secunde	Mora in secundis
+Fișier JSON cu adnotări de aplicat	Tabella JSON cum adnotationibus adhibendis
+Aplică adnotări (JSON) pe o imagine existentă	Adnotationes (JSON) in imagine exstanti adhibet
+Face o fotografie cu camera (cu efectele alese)	Photographiam camera facit (cum effectibus electis)
+Listează efectele disponibile pentru cameră	Effectus pro camera praesto enumerat
+Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`	Scaenam initialem (JSON) pro `pelicula record --scene` imprimit
+Recuperează înregistrările rămase neterminate după o oprire forțată	Recordationes post sistendum coactum imperfectas recuperat
+Listează monitoarele	Monitoria enumerat
+Listează microfoanele și camerele	Microphona et cameras enumerat
+Biblioteca: etichete, colecții, căutare	Bibliotheca: tituli, collectiones, quaestio
+Listează (opțional filtrat: cuvinte sau #etichetă)	Enumerat (optione filtratum: verba vel #titulus)
+Adaugă un fișier existent	Tabellam exstantem addit
+Adaugă sau scoate o etichetă	Titulum addit vel removet
+Pune într-o colecție sau scoate din ea	In collectionem ponit vel ex ea removet
+Scoate din bibliotecă (cu --delete-file șterge și fișierul)	Ex bibliotheca removet (cum --delete-file tabellam quoque delet)
+Curăță intrările ale căror fișiere au dispărut	Introitus quorum tabellae evanuerunt purgat
+Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast	Clipeum inter duo tempora (secundae) secat; exacte ad tabulam, vel celeriter cum --fast
+Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)	Sine recodificatione (initium ad tabulam clavem priorem rotundatur)
+Transformă un clip în GIF animat	Clipeum in GIF animatum vertit
+Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)	In mp4, webm, mkv, apng vel webp convertit (duo ultima: animationes sine sono)
+Extrage pista audio	Tractum audio extrahit
+Schimbă viteza (0,25–4)	Celeritatem mutat (0,25–4)
+Transcrie local în subtitrări .vtt (cere whisper-cli configurat)	Localiter in subtitulos .vtt transcribit (whisper-cli configuratum requirit)
+Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)	Tabellam cum tessera cryptographat (PELICULA_PASSWORD vel interrogatio)
+Decriptează un fișier .pelicula	Tabellam .pelicula decryptographat
+Creează un link de partajare pentru un fișier sau un element din bibliotecă	Nexum communicationis pro tabella vel elemento bibliothecae creat
+Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)	Tessera nexus; “-” eam ex PELICULA_PASSWORD legit vel petit (in indice processuum non apparet)
+Linkul se închide după atâtea vizionări (0 = nelimitat)	Nexus post tot visiones clauditur (0 = sine limite)
+Pagina nu oferă buton de descărcare	Pagina nullum globulum onerandi praebet
+Arată și un cod QR în terminal	Codicem QR quoque in terminali monstrat
+Arată un cod QR pentru un text sau o adresă	Codicem QR pro textu vel loco monstrat
+Estompează definitiv o zonă X,Y,LxH pe toată durata clipului	Regionem X,Y,LxH per totam clipei durationem perpetuo pixelat
+Suprapune o siglă (imagine) în colțul clipului	Signum (imaginem) in angulo clipei superimponit
+Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)	Subtitulos in imaginem inurit (praeceptum: tabella .vtt iuxta clipeum)
+Curăță sunetul: reduce zgomotul și normalizează volumul	Sonum purgat: strepitum minuit et volumen normalizat
+Încadrează clipul pe un fundal colorat	Clipeum in fundo colorato includit
+Lipește mai multe clipuri într-unul	Plures clipeos in unum iungit
+Încadrează o captură pe fundal, cu colțuri rotunjite și umbră	Captionem in fundo includit, cum angulis rotundatis et umbra
+Pornește serverul de partajare (Ctrl+C îl oprește)	Servitorem communicationis incipit (Ctrl+C sistit)
+HTTPS cu certificatul autosemnat al acestei instalări	HTTPS cum certificato sibi subscripto huius installationis
+Citește textul dintr-o imagine (cere programul tesseract instalat)	Textum ex imagine legit (programma tesseract instructum requirit)
+Limbi tesseract, de exemplu ron sau eng (se poate repeta)	Linguae tesseract, exempli gratia ron vel eng (repeti potest)
+Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)	Captio longa: regionem X,Y,LxH sponte volvit et tabulas iungit (Linux/X11)
+Câte „clicuri” de rotiță între cadre	Quot “clici” rotulae inter tabulas
+Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente	Clicos et claves ex tabella eventuum in clipeo superimponit
+Fișierul .evenimente.json (implicit cel de lângă clip)	Tabella .evenimente.json (praeceptum: iuxta clipeum)
+Listează linkurile și vizionările lor	Nexus eorumque visiones enumerat
+Arată cine a vizionat un link, când și cât	Monstrat quis nexum viderit, quando et quamdiu
+Retrage un link	Nexum revocat
+Încarcă pe WebDAV sau la adresa personalizată din setări	Onerat in WebDAV vel ad locum proprium ex optionibus
+Verifică mediul: FFmpeg, codificatoare, afișaj	Ambitum probat: FFmpeg, codificatores, monstratio
+Arată setările și locul lor	Optiones eorumque locum monstrat
+Eroare	Error
+Utilizare	Usus
+Argumente	Argumenta
+Comenzi	Imperia
+Opțiuni	Optiones
+Arată ajutorul	Auxilium monstrat
+Arată acest mesaj sau ajutorul subcomenzii date	Hunc nuntium vel auxilium subimperii dati monstrat
+nu există niciun dispozitiv de redare implicit	nullum dispositivum redditionis praedefinitum est
+nu pot afla formatul dispozitivului de redare: {}	formam dispositivi redditionis cognoscere non possum: {}
+nu pot deschide captura sunetului de sistem (WASAPI loopback): {}	captionem soni systematis (WASAPI loopback) aperire non possum: {}
+format de eșantion nesuportat al dispozitivului de redare: {}	forma exempli dispositivi redditionis non sustinetur: {}
+nu pot porni captura sunetului de sistem: {}	captionem soni systematis incipere non possum: {}
+nu pot porni firul de captură a sunetului	filum captionis soni incipere non possum
+dispozitivul de redare nu a răspuns la deschiderea capturii	dispositivum redditionis ad captionem aperiendam non respondit
+nu pot deschide soclul local pentru sunet	socketum localem soni aperire non possum
+nu pot afla portul soclului pentru sunet	portum socketi soni cognoscere non possum
+nu pot configura soclul pentru sunet	socketum soni configurare non possum
+nu pot porni firul de sunet	filum soni incipere non possum
+cod de limbă gol	codex linguae vacuus
+cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)	codex linguae invalidus: “{}” (solae litterae ASCII, cifrae et “_” permittuntur)
+tesseract --list-langs a eșuat: {}	tesseract --list-langs defecit: {}
+cale nevalidă: {}	via invalida: {}
+limba „{}” nu este instalată pentru tesseract (limbi instalate: {})	lingua “{}” pro tesseract non est instructa (linguae instructae: {})
+tesseract a eșuat: {}	tesseract defecit: {}
+tesseract a întors text care nu este UTF-8	tesseract textum non UTF-8 reddidit
+nu pot crea fișierul temporar pentru OCR	tabellam temporariam pro OCR creare non possum
+nu pot scrie imaginea temporară pentru OCR	imaginem temporariam pro OCR scribere non possum
+nu pot șterge fișierul temporar pentru OCR	tabellam temporariam pro OCR delere non possum
+numărul maxim de cadre trebuie să fie cel puțin 1	numerus quadrorum maximus saltem 1 esse debet
+captura cadrului {} a eșuat	captio quadri {} defecit
+dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})	magnitudo screen inter captionem cum volutatione mutata est ({}x{} -> {}x{})
+derularea după cadrul {} a eșuat	volutatio post quadrum {} defecit
+nu mă pot conecta la serverul X „{}”	ad servitorem X “{}” coniungi non possum
+serverul X nu are ecranul cerut	servitor X screen petitum non habet
+coordonate în afara ecranului: ({}, {})	coordinatae extra screen: ({}, {})
+prea mulți pași de rotiță: {} (maximum 1000)	nimis multi gradus rotulae: {} (maximum 1000)
+serverul X nu oferă extensia XTEST, necesară pentru derulare	servitor X extensionem XTEST, ad volutationem necessariam, non praebet
+mutarea indicatorului a eșuat	motus indicatoris defecit
+trimiterea rotiței a eșuat	missio rotulae defecit
+sincronizarea cu serverul X a eșuat	synchronizatio cum servitore X defecit
+interogarea indicatorului a eșuat	interrogatio indicatoris defecit
+derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)	volutatio automatica in hoc systemate nondum sustinetur (solum Linux/X11)
+citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)	lectio positionis indicatoris in hoc systemate nondum sustinetur (solum Linux/X11)
+nu există niciun cadru de lipit	nullum quadrum ad conglutinandum est
+cadrele au dimensiune zero	quadra magnitudinem nullam habent
+cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune	quadrum {} est {}x{}, sed primum quadrum est {}x{}; omnia quadra eandem magnitudinem habere debent
+imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre	imago conglutinata altitudinem maximam {} px excederet (ad quadrum {}); pauciora quadra adhibe
+imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre	imago conglutinata altitudinem maximam {} px excederet; pauciora quadra adhibe
+Cale FFmpeg nevalidă: {}	Via FFmpeg invalida: {}
+Cale video nevalidă: {}	Via videonis invalida: {}
+Cale de ieșire nevalidă: {}	Via exitus invalida: {}
+Fișierul video nu există: {}	Tabella video non exstat: {}
+Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}	Tabella exitus ab tabella introitus differre debet: {}
+Nu am putut crea directorul temporar pentru suprapunere	Directorium temporarium superpositionis creare non potui
+Nu am putut restrânge drepturile directorului temporar	Iura directorii temporarii restringere non potui
+Nu am putut scrie scriptul ASS temporar	Scriptum ASS temporarium scribere non potui
+Nu am putut porni FFmpeg ({})	FFmpeg incipere non potui ({})
+FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}	FFmpeg clicas et claves superponere non potuit ({}): {}
+Nu am putut șterge directorul temporar al suprapunerii	Directorium temporarium superpositionis delere non potui
+Nu am putut serializa evenimentele de intrare	Eventus introitus serializare non potui
+Nu am putut crea fișierul de evenimente {}	Tabellam eventuum {} creare non potui
+Nu am putut scrie fișierul de evenimente {}	Tabellam eventuum {} scribere non potui
+Nu am putut citi fișierul de evenimente {}	Tabellam eventuum {} legere non potui
+Fișierul de evenimente {} nu este valid	Tabella eventuum {} non est valida
+Evidențierea clicurilor și a tastelor este nesuportată încă pe acest sistem (deocamdată funcționează doar pe Linux/BSD cu X11).	Illuminatio clicarum et clavium in hoc systemate nondum sustinetur (adhuc solum in Linux/BSD cum X11 operatur).
+Nu am putut citi tabela de taste X11	Tabulam clavium X11 legere non potui
+Nu m-am putut conecta la afișajul X11 „{}”	Ad monstratorem X11 “{}” coniungi non potui
+Afișajul X11 „{}” nu are ecranul {}	Monstrator X11 “{}” screen {} non habet
+Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor	Servitor X11 extensionem XInput2, ad illuminationem clicarum et clavium necessariam, non habet
+Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0	Servitor X11 XInput {}.{} habet, sed saltem 2.0 requiritur
+Nu am putut cere evenimentele brute XInput2	Eventus crudos XInput2 petere non potui
+Nu am putut citi starea indicatorului	Statum indicatoris legere non potui
+Nu am putut porni firul de jurnalizare	Filum diarii incipere non potui
+codificarea JPEG a cadrului a eșuat	codificatio JPEG quadri defecit
+dimensiuni video nevalide pentru JPEG: {}x{}	dimensiones videonis pro JPEG invalidae: {}x{}
+număr de cadre pe secundă nevalid: {} (permis: 1–240)	numerus quadrorum per secundam invalidus: {} (permissum: 1–240)
+nu s-a putut crea fișierul {}	tabella {} creari non potuit
+nu s-a putut scrie antetul AVI	caput AVI scribi non potuit
+cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}	quadrum est {}x{}, sed tabella pro {}x{} creata est
+nu există încă niciun cadru de repetat	nondum ullum quadrum ad iterandum est
+fișierul AVI a fost deja încheiat	tabella AVI iam conclusa est
+datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)	data quadri non sunt JPEG validum (nota SOI deest)
+nu s-au putut scrie ultimele cadre în fișierul AVI	ultima quadra in tabellam AVI scribi non potuerunt
+nu s-a putut deschide {}	{} aperiri non potuit
+nu s-a putut citi mărimea fișierului	magnitudo tabellae legi non potuit
+{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat	{} non est tabella AVI-MJPEG a PELICULA scripta; reparari non potest
+citirea fișierului AVI a eșuat	lectio tabellae AVI defecit
+cadru nevalid: {}x{} cu {} octeți (ar trebui {})	quadrum invalidum: {}x{} cum {} octetis ({} esse deberent)
+nu s-a putut salva imaginea PNG în {}	imago PNG in {} servari non potuit
+format de pixel nesuportat: {} biți pe pixel	forma pixeli non sustinetur: {} bita per pixelum
+linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți	linea imaginis nimis brevis: {} octeti pro {} pixelis, singulis {} octetorum
+date de imagine incomplete: {} octeți primiți, {} necesari	data imaginis incompleta: {} octeti accepti, {} necessarii
+ecranul are dimensiune zero	screen magnitudinem nullam habet
+regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}	regio {}x{}+{}+{} cum screen {}x{} non secat
+Windows nu a raportat dimensiunea ecranului	Windows magnitudinem screen non nuntiavit
+nu s-a putut obține contextul grafic al ecranului (GetDC)	contextus graphicus screen (GetDC) obtineri non potuit
+captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)	captio screen per GDI defecit (BitBlt/GetDIBits)
+nume de afișaj X11 nevalid: {}	nomen monstratoris X11 invalidum: {}
+nu s-a putut deschide conexiunea X11 către {}	nexus X11 ad {} aperiri non potuit
+serverul X11 nu are ecranul {}	servitor X11 screen {} non habet
+serverul X11 nu descrie formatul de culoare al ferestrei rădăcină	servitor X11 formam coloris fenestrae radicis non describit
+cererea X11 GetGeometry a eșuat	petitio X11 GetGeometry defecit
+serverul X11 a refuzat GetGeometry	servitor X11 GetGeometry recusavit
+cererea X11 GetImage a eșuat	petitio X11 GetImage defecit
+serverul X11 a refuzat captura (GetImage)	servitor X11 captionem recusavit (GetImage)
+serverul X11 nu a anunțat un format de imagine pentru adâncimea {}	servitor X11 formam imaginis pro profunditate {} non nuntiavit
+DER trunchiat: lipsește eticheta	DER truncatum: nota deest
+DER: etichetele pe mai mulți octeți nu sunt acceptate	DER: notae multorum octetorum non sustinentur
+DER trunchiat: lipsește lungimea	DER truncatum: longitudo deest
+DER: lungime invalidă	DER: longitudo invalida
+DER trunchiat: conținut mai scurt decât lungimea declarată	DER truncatum: contentum brevius quam longitudo declarata
+la citirea câmpului {}	in lectione campi {}
+DER: dată care nu este text ASCII	DER: data quae non est textus ASCII
+DER: data nu este în UTC (lipsește „Z”)	DER: data non est in UTC (“Z” deest)
+DER: dată cu caractere nepermise	DER: data cum signis non permissis
+DER: format de dată necunoscut	DER: forma datae ignota
+DER: dată în afara intervalelor permise	DER: data extra intervalla permissa
+la citirea numărului de serie	in lectione numeri seriei
+la citirea notBefore	in lectione notBefore
+la citirea notAfter	in lectione notAfter
+limitele proxy-ului TLS trebuie să fie mai mari decât zero	fines proxy TLS maiores quam nihil esse debent
+nu pot asculta TLS pe {}	TLS in {} audire non possum
+nu pot afla adresa locală a proxy-ului TLS	inscriptionem localem proxy TLS cognoscere non possum
+nu pot porni firul de acceptare TLS	filum acceptionis TLS incipere non possum
+nu pot crea starea TLS	statum TLS creare non possum
+proxy-ul se oprește	proxy desinit
+negocierea TLS a depășit timpul permis	negotiatio TLS tempus permissum excessit
+scriere eșuată în timpul negocierii TLS	scriptio in negotiatione TLS defecit
+clientul a închis conexiunea în timpul negocierii TLS	cliens nexum in negotiatione TLS clausit
+negociere TLS eșuată: {}	negotiatio TLS defecit: {}
+citire eșuată în timpul negocierii TLS	lectio in negotiatione TLS defecit
+backend-ul local nu răspunde	backend locale non respondet
+nu pot crea directorul {}	directorium {} creare non possum
+certificatul abia generat nu poate fi reîncărcat	certificatum modo generatum recarcari non potest
+nu pot citi certificatul {}	certificatum {} legere non possum
+nu pot citi cheia privată {}	clavem privatam {} legere non possum
+identitate TLS invalidă ({} / {})	identitas TLS invalida ({} / {})
+certificat PEM invalid: {}	certificatum PEM invalidum: {}
+fișierul de certificat nu conține niciun certificat PEM	tabella certificati nullum certificatum PEM continet
+cheie privată PEM invalidă: {}	clavis privata PEM invalida: {}
+versiunile TLS implicite nu sunt disponibile	versiones TLS praedefinitae praesto non sunt
+certificatul și cheia privată nu pot fi folosite împreună	certificatum et clavis privata una adhiberi non possunt
+nume nepotrivit pentru certificat: {}	nomen certificato non congruens: {}
+nu pot genera cheia privată: {}	clavem privatam generare non possum: {}
+nu pot semna certificatul: {}	certificatum subsignare non possum: {}
+cale fără nume de fișier: {}	via sine nomine tabellae: {}
+nu se poate crea dosarul {}	directorium {} creari non potest
+nu se poate scrie jetonul de restaurare în {}	signum restitutionis in {} scribi non potest
+valoare goală într-o conductă GStreamer	valor vacuus in canali GStreamer
+numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})	numerus quadrorum per secundam inter 1 et 240 esse debet ({} acceptum)
+debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})	fluxus videonis inter 100 et 200000 kbit/s esse debet ({} acceptum)
+descriptor de fișier nevalid: {}	descriptor tabellae invalidus: {}
+calea fișierului de ieșire nu este UTF-8 valid	via tabellae exitus non est UTF-8 validum
+calea fișierului de ieșire trebuie să fie absolută: {}	via tabellae exitus absoluta esse debet: {}
+sesiunea portalului nu a putut fi închisă: {}	sessio portalis claudi non potuit: {}
+{}: cererea de captură a fost refuzată sau anulată de utilizator	{}: petitio captionis ab usore recusata vel revocata est
+{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)	{}: portale ScreenCast deest (instrue xdg-desktop-portal et variantem pro ambitu tuo: -gnome, -kde vel -wlr)
+trebuie permis cel puțin un tip de sursă: monitor sau fereastră	saltem unum genus fontis permitti debet: monitorium vel fenestra
+portalul nu a întors niciun flux video	portale nullum fluxum videonis reddidit
+nu s-a putut porni `{}`	`{}` incipi non potuit
+starea procesului de înregistrare nu a putut fi citită	status processus registrationis legi non potuit
+identificator de proces nevalid	identificator processus invalidus
+așteptarea procesului de înregistrare a eșuat	exspectatio processus registrationis defecit

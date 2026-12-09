@@ -3,11 +3,12 @@
 //! `pelicula` — interfața în linie de comandă.
 
 use anyhow::{anyhow, bail, Context, Result};
-use clap::{Args, Parser, Subcommand, ValueEnum};
+use clap::{Args, CommandFactory, FromArgMatches, Parser, Subcommand, ValueEnum};
 use pelicula_core::config::{AudioSource, Settings};
 use pelicula_core::ffmpeg::{self, Mode, Rect, Target};
 use pelicula_core::library::Library;
 use pelicula_core::recorder::{self, Kind, Recorder, Request, State};
+use pelicula_core::tr;
 use pelicula_core::{annotate, control, crypto, devices, post, screens, screenshot, share, upload, Os};
 #[cfg(target_os = "linux")]
 use std::io::Write;
@@ -370,7 +371,7 @@ enum Cmd {
 }
 
 fn parse_region(s: &str) -> Result<Rect> {
-    let err = || anyhow!("zonă invalidă „{s}”; forma este X,Y,LxH");
+    let err = || anyhow!("{}", tr!("zonă invalidă „{}”; forma este X,Y,LxH", s));
     let parts: Vec<&str> = s.split(',').collect();
     if parts.len() != 3 {
         return Err(err());
@@ -393,7 +394,7 @@ fn target_of(a: &TargetArgs) -> Result<Target> {
         Target::Region(parse_region(r)?)
     } else if let Some(m) = a.monitor {
         if m == 0 {
-            bail!("monitoarele se numără de la 1");
+            bail!("{}", tr!("monitoarele se numără de la 1"));
         }
         Target::Monitor { index: m - 1, rect: None }
     } else if let Some(w) = &a.window {
@@ -419,7 +420,7 @@ fn resolve_item(item: &str) -> Result<PathBuf> {
     }
     // Ce nu seamănă cu un identificator din bibliotecă (3+ cifre hexazecimale) este o cale care nu există.
     if item.len() < 3 || !item.bytes().all(|b| b.is_ascii_hexdigit()) {
-        bail!("fișierul nu există: {item}");
+        bail!("{}", tr!("fișierul nu există: {}", item));
     }
     Ok(Library::open_default().find(item)?.path.clone())
 }
@@ -436,7 +437,7 @@ fn password(arg: &str) -> Result<String> {
     // Parola nu se afișează în timp ce este tastată.
     let p = rpassword::prompt_password("Parolă: ")?;
     if p.is_empty() {
-        bail!("parola nu poate fi goală");
+        bail!("{}", tr!("parola nu poate fi goală"));
     }
     Ok(p)
 }
@@ -466,7 +467,7 @@ fn copy_text(text: &str) -> bool {
 
 /// Secunde până la ora „HH:MM”, pornind de la secunda curentă a zilei.
 fn secs_until(hhmm: &str, now: u32) -> Result<u32> {
-    let err = || anyhow!("ora trebuie scrisă HH:MM, de exemplu 14:30");
+    let err = || anyhow!("{}", tr!("ora trebuie scrisă HH:MM, de exemplu 14:30"));
     let (h, m) = hhmm.split_once(':').ok_or_else(err)?;
     let (h, m): (u32, u32) = (h.trim().parse().map_err(|_| err())?, m.trim().parse().map_err(|_| err())?);
     if h > 23 || m > 59 {
@@ -499,9 +500,9 @@ fn make_link(settings: &Settings, path: &Path, opts: &share::LinkOptions, qr: bo
         eprint!("{}", pelicula_core::qr::to_terminal(&url)?);
     }
     if settings.copy_link && copy_text(&url) {
-        eprintln!("Link copiat în clipboard.");
+        eprintln!("{}", tr!("Link copiat în clipboard."));
     }
-    eprintln!("Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.");
+    eprintln!("{}", tr!("Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică."));
     Ok(())
 }
 
@@ -514,7 +515,7 @@ fn record(a: RecordArgs) -> Result<()> {
     let no_ffmpeg = ffmpeg::locate(&settings).is_err();
     if a.native || (no_ffmpeg && matches!(a.mode, ModeArg::Screen) && a.stream.is_none() && !a.replay && !a.netcam && !a.virtual_cam && a.scene.is_none()) {
         if !a.native {
-            eprintln!("FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).");
+            eprintln!("{}", tr!("FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI)."));
         }
         return record_native(&settings, &a);
     }
@@ -562,7 +563,7 @@ fn record(a: RecordArgs) -> Result<()> {
     let req = Request { mode, target: target_of(&a.target)?, kind: kind.clone() };
     let scene = match &a.scene {
         Some(path) => {
-            let text = std::fs::read_to_string(path).with_context(|| format!("nu pot citi {}", path.display()))?;
+            let text = std::fs::read_to_string(path).with_context(|| tr!("nu pot citi {}", path.display()))?;
             Some(pelicula_core::scene::Scene::from_json(&text)?)
         }
         None => None,
@@ -575,7 +576,7 @@ fn record(a: RecordArgs) -> Result<()> {
         None => a.start_in,
     };
     if wait > 0 {
-        eprintln!("Pornesc peste {} (Ctrl+C renunță).", fmt_secs(wait as u64));
+        eprintln!("{}", tr!("Pornesc peste {} (Ctrl+C renunță).", fmt_secs(wait as u64)));
         std::thread::sleep(Duration::from_secs(wait as u64));
     }
     if !a.no_countdown {
@@ -601,13 +602,13 @@ fn record(a: RecordArgs) -> Result<()> {
                 log_offset_ms = rec.since_capture_start().as_millis() as u64;
                 logger = Some(l);
             }
-            Err(e) => eprintln!("Evidențierea nu este disponibilă: {e}"),
+            Err(e) => eprintln!("{}", tr!("Evidențierea nu este disponibilă: {}", e)),
         }
     }
     if let Some(url) = rec.netcam_url() {
         // Adresa conține un jeton: doar cine o primește poate vedea imaginea.
         println!("{url}");
-        eprintln!("Cameră de rețea: pagină {url} · flux {url}flux.mjpg · cadru {url}cadru.jpg");
+        eprintln!("{}", tr!("Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg", url, url, url));
     }
     control::announce(match kind {
         Kind::File => "file",
@@ -616,7 +617,7 @@ fn record(a: RecordArgs) -> Result<()> {
         Kind::VirtualCam => "virtual-cam",
         Kind::NetCam => "netcam",
     })?;
-    eprintln!("Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.");
+    eprintln!("{}", tr!("Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia."));
     let mut cancelled = false;
     let mut ticks = 0u32;
     loop {
@@ -629,7 +630,7 @@ fn record(a: RecordArgs) -> Result<()> {
         }
         ticks += 1;
         if ticks.is_multiple_of(30) && rec.low_disk() {
-            eprintln!("\nDisc aproape plin: opresc și salvez înregistrarea.");
+            eprintln!("{}", tr!("\nDisc aproape plin: opresc și salvez înregistrarea."));
             break;
         }
         match control::take() {
@@ -670,7 +671,7 @@ fn record(a: RecordArgs) -> Result<()> {
     let (origin, pauses) = (rec.capture_origin(), rec.pauses());
     if cancelled {
         rec.cancel();
-        eprintln!("Înregistrare abandonată.");
+        eprintln!("{}", tr!("Înregistrare abandonată."));
         return Ok(());
     }
     match rec.stop()? {
@@ -678,14 +679,14 @@ fn record(a: RecordArgs) -> Result<()> {
             let dur = ffmpeg::probe_duration(&ffmpeg_path, &path);
             let id = Library::open_default().add(&path, dur)?;
             println!("{}", path.display());
-            eprintln!("Adăugat în bibliotecă: {id}");
+            eprintln!("{}", tr!("Adăugat în bibliotecă: {}", id));
             if let Some(ev) = events {
                 let sidecar = events_path(&path);
                 pelicula_input::save(&sidecar, &ev)?;
                 if pauses > 0 {
-                    eprintln!("Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.", sidecar.display());
+                    eprintln!("{}", tr!("Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.", sidecar.display()));
                 } else if ev.is_empty() {
-                    eprintln!("Nu s-a înregistrat niciun clic sau tastă.");
+                    eprintln!("{}", tr!("Nu s-a înregistrat niciun clic sau tastă."));
                 } else {
                     let out = burn_highlights(&ffmpeg_path, &path, &ev, origin)?;
                     Library::open_default().add(&out, ffmpeg::probe_duration(&ffmpeg_path, &out))?;
@@ -696,7 +697,7 @@ fn record(a: RecordArgs) -> Result<()> {
                 make_link(&settings, &path, &share::LinkOptions::default(), false)?;
             }
         }
-        None => eprintln!("Transmisia s-a încheiat."),
+        None => eprintln!("{}", tr!("Transmisia s-a încheiat.")),
     }
     Ok(())
 }
@@ -708,7 +709,7 @@ fn events_path(video: &Path) -> PathBuf {
 
 /// Arde clicurile și tastele într-o copie a clipului.
 fn burn_highlights(ffmpeg_path: &Path, video: &Path, events: &[pelicula_input::InputEvent], origin: (i32, i32)) -> Result<PathBuf> {
-    let (Some((w, h)), _) = post::probe_streams(ffmpeg_path, video) else { bail!("nu pot afla dimensiunea clipului") };
+    let (Some((w, h)), _) = post::probe_streams(ffmpeg_path, video) else { bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
     let script = pelicula_input::ass_overlay(events, w, h, origin.0, origin.1, &pelicula_input::OverlayStyle::default());
     let ext = video.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
     let out = post::derived(video, "evidentiat", ext);
@@ -724,7 +725,7 @@ fn record_native(settings: &Settings, a: &RecordArgs) -> Result<()> {
     let region = match target_of(&a.target)? {
         Target::FullScreen => None,
         Target::Region(r) => Some((r.x, r.y, r.w, r.h)),
-        _ => bail!("motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)"),
+        _ => bail!("{}", tr!("motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)")),
     };
     let out = settings.new_output_path("ecran", "avi")?;
     let stop = Arc::new(AtomicBool::new(false));
@@ -745,7 +746,7 @@ fn record_native(settings: &Settings, a: &RecordArgs) -> Result<()> {
             }
         });
     }
-    eprintln!("Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.");
+    eprintln!("{}", tr!("Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește."));
     let fps = a.fps.unwrap_or(settings.fps).clamp(1, 30);
     let max = a.duration.or((settings.max_duration_secs > 0).then_some(settings.max_duration_secs));
     let stats = pelicula_native::record(&display, region, fps, stop.clone(), max, &out, 82);
@@ -756,7 +757,7 @@ fn record_native(settings: &Settings, a: &RecordArgs) -> Result<()> {
     Library::open_default().add(&out, Some(stats.duration_secs))?;
     eprintln!("{} cadre, {:.1} s, {} repetate.", stats.frames, stats.duration_secs, stats.dropped);
     if stats.limit_reached {
-        eprintln!("Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.");
+        eprintln!("{}", tr!("Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo."));
     }
     println!("{}", out.display());
     Ok(())
@@ -772,7 +773,7 @@ fn record_wayland(settings: &Settings, a: &RecordArgs) -> Result<()> {
         restore_token: None,
         token_file: Some(pelicula_core::config::data_dir().join("wayland.token")),
     };
-    eprintln!("Alegeți în fereastra sistemului ce se înregistrează…");
+    eprintln!("{}", tr!("Alegeți în fereastra sistemului ce se înregistrează…"));
     let stream = pelicula_wayland::request_screencast(&opts)?;
     let out = settings.new_output_path("ecran", "mkv")?;
     let mut child = pelicula_wayland::spawn_recorder(&stream, backend, &out, a.fps.unwrap_or(settings.fps))?;
@@ -781,7 +782,7 @@ fn record_wayland(settings: &Settings, a: &RecordArgs) -> Result<()> {
         let flag = stop.clone();
         ctrlc::set_handler(move || flag.store(true, Ordering::SeqCst)).ok();
     }
-    eprintln!("Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.");
+    eprintln!("{}", tr!("Se înregistrează (Wayland, fără sunet). Ctrl+C oprește."));
     let started = std::time::Instant::now();
     while !stop.load(Ordering::SeqCst) && a.duration.map(|d| started.elapsed().as_secs() < d as u64).unwrap_or(true) {
         if child.try_wait()?.is_some() {
@@ -799,12 +800,12 @@ fn record_wayland(settings: &Settings, a: &RecordArgs) -> Result<()> {
 
 #[cfg(not(feature = "wayland"))]
 fn record_wayland(_settings: &Settings, _a: &RecordArgs) -> Result<()> {
-    bail!("această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`")
+    bail!("{}", tr!("această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`"))
 }
 
 fn load_shapes(path: &Path) -> Result<Vec<annotate::Shape>> {
-    let text = std::fs::read_to_string(path).with_context(|| format!("nu pot citi {}", path.display()))?;
-    serde_json::from_str(&text).context("fișierul de adnotări nu este valid")
+    let text = std::fs::read_to_string(path).with_context(|| tr!("nu pot citi {}", path.display()))?;
+    serde_json::from_str(&text).context(tr!("fișierul de adnotări nu este valid"))
 }
 
 fn main() {
@@ -817,15 +818,83 @@ fn main() {
         }
         default_hook(info);
     }));
+    // Limba mesajelor: PELICULA_LANG, altfel limba din Setări (aceeași ca în interfața grafică).
+    let lang = std::env::var("PELICULA_LANG").ok().filter(|l| !l.is_empty()).unwrap_or_else(|| pelicula_core::config::Settings::load().language);
+    pelicula_core::msg::set_language(&lang);
     // Erorile sunt pentru oameni: un mesaj scurt, fără urme de stivă.
     if let Err(e) = run() {
-        eprintln!("Eroare: {e:#}");
+        eprintln!("{}: {e:#}", tr!("Eroare"));
         std::process::exit(1);
     }
 }
 
+/// Textele de ajutor sunt scrise în română în `///`; aici sunt înlocuite cu traducerea din limba curentă,
+/// inclusiv cuvintele pe care clap le scrie singur în engleză („Usage”, „Options”, „Print help”).
+fn localize(cmd: clap::Command) -> clap::Command {
+    use pelicula_core::msg::lookup;
+    let mut cmd = cmd.disable_help_subcommand(false);
+    if let Some(a) = cmd.get_about().map(|s| s.to_string()) {
+        cmd = cmd.about(lookup(&a));
+    }
+    if let Some(a) = cmd.get_long_about().map(|s| s.to_string()) {
+        cmd = cmd.long_about(lookup(&a));
+    }
+    let ids: Vec<clap::Id> = cmd.get_arguments().map(|a| a.get_id().clone()).collect();
+    for id in ids {
+        cmd = cmd.mut_arg(id.clone(), |a| {
+            let help = if id == "help" { Some("Arată ajutorul".to_string()) } else { a.get_help().map(|h| h.to_string()) };
+            match help {
+                Some(h) => a.help(lookup(&h)),
+                None => a,
+            }
+        });
+    }
+    let (has_pos, has_opt, has_sub) =
+        (cmd.get_positionals().next().is_some(), cmd.get_arguments().any(|a| !a.is_positional()), cmd.get_subcommands().next().is_some());
+    let mut tpl = format!("{{about-with-newline}}\n{}: {{usage}}\n", lookup("Utilizare"));
+    if has_pos {
+        tpl.push_str(&format!("\n{}:\n{{positionals}}\n", lookup("Argumente")));
+    }
+    if has_sub {
+        tpl.push_str(&format!("\n{}:\n{{subcommands}}\n", lookup("Comenzi")));
+    }
+    if has_opt {
+        tpl.push_str(&format!("\n{}:\n{{options}}\n", lookup("Opțiuni")));
+    }
+    cmd = cmd.help_template(tpl);
+    let names: Vec<String> = cmd.get_subcommands().map(|s| s.get_name().to_string()).collect();
+    for n in names {
+        cmd = if n == "help" {
+            cmd.mut_subcommand(n, |s| s.about(lookup("Arată acest mesaj sau ajutorul subcomenzii date")))
+        } else {
+            cmd.mut_subcommand(n, localize)
+        };
+    }
+    cmd
+}
+
+/// Toate textele de ajutor ale unei comenzi (pentru unelte și teste).
+#[cfg(test)]
+fn help_strings(cmd: &clap::Command, out: &mut Vec<String>) {
+    for t in [cmd.get_about().map(|s| s.to_string()), cmd.get_long_about().map(|s| s.to_string())].into_iter().flatten() {
+        out.push(t);
+    }
+    for a in cmd.get_arguments() {
+        if a.get_id() != "help" {
+            if let Some(h) = a.get_help() {
+                out.push(h.to_string());
+            }
+        }
+    }
+    for s in cmd.get_subcommands() {
+        if s.get_name() != "help" {
+            help_strings(s, out);
+        }
+    }
+}
+
 fn run() -> Result<()> {
-    let cli = Cli::parse();
+    let cli = Cli::from_arg_matches(&localize(Cli::command()).get_matches()).unwrap_or_else(|e| e.exit());
     let settings = Settings::load();
     match cli.cmd {
         Cmd::Record(a) => record(a)?,
@@ -884,9 +953,9 @@ fn run() -> Result<()> {
         Cmd::Recover => {
             let (found, too_fresh) = recorder::recover_orphans(&settings)?;
             if too_fresh > 0 {
-                eprintln!("{too_fresh} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.");
+                eprintln!("{}", tr!("{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.", too_fresh));
             } else if found.is_empty() {
-                eprintln!("Nu am găsit înregistrări întrerupte.");
+                eprintln!("{}", tr!("Nu am găsit înregistrări întrerupte."));
             }
             for path in found {
                 let dur = ffmpeg::locate(&settings).ok().and_then(|f| ffmpeg::probe_duration(&f, &path));
@@ -898,7 +967,7 @@ fn run() -> Result<()> {
             let ff = ffmpeg::locate(&settings).ok();
             let mons = screens::list_monitors(Os::current(), &settings.display, ff.as_deref());
             if mons.is_empty() {
-                println!("Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).");
+                println!("{}", tr!("Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo)."));
             }
             for m in mons {
                 let geo = m.rect.map(|r| format!("{}x{}+{}+{}", r.w, r.h, r.x, r.y)).unwrap_or_else(|| "?".into());
@@ -907,9 +976,9 @@ fn run() -> Result<()> {
         }
         Cmd::Devices => {
             let d = devices::list(Os::current(), &ffmpeg::locate(&settings)?);
-            println!("Surse audio:");
+            println!("{}", tr!("Surse audio:"));
             d.audio.iter().for_each(|a| println!("  {a}"));
-            println!("Camere:");
+            println!("{}", tr!("Camere:"));
             d.video.iter().for_each(|v| println!("  {v}"));
         }
         Cmd::Library(c) => {
@@ -940,9 +1009,9 @@ fn run() -> Result<()> {
                 LibCmd::Collect { id, name, remove } => lib.collect(&id, &name, !remove)?,
                 LibCmd::Remove { id, delete_file } => {
                     let p = lib.remove(&id, delete_file)?;
-                    eprintln!("Scos din bibliotecă: {}", p.display());
+                    eprintln!("{}", tr!("Scos din bibliotecă: {}", p.display()));
                 }
-                LibCmd::Prune => eprintln!("{} intrări curățate.", lib.prune_missing()?),
+                LibCmd::Prune => eprintln!("{}", tr!("{} intrări curățate.", lib.prune_missing()?)),
             }
         }
         Cmd::Trim { item, start, end, fast } => finish(post::trim(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, start, end, fast)?, &settings)?,
@@ -987,14 +1056,14 @@ fn run() -> Result<()> {
             let src = resolve_item(&item)?;
             let dst = PathBuf::from(format!("{}.pelicula", src.display()));
             if dst.exists() {
-                bail!("{} există deja", dst.display());
+                bail!("{}", tr!("{} există deja", dst.display()));
             }
             let pass = password("")?;
             if std::env::var("PELICULA_PASSWORD").map(|p| p.is_empty()).unwrap_or(true) {
                 // Parolă tastată: se cere a doua oară, fiindcă o greșeală ar face fișierul irecuperabil.
                 eprint!("Din nou, pentru confirmare. ");
                 if password("")? != pass {
-                    bail!("parolele nu coincid; nu am criptat nimic");
+                    bail!("{}", tr!("parolele nu coincid; nu am criptat nimic"));
                 }
             }
             crypto::encrypt_file(&src, &dst, &pass)?;
@@ -1008,7 +1077,7 @@ fn run() -> Result<()> {
             let name = path.to_string_lossy();
             let dst = PathBuf::from(name.strip_suffix(".pelicula").map(|s| s.to_string()).unwrap_or_else(|| format!("{name}.decriptat")));
             if dst.exists() {
-                bail!("{} există deja", dst.display());
+                bail!("{}", tr!("{} există deja", dst.display()));
             }
             crypto::decrypt_file(&path, &dst, &password("")?)?;
             pelicula_core::config::restrict(&dst);
@@ -1033,13 +1102,13 @@ fn run() -> Result<()> {
             let grabber = pelicula_native::Grabber::open(&display)?;
             let grab = || -> Result<image::RgbaImage> {
                 let f = grabber.grab(Some((r.x, r.y, r.w, r.h)))?;
-                image::RgbaImage::from_raw(f.width, f.height, f.rgba).ok_or_else(|| anyhow!("cadru invalid"))
+                image::RgbaImage::from_raw(f.width, f.height, f.rgba).ok_or_else(|| anyhow!("{}", tr!("cadru invalid")))
             };
             let (cx, cy) = (r.x + r.w as i32 / 2, r.y + r.h as i32 / 2);
             let scroll = || pelicula_extras::x11_scroll(&display, cx, cy, clicks);
             let (img, report) = pelicula_extras::capture_scrolling(grab, scroll, frames.clamp(2, 200), Duration::from_millis(settle_ms))?;
             for w in &report.warnings {
-                eprintln!("Atenție: {w}");
+                eprintln!("{}", tr!("Atenție: {}", w));
             }
             let path = match out {
                 Some(p) => p,
@@ -1047,7 +1116,7 @@ fn run() -> Result<()> {
             };
             screenshot::save(&img, &path)?;
             Library::open_default().add(&path, None)?;
-            eprintln!("{} cadre, {}×{} px", report.frames, report.width, report.height);
+            eprintln!("{}", tr!("{} cadre, {}×{} px", report.frames, report.width, report.height));
             println!("{}", path.display());
         }
         Cmd::Highlight { item, events } => {
@@ -1060,12 +1129,12 @@ fn run() -> Result<()> {
         Cmd::Serve { tls } => {
             let identity = if tls || settings.share_tls { Some(share::tls_identity()?) } else { None };
             let server = share::Server::start_with(share::Store::open_default(), settings.share_port, settings.share_lan, identity.as_ref())?;
-            eprintln!("Server de partajare la {} (Ctrl+C oprește).", server.base_url());
+            eprintln!("{}", tr!("Server de partajare la {} (Ctrl+C oprește).", server.base_url()));
             if let Some(fp) = &server.fingerprint {
-                eprintln!("HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.");
-                eprintln!("Amprenta SHA-256 de comparat: {fp}");
+                eprintln!("{}", tr!("HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere."));
+                eprintln!("{}", tr!("Amprenta SHA-256 de comparat: {}", fp));
                 if !settings.share_tls {
-                    eprintln!("Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți \"share_tls\": true în setări.");
+                    eprintln!("{}", tr!("Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți \"share_tls\": true în setări."));
                 }
             }
             let stop = Arc::new(AtomicBool::new(false));
@@ -1082,20 +1151,23 @@ fn run() -> Result<()> {
             for l in store.links() {
                 let st = store.stats(&l.token);
                 println!(
-                    "{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}",
-                    share::link_url(&base, &l.token),
-                    l.title,
-                    st.views,
-                    st.visitors,
-                    fmt_secs(st.total_seconds),
-                    if l.password_hash.is_some() { "  🔒" } else { "" },
-                    if l.is_active() { "" } else { "  (retras/expirat)" }
+                    "{}",
+                    tr!(
+                        "{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}",
+                        share::link_url(&base, &l.token),
+                        l.title,
+                        st.views,
+                        st.visitors,
+                        fmt_secs(st.total_seconds),
+                        if l.password_hash.is_some() { "  🔒" } else { "" },
+                        if l.is_active() { "" } else { "  (retras/expirat)" }
+                    )
                 );
             }
         }
         Cmd::Stats { token } => {
             let store = share::Store::open_default();
-            let link = store.links().into_iter().find(|l| l.token.starts_with(&token)).ok_or_else(|| anyhow!("link necunoscut"))?;
+            let link = store.links().into_iter().find(|l| l.token.starts_with(&token)).ok_or_else(|| anyhow!("{}", tr!("link necunoscut")))?;
             println!("{} — {}", link.title, link.path.display());
             for v in store.views(&link.token) {
                 println!("{}  {}  {}  {}", v.at.format("%Y-%m-%d %H:%M:%S"), v.ip, fmt_secs(v.seconds as u64), v.agent);
@@ -1131,41 +1203,55 @@ fn finish(path: PathBuf, settings: &Settings) -> Result<()> {
 }
 
 fn doctor(settings: &Settings) {
-    println!("PELICULA {}", pelicula_core::VERSION);
-    println!("Date: {}", pelicula_core::config::data_dir().display());
+    println!("{}", tr!("PELICULA {}", pelicula_core::VERSION));
+    println!("{}", tr!("Date: {}", pelicula_core::config::data_dir().display()));
     match ffmpeg::locate(settings) {
         Ok(f) => {
-            println!("FFmpeg: {}", f.display());
+            println!("{}", tr!("FFmpeg: {}", f.display()));
             let enc = ffmpeg::probe_encoders(&f);
             for name in ["libx264", "libvpx-vp9", "h264_nvenc", "h264_qsv", "h264_videotoolbox", "libopenh264", "mpeg4", "aac", "libopus"] {
                 println!("  {} {name}", if enc.contains(name) { "✔" } else { "—" });
             }
             let codec = ffmpeg::resolve_codec(settings.encoder, settings.container, &enc);
-            println!("Codec video ales: {}", codec.ffmpeg_name());
+            println!("{}", tr!("Codec video ales: {}", codec.ffmpeg_name()));
             let mons = screens::list_monitors(Os::current(), &settings.display, Some(&f));
-            println!("Monitoare găsite: {}", mons.len());
+            println!("{}", tr!("Monitoare găsite: {}", mons.len()));
         }
-        Err(e) => println!("FFmpeg: LIPSEȘTE — {e}"),
+        Err(e) => println!("{}", tr!("FFmpeg: LIPSEȘTE — {}", e)),
     }
     if cfg!(target_os = "linux") {
-        println!("Afișaj X11: {}", screens::effective_display(&settings.display));
+        println!("{}", tr!("Afișaj X11: {}", screens::effective_display(&settings.display)));
         if screens::is_wayland() {
-            println!("ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.");
+            println!("{}", tr!("ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland."));
         }
     }
     if pelicula_wayland::session_from_env() == pelicula_wayland::SessionKind::Wayland {
-        println!("Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):");
+        println!("{}", tr!("Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):"));
         for line in pelicula_wayland::diagnose(&pelicula_wayland::probe_system()) {
             println!("  {line}");
         }
     }
-    println!("OCR (tesseract): {}", if pelicula_extras::ocr_available() { "disponibil" } else { "lipsește (opțional)" });
-    println!("Transcriere: {}", if settings.whisper_bin.is_some() && settings.whisper_model.is_some() { "configurată" } else { "neconfigurată (opțional)" });
+    println!("{}", tr!("OCR (tesseract): {}", if pelicula_extras::ocr_available() { "disponibil" } else { "lipsește (opțional)" }));
+    println!(
+        "{}",
+        tr!("Transcriere: {}", if settings.whisper_bin.is_some() && settings.whisper_model.is_some() { "configurată" } else { "neconfigurată (opțional)" })
+    );
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Cu `PELICULA_DUMP_HELP=cale` scrie textele de ajutor (pentru unealta de traducere); fără, doar verifică.
+    #[test]
+    fn help_strings_are_collected() {
+        let mut v = Vec::new();
+        help_strings(&Cli::command(), &mut v);
+        assert!(v.len() > 40, "{}", v.len());
+        if let Ok(path) = std::env::var("PELICULA_DUMP_HELP") {
+            std::fs::write(path, serde_json::to_string(&v).unwrap()).unwrap();
+        }
+    }
 
     #[test]
     fn schedule_and_region_parsing() {

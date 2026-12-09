@@ -4,6 +4,7 @@
 
 use crate::config::{CustomUploader, WebDav};
 use crate::random_hex;
+use crate::tr;
 use anyhow::{anyhow, bail, Result};
 use base64::Engine;
 use std::fs::File;
@@ -11,7 +12,7 @@ use std::io::{Cursor, Read};
 use std::path::Path;
 
 fn file_name(path: &Path) -> Result<String> {
-    path.file_name().map(|n| n.to_string_lossy().into_owned()).ok_or_else(|| anyhow!("cale fără nume de fișier"))
+    path.file_name().map(|n| n.to_string_lossy().into_owned()).ok_or_else(|| anyhow!("{}", tr!("cale fără nume de fișier")))
 }
 
 /// Codificare procentuală a unui segment de cale URL.
@@ -29,7 +30,7 @@ pub fn encode_segment(s: &str) -> String {
 
 fn require_http(url: &str) -> Result<()> {
     if !(url.starts_with("https://") || url.starts_with("http://")) {
-        bail!("adresa trebuie să înceapă cu https:// (sau http://)");
+        bail!("{}", tr!("adresa trebuie să înceapă cu https:// (sau http://)"));
     }
     Ok(())
 }
@@ -45,7 +46,7 @@ fn is_loopback_url(url: &str) -> bool {
 pub fn webdav_put(cfg: &WebDav, path: &Path) -> Result<String> {
     require_http(&cfg.url)?;
     if !cfg.user.is_empty() && cfg.url.starts_with("http://") && !is_loopback_url(&cfg.url) {
-        bail!("refuz să trimit parola WebDAV necriptat: folosiți o adresă https://");
+        bail!("{}", tr!("refuz să trimit parola WebDAV necriptat: folosiți o adresă https://"));
     }
     let url = format!("{}/{}", cfg.url.trim_end_matches('/'), encode_segment(&file_name(path)?));
     let file = File::open(path)?;
@@ -57,8 +58,8 @@ pub fn webdav_put(cfg: &WebDav, path: &Path) -> Result<String> {
     }
     match req.send(file) {
         Ok(_) => Ok(url),
-        Err(ureq::Error::Status(code, _)) => bail!("serverul WebDAV a răspuns cu {code}"),
-        Err(e) => bail!("încărcarea a eșuat: {e}"),
+        Err(ureq::Error::Status(code, _)) => bail!("{}", tr!("serverul WebDAV a răspuns cu {}", code)),
+        Err(e) => bail!("{}", tr!("încărcarea a eșuat: {}", e)),
     }
 }
 
@@ -82,8 +83,8 @@ pub fn custom_post(cfg: &CustomUploader, path: &Path) -> Result<String> {
     }
     let resp = match req.send(body) {
         Ok(r) => r,
-        Err(ureq::Error::Status(code, _)) => bail!("serverul a răspuns cu {code}"),
-        Err(e) => bail!("încărcarea a eșuat: {e}"),
+        Err(ureq::Error::Status(code, _)) => bail!("{}", tr!("serverul a răspuns cu {}", code)),
+        Err(e) => bail!("{}", tr!("încărcarea a eșuat: {}", e)),
     };
     let text = resp.into_string()?;
     extract_url(&text, &cfg.json_key)
@@ -94,11 +95,11 @@ pub fn extract_url(body: &str, json_key: &str) -> Result<String> {
     if json_key.is_empty() {
         return Ok(body.trim().to_string());
     }
-    let mut v: &serde_json::Value = &serde_json::from_str(body).map_err(|_| anyhow!("răspunsul nu este JSON"))?;
+    let mut v: &serde_json::Value = &serde_json::from_str(body).map_err(|_| anyhow!("{}", tr!("răspunsul nu este JSON")))?;
     for part in json_key.split('.') {
-        v = v.get(part).ok_or_else(|| anyhow!("cheia „{json_key}” lipsește din răspuns"))?;
+        v = v.get(part).ok_or_else(|| anyhow!("{}", tr!("cheia „{}” lipsește din răspuns", json_key)))?;
     }
-    v.as_str().map(|s| s.to_string()).ok_or_else(|| anyhow!("cheia „{json_key}” nu este text"))
+    v.as_str().map(|s| s.to_string()).ok_or_else(|| anyhow!("{}", tr!("cheia „{}” nu este text", json_key)))
 }
 
 #[cfg(test)]

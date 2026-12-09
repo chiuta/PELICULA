@@ -5,6 +5,8 @@ use crate::pacing::{frames_due, plan_tick};
 use crate::ring::RingBuffer;
 use crate::PcmFormat;
 use anyhow::{Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::io::{ErrorKind, Write};
 use std::net::{Ipv4Addr, Shutdown, SocketAddr, TcpListener, TcpStream};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -82,9 +84,9 @@ impl PcmServer {
     /// Ceasul fluxului pornește în clipa conectării.
     pub fn start(format: PcmFormat) -> Result<PcmServer> {
         format.validate()?;
-        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).context("nu pot deschide soclul local pentru sunet")?;
-        let port = listener.local_addr().context("nu pot afla portul soclului pentru sunet")?.port();
-        listener.set_nonblocking(true).context("nu pot configura soclul pentru sunet")?;
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).context(tr!("nu pot deschide soclul local pentru sunet"))?;
+        let port = listener.local_addr().context(tr!("nu pot afla portul soclului pentru sunet"))?.port();
+        listener.set_nonblocking(true).context(tr!("nu pot configura soclul pentru sunet"))?;
         let capacity = (u64::from(format.sample_rate) * RING_MS / 1000) as usize;
         let shared = Arc::new(Shared {
             ring: Mutex::new(RingBuffer::new(format.channels, capacity)),
@@ -95,7 +97,8 @@ impl PcmServer {
             client: Mutex::new(None),
         });
         let worker = Arc::clone(&shared);
-        let thread = thread::Builder::new().name("pelicula-pcm".into()).spawn(move || run(listener, &worker, format)).context("nu pot porni firul de sunet")?;
+        let thread =
+            thread::Builder::new().name("pelicula-pcm".into()).spawn(move || run(listener, &worker, format)).context(tr!("nu pot porni firul de sunet"))?;
         Ok(PcmServer { shared, format, port, thread: Some(thread) })
     }
 

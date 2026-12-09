@@ -1,0 +1,419 @@
+zonă invalidă „{}”; forma este X,Y,LxH	zone invalide « {} » ; le format est X,Y,LxH
+monitoarele se numără de la 1	les moniteurs sont numérotés à partir de 1
+fișierul nu există: {}	le fichier n'existe pas : {}
+parola nu poate fi goală	le mot de passe ne peut pas être vide
+ora trebuie scrisă HH:MM, de exemplu 14:30	l'heure doit être écrite HH:MM, par exemple 14:30
+Link copiat în clipboard.	Lien copié dans le presse-papiers.
+Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.	Le lien est servi tant que le serveur fonctionne : `pelicula serve` ou l'onglet Partage de l'interface graphique.
+FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).	FFmpeg est introuvable : utilisation du moteur natif (image seule, AVI).
+nu pot citi {}	impossible de lire {}
+Pornesc peste {} (Ctrl+C renunță).	Démarrage dans {} (Ctrl+C annule).
+Evidențierea nu este disponibilă: {}	Le surlignage n'est pas disponible : {}
+Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg	Caméra réseau : page {} · flux {}flux.mjpg · image {}cadru.jpg
+Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.	Enregistrement en cours. Ctrl+C ou `pelicula stop` arrête ; `pelicula toggle` met en pause/reprend.
+\nDisc aproape plin: opresc și salvez înregistrarea.	\nDisque presque plein : arrêt et sauvegarde de l'enregistrement.
+Înregistrare abandonată.	Enregistrement abandonné.
+Adăugat în bibliotecă: {}	Ajouté à la bibliothèque : {}
+Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.	L'enregistrement comportait des pauses, les instants des événements ne correspondent donc plus : seul {} a été conservé.
+Nu s-a înregistrat niciun clic sau tastă.	Aucun clic ni aucune touche n'a été enregistré.
+Transmisia s-a încheiat.	La diffusion est terminée.
+nu pot afla dimensiunea clipului	impossible de déterminer la taille du clip
+motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)	le moteur natif ne gère pour l'instant que le plein écran ou une zone (--region)
+Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.	Enregistrement avec le moteur natif (sans son). Ctrl+C ou `pelicula stop` arrête.
+Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.	Le fichier a atteint la limite du format AVI (environ 1,9 Gio) et l'enregistrement s'est arrêté là.
+Alegeți în fereastra sistemului ce se înregistrează…	Choisissez dans la fenêtre du système ce qu'il faut enregistrer…
+Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.	Enregistrement en cours (Wayland, sans son). Ctrl+C arrête.
+această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`	cette version n'inclut pas la capture Wayland ; recompilez avec `cargo build --release -p pelicula-cli --features wayland`
+fișierul de adnotări nu este valid	le fichier d'annotations n'est pas valide
+{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.	{} dossier(s) de travail ont été modifiés ces 15 dernières secondes et pourraient appartenir à un enregistrement en cours ; réessayez dans quelques secondes.
+Nu am găsit înregistrări întrerupte.	Aucun enregistrement interrompu trouvé.
+Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).	Impossible de lister les moniteurs (sous Linux, xrandr ou xdpyinfo est nécessaire).
+Surse audio:	Sources audio :
+Camere:	Caméras :
+Scos din bibliotecă: {}	Retiré de la bibliothèque : {}
+{} intrări curățate.	{} entrées nettoyées.
+{} există deja	{} existe déjà
+parolele nu coincid; nu am criptat nimic	les mots de passe ne correspondent pas ; rien n'a été chiffré
+cadru invalid	image invalide
+Atenție: {}	Attention : {}
+{} cadre, {}×{} px	{} images, {}×{} px
+Server de partajare la {} (Ctrl+C oprește).	Serveur de partage sur {} (Ctrl+C arrête).
+HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.	HTTPS avec certificat auto-signé : le navigateur demandera une confirmation à la première ouverture.
+Amprenta SHA-256 de comparat: {}	Empreinte SHA-256 à comparer : {}
+Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți "share_tls": true în setări.	Remarque : les liens affichés par `pelicula share` ne commencent par https:// que si vous mettez "share_tls": true dans les réglages.
+{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}	{}  {}  vues : {}  visiteurs : {}  durée : {}{}{}
+link necunoscut	lien inconnu
+PELICULA {}	PELICULA {}
+Date: {}	Données : {}
+FFmpeg: {}	FFmpeg : {}
+Codec video ales: {}	Codec vidéo choisi : {}
+Monitoare găsite: {}	Moniteurs trouvés : {}
+FFmpeg: LIPSEȘTE — {}	FFmpeg : ABSENT — {}
+Afișaj X11: {}	Affichage X11 : {}
+ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.	ATTENTION : session Wayland — la capture X11 ne voit pas les fenêtres Wayland natives.
+Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):	Wayland (capture par portail : `pelicula record --wayland`, version compilée avec --features wayland) :
+OCR (tesseract): {}	OCR (tesseract) : {}
+Transcriere: {}	Transcription : {}
+nu pot crea {}	impossible de créer {}
+fișierul {} este ținut ocupat de alt proces	le fichier {} est utilisé par un autre processus
+există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`	un enregistrement est déjà en cours (processus {}) ; arrêtez-le avec `pelicula stop`
+nu există nicio înregistrare în curs	aucun enregistrement en cours
+derivarea cheii a eșuat: {}	échec de la dérivation de la clé : {}
+criptarea a eșuat	échec du chiffrement
+fișierul nu este criptat cu PELICULA	le fichier n'est pas chiffré avec PELICULA
+fișierul criptat este deteriorat sau trunchiat	le fichier chiffré est endommagé ou tronqué
+parolă greșită sau fișier deteriorat	mot de passe incorrect ou fichier endommagé
+nu am găsit niciun microfon	aucun microphone trouvé
+nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)	aucun périphérique de bouclage trouvé pour le son du système (Windows : activez « Stereo Mix » ou installez un câble audio virtuel ; macOS : installez BlackHole)
+efect necunoscut „{}”; vezi `pelicula effects`	effet inconnu « {} » ; voir `pelicula effects`
+FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.	FFmpeg est introuvable. Installez-le (ffmpeg.org) ou indiquez son chemin dans les Réglages.
+pe Linux fereastra trebuie rezolvată întâi într-o zonă	sous Linux, la fenêtre doit d'abord être résolue en une zone
+capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă	la capture par titre de fenêtre n'est pas disponible sous macOS ; choisissez une zone
+rezoluția camerei trebuie să fie de forma 1280x720	la résolution de la caméra doit être de la forme 1280x720
+alegeți o cameră web în Setări	choisissez une webcam dans les Réglages
+camera virtuală și camera de rețea au nevoie de imagine	la caméra virtuelle et la caméra réseau ont besoin d'image
+pentru înregistrare doar audio activați microfonul sau sunetul sistemului	pour un enregistrement audio seul, activez le microphone ou le son du système
+lipsește adresa fluxului	l'adresse du flux est manquante
+adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://	l'adresse du flux doit commencer par rtmp:// ou rtmps://
+adresa fluxului conține caractere nepermise ( | [ ] )	l'adresse du flux contient des caractères interdits ( | [ ] )
+fluxul RTMP cere H.264; alegeți containerul MP4/MKV	un flux RTMP exige H.264 ; choisissez le conteneur MP4/MKV
+camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)	la caméra virtuelle n'est disponible que sous Linux (module v4l2loopback)
+dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN	le périphérique de la caméra virtuelle doit être de la forme /dev/videoN
+identificator invalid „{}” (cel puțin 3 caractere hexazecimale)	identifiant invalide « {} » (au moins 3 caractères hexadécimaux)
+nu există niciun element cu identificatorul „{}”	aucun élément n'a l'identifiant « {} »
+identificatorul „{}” este ambiguu	l'identifiant « {} » est ambigu
+calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual	le chemin du fichier est relatif (« {} ») ; je ne le supprime pas, pour ne pas toucher un autre fichier. Supprimez-le manuellement
+nu pot deschide portul {}: {}	impossible d'ouvrir le port {} : {}
+nu pot deschide portul {} pentru HTTPS: {}	impossible d'ouvrir le port {} pour HTTPS : {}
+interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)	intervalle invalide : la fin doit être après le début (valeurs finies, en secondes)
+format necunoscut: {}	format inconnu : {}
+viteza trebuie să fie între 0,25 și 4	la vitesse doit être comprise entre 0,25 et 4
+indicați în Setări executabilul whisper-cli	indiquez dans les Réglages l'exécutable whisper-cli
+indicați în Setări modelul Whisper (.bin)	indiquez dans les Réglages le modèle Whisper (.bin)
+nu pot porni {}: {}	impossible de démarrer {} : {}
+transcrierea a eșuat: {}	échec de la transcription : {}
+imaginea nu există: {}	l'image n'existe pas : {}
+am nevoie de un fișier de subtitrări .vtt sau .srt existent	un fichier de sous-titres .vtt ou .srt existant est nécessaire
+alegeți cel puțin una dintre reducerea zgomotului și normalizare	choisissez au moins l'une des options réduction du bruit et normalisation
+clipul nu are sunet	le clip n'a pas de son
+culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b	la couleur doit être écrite RRGGBB, par exemple 1e293b
+culoare invalidă	couleur invalide
+pentru lipire este nevoie de cel puțin două clipuri	l'assemblage nécessite au moins deux clips
+primul fișier nu are imagine	le premier fichier n'a pas d'image
+toate fișierele trebuie să aibă imagine	tous les fichiers doivent avoir une image
+textul nu încape într-un cod QR: {}	le texte ne tient pas dans un code QR : {}
+sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum.	la session fonctionne sous Wayland, où la capture X11 ne voit pas les fenêtres natives. Démarrez une session X11 (Xorg) ou définissez PELICULA_ALLOW_WAYLAND=1 pour essayer quand même.
+monitorul {} nu există	le moniteur {} n'existe pas
+nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)	fenêtre « {} » introuvable (l'utilitaire xwininfo est nécessaire)
+spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire	espace disque insuffisant ({} Mio libres) ; libérez de l'espace ou choisissez un autre dossier de sortie
+durata maximă a fost atinsă	la durée maximale a été atteinte
+nu pot porni FFmpeg	impossible de démarrer FFmpeg
+FFmpeg s-a oprit imediat:\n{}	FFmpeg s'est arrêté immédiatement :\n{}
+FFmpeg nu și-a deschis ieșirea	FFmpeg n'a pas ouvert sa sortie
+pauza este disponibilă doar la înregistrarea în fișier	la pause n'est disponible que pour l'enregistrement dans un fichier
+înregistrarea nu a produs date:\n{}	l'enregistrement n'a produit aucune donnée :\n{}
+finalizarea a eșuat: {}	échec de la finalisation : {}
+o înregistrare este în curs în acest proces	un enregistrement est déjà en cours dans ce processus
+culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b	couleur invalide « {} » ; le format est RRGGBB, par exemple 1e293b
+textul nu poate fi desenat: nu am găsit niciun font de sistem	le texte ne peut pas être dessiné : aucune police système trouvée
+textul este prea mare pentru a fi desenat (cel mult {} pixeli)	le texte est trop grand pour être dessiné ({} pixels au maximum)
+textul nu conține nimic de desenat	le texte ne contient rien à dessiner
+fișierul scenei nu este un JSON valid pentru o scenă	le fichier de scène n'est pas un JSON de scène valide
+dimensiunile pânzei trebuie să fie între 16 și {} pixeli	les dimensions du canevas doivent être comprises entre 16 et {} pixels
+dimensiunile pânzei trebuie să fie numere pare	les dimensions du canevas doivent être des nombres pairs
+scena nu are niciun strat	la scène n'a aucun calque
+scena are prea multe straturi ({}; cel mult {})	la scène a trop de calques ({} ; {} au maximum)
+stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero	calque {} : la largeur et la hauteur doivent être supérieures à zéro
+stratul {}: dimensiunea depășește {} pixeli	calque {} : la taille dépasse {} pixels
+stratul {}: înălțimea se poate da doar împreună cu lățimea	calque {} : la hauteur ne peut être donnée qu'avec la largeur
+stratul {}: poziția este în afara limitelor (±{})	calque {} : la position est hors limites (±{})
+stratul {}: opacitatea trebuie să fie între 0 și 1	calque {} : l'opacité doit être comprise entre 0 et 1
+stratul {}: un strat de ecran are nevoie de lățime (w)	calque {} : un calque d'écran a besoin d'une largeur (w)
+stratul {}: zona de ecran este prea mică	calque {} : la zone d'écran est trop petite
+stratul {}: un strat de cameră are nevoie de lățime (w)	calque {} : un calque de caméra a besoin d'une largeur (w)
+stratul {}	calque {}
+stratul {}: rezoluția camerei trebuie să fie de forma 1280x720	calque {} : la résolution de la caméra doit être de la forme 1280x720
+stratul {}: fișierul „{}” nu există	calque {} : le fichier « {} » n'existe pas
+stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp	calque {} : l'image doit être png, jpg, jpeg, webp ou bmp
+stratul {}: textul este gol	calque {} : le texte est vide
+stratul {}: textul este prea lung (cel mult 2000 de caractere)	calque {} : le texte est trop long (2000 caractères au maximum)
+stratul {}: mărimea textului trebuie să fie între 6 și 400	calque {} : la taille du texte doit être comprise entre 6 et 400
+stratul {}: marginea casetei este prea mare (cel mult 400)	calque {} : la marge de la zone de texte est trop grande (400 au maximum)
+nu pot scrie {}	impossible d'écrire {}
+dimensiunile pânzei sunt în afara limitelor	les dimensions du canevas sont hors limites
+scena trebuie să aibă între 1 și {} straturi	la scène doit avoir entre 1 et {} calques
+stratul {}: dimensiune nepermisă	calque {} : taille non autorisée
+stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)	calque {} : les calques de texte doivent d'abord être préparés (Scene::resolve)
+stratul {}: camera rotundă are nevoie de lățime (w)	calque {} : la caméra ronde a besoin d'une largeur (w)
+ținta nu poate fi capturată nativ	la cible ne peut pas être capturée en natif
+cadru nativ invalid	image native invalide
+{} Captura nativă a eșuat și ea: {}	{} La capture native a aussi échoué : {}
+nu am găsit fereastra „{}”	fenêtre « {} » introuvable
+captura a eșuat: {}	échec de la capture : {}
+fotografia a eșuat: {}	échec de la photo : {}
+fișierul este criptat; decriptați-l înainte de a-l partaja	le fichier est chiffré ; déchiffrez-le avant de le partager
+dați cel puțin primele 6 caractere ale jetonului	donnez au moins les 6 premiers caractères du jeton
+nu există niciun link care începe cu „{}”	aucun lien ne commence par « {} »
+cale fără nume de fișier	chemin sans nom de fichier
+adresa trebuie să înceapă cu https:// (sau http://)	l'adresse doit commencer par https:// (ou http://)
+refuz să trimit parola WebDAV necriptat: folosiți o adresă https://	je refuse d'envoyer le mot de passe WebDAV en clair : utilisez une adresse https://
+serverul WebDAV a răspuns cu {}	le serveur WebDAV a répondu {}
+încărcarea a eșuat: {}	échec de l'envoi : {}
+serverul a răspuns cu {}	le serveur a répondu {}
+răspunsul nu este JSON	la réponse n'est pas du JSON
+cheia „{}” lipsește din răspuns	la clé « {} » est absente de la réponse
+cheia „{}” nu este text	la clé « {} » n'est pas du texte
+PELICULA: scurtătura globală nu a putut fi înregistrată: {}	PELICULA : le raccourci global n'a pas pu être enregistré : {}
+PELICULA: scurtăturile globale nu sunt disponibile în această sesiune	PELICULA : les raccourcis globaux ne sont pas disponibles dans cette session
+PELICULA: {}	PELICULA : {}
+PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită	PELICULA — enregistrement d'écran, captures annotées et partage auto-hébergé
+Înregistrează ecranul, camera și/sau sunetul	Enregistre l'écran, la caméra et/ou le son
+Zonă: X,Y,LxH (de exemplu 100,50,1280x720)	Zone : X,Y,LxH (par exemple 100,50,1280x720)
+Numărul monitorului (1 = primul)	Numéro du moniteur (1 = le premier)
+Titlul ferestrei	Titre de la fenêtre
+Durata în secunde (implicit: până la oprire)	Durée en secondes (par défaut : jusqu'à l'arrêt)
+Microfon: off, default sau numele dispozitivului	Microphone : off, default ou nom du périphérique
+Sunetul calculatorului: off, default sau numele sursei	Son de l'ordinateur : off, default ou nom de la source
+Fără numărătoare inversă	Sans compte à rebours
+Transmite live către o adresă rtmp:// în loc să salveze	Diffuse en direct vers une adresse rtmp:// au lieu d'enregistrer
+Tampon de reluare: la oprire se salvează doar ultimele secunde	Tampon de relecture : à l'arrêt, seules les dernières secondes sont enregistrées
+Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe	Caméra virtuelle (Linux, v4l2loopback) : envoie l'image vers d'autres programmes
+Cameră de rețea: servește imaginea ca MJPEG prin HTTP	Caméra réseau : sert l'image en MJPEG via HTTP
+Efect pentru cameră (se poate repeta; vezi `pelicula effects`)	Effet pour la caméra (peut être répété ; voir `pelicula effects`)
+Camera: dispozitiv, fișier video/imagine sau adresă de flux	Caméra : périphérique, fichier vidéo/image ou adresse de flux
+Camera ca bulă rotundă	Caméra en bulle ronde
+Reduce zgomotul microfonului	Réduit le bruit du microphone
+Microfonul și sunetul sistemului pe piste separate	Microphone et son du système sur des pistes séparées
+Zona capturată urmărește cursorul (Linux/X11)	La zone capturée suit le curseur (Linux/X11)
+Desenează chenarul zonei capturate (Linux/X11)	Dessine le cadre de la zone capturée (Linux/X11)
+Oprește când fișierul atinge atâția MiB	S'arrête quand le fichier atteint ce nombre de Mio
+Pornește după atâtea secunde (înregistrare programată)	Démarre après ce nombre de secondes (enregistrement programmé)
+Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)	Démarre à l'heure donnée, HH:MM (aujourd'hui, ou demain si l'heure est passée)
+Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)	Surligne les clics de souris dans le clip obtenu (Linux/X11)
+Arată tastele apăsate: implicit doar scurtăturile și tastele speciale	Affiche les touches pressées : par défaut seulement les raccourcis et les touches spéciales
+Arată TOATE tastele, inclusiv textul tastat (atenție la parole)	Affiche TOUTES les touches, y compris le texte saisi (attention aux mots de passe)
+Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG	Moteur natif, sans FFmpeg : image seule, fichier AVI/MJPEG
+Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)	Capture sous Wayland via le portail du système (nécessite une compilation avec --features wayland)
+Creează un link de partajare la final	Crée un lien de partage à la fin
+Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)	Composition libre : fichier JSON avec une scène (voir `pelicula scene-example`)
+Oprește înregistrarea pornită în alt proces	Arrête l'enregistrement démarré dans un autre processus
+Pune pe pauză înregistrarea în curs	Met en pause l'enregistrement en cours
+Reia înregistrarea	Reprend l'enregistrement
+Pauză/reluare (bună de legat la o scurtătură globală)	Pause/reprise (pratique à lier à un raccourci global)
+Renunță la înregistrarea în curs	Abandonne l'enregistrement en cours
+Face o captură de ecran	Fait une capture d'écran
+Întârziere în secunde	Délai en secondes
+Fișier JSON cu adnotări de aplicat	Fichier JSON d'annotations à appliquer
+Aplică adnotări (JSON) pe o imagine existentă	Applique des annotations (JSON) sur une image existante
+Face o fotografie cu camera (cu efectele alese)	Prend une photo avec la caméra (avec les effets choisis)
+Listează efectele disponibile pentru cameră	Liste les effets disponibles pour la caméra
+Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`	Affiche une scène de départ (JSON) pour `pelicula record --scene`
+Recuperează înregistrările rămase neterminate după o oprire forțată	Récupère les enregistrements restés inachevés après un arrêt forcé
+Listează monitoarele	Liste les moniteurs
+Listează microfoanele și camerele	Liste les microphones et les caméras
+Biblioteca: etichete, colecții, căutare	Bibliothèque : étiquettes, collections, recherche
+Listează (opțional filtrat: cuvinte sau #etichetă)	Liste (filtre facultatif : mots ou #étiquette)
+Adaugă un fișier existent	Ajoute un fichier existant
+Adaugă sau scoate o etichetă	Ajoute ou retire une étiquette
+Pune într-o colecție sau scoate din ea	Place dans une collection ou en retire
+Scoate din bibliotecă (cu --delete-file șterge și fișierul)	Retire de la bibliothèque (avec --delete-file supprime aussi le fichier)
+Curăță intrările ale căror fișiere au dispărut	Nettoie les entrées dont les fichiers ont disparu
+Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast	Découpe un clip entre deux instants (secondes) ; à l'image près, ou rapidement avec --fast
+Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)	Sans réencodage (le début est arrondi à l'image clé précédente)
+Transformă un clip în GIF animat	Transforme un clip en GIF animé
+Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)	Convertit en mp4, webm, mkv, apng ou webp (les deux derniers : animations sans son)
+Extrage pista audio	Extrait la piste audio
+Schimbă viteza (0,25–4)	Change la vitesse (0,25–4)
+Transcrie local în subtitrări .vtt (cere whisper-cli configurat)	Transcrit localement en sous-titres .vtt (nécessite whisper-cli configuré)
+Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)	Chiffre un fichier avec un mot de passe (PELICULA_PASSWORD ou demande)
+Decriptează un fișier .pelicula	Déchiffre un fichier .pelicula
+Creează un link de partajare pentru un fișier sau un element din bibliotecă	Crée un lien de partage pour un fichier ou un élément de la bibliothèque
+Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)	Mot de passe du lien ; « - » le lit depuis PELICULA_PASSWORD ou le demande (il n'apparaît pas dans la liste des processus)
+Linkul se închide după atâtea vizionări (0 = nelimitat)	Le lien se ferme après ce nombre de vues (0 = illimité)
+Pagina nu oferă buton de descărcare	La page n'offre pas de bouton de téléchargement
+Arată și un cod QR în terminal	Affiche aussi un code QR dans le terminal
+Arată un cod QR pentru un text sau o adresă	Affiche un code QR pour un texte ou une adresse
+Estompează definitiv o zonă X,Y,LxH pe toată durata clipului	Floute définitivement une zone X,Y,LxH sur toute la durée du clip
+Suprapune o siglă (imagine) în colțul clipului	Superpose un logo (image) dans le coin du clip
+Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)	Incruste les sous-titres dans l'image (par défaut le fichier .vtt à côté du clip)
+Curăță sunetul: reduce zgomotul și normalizează volumul	Nettoie le son : réduit le bruit et normalise le volume
+Încadrează clipul pe un fundal colorat	Place le clip sur un fond coloré
+Lipește mai multe clipuri într-unul	Assemble plusieurs clips en un seul
+Încadrează o captură pe fundal, cu colțuri rotunjite și umbră	Place une capture sur un fond, avec des coins arrondis et une ombre
+Pornește serverul de partajare (Ctrl+C îl oprește)	Démarre le serveur de partage (Ctrl+C l'arrête)
+HTTPS cu certificatul autosemnat al acestei instalări	HTTPS avec le certificat auto-signé de cette installation
+Citește textul dintr-o imagine (cere programul tesseract instalat)	Lit le texte d'une image (nécessite que tesseract soit installé)
+Limbi tesseract, de exemplu ron sau eng (se poate repeta)	Langues tesseract, par exemple ron ou eng (peut être répété)
+Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)	Capture longue : fait défiler seul une zone X,Y,LxH et assemble les images (Linux/X11)
+Câte „clicuri” de rotiță între cadre	Combien de « crans » de molette entre les images
+Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente	Superpose à un clip les clics et les touches d'un fichier d'événements
+Fișierul .evenimente.json (implicit cel de lângă clip)	Le fichier .evenimente.json (par défaut celui à côté du clip)
+Listează linkurile și vizionările lor	Liste les liens et leurs vues
+Arată cine a vizionat un link, când și cât	Montre qui a regardé un lien, quand et combien de temps
+Retrage un link	Révoque un lien
+Încarcă pe WebDAV sau la adresa personalizată din setări	Envoie par WebDAV ou à l'adresse personnalisée des réglages
+Verifică mediul: FFmpeg, codificatoare, afișaj	Vérifie l'environnement : FFmpeg, encodeurs, affichage
+Arată setările și locul lor	Affiche les réglages et leur emplacement
+Eroare	Erreur
+Utilizare	Utilisation
+Argumente	Arguments
+Comenzi	Commandes
+Opțiuni	Options
+Arată ajutorul	Affiche l'aide
+Arată acest mesaj sau ajutorul subcomenzii date	Affiche ce message ou l'aide de la sous-commande donnée
+nu există niciun dispozitiv de redare implicit	aucun périphérique de lecture par défaut
+nu pot afla formatul dispozitivului de redare: {}	impossible de lire le format du périphérique de lecture : {}
+nu pot deschide captura sunetului de sistem (WASAPI loopback): {}	impossible d'ouvrir la capture du son système (WASAPI loopback) : {}
+format de eșantion nesuportat al dispozitivului de redare: {}	format d'échantillon non pris en charge du périphérique de lecture : {}
+nu pot porni captura sunetului de sistem: {}	impossible de démarrer la capture du son système : {}
+nu pot porni firul de captură a sunetului	impossible de démarrer le thread de capture audio
+dispozitivul de redare nu a răspuns la deschiderea capturii	le périphérique de lecture n'a pas répondu à l'ouverture de la capture
+nu pot deschide soclul local pentru sunet	impossible d'ouvrir le socket local pour le son
+nu pot afla portul soclului pentru sunet	impossible d'obtenir le port du socket pour le son
+nu pot configura soclul pentru sunet	impossible de configurer le socket pour le son
+nu pot porni firul de sunet	impossible de démarrer le thread audio
+cod de limbă gol	code de langue vide
+cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)	code de langue invalide : « {} » (seuls les lettres ASCII, les chiffres et « _ » sont autorisés)
+tesseract --list-langs a eșuat: {}	tesseract --list-langs a échoué : {}
+cale nevalidă: {}	chemin invalide : {}
+limba „{}” nu este instalată pentru tesseract (limbi instalate: {})	la langue « {} » n'est pas installée pour tesseract (langues installées : {})
+tesseract a eșuat: {}	tesseract a échoué : {}
+tesseract a întors text care nu este UTF-8	tesseract a renvoyé un texte qui n'est pas en UTF-8
+nu pot crea fișierul temporar pentru OCR	impossible de créer le fichier temporaire pour l'OCR
+nu pot scrie imaginea temporară pentru OCR	impossible d'écrire l'image temporaire pour l'OCR
+nu pot șterge fișierul temporar pentru OCR	impossible de supprimer le fichier temporaire pour l'OCR
+numărul maxim de cadre trebuie să fie cel puțin 1	le nombre maximal d'images doit être d'au moins 1
+captura cadrului {} a eșuat	la capture de l'image {} a échoué
+dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})	la taille de l'écran a changé pendant la capture avec défilement ({}x{} -> {}x{})
+derularea după cadrul {} a eșuat	le défilement après l'image {} a échoué
+nu mă pot conecta la serverul X „{}”	impossible de se connecter au serveur X « {} »
+serverul X nu are ecranul cerut	le serveur X n'a pas l'écran demandé
+coordonate în afara ecranului: ({}, {})	coordonnées hors de l'écran : ({}, {})
+prea mulți pași de rotiță: {} (maximum 1000)	trop de crans de molette : {} (maximum 1000)
+serverul X nu oferă extensia XTEST, necesară pentru derulare	le serveur X ne fournit pas l'extension XTEST, nécessaire au défilement
+mutarea indicatorului a eșuat	le déplacement du pointeur a échoué
+trimiterea rotiței a eșuat	l'envoi de la molette a échoué
+sincronizarea cu serverul X a eșuat	la synchronisation avec le serveur X a échoué
+interogarea indicatorului a eșuat	l'interrogation du pointeur a échoué
+derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)	le défilement automatique n'est pas encore pris en charge sur ce système (Linux/X11 uniquement)
+citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)	la lecture de la position du pointeur n'est pas encore prise en charge sur ce système (Linux/X11 uniquement)
+nu există niciun cadru de lipit	aucune image à assembler
+cadrele au dimensiune zero	les images ont une taille nulle
+cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune	l'image {} fait {}x{}, mais la première image fait {}x{} ; toutes les images doivent avoir la même taille
+imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre	l'image assemblée dépasserait la hauteur maximale de {} px (à l'image {}) ; utilisez moins d'images
+imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre	l'image assemblée dépasserait la hauteur maximale de {} px ; utilisez moins d'images
+Cale FFmpeg nevalidă: {}	Chemin FFmpeg invalide : {}
+Cale video nevalidă: {}	Chemin vidéo invalide : {}
+Cale de ieșire nevalidă: {}	Chemin de sortie invalide : {}
+Fișierul video nu există: {}	Le fichier vidéo n'existe pas : {}
+Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}	Le fichier de sortie doit être différent du fichier d'entrée : {}
+Nu am putut crea directorul temporar pentru suprapunere	Impossible de créer le répertoire temporaire pour la superposition
+Nu am putut restrânge drepturile directorului temporar	Impossible de restreindre les droits du répertoire temporaire
+Nu am putut scrie scriptul ASS temporar	Impossible d'écrire le script ASS temporaire
+Nu am putut porni FFmpeg ({})	Impossible de démarrer FFmpeg ({})
+FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}	FFmpeg n'a pas réussi à superposer les clics et les touches ({}) : {}
+Nu am putut șterge directorul temporar al suprapunerii	Impossible de supprimer le répertoire temporaire de la superposition
+Nu am putut serializa evenimentele de intrare	Impossible de sérialiser les événements de saisie
+Nu am putut crea fișierul de evenimente {}	Impossible de créer le fichier d'événements {}
+Nu am putut scrie fișierul de evenimente {}	Impossible d'écrire le fichier d'événements {}
+Nu am putut citi fișierul de evenimente {}	Impossible de lire le fichier d'événements {}
+Fișierul de evenimente {} nu este valid	Le fichier d'événements {} n'est pas valide
+Evidențierea clicurilor și a tastelor este nesuportată încă pe acest sistem (deocamdată funcționează doar pe Linux/BSD cu X11).	La mise en évidence des clics et des touches n'est pas encore prise en charge sur ce système (pour l'instant, elle ne fonctionne que sous Linux/BSD avec X11).
+Nu am putut citi tabela de taste X11	Impossible de lire la table des touches X11
+Nu m-am putut conecta la afișajul X11 „{}”	Impossible de se connecter à l'affichage X11 « {} »
+Afișajul X11 „{}” nu are ecranul {}	L'affichage X11 « {} » n'a pas d'écran {}
+Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor	Le serveur X11 n'a pas l'extension XInput2, nécessaire à la mise en évidence des clics et des touches
+Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0	Le serveur X11 a XInput {}.{}, mais la version 2.0 au moins est requise
+Nu am putut cere evenimentele brute XInput2	Impossible de demander les événements bruts XInput2
+Nu am putut citi starea indicatorului	Impossible de lire l'état du pointeur
+Nu am putut porni firul de jurnalizare	Impossible de démarrer le thread de journalisation
+codificarea JPEG a cadrului a eșuat	l'encodage JPEG de l'image a échoué
+dimensiuni video nevalide pentru JPEG: {}x{}	dimensions vidéo invalides pour JPEG : {}x{}
+număr de cadre pe secundă nevalid: {} (permis: 1–240)	nombre d'images par seconde invalide : {} (autorisé : 1–240)
+nu s-a putut crea fișierul {}	impossible de créer le fichier {}
+nu s-a putut scrie antetul AVI	impossible d'écrire l'en-tête AVI
+cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}	l'image fait {}x{}, mais le fichier a été créé pour {}x{}
+nu există încă niciun cadru de repetat	aucune image à répéter pour le moment
+fișierul AVI a fost deja încheiat	le fichier AVI a déjà été finalisé
+datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)	les données de l'image ne sont pas un JPEG valide (marqueur SOI absent)
+nu s-au putut scrie ultimele cadre în fișierul AVI	impossible d'écrire les dernières images dans le fichier AVI
+nu s-a putut deschide {}	impossible d'ouvrir {}
+nu s-a putut citi mărimea fișierului	impossible de lire la taille du fichier
+{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat	{} n'est pas un fichier AVI-MJPEG écrit par PELICULA ; il ne peut pas être réparé
+citirea fișierului AVI a eșuat	la lecture du fichier AVI a échoué
+cadru nevalid: {}x{} cu {} octeți (ar trebui {})	image invalide : {}x{} avec {} octets ({} attendus)
+nu s-a putut salva imaginea PNG în {}	impossible d'enregistrer l'image PNG dans {}
+format de pixel nesuportat: {} biți pe pixel	format de pixel non pris en charge : {} bits par pixel
+linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți	ligne d'image trop courte : {} octets pour {} pixels de {} octets
+date de imagine incomplete: {} octeți primiți, {} necesari	données d'image incomplètes : {} octets reçus, {} nécessaires
+ecranul are dimensiune zero	l'écran a une taille nulle
+regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}	la région {}x{}+{}+{} ne recoupe pas l'écran de {}x{}
+Windows nu a raportat dimensiunea ecranului	Windows n'a pas signalé la taille de l'écran
+nu s-a putut obține contextul grafic al ecranului (GetDC)	impossible d'obtenir le contexte graphique de l'écran (GetDC)
+captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)	la capture d'écran via GDI a échoué (BitBlt/GetDIBits)
+nume de afișaj X11 nevalid: {}	nom d'affichage X11 invalide : {}
+nu s-a putut deschide conexiunea X11 către {}	impossible d'ouvrir la connexion X11 vers {}
+serverul X11 nu are ecranul {}	le serveur X11 n'a pas d'écran {}
+serverul X11 nu descrie formatul de culoare al ferestrei rădăcină	le serveur X11 ne décrit pas le format de couleur de la fenêtre racine
+cererea X11 GetGeometry a eșuat	la requête X11 GetGeometry a échoué
+serverul X11 a refuzat GetGeometry	le serveur X11 a refusé GetGeometry
+cererea X11 GetImage a eșuat	la requête X11 GetImage a échoué
+serverul X11 a refuzat captura (GetImage)	le serveur X11 a refusé la capture (GetImage)
+serverul X11 nu a anunțat un format de imagine pentru adâncimea {}	le serveur X11 n'a pas annoncé de format d'image pour la profondeur {}
+DER trunchiat: lipsește eticheta	DER tronqué : étiquette absente
+DER: etichetele pe mai mulți octeți nu sunt acceptate	DER : les étiquettes sur plusieurs octets ne sont pas prises en charge
+DER trunchiat: lipsește lungimea	DER tronqué : longueur absente
+DER: lungime invalidă	DER : longueur invalide
+DER trunchiat: conținut mai scurt decât lungimea declarată	DER tronqué : contenu plus court que la longueur déclarée
+la citirea câmpului {}	lors de la lecture du champ {}
+DER: dată care nu este text ASCII	DER : date qui n'est pas du texte ASCII
+DER: data nu este în UTC (lipsește „Z”)	DER : la date n'est pas en UTC (« Z » absent)
+DER: dată cu caractere nepermise	DER : date contenant des caractères interdits
+DER: format de dată necunoscut	DER : format de date inconnu
+DER: dată în afara intervalelor permise	DER : date hors des plages autorisées
+la citirea numărului de serie	lors de la lecture du numéro de série
+la citirea notBefore	lors de la lecture de notBefore
+la citirea notAfter	lors de la lecture de notAfter
+limitele proxy-ului TLS trebuie să fie mai mari decât zero	les limites du proxy TLS doivent être supérieures à zéro
+nu pot asculta TLS pe {}	impossible d'écouter TLS sur {}
+nu pot afla adresa locală a proxy-ului TLS	impossible d'obtenir l'adresse locale du proxy TLS
+nu pot porni firul de acceptare TLS	impossible de démarrer le thread d'acceptation TLS
+nu pot crea starea TLS	impossible de créer l'état TLS
+proxy-ul se oprește	le proxy s'arrête
+negocierea TLS a depășit timpul permis	la négociation TLS a dépassé le délai autorisé
+scriere eșuată în timpul negocierii TLS	échec d'écriture pendant la négociation TLS
+clientul a închis conexiunea în timpul negocierii TLS	le client a fermé la connexion pendant la négociation TLS
+negociere TLS eșuată: {}	négociation TLS échouée : {}
+citire eșuată în timpul negocierii TLS	échec de lecture pendant la négociation TLS
+backend-ul local nu răspunde	le backend local ne répond pas
+nu pot crea directorul {}	impossible de créer le répertoire {}
+certificatul abia generat nu poate fi reîncărcat	le certificat qui vient d'être généré ne peut pas être rechargé
+nu pot citi certificatul {}	impossible de lire le certificat {}
+nu pot citi cheia privată {}	impossible de lire la clé privée {}
+identitate TLS invalidă ({} / {})	identité TLS invalide ({} / {})
+certificat PEM invalid: {}	certificat PEM invalide : {}
+fișierul de certificat nu conține niciun certificat PEM	le fichier de certificat ne contient aucun certificat PEM
+cheie privată PEM invalidă: {}	clé privée PEM invalide : {}
+versiunile TLS implicite nu sunt disponibile	les versions TLS par défaut ne sont pas disponibles
+certificatul și cheia privată nu pot fi folosite împreună	le certificat et la clé privée ne peuvent pas être utilisés ensemble
+nume nepotrivit pentru certificat: {}	nom du certificat non concordant : {}
+nu pot genera cheia privată: {}	impossible de générer la clé privée : {}
+nu pot semna certificatul: {}	impossible de signer le certificat : {}
+cale fără nume de fișier: {}	chemin sans nom de fichier : {}
+nu se poate crea dosarul {}	impossible de créer le dossier {}
+nu se poate scrie jetonul de restaurare în {}	impossible d'écrire le jeton de restauration dans {}
+valoare goală într-o conductă GStreamer	valeur vide dans un pipeline GStreamer
+numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})	le nombre d'images par seconde doit être compris entre 1 et 240 ({} reçu)
+debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})	le débit vidéo doit être compris entre 100 et 200000 kbit/s ({} reçu)
+descriptor de fișier nevalid: {}	descripteur de fichier invalide : {}
+calea fișierului de ieșire nu este UTF-8 valid	le chemin du fichier de sortie n'est pas de l'UTF-8 valide
+calea fișierului de ieșire trebuie să fie absolută: {}	le chemin du fichier de sortie doit être absolu : {}
+sesiunea portalului nu a putut fi închisă: {}	la session du portail n'a pas pu être fermée : {}
+{}: cererea de captură a fost refuzată sau anulată de utilizator	{} : la demande de capture a été refusée ou annulée par l'utilisateur
+{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)	{} : le portail ScreenCast est absent (installez xdg-desktop-portal et la variante pour votre environnement : -gnome, -kde ou -wlr)
+trebuie permis cel puțin un tip de sursă: monitor sau fereastră	au moins un type de source doit être autorisé : moniteur ou fenêtre
+portalul nu a întors niciun flux video	le portail n'a renvoyé aucun flux vidéo
+nu s-a putut porni `{}`	impossible de démarrer `{}`
+starea procesului de înregistrare nu a putut fi citită	l'état du processus d'enregistrement n'a pas pu être lu
+identificator de proces nevalid	identifiant de processus invalide
+așteptarea procesului de înregistrare a eșuat	l'attente du processus d'enregistrement a échoué

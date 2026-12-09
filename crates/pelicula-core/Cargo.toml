@@ -9,6 +9,7 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+pelicula-msg = { path = "../pelicula-msg" }
 pelicula-tls = { path = "../pelicula-tls" }
 pelicula-native = { path = "../pelicula-native" }
 pelicula-audio = { path = "../pelicula-audio" }

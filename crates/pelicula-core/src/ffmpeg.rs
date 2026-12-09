@@ -4,6 +4,7 @@
 //! documentată; PELICULA nu se leagă de bibliotecile lui.
 
 use crate::config::{Container, Corner, Encoder, Pip, Quality, Settings};
+use crate::tr;
 use crate::{quiet_command, Os};
 use anyhow::{anyhow, bail, Result};
 use std::collections::HashSet;
@@ -31,7 +32,10 @@ pub fn locate(settings: &Settings) -> Result<PathBuf> {
             candidates.push(dir.join(exe_name));
         }
     }
-    candidates.into_iter().find(|p| p.is_file()).ok_or_else(|| anyhow!("FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări."))
+    candidates
+        .into_iter()
+        .find(|p| p.is_file())
+        .ok_or_else(|| anyhow!("{}", tr!("FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.")))
 }
 
 /// Codificatoarele disponibile în instalarea FFmpeg găsită.
@@ -211,7 +215,7 @@ pub fn screen_input_args(os: Os, target: &Target, fps: u32, cursor: bool, displa
                 Target::FullScreen => None,
                 Target::Monitor { rect, .. } => *rect,
                 Target::Region(r) => Some(*r),
-                Target::Window(_) => bail!("pe Linux fereastra trebuie rezolvată întâi într-o zonă"),
+                Target::Window(_) => bail!("{}", tr!("pe Linux fereastra trebuie rezolvată întâi într-o zonă")),
             };
             match rect {
                 Some(r) => {
@@ -242,7 +246,7 @@ pub fn screen_input_args(os: Os, target: &Target, fps: u32, cursor: bool, displa
         Os::MacOs => {
             let idx = match target {
                 Target::Monitor { index, .. } => *index,
-                Target::Window(_) => bail!("capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă"),
+                Target::Window(_) => bail!("{}", tr!("capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă")),
                 _ => 0,
             };
             a.extend([s("-f"), s("avfoundation"), s("-capture_cursor"), s(cur), s("-framerate"), s(fps)]);
@@ -291,7 +295,7 @@ pub(crate) fn cam_input_args(os: Os, cam: &str, size: &str, fps: u32) -> Result<
         CamSource::Video => a.extend([s("-re"), s("-stream_loop"), s("-1"), s("-i"), crate::config::absolute(Path::new(cam)).to_string_lossy().into_owned()]),
         CamSource::Device => {
             if !size.is_empty() && !valid_size(size) {
-                bail!("rezoluția camerei trebuie să fie de forma 1280x720");
+                bail!("{}", tr!("rezoluția camerei trebuie să fie de forma 1280x720"));
             }
             let mut fmt: Vec<String> = Vec::new();
             if !size.is_empty() {
@@ -309,7 +313,7 @@ pub(crate) fn cam_input_args(os: Os, cam: &str, size: &str, fps: u32) -> Result<
                 }
                 Os::Windows => {
                     if cam.is_empty() {
-                        bail!("alegeți o cameră web în Setări");
+                        bail!("{}", tr!("alegeți o cameră web în Setări"));
                     }
                     a.extend([s("-f"), s("dshow")]);
                     a.extend(fmt);
@@ -457,10 +461,10 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
     }
     if p.mode == Mode::AudioOnly && scene.is_none() {
         if video_only_output {
-            bail!("camera virtuală și camera de rețea au nevoie de imagine");
+            bail!("{}", tr!("camera virtuală și camera de rețea au nevoie de imagine"));
         }
         if audio_idx.is_empty() {
-            bail!("pentru înregistrare doar audio activați microfonul sau sunetul sistemului");
+            bail!("{}", tr!("pentru înregistrare doar audio activați microfonul sau sunetul sistemului"));
         }
     }
 
@@ -561,18 +565,18 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
         Output::Rtmp(urls) => {
             let list: Vec<&str> = urls.split(|c: char| c.is_whitespace() || c == ',').filter(|u| !u.is_empty()).collect();
             if list.is_empty() {
-                bail!("lipsește adresa fluxului");
+                bail!("{}", tr!("lipsește adresa fluxului"));
             }
             for url in &list {
                 if !(url.starts_with("rtmp://") || url.starts_with("rtmps://")) {
-                    bail!("adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://");
+                    bail!("{}", tr!("adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://"));
                 }
                 if url.contains(['|', '[', ']']) {
-                    bail!("adresa fluxului conține caractere nepermise ( | [ ] )");
+                    bail!("{}", tr!("adresa fluxului conține caractere nepermise ( | [ ] )"));
                 }
             }
             if p.webm || matches!(p.codec, VCodec::Vp9 | VCodec::Mpeg4 | VCodec::X264Rgb) {
-                bail!("fluxul RTMP cere H.264; alegeți containerul MP4/MKV");
+                bail!("{}", tr!("fluxul RTMP cere H.264; alegeți containerul MP4/MKV"));
             }
             if list.len() == 1 {
                 a.extend([s("-f"), s("flv"), s(list[0])]);
@@ -591,10 +595,10 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
         }
         Output::VirtualCam(dev) => {
             if p.os != Os::Linux {
-                bail!("camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)");
+                bail!("{}", tr!("camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)"));
             }
             if !dev.starts_with("/dev/video") {
-                bail!("dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN");
+                bail!("{}", tr!("dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN"));
             }
             a.extend([s("-f"), s("v4l2"), dev.clone()]);
         }

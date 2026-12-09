@@ -12,6 +12,8 @@
 
 use crate::{PcmFormat, PcmWriter};
 use anyhow::Result;
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 
 /// Mesajul întors în afara Windows.
 pub const UNSUPPORTED: &str = "captura nativă a sunetului de sistem este disponibilă doar pe Windows";
@@ -122,8 +124,8 @@ mod imp {
     }
 
     fn default_device() -> Result<(Device, SupportedStreamConfig)> {
-        let device = cpal::default_host().default_output_device().ok_or_else(|| anyhow!("nu există niciun dispozitiv de redare implicit"))?;
-        let config = device.default_output_config().map_err(|e| anyhow!("nu pot afla formatul dispozitivului de redare: {e}"))?;
+        let device = cpal::default_host().default_output_device().ok_or_else(|| anyhow!("{}", tr!("nu există niciun dispozitiv de redare implicit")))?;
+        let config = device.default_output_config().map_err(|e| anyhow!("{}", tr!("nu pot afla formatul dispozitivului de redare: {}", e)))?;
         Ok((device, config))
     }
 
@@ -149,7 +151,9 @@ mod imp {
             *last_error.lock().unwrap_or_else(|p| p.into_inner()) = Some(e.to_string());
         };
         // Flux de intrare pe un dispozitiv de redare: cpal îl deschide în mod loopback.
-        device.build_input_stream(config, on_data, on_error, None).map_err(|e| anyhow!("nu pot deschide captura sunetului de sistem (WASAPI loopback): {e}"))
+        device
+            .build_input_stream(config, on_data, on_error, None)
+            .map_err(|e| anyhow!("{}", tr!("nu pot deschide captura sunetului de sistem (WASAPI loopback): {}", e)))
     }
 
     fn open(writer: PcmWriter, target: PcmFormat, last_error: LastError) -> Result<(Stream, PcmFormat)> {
@@ -161,9 +165,9 @@ mod imp {
             SampleFormat::I16 => build::<i16>(&device, config, source, target, writer, last_error)?,
             SampleFormat::U16 => build::<u16>(&device, config, source, target, writer, last_error)?,
             SampleFormat::I32 => build::<i32>(&device, config, source, target, writer, last_error)?,
-            other => bail!("format de eșantion nesuportat al dispozitivului de redare: {other}"),
+            other => bail!("{}", tr!("format de eșantion nesuportat al dispozitivului de redare: {}", other)),
         };
-        stream.play().map_err(|e| anyhow!("nu pot porni captura sunetului de sistem: {e}"))?;
+        stream.play().map_err(|e| anyhow!("{}", tr!("nu pot porni captura sunetului de sistem: {}", e)))?;
         Ok((stream, source))
     }
 
@@ -184,14 +188,14 @@ mod imp {
                     let _ = ready_tx.send(Err(e));
                 }
             })
-            .context("nu pot porni firul de captură a sunetului")?;
+            .context(tr!("nu pot porni firul de captură a sunetului"))?;
         match ready_rx.recv_timeout(Duration::from_secs(10)) {
             Ok(Ok(source)) => Ok((Running { stop: stop_tx, thread, last_error }, source)),
             Ok(Err(e)) => {
                 let _ = thread.join();
                 Err(e)
             }
-            Err(_) => bail!("dispozitivul de redare nu a răspuns la deschiderea capturii"),
+            Err(_) => bail!("{}", tr!("dispozitivul de redare nu a răspuns la deschiderea capturii")),
         }
     }
 }

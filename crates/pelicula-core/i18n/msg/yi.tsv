@@ -1,0 +1,419 @@
+zonă invalidă „{}”; forma este X,Y,LxH	אומגילטיקע געגנט „{}“; די פֿאָרעם איז X,Y,LxH
+monitoarele se numără de la 1	מאָניטאָרן ציילט מען פֿון 1
+fișierul nu există: {}	די טעקע עקזיסטירט נישט: {}
+parola nu poate fi goală	דאָס פּאַראָל טאָר נישט זײַן ליידיק
+ora trebuie scrisă HH:MM, de exemplu 14:30	די צײַט דאַרף זײַן אָנגעשריבן HH:MM, צום בײַשפּיל 14:30
+Link copiat în clipboard.	לינק אָפּגעקאָפּירט אין קליפּבאָרד.
+Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.	די לינק ווערט געדינט כּל־זמן דער סערווער לויפֿט: `pelicula serve` אָדער דער טיילן־טאַב אין דער גראַפֿישער אינטערפֿייס.
+FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).	FFmpeg איז נישט געפֿונען געוואָרן: איך נוץ דעם אייגענעם מאָטאָר (נאָר בילד, AVI).
+nu pot citi {}	איך קען נישט לייענען {}
+Pornesc peste {} (Ctrl+C renunță).	איך הייב אָן איבער {} (Ctrl+C ברעכט אָפּ).
+Evidențierea nu este disponibilă: {}	די אויסהייבונג איז נישט צוגענגלעך: {}
+Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg	נעץ־קאַמערע: זײַט {} · סטרים {}flux.mjpg · פֿריים {}cadru.jpg
+Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.	מע נעמט אויף. Ctrl+C אָדער `pelicula stop` שטעלט אָפּ; `pelicula toggle` מאַכט פּויזע/פֿאָרזעצט.
+\nDisc aproape plin: opresc și salvez înregistrarea.	\nדער דיסק איז כּמעט פֿול: איך שטעל אָפּ און היט אָפּ דעם אויפֿנעם.
+Înregistrare abandonată.	אויפֿנעם איז אָפּגעבראָכן.
+Adăugat în bibliotecă: {}	צוגעלייגט צו דער ביבליאָטעק: {}
+Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.	דער אויפֿנעם האָט געהאַט פּויזעס, דרום שטימען די צײַטן פֿון די געשעענישן מער נישט: איך האָב געהאַלטן נאָר {}.
+Nu s-a înregistrat niciun clic sau tastă.	קײן קליק אָדער טאַסט איז נישט אָפּגעשריבן געוואָרן.
+Transmisia s-a încheiat.	די איבערגעבונג איז געענדיקט.
+nu pot afla dimensiunea clipului	איך קען נישט באַשטימען די גרייס פֿון דעם קליפּ
+motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)	דער אייגענער מאָטאָר קען פֿאָרלויפֿיק נאָר דעם גאַנצן עקראַן אָדער אַ געגנט (--region)
+Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.	מע נעמט אויף מיטן אייגענעם מאָטאָר (אָן קלאַנג). Ctrl+C אָדער `pelicula stop` שטעלט אָפּ.
+Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.	די טעקע האָט דערגרייכט די גרענעץ פֿון AVI־פֿאָרמאַט (בעערך 1,9 GiB) און דער אויפֿנעם האָט זיך דאָרט אָפּגעשטעלט.
+Alegeți în fereastra sistemului ce se înregistrează…	קלײַבט אויס אין דעם סיסטעם־פֿענצטער וואָס צו אויפֿנעמען…
+Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.	מע נעמט אויף (Wayland, אָן קלאַנג). Ctrl+C שטעלט אָפּ.
+această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`	די דאָזיקע ווערסיע אַנטהאַלט נישט קײן Wayland־כאַפּונג; קאָמפּיליר ווידער מיט `cargo build --release -p pelicula-cli --features wayland`
+fișierul de adnotări nu este valid	די טעקע מיט אָנמערקונגען איז נישט גילטיק
+{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.	{} אַרבעטס־טעקע(ס) זענען געביטן געוואָרן אין די לעצטע 15 סעקונדעס און קענען געהערן צו אַ לעבעדיקן אויפֿנעם; פּרוּווט ווידער נאָך עטלעכע סעקונדעס.
+Nu am găsit înregistrări întrerupte.	קײן אָפּגעבראָכענע אויפֿנעמען זענען נישט געפֿונען געוואָרן.
+Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).	איך קען נישט אויסציילן די מאָניטאָרן (אויף Linux דאַרף מען xrandr אָדער xdpyinfo).
+Surse audio:	קלאַנג־מקורים:
+Camere:	קאַמערעס:
+Scos din bibliotecă: {}	אַרויסגענומען פֿון דער ביבליאָטעק: {}
+{} intrări curățate.	{} איינטראָגן אָפּגערייניקט.
+{} există deja	{} עקזיסטירט שוין
+parolele nu coincid; nu am criptat nimic	די פּאַראָלן שטימען נישט; גאָרנישט איז נישט פֿאַרשליסלט געוואָרן
+cadru invalid	אומגילטיקער פֿריים
+Atenție: {}	אַכטונג: {}
+{} cadre, {}×{} px	{} פֿריימען, {}×{} פּיקסעלן
+Server de partajare la {} (Ctrl+C oprește).	טיילונג־סערווער ביי {} (Ctrl+C שטעלט אָפּ).
+HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.	HTTPS מיט אַ זעלבסט־אונטערגעשריבענעם סערטיפֿיקאַט: דער בראַוזער װעט בעטן אַ באַשטעטיקונג בײַם ערשטן עפֿענען.
+Amprenta SHA-256 de comparat: {}	SHA-256 פֿינגערדרוק צום פֿאַרגלײַכן: {}
+Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți "share_tls": true în setări.	אָנמערקונג: די לינקס װאָס `pelicula share` דרוקט אָן הייבן זיך אָן מיט https:// נאָר אויב איר שטעלט "share_tls": true אין די אײַנשטעלונגען.
+{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}	{}  {}  אָנקוקן: {}  באַזוכער: {}  צײַט: {}{}{}
+link necunoscut	אומבאַקאַנטע לינק
+PELICULA {}	PELICULA {}
+Date: {}	דאַטע: {}
+FFmpeg: {}	FFmpeg: {}
+Codec video ales: {}	אויסגעקליבענער װידעאָ־קאָדעק: {}
+Monitoare găsite: {}	געפֿונענע מאָניטאָרן: {}
+FFmpeg: LIPSEȘTE — {}	FFmpeg: פֿעלט — {}
+Afișaj X11: {}	X11־אָנװײַזונג: {}
+ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.	אַכטונג: Wayland־סעסיע — די X11־כאַפּונג זעט נישט די געבוירענע Wayland־פֿענצטער.
+Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):	Wayland (כאַפּונג דורכן פּאָרטאַל: `pelicula record --wayland`, ווערסיע מיט --features wayland):
+OCR (tesseract): {}	OCR (tesseract): {}
+Transcriere: {}	טראַנסקריפּציע: {}
+nu pot crea {}	איך קען נישט שאַפֿן {}
+fișierul {} este ținut ocupat de alt proces	די טעקע {} איז פֿאַרנומען פֿון אַן אַנדער פּראָצעס
+există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`	עס איז שוין דאָ אַן אויפֿנעם וואָס גייט (פּראָצעס {}); שטעלט אים אָפּ מיט `pelicula stop`
+nu există nicio înregistrare în curs	קײן אויפֿנעם גייט נישט
+derivarea cheii a eșuat: {}	דאָס אָפּלייטן פֿון דעם שליסל איז דורכגעפֿאַלן: {}
+criptarea a eșuat	די פֿאַרשליסלונג איז דורכגעפֿאַלן
+fișierul nu este criptat cu PELICULA	די טעקע איז נישט פֿאַרשליסלט מיט PELICULA
+fișierul criptat este deteriorat sau trunchiat	די פֿאַרשליסלטע טעקע איז קאַפּוט אָדער אָפּגעשניטן
+parolă greșită sau fișier deteriorat	פֿאַלשע פּאַראָל אָדער קאַפּוטע טעקע
+nu am găsit niciun microfon	קײן מיקראָפֿאָן איז נישט געפֿונען געוואָרן
+nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)	קײן לופּ־מכשיר פֿאַרן קלאַנג פֿון סיסטעם איז נישט געפֿונען געוואָרן (Windows: שאַלט אָן „Stereo Mix“ אָדער אינסטאַלירט אַ װירטועלן קלאַנג־קאַבל; macOS: אינסטאַלירט BlackHole)
+efect necunoscut „{}”; vezi `pelicula effects`	אומבאַקאַנטער עפֿעקט „{}“; זע `pelicula effects`
+FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.	FFmpeg איז נישט געפֿונען געוואָרן. אינסטאַלירט אים (ffmpeg.org) אָדער ווײַזט דעם וועג אין די אײַנשטעלונגען.
+pe Linux fereastra trebuie rezolvată întâi într-o zonă	אויף Linux מוז מען דאָס פֿענצטער ערשט אויפֿלײזן אין אַ געגנט
+capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă	כאַפּן לויט דעם פֿענצטער־טיטל איז נישט צוגענגלעך אויף macOS; קלײַבט אויס אַ געגנט
+rezoluția camerei trebuie să fie de forma 1280x720	די רעזאָלוציע פֿון דער קאַמערע מוז זײַן אין דער פֿאָרעם 1280x720
+alegeți o cameră web în Setări	קלײַבט אויס אַ װעבקאַמערע אין די אײַנשטעלונגען
+camera virtuală și camera de rețea au nevoie de imagine	די װירטועלע קאַמערע און די נעץ־קאַמערע דאַרפֿן אַ בילד
+pentru înregistrare doar audio activați microfonul sau sunetul sistemului	פֿאַר אַן אויפֿנעם נאָר מיט קלאַנג שאַלט אָן דעם מיקראָפֿאָן אָדער דעם סיסטעם־קלאַנג
+lipsește adresa fluxului	די אַדרעס פֿון דעם סטרים פֿעלט
+adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://	די אַדרעס פֿון דעם סטרים מוז זיך אָנהייבן מיט rtmp:// אָדער rtmps://
+adresa fluxului conține caractere nepermise ( | [ ] )	די אַדרעס פֿון דעם סטרים אַנטהאַלט פֿאַרבאָטענע צײכנס ( | [ ] )
+fluxul RTMP cere H.264; alegeți containerul MP4/MKV	דער RTMP־סטרים פֿאַרלאַנגט H.264; קלײַבט אויס דעם קאָנטײנער MP4/MKV
+camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)	די װירטועלע קאַמערע איז נאָר אויף Linux (דער מאָדול v4l2loopback)
+dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN	דער מכשיר פֿון דער װירטועלער קאַמערע מוז זײַן אין דער פֿאָרעם /dev/videoN
+identificator invalid „{}” (cel puțin 3 caractere hexazecimale)	אומגילטיקער אידענטיפֿיקאַטאָר „{}“ (מינדסטנס 3 העקסאַדעצימאַלע צײכנס)
+nu există niciun element cu identificatorul „{}”	קײן עלעמענט מיטן אידענטיפֿיקאַטאָר „{}“ עקזיסטירט נישט
+identificatorul „{}” este ambiguu	דער אידענטיפֿיקאַטאָר „{}“ איז צװײדײַטיק
+calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual	דער װעג צו דער טעקע איז רעלאַטיװ („{}“); איך מעק אים נישט אויס, כּדי נישט צו טרעפֿן אַן אַנדער טעקע. מעקט אים אויס מאַנועל
+nu pot deschide portul {}: {}	איך קען נישט עפֿענען דעם פּאָרט {}: {}
+nu pot deschide portul {} pentru HTTPS: {}	איך קען נישט עפֿענען דעם פּאָרט {} פֿאַר HTTPS: {}
+interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)	אומגילטיקער אינטערוואַל: דער סוף מוז זײַן נאָכן אָנהייב (ענדלעכע װערטן, אין סעקונדעס)
+format necunoscut: {}	אומבאַקאַנטער פֿאָרמאַט: {}
+viteza trebuie să fie între 0,25 și 4	די גיכקייט מוז זײַן צווישן 0,25 און 4
+indicați în Setări executabilul whisper-cli	ווײַזט אין די אײַנשטעלונגען די דורכפֿירטעקע whisper-cli
+indicați în Setări modelul Whisper (.bin)	ווײַזט אין די אײַנשטעלונגען דעם Whisper־מאָדעל (.bin)
+nu pot porni {}: {}	איך קען נישט אָנהייבן {}: {}
+transcrierea a eșuat: {}	די טראַנסקריפּציע איז דורכגעפֿאַלן: {}
+imaginea nu există: {}	דאָס בילד עקזיסטירט נישט: {}
+am nevoie de un fișier de subtitrări .vtt sau .srt existent	איך דאַרף אַן עקזיסטירנדיקע טעקע מיט אונטערטיטלען .vtt אָדער .srt
+alegeți cel puțin una dintre reducerea zgomotului și normalizare	קלײַבט אויס מינדסטנס איינס פֿון גערויש־רעדוצירן און נאָרמאַליזירן
+clipul nu are sunet	דער קליפּ האָט קײן קלאַנג נישט
+culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b	די קאָליר מוז זײַן אָנגעשריבן װי RRGGBB, צום בײַשפּיל 1e293b
+culoare invalidă	אומגילטיקע קאָליר
+pentru lipire este nevoie de cel puțin două clipuri	צום צונױפֿקלעפּן דאַרף מען מינדסטנס צװײ קליפּס
+primul fișier nu are imagine	די ערשטע טעקע האָט קײן בילד נישט
+toate fișierele trebuie să aibă imagine	אַלע טעקעס מוזן האָבן אַ בילד
+textul nu încape într-un cod QR: {}	דער טעקסט פּאַסט נישט אין אַ QR־קאָד: {}
+sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum.	די סעסיע לויפֿט אויף Wayland, װוּ די X11־כאַפּונג זעט נישט די געבוירענע פֿענצטער. הייבט אָן אַן X11־סעסיע (Xorg) אָדער שטעלט PELICULA_ALLOW_WAYLAND=1 כּדי צו פּרובירן סײַ װי סײַ.
+monitorul {} nu există	דער מאָניטאָר {} עקזיסטירט נישט
+nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)	דאָס פֿענצטער „{}“ איז נישט געפֿונען געוואָרן (מע דאַרף דאָס געצײַג xwininfo)
+spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire	נישט גענוג אָרט אױפֿן דיסק ({} MiB פֿרײַ); מאַכט אָרט פֿרײַ אָדער קלײַבט אױס אַן אַנדערע טעקע
+durata maximă a fost atinsă	די מאַקסימאַלע לענג איז דערגרייכט געוואָרן
+nu pot porni FFmpeg	איך קען נישט אָנהייבן FFmpeg
+FFmpeg s-a oprit imediat:\n{}	FFmpeg האָט זיך תּיכּף אָפּגעשטעלט:\n{}
+FFmpeg nu și-a deschis ieșirea	FFmpeg האָט נישט געעפֿנט זײַן אויסגאַנג
+pauza este disponibilă doar la înregistrarea în fișier	פּויזע איז נאָר מעגלעך בײַם אויפֿנעמען אין אַ טעקע
+înregistrarea nu a produs date:\n{}	דער אויפֿנעם האָט נישט געגעבן קײן דאַטן:\n{}
+finalizarea a eșuat: {}	דער סיום איז דורכגעפֿאַלן: {}
+o înregistrare este în curs în acest proces	אַן אויפֿנעם גייט אין דעם דאָזיקן פּראָצעס
+culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b	אומגילטיקע קאָליר „{}“; די פֿאָרעם איז RRGGBB, צום בײַשפּיל 1e293b
+textul nu poate fi desenat: nu am găsit niciun font de sistem	דער טעקסט קען נישט געצייכנט װערן: קײן סיסטעם־שריפֿט איז נישט געפֿונען געװאָרן
+textul este prea mare pentru a fi desenat (cel mult {} pixeli)	דער טעקסט איז צו גרויס צום צייכענען (אויפֿן מערסטנס {} פּיקסעלן)
+textul nu conține nimic de desenat	דער טעקסט אַנטהאַלט גאָרנישט צום צייכענען
+fișierul scenei nu este un JSON valid pentru o scenă	די טעקע פֿון דער סצענע איז נישט קײן גילטיקער JSON פֿאַר אַ סצענע
+dimensiunile pânzei trebuie să fie între 16 și {} pixeli	די מאַסן פֿון דער לײַװנט מוזן זײַן צווישן 16 און {} פּיקסעלן
+dimensiunile pânzei trebuie să fie numere pare	די מאַסן פֿון דער לײַװנט מוזן זײַן פּאָרציפֿערן
+scena nu are niciun strat	די סצענע האָט קײן שיכט נישט
+scena are prea multe straturi ({}; cel mult {})	די סצענע האָט צו פֿיל שיכטן ({}; אויפֿן מערסטנס {})
+stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero	שיכט {}: די ברײט און די הייך מוזן זײַן גרעסער װי נול
+stratul {}: dimensiunea depășește {} pixeli	שיכט {}: די גרײס איז העכער װי {} פּיקסעלן
+stratul {}: înălțimea se poate da doar împreună cu lățimea	שיכט {}: די הייך מעג מען געבן נאָר צוזאַמען מיט דער ברײט
+stratul {}: poziția este în afara limitelor (±{})	שיכט {}: די פּאָזיציע איז אַרויס פֿון די גרענעצן (±{})
+stratul {}: opacitatea trebuie să fie între 0 și 1	שיכט {}: די אַפּאַציטעט מוז זײַן צווישן 0 און 1
+stratul {}: un strat de ecran are nevoie de lățime (w)	שיכט {}: אַן עקראַן־שיכט דאַרף אַ ברײט (w)
+stratul {}: zona de ecran este prea mică	שיכט {}: די עקראַן־געגנט איז צו קליין
+stratul {}: un strat de cameră are nevoie de lățime (w)	שיכט {}: אַ קאַמערע־שיכט דאַרף אַ ברײט (w)
+stratul {}	שיכט {}
+stratul {}: rezoluția camerei trebuie să fie de forma 1280x720	שיכט {}: די רעזאָלוציע פֿון דער קאַמערע מוז זײַן אין דער פֿאָרעם 1280x720
+stratul {}: fișierul „{}” nu există	שיכט {}: די טעקע „{}“ עקזיסטירט נישט
+stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp	שיכט {}: דאָס בילד מוז זײַן png, jpg, jpeg, webp אָדער bmp
+stratul {}: textul este gol	שיכט {}: דער טעקסט איז ליידיק
+stratul {}: textul este prea lung (cel mult 2000 de caractere)	שיכט {}: דער טעקסט איז צו לאַנג (אויפֿן מערסטנס 2000 צײכנס)
+stratul {}: mărimea textului trebuie să fie între 6 și 400	שיכט {}: די גרײס פֿון דעם טעקסט מוז זײַן צווישן 6 און 400
+stratul {}: marginea casetei este prea mare (cel mult 400)	שיכט {}: דער ראַנד פֿון דער קעסטל איז צו גרויס (אויפֿן מערסטנס 400)
+nu pot scrie {}	איך קען נישט שרײַבן {}
+dimensiunile pânzei sunt în afara limitelor	די מאַסן פֿון דער לײַװנט זענען אַרויס פֿון די גרענעצן
+scena trebuie să aibă între 1 și {} straturi	די סצענע מוז האָבן צווישן 1 און {} שיכטן
+stratul {}: dimensiune nepermisă	שיכט {}: פֿאַרבאָטענע גרײס
+stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)	שיכט {}: די טעקסט־שיכטן מוז מען ערשט צוגרייטן (Scene::resolve)
+stratul {}: camera rotundă are nevoie de lățime (w)	שיכט {}: די קײַלעכיקע קאַמערע דאַרף אַ ברײט (w)
+ținta nu poate fi capturată nativ	דער ציל קען נישט געכאַפּט װערן מיטן אייגענעם מאָטאָר
+cadru nativ invalid	אומגילטיקער אייגענער פֿריים
+{} Captura nativă a eșuat și ea: {}	{} די אייגענע כאַפּונג איז אויך דורכגעפֿאַלן: {}
+nu am găsit fereastra „{}”	דאָס פֿענצטער „{}“ איז נישט געפֿונען געװאָרן
+captura a eșuat: {}	די כאַפּונג איז דורכגעפֿאַלן: {}
+fotografia a eșuat: {}	דאָס פֿאָטאָגראַפֿירן איז דורכגעפֿאַלן: {}
+fișierul este criptat; decriptați-l înainte de a-l partaja	די טעקע איז פֿאַרשליסלט; שליסט זי אָפּ איידער איר טיילט
+dați cel puțin primele 6 caractere ale jetonului	גיט מינדסטנס די ערשטע 6 צײכנס פֿון דעם טאָקען
+nu există niciun link care începe cu „{}”	קײן לינק װאָס הייבט זיך אָן מיט „{}“ עקזיסטירט נישט
+cale fără nume de fișier	װעג אָן טעקע־נאָמען
+adresa trebuie să înceapă cu https:// (sau http://)	די אַדרעס מוז זיך אָנהייבן מיט https:// (אָדער http://)
+refuz să trimit parola WebDAV necriptat: folosiți o adresă https://	איך װײגער זיך צו שיקן דאָס WebDAV־פּאַראָל אומפֿאַרשליסלט: ניצט אַן https://־אַדרעס
+serverul WebDAV a răspuns cu {}	דער WebDAV־סערווער האָט געענטפֿערט מיט {}
+încărcarea a eșuat: {}	דאָס אַרויפֿלאָדן איז דורכגעפֿאַלן: {}
+serverul a răspuns cu {}	דער סערווער האָט געענטפֿערט מיט {}
+răspunsul nu este JSON	דער ענטפֿער איז נישט JSON
+cheia „{}” lipsește din răspuns	דער שליסל „{}“ פֿעלט אין דעם ענטפֿער
+cheia „{}” nu este text	דער שליסל „{}“ איז נישט קײן טעקסט
+PELICULA: scurtătura globală nu a putut fi înregistrată: {}	PELICULA: די גלאבאַלע קירצונג האָט זיך נישט געלאָזט רעגיסטרירן: {}
+PELICULA: scurtăturile globale nu sunt disponibile în această sesiune	PELICULA: גלאבאַלע קירצונגען זענען נישט צוגענגלעך אין דער דאָזיקער סעסיע
+PELICULA: {}	PELICULA: {}
+PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită	PELICULA — סקרינשאָט־אויפֿנעם, אָנגעשריבענע כאַפּונגען און אייגן־געהאָסטעט טיילן
+Înregistrează ecranul, camera și/sau sunetul	נעמט אויף דעם עקראַן, די קאַמערע און/אָדער דעם קלאַנג
+Zonă: X,Y,LxH (de exemplu 100,50,1280x720)	געגנט: X,Y,LxH (צום בײַשפּיל 100,50,1280x720)
+Numărul monitorului (1 = primul)	די נומער פֿון דעם מאָניטאָר (1 = דער ערשטער)
+Titlul ferestrei	דער טיטל פֿון דעם פֿענצטער
+Durata în secunde (implicit: până la oprire)	די לענג אין סעקונדעס (סטאַנדאַרט: ביז מע שטעלט אָפּ)
+Microfon: off, default sau numele dispozitivului	מיקראָפֿאָן: off, default אָדער דער נאָמען פֿון דעם מכשיר
+Sunetul calculatorului: off, default sau numele sursei	קלאַנג פֿון קאָמפּיוטער: off, default אָדער דער נאָמען פֿון דעם מקור
+Fără numărătoare inversă	אָן צוריקציילונג
+Transmite live către o adresă rtmp:// în loc să salveze	שיק לעבעדיק צו אַן אַדרעס rtmp:// אַנשטאָט אָפּצוהיטן
+Tampon de reluare: la oprire se salvează doar ultimele secunde	איבערשפּיל־באַפֿער: בײַם אָפּשטעלן היט מען אָפּ נאָר די לעצטע סעקונדעס
+Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe	װירטועלע קאַמערע (Linux, v4l2loopback): שיקט דאָס בילד צו אַנדערע פּראָגראַמען
+Cameră de rețea: servește imaginea ca MJPEG prin HTTP	נעץ־קאַמערע: דינט דאָס בילד װי MJPEG איבער HTTP
+Efect pentru cameră (se poate repeta; vezi `pelicula effects`)	עפֿעקט פֿאַר דער קאַמערע (מעגלעך צו איבערחזרן; זע `pelicula effects`)
+Camera: dispozitiv, fișier video/imagine sau adresă de flux	די קאַמערע: מכשיר, ווידעאָ־/בילד־טעקע אָדער סטרים־אַדרעס
+Camera ca bulă rotundă	די קאַמערע װי אַ קײַלעכיקע בלאָז
+Reduce zgomotul microfonului	רעדוצירט דאָס גערויש פֿון דעם מיקראָפֿאָן
+Microfonul și sunetul sistemului pe piste separate	דער מיקראָפֿאָן און דער סיסטעם־קלאַנג אויף באַזונדערע שפּורן
+Zona capturată urmărește cursorul (Linux/X11)	די געכאַפּטע געגנט גייט נאָך דעם קורסאָר (Linux/X11)
+Desenează chenarul zonei capturate (Linux/X11)	צייכנט דעם ראַם פֿון דער געכאַפּטער געגנט (Linux/X11)
+Oprește când fișierul atinge atâția MiB	שטעלט אָפּ ווען די טעקע דערגרייכט אַזוי פֿיל MiB
+Pornește după atâtea secunde (înregistrare programată)	הייבט אָן נאָך אַזוי פֿיל סעקונדעס (פּלאַנירטער אויפֿנעם)
+Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)	הייבט אָן אין דער געגעבענער צײַט, HH:MM (הײַנט, אָדער מאָרגן אויב די צײַט איז שוין אַריבער)
+Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)	הייבט אויס די מויז־קליקן אין דעם רעזולטירנדיקן קליפּ (Linux/X11)
+Arată tastele apăsate: implicit doar scurtăturile și tastele speciale	ווײַזט די געדריקטע טאַסטן: סטאַנדאַרט נאָר די קירצונגען און די ספּעציעלע טאַסטן
+Arată TOATE tastele, inclusiv textul tastat (atenție la parole)	ווײַזט ALE טאַסטן, אײַנגעשלאָסן דעם געטיפּטן טעקסט (אַכטונג מיט פּאַראָלן)
+Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG	דער אייגענער מאָטאָר, אָן FFmpeg: נאָר בילד, טעקע AVI/MJPEG
+Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)	כאַפּונג אויף Wayland דורכן סיסטעם־פּאָרטאַל (פֿאַרלאַנגט קאָמפּיליר מיט --features wayland)
+Creează un link de partajare la final	שאַפֿט אַ טיילן־לינק אין סוף
+Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)	פֿרײַע קאָמפּאָזיציע: JSON־טעקע מיט אַ סצענע (זע `pelicula scene-example`)
+Oprește înregistrarea pornită în alt proces	שטעלט אָפּ דעם אויפֿנעם װאָס האָט זיך אָנגעהויבן אין אַן אַנדער פּראָצעס
+Pune pe pauză înregistrarea în curs	מאַכט פּויזע אין דעם אויפֿנעם װאָס גייט
+Reia înregistrarea	פֿאָרזעצט דעם אויפֿנעם
+Pauză/reluare (bună de legat la o scurtătură globală)	פּויזע/פֿאָרזעצן (גוט צו פֿאַרבינדן מיט אַ גלאבאַלער קירצונג)
+Renunță la înregistrarea în curs	בראָכט אָפּ דעם אויפֿנעם װאָס גייט
+Face o captură de ecran	מאַכט אַ סקרינשאָט
+Întârziere în secunde	פֿאַרהאַלטונג אין סעקונדעס
+Fișier JSON cu adnotări de aplicat	JSON־טעקע מיט אָנמערקונגען צו באַנוצן
+Aplică adnotări (JSON) pe o imagine existentă	באַנוצט אָנמערקונגען (JSON) אויף אַ עקזיסטירנדיק בילד
+Face o fotografie cu camera (cu efectele alese)	מאַכט אַ פֿאָטאָ מיט דער קאַמערע (מיט די אויסגעקליבענע עפֿעקטן)
+Listează efectele disponibile pentru cameră	ליסטעט די עפֿעקטן װאָס זענען צוגענגלעך פֿאַר דער קאַמערע
+Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`	דרוקט אָן אַ סטאַרט־סצענע (JSON) פֿאַר `pelicula record --scene`
+Recuperează înregistrările rămase neterminate după o oprire forțată	שטעלט צוריק די אויפֿנעמען װאָס זענען געבליבן אומפֿאַרענדיקט נאָך אַן אָפּשטעל מיט געװאַלט
+Listează monitoarele	ליסטעט די מאָניטאָרן
+Listează microfoanele și camerele	ליסטעט די מיקראָפֿאָנען און די קאַמערעס
+Biblioteca: etichete, colecții, căutare	ביבליאָטעק: טאַגן, זאַמלונגען, זוכן
+Listează (opțional filtrat: cuvinte sau #etichetă)	ליסטעט (אָפּציאָנעל געפֿילטערט: ווערטער אָדער #טאַג)
+Adaugă un fișier existent	לייגט צו אַן עקזיסטירנדיקע טעקע
+Adaugă sau scoate o etichetă	לייגט צו אָדער נעמט אַרויס אַ טאַג
+Pune într-o colecție sau scoate din ea	שטעלט אין אַ זאַמלונג אָדער נעמט אַרויס פֿון איר
+Scoate din bibliotecă (cu --delete-file șterge și fișierul)	נעמט אַרויס פֿון דער ביבליאָטעק (מיט --delete-file מעקט אויס אויך די טעקע)
+Curăță intrările ale căror fișiere au dispărut	רייניקט אָפּ די איינטראָגן װאָס זייערע טעקעס זענען פֿאַרשװוּנדן
+Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast	שנײַדט אויס אַ קליפּ צווישן צוויי מאָמענטן (סעקונדעס); גענוי אויפֿן פֿריים, אָדער שנעל מיט --fast
+Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)	אָן איבערקאָדירן (דער אָנהייב ווערט אָפּגערונדעט צום פֿריערדיקן שליסל־פֿריים)
+Transformă un clip în GIF animat	מאַכט פֿון אַ קליפּ אַן אַנימירטן GIF
+Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)	קאָנװערטירט אין mp4, webm, mkv, apng אָדער webp (די לעצטע צוויי: אַנימאַציעס אָן קלאַנג)
+Extrage pista audio	נעמט אַרויס די קלאַנג־שפּור
+Schimbă viteza (0,25–4)	ענדערט די גיכקייט (0,25–4)
+Transcrie local în subtitrări .vtt (cere whisper-cli configurat)	טראַנסקריבירט לאָקאַל אין אונטערטיטלען .vtt (פֿאַרלאַנגט אײַנגעשטעלטן whisper-cli)
+Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)	פֿאַרשליסלט אַ טעקע מיט אַ פּאַראָל (PELICULA_PASSWORD אָדער אַ פֿראַגע)
+Decriptează un fișier .pelicula	שליסט אָפּ אַ טעקע .pelicula
+Creează un link de partajare pentru un fișier sau un element din bibliotecă	שאַפֿט אַ טיילן־לינק פֿאַר אַ טעקע אָדער אַן עלעמענט פֿון דער ביבליאָטעק
+Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)	דאָס פּאַראָל פֿון דער לינק; „-“ לייענט עס פֿון PELICULA_PASSWORD אָדער פֿרעגט עס (עס ווײַזט זיך נישט אין דער ליסטע פֿון פּראָצעסן)
+Linkul se închide după atâtea vizionări (0 = nelimitat)	די לינק פֿאַרמאַכט זיך נאָך אַזוי פֿיל אָנקוקן (0 = אומבאַגרענעצט)
+Pagina nu oferă buton de descărcare	די זײַט גיט קײן אַראָפּלאָד־קנעפּל נישט
+Arată și un cod QR în terminal	ווײַזט אויך אַ QR־קאָד אין דער טערמינאַל
+Arată un cod QR pentru un text sau o adresă	ווײַזט אַ QR־קאָד פֿאַר אַן טעקסט אָדער אַן אַדרעס
+Estompează definitiv o zonă X,Y,LxH pe toată durata clipului	פֿאַרוואַשט אויף שטענדיק אַ געגנט X,Y,LxH אויף דער גאַנצער לענג פֿון דעם קליפּ
+Suprapune o siglă (imagine) în colțul clipului	לייגט אַרויף אַ סימבאָל (בילד) אין װינקל פֿון דעם קליפּ
+Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)	ברענט אײַן די אונטערטיטלען אין בילד (סטאַנדאַרט די טעקע .vtt לעבן דעם קליפּ)
+Curăță sunetul: reduce zgomotul și normalizează volumul	רייניקט דעם קלאַנג: רעדוצירט דאָס גערויש און נאָרמאַליזירט די שטאַרקייט
+Încadrează clipul pe un fundal colorat	רעמט אײַן דעם קליפּ אויף אַ פֿאַרביקן הינטערגרונט
+Lipește mai multe clipuri într-unul	קלעפּט צונויף עטלעכע קליפּס אין איינעם
+Încadrează o captură pe fundal, cu colțuri rotunjite și umbră	רעמט אײַן אַ כאַפּונג אויף אַ הינטערגרונט, מיט אָפּגעקײַלעכטע װינקלען און שאָטן
+Pornește serverul de partajare (Ctrl+C îl oprește)	הייבט אָן דעם טיילונג־סערווער (Ctrl+C שטעלט אים אָפּ)
+HTTPS cu certificatul autosemnat al acestei instalări	HTTPS מיטן זעלבסט־אונטערגעשריבענעם סערטיפֿיקאַט פֿון דער דאָזיקער אינסטאַלאַציע
+Citește textul dintr-o imagine (cere programul tesseract instalat)	לייענט דעם טעקסט פֿון אַ בילד (פֿאַרלאַנגט די אינסטאַלירטע פּראָגראַם tesseract)
+Limbi tesseract, de exemplu ron sau eng (se poate repeta)	שפּראַכן פֿון tesseract, צום בײַשפּיל ron אָדער eng (מעגלעך צו איבערחזרן)
+Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)	לאַנגע כאַפּונג: ראָלט אַליין אַ געגנט X,Y,LxH און קלעפּט צונויף די פֿריימען (Linux/X11)
+Câte „clicuri” de rotiță între cadre	װיפֿל „קליקן“ פֿון דעם ראָד צווישן די פֿריימען
+Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente	לייגט אַרויף אויף אַ קליפּ די קליקן און טאַסטן פֿון אַ טעקע מיט געשעענישן
+Fișierul .evenimente.json (implicit cel de lângă clip)	די טעקע .evenimente.json (סטאַנדאַרט די לעבן דעם קליפּ)
+Listează linkurile și vizionările lor	ליסטעט די לינקס און זייערע אָנקוקן
+Arată cine a vizionat un link, când și cât	ווײַזט װער האָט אָנגעקוקט אַ לינק, װען און װי לאַנג
+Retrage un link	ציט צוריק אַ לינק
+Încarcă pe WebDAV sau la adresa personalizată din setări	לאָדט אַרויף אויף WebDAV אָדער צו דער אייגענער אַדרעס פֿון די אײַנשטעלונגען
+Verifică mediul: FFmpeg, codificatoare, afișaj	קאָנטראָלירט די סבֿיבה: FFmpeg, קאָדירער, אָנװײַזונג
+Arată setările și locul lor	ווײַזט די אײַנשטעלונגען און װוּ זײ געפֿינען זיך
+Eroare	טעות
+Utilizare	באַנוץ
+Argumente	אַרגומענטן
+Comenzi	קאָמאַנדעס
+Opțiuni	אָפּציעס
+Arată ajutorul	ווײַזט די הילף
+Arată acest mesaj sau ajutorul subcomenzii date	ווײַזט דעם דאָזיקן אָנזאָג אָדער די הילף פֿון דער געגעבענער אונטער־קאָמאַנדע
+nu există niciun dispozitiv de redare implicit	קיין סטאַנדאַרטער אָפּשפּיל־אַפּאַראַט איז נישטאָ
+nu pot afla formatul dispozitivului de redare: {}	איך קען נישט באַשטימען דעם פֿאָרמאַט פֿון דעם אָפּשפּיל־אַפּאַראַט: {}
+nu pot deschide captura sunetului de sistem (WASAPI loopback): {}	איך קען נישט עפֿענען די כאַפּונג פֿון סיסטעם־קלאַנג (WASAPI loopback): {}
+format de eșantion nesuportat al dispozitivului de redare: {}	נישט־געשטיצטער מוסטער־פֿאָרמאַט פֿון דעם אָפּשפּיל־אַפּאַראַט: {}
+nu pot porni captura sunetului de sistem: {}	איך קען נישט אָנהייבן די כאַפּונג פֿון סיסטעם־קלאַנג: {}
+nu pot porni firul de captură a sunetului	איך קען נישט אָנהייבן דעם פֿאָדעם פֿון קלאַנג־כאַפּונג
+dispozitivul de redare nu a răspuns la deschiderea capturii	דער אָפּשפּיל־אַפּאַראַט האָט נישט געענטפֿערט אויף דער עפֿענונג פֿון דער כאַפּונג
+nu pot deschide soclul local pentru sunet	איך קען נישט עפֿענען דעם לאָקאַלן סאָקעט פֿאַר קלאַנג
+nu pot afla portul soclului pentru sunet	איך קען נישט באַשטימען דעם פּאָרט פֿון דעם סאָקעט פֿאַר קלאַנג
+nu pot configura soclul pentru sunet	איך קען נישט קאַנפֿיגורירן דעם סאָקעט פֿאַר קלאַנג
+nu pot porni firul de sunet	איך קען נישט אָנהייבן דעם קלאַנג־פֿאָדעם
+cod de limbă gol	ליידיקער שפּראַך־קאָד
+cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)	אומגילטיקער שפּראַך־קאָד: „{}“ (ערלויבט זענען בלויז ASCII־אותיות, ציפֿערן און „_“)
+tesseract --list-langs a eșuat: {}	tesseract --list-langs האָט דורכגעפֿאַלן: {}
+cale nevalidă: {}	אומגילטיקער דרך: {}
+limba „{}” nu este instalată pentru tesseract (limbi instalate: {})	די שפּראַך „{}“ איז נישט אינסטאַלירט פֿאַר tesseract (אינסטאַלירטע שפּראַכן: {})
+tesseract a eșuat: {}	tesseract האָט דורכגעפֿאַלן: {}
+tesseract a întors text care nu este UTF-8	tesseract האָט צוריקגעגעבן טעקסט וואָס איז נישט UTF-8
+nu pot crea fișierul temporar pentru OCR	איך קען נישט שאַפֿן די צײַטווײַליקע טעקע פֿאַר OCR
+nu pot scrie imaginea temporară pentru OCR	איך קען נישט שרײַבן דאָס צײַטווײַליקע בילד פֿאַר OCR
+nu pot șterge fișierul temporar pentru OCR	איך קען נישט אויסמעקן די צײַטווײַליקע טעקע פֿאַר OCR
+numărul maxim de cadre trebuie să fie cel puțin 1	די מאַקסימום צאָל פֿריימען דאַרף זײַן לכל־הפּחות 1
+captura cadrului {} a eșuat	די כאַפּונג פֿון פֿריים {} האָט דורכגעפֿאַלן
+dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})	די גרייס פֿון עקראַן האָט זיך געביטן בעת דער סקראָל־כאַפּונג ({}x{} -> {}x{})
+derularea după cadrul {} a eșuat	דער סקראָל נאָך פֿריים {} האָט דורכגעפֿאַלן
+nu mă pot conecta la serverul X „{}”	איך קען נישט פֿאַרבינדן מיטן X־סערווער „{}“
+serverul X nu are ecranul cerut	דער X־סערווער האָט נישט דעם געבעטענעם עקראַן
+coordonate în afara ecranului: ({}, {})	קאָאָרדינאַטן אַרויס דעם עקראַן: ({}, {})
+prea mulți pași de rotiță: {} (maximum 1000)	צו פֿיל ראָד־טריט: {} (מאַקסימום 1000)
+serverul X nu oferă extensia XTEST, necesară pentru derulare	דער X־סערווער האָט נישט קיין XTEST־פֿאַרברייטערונג, וואָס איז נייטיק פֿאַר סקראָלן
+mutarea indicatorului a eșuat	די באַוועגונג פֿון דעם ווײַזער האָט דורכגעפֿאַלן
+trimiterea rotiței a eșuat	דאָס שיקן פֿון דעם ראָד האָט דורכגעפֿאַלן
+sincronizarea cu serverul X a eșuat	די סינכראָניזאַציע מיטן X־סערווער האָט דורכגעפֿאַלן
+interogarea indicatorului a eșuat	די פֿרעגע וועגן דעם ווײַזער האָט דורכגעפֿאַלן
+derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)	אויטאָמאַטישער סקראָל ווערט נאָך נישט געשטיצט אויף דער דאָזיקער סיסטעם (נאָר Linux/X11)
+citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)	דאָס לייענען פֿון דער פּאָזיציע פֿון דעם ווײַזער ווערט נאָך נישט געשטיצט אויף דער דאָזיקער סיסטעם (נאָר Linux/X11)
+nu există niciun cadru de lipit	קיין פֿריימען צו צוזאַמענקלעפּן זענען נישטאָ
+cadrele au dimensiune zero	די פֿריימען האָבן נולטע גרייס
+cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune	פֿריים {} איז {}x{}, אָבער דער ערשטער פֿריים איז {}x{}; אַלע פֿריימען מוזן האָבן די זעלבע גרייס
+imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre	דאָס צוזאַמענגעקלעפּטע בילד וואָלט איבערשטײַגן די מאַקסימאַלע הייך פֿון {} px (בײַ פֿריים {}); ניצט ווייניקער פֿריימען
+imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre	דאָס צוזאַמענגעקלעפּטע בילד וואָלט איבערשטײַגן די מאַקסימאַלע הייך פֿון {} px; ניצט ווייניקער פֿריימען
+Cale FFmpeg nevalidă: {}	אומגילטיקער דרך צו FFmpeg: {}
+Cale video nevalidă: {}	אומגילטיקער דרך צום ווידעאָ: {}
+Cale de ieșire nevalidă: {}	אומגילטיקער דרך פֿאַרן אויסגאַנג: {}
+Fișierul video nu există: {}	די ווידעאָ־טעקע עקזיסטירט נישט: {}
+Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}	די אויסגאַנג־טעקע מוז זײַן אַנדערש פֿון דער אײַנגאַנג־טעקע: {}
+Nu am putut crea directorul temporar pentru suprapunere	איך האָב נישט געקענט שאַפֿן דעם צײַטווײַליקן טעקע־סדר פֿאַר דער אויבנאויפֿלייגונג
+Nu am putut restrânge drepturile directorului temporar	איך האָב נישט געקענט באַגרענעצן די רעכט פֿון דעם צײַטווײַליקן טעקע־סדר
+Nu am putut scrie scriptul ASS temporar	איך האָב נישט געקענט שרײַבן דעם צײַטווײַליקן ASS־סקריפּט
+Nu am putut porni FFmpeg ({})	איך האָב נישט געקענט אָנהייבן FFmpeg ({})
+FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}	FFmpeg האָט נישט געקענט אויבנאויפֿלייגן די קליקן און טאַסטן ({}): {}
+Nu am putut șterge directorul temporar al suprapunerii	איך האָב נישט געקענט אויסמעקן דעם צײַטווײַליקן טעקע־סדר פֿון דער אויבנאויפֿלייגונג
+Nu am putut serializa evenimentele de intrare	איך האָב נישט געקענט סעריאַליזירן די אײַנגאַנג־געשעענישן
+Nu am putut crea fișierul de evenimente {}	איך האָב נישט געקענט שאַפֿן די טעקע פֿון געשעענישן {}
+Nu am putut scrie fișierul de evenimente {}	איך האָב נישט געקענט שרײַבן די טעקע פֿון געשעענישן {}
+Nu am putut citi fișierul de evenimente {}	איך האָב נישט געקענט לייענען די טעקע פֿון געשעענישן {}
+Fișierul de evenimente {} nu este valid	די טעקע פֿון געשעענישן {} איז נישט גילטיק
+Evidențierea clicurilor și a tastelor este nesuportată încă pe acest sistem (deocamdată funcționează doar pe Linux/BSD cu X11).	די אויסהייבונג פֿון קליקן און טאַסטן ווערט נאָך נישט געשטיצט אויף דער דאָזיקער סיסטעם (איצט אַרבעט נאָר אויף Linux/BSD מיט X11).
+Nu am putut citi tabela de taste X11	איך האָב נישט געקענט לייענען די טאַבעלע פֿון X11־טאַסטן
+Nu m-am putut conecta la afișajul X11 „{}”	איך האָב נישט געקענט פֿאַרבינדן מיטן X11־עקראַן „{}“
+Afișajul X11 „{}” nu are ecranul {}	דער X11־עקראַן „{}“ האָט נישט קיין עקראַן {}
+Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor	דער X11־סערווער האָט נישט די XInput2־פֿאַרברייטערונג, וואָס איז נייטיק פֿאַר דער אויסהייבונג פֿון קליקן און טאַסטן
+Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0	דער X11־סערווער האָט XInput {}.{}, אָבער מען דאַרף לכל־הפּחות 2.0
+Nu am putut cere evenimentele brute XInput2	איך האָב נישט געקענט בעטן די גראָבע XInput2־געשעענישן
+Nu am putut citi starea indicatorului	איך האָב נישט געקענט לייענען דעם צושטאַנד פֿון דעם ווײַזער
+Nu am putut porni firul de jurnalizare	איך האָב נישט געקענט אָנהייבן דעם לאָגירונג־פֿאָדעם
+codificarea JPEG a cadrului a eșuat	די JPEG־קאָדירונג פֿון דעם פֿריים האָט דורכגעפֿאַלן
+dimensiuni video nevalide pentru JPEG: {}x{}	אומגילטיקע ווידעאָ־דימענסיעס פֿאַר JPEG: {}x{}
+număr de cadre pe secundă nevalid: {} (permis: 1–240)	אומגילטיקע צאָל פֿריימען אין סעקונדע: {} (ערלויבט: 1–240)
+nu s-a putut crea fișierul {}	די טעקע {} האָט נישט געקענט ווערן געשאַפֿן
+nu s-a putut scrie antetul AVI	דער AVI־קאָפּ האָט נישט געקענט ווערן געשריבן
+cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}	דער פֿריים איז {}x{}, אָבער די טעקע איז געשאַפֿן געוואָרן פֿאַר {}x{}
+nu există încă niciun cadru de repetat	נאָך איז נישטאָ קיין פֿריים צו איבערחזרן
+fișierul AVI a fost deja încheiat	די AVI־טעקע איז שוין פֿאַרענדיקט
+datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)	די דאַטן פֿון דעם פֿריים זענען נישט קיין גילטיקער JPEG (עס פֿעלט די מאַרקירונג SOI)
+nu s-au putut scrie ultimele cadre în fișierul AVI	די לעצטע פֿריימען האָבן נישט געקענט ווערן געשריבן אין דער AVI־טעקע
+nu s-a putut deschide {}	{} האָט נישט געקענט ווערן געעפֿנט
+nu s-a putut citi mărimea fișierului	די גרייס פֿון דער טעקע האָט נישט געקענט ווערן געלייענט
+{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat	{} איז נישט קיין AVI־MJPEG־טעקע געשריבן דורך PELICULA; מע קען עס נישט פֿאַרריכטן
+citirea fișierului AVI a eșuat	דאָס לייענען פֿון דער AVI־טעקע האָט דורכגעפֿאַלן
+cadru nevalid: {}x{} cu {} octeți (ar trebui {})	אומגילטיקער פֿריים: {}x{} מיט {} בײַטן (זאָל זײַן {})
+nu s-a putut salva imaginea PNG în {}	דאָס PNG־בילד האָט נישט געקענט ווערן אָפּגעהיט אין {}
+format de pixel nesuportat: {} biți pe pixel	נישט־געשטיצטער פּיקסל־פֿאָרמאַט: {} ביטן פּער פּיקסל
+linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți	צו קורצע בילד־שורה: {} בײַטן פֿאַר {} פּיקסלען פֿון {} בײַטן
+date de imagine incomplete: {} octeți primiți, {} necesari	אומפֿולשטענדיקע בילד־דאַטן: {} בײַטן באַקומען, {} נייטיק
+ecranul are dimensiune zero	דער עקראַן האָט נולטע גרייס
+regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}	די געגנט {}x{}+{}+{} שנײַדט זיך נישט מיטן עקראַן פֿון {}x{}
+Windows nu a raportat dimensiunea ecranului	Windows האָט נישט געמאָלדן די גרייס פֿון עקראַן
+nu s-a putut obține contextul grafic al ecranului (GetDC)	דער גראַפֿישער קאָנטעקסט פֿון עקראַן האָט נישט געקענט ווערן באַקומען (GetDC)
+captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)	די עקראַן־כאַפּונג דורך GDI האָט דורכגעפֿאַלן (BitBlt/GetDIBits)
+nume de afișaj X11 nevalid: {}	אומגילטיקער נאָמען פֿון X11־עקראַן: {}
+nu s-a putut deschide conexiunea X11 către {}	די X11־פֿאַרבינדונג צו {} האָט נישט געקענט ווערן געעפֿנט
+serverul X11 nu are ecranul {}	דער X11־סערווער האָט נישט קיין עקראַן {}
+serverul X11 nu descrie formatul de culoare al ferestrei rădăcină	דער X11־סערווער באַשרײַבט נישט דעם קאָלירן־פֿאָרמאַט פֿון דעם וואָרצל־פֿענצטער
+cererea X11 GetGeometry a eșuat	די X11־בקשה GetGeometry האָט דורכגעפֿאַלן
+serverul X11 a refuzat GetGeometry	דער X11־סערווער האָט אָפּגעזאָגט GetGeometry
+cererea X11 GetImage a eșuat	די X11־בקשה GetImage האָט דורכגעפֿאַלן
+serverul X11 a refuzat captura (GetImage)	דער X11־סערווער האָט אָפּגעזאָגט די כאַפּונג (GetImage)
+serverul X11 nu a anunțat un format de imagine pentru adâncimea {}	דער X11־סערווער האָט נישט אָנגעזאָגט קיין בילד־פֿאָרמאַט פֿאַר טיפֿקייט {}
+DER trunchiat: lipsește eticheta	DER אָפּגעשניטן: דער טאַג פֿעלט
+DER: etichetele pe mai mulți octeți nu sunt acceptate	DER: טאַגס פֿון עטלעכע בײַטן ווערן נישט געשטיצט
+DER trunchiat: lipsește lungimea	DER אָפּגעשניטן: די לענג פֿעלט
+DER: lungime invalidă	DER: אומגילטיקע לענג
+DER trunchiat: conținut mai scurt decât lungimea declarată	DER אָפּגעשניטן: דער אינהאַלט איז קורצער ווי די דערקלערטע לענג
+la citirea câmpului {}	בײַם לייענען פֿון דעם פֿעלד {}
+DER: dată care nu este text ASCII	DER: דאַטע וואָס איז נישט קיין ASCII־טעקסט
+DER: data nu este în UTC (lipsește „Z”)	DER: די דאַטע איז נישט אין UTC (עס פֿעלט „Z“)
+DER: dată cu caractere nepermise	DER: דאַטע מיט אומערלויבטע צייכנס
+DER: format de dată necunoscut	DER: אומבאַקאַנטער דאַטע־פֿאָרמאַט
+DER: dată în afara intervalelor permise	DER: דאַטע אַרויס די ערלויבטע געביטן
+la citirea numărului de serie	בײַם לייענען פֿון דער סעריע־נומער
+la citirea notBefore	בײַם לייענען פֿון notBefore
+la citirea notAfter	בײַם לייענען פֿון notAfter
+limitele proxy-ului TLS trebuie să fie mai mari decât zero	די גרענעצן פֿון דעם TLS־פּראָקסי מוזן זײַן גרעסער פֿון נול
+nu pot asculta TLS pe {}	איך קען נישט הערן TLS אויף {}
+nu pot afla adresa locală a proxy-ului TLS	איך קען נישט באַשטימען די לאָקאַלע אַדרעס פֿון דעם TLS־פּראָקסי
+nu pot porni firul de acceptare TLS	איך קען נישט אָנהייבן דעם TLS־אָננעם־פֿאָדעם
+nu pot crea starea TLS	איך קען נישט שאַפֿן דעם TLS־צושטאַנד
+proxy-ul se oprește	דער פּראָקסי הייבט אָן אָפּשטעלן זיך
+negocierea TLS a depășit timpul permis	די TLS־פֿאַרהאַנדלונג האָט איבערגעשטיגן די ערלויבטע צײַט
+scriere eșuată în timpul negocierii TLS	שרײַבן האָט דורכגעפֿאַלן בעת דער TLS־פֿאַרהאַנדלונג
+clientul a închis conexiunea în timpul negocierii TLS	דער קליענט האָט פֿאַרמאַכט די פֿאַרבינדונג בעת דער TLS־פֿאַרהאַנדלונג
+negociere TLS eșuată: {}	TLS־פֿאַרהאַנדלונג האָט דורכגעפֿאַלן: {}
+citire eșuată în timpul negocierii TLS	לייענען האָט דורכגעפֿאַלן בעת דער TLS־פֿאַרהאַנדלונג
+backend-ul local nu răspunde	דער לאָקאַלער backend ענטפֿערט נישט
+nu pot crea directorul {}	איך קען נישט שאַפֿן דעם טעקע־סדר {}
+certificatul abia generat nu poate fi reîncărcat	דאָס נײַ־געשאַפֿענע צערטיפֿיקאַט קען נישט ווערן ווידער אַרײַנגעלאָדן
+nu pot citi certificatul {}	איך קען נישט לייענען דאָס צערטיפֿיקאַט {}
+nu pot citi cheia privată {}	איך קען נישט לייענען דעם פּריוואַטן שליסל {}
+identitate TLS invalidă ({} / {})	אומגילטיקע TLS־אידענטיטעט ({} / {})
+certificat PEM invalid: {}	אומגילטיקס PEM־צערטיפֿיקאַט: {}
+fișierul de certificat nu conține niciun certificat PEM	די צערטיפֿיקאַט־טעקע אַנטהאַלט נישט קיין PEM־צערטיפֿיקאַט
+cheie privată PEM invalidă: {}	אומגילטיקער PEM־פּריוואַטער שליסל: {}
+versiunile TLS implicite nu sunt disponibile	די סטאַנדאַרטע TLS־ווערסיעס זענען נישט צוגענגלעך
+certificatul și cheia privată nu pot fi folosite împreună	דאָס צערטיפֿיקאַט און דער פּריוואַטער שליסל קענען נישט ווערן גענוצט צוזאַמען
+nume nepotrivit pentru certificat: {}	נאָמען שטימט נישט מיטן צערטיפֿיקאַט: {}
+nu pot genera cheia privată: {}	איך קען נישט גענערירן דעם פּריוואַטן שליסל: {}
+nu pot semna certificatul: {}	איך קען נישט אונטערשרײַבן דאָס צערטיפֿיקאַט: {}
+cale fără nume de fișier: {}	דרך אָן טעקע־נאָמען: {}
+nu se poate crea dosarul {}	דער טעקע־סדר {} קען נישט ווערן געשאַפֿן
+nu se poate scrie jetonul de restaurare în {}	דער ווידערשטעלונג־סימן קען נישט ווערן געשריבן אין {}
+valoare goală într-o conductă GStreamer	ליידיקער ווערט אין אַ GStreamer־רערנליניע
+numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})	די צאָל פֿריימען אין סעקונדע דאַרף זײַן צווישן 1 און 240 (באַקומען {})
+debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})	די ווידעאָ־ביטראַטע דאַרף זײַן צווישן 100 און 200000 kbit/s (באַקומען {})
+descriptor de fișier nevalid: {}	אומגילטיקער טעקע־דעסקריפּטאָר: {}
+calea fișierului de ieșire nu este UTF-8 valid	דער דרך פֿון דער אויסגאַנג־טעקע איז נישט גילטיקער UTF-8
+calea fișierului de ieșire trebuie să fie absolută: {}	דער דרך פֿון דער אויסגאַנג־טעקע דאַרף זײַן אַבסאָלוט: {}
+sesiunea portalului nu a putut fi închisă: {}	די פּאָרטאַל־סעסיע האָט נישט געקענט ווערן פֿאַרמאַכט: {}
+{}: cererea de captură a fost refuzată sau anulată de utilizator	{}: די כאַפּונג־בקשה איז אָפּגעזאָגט אָדער אָפּגעשטעלט געוואָרן דורכן באַניצער
+{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)	{}: דער ScreenCast־פּאָרטאַל פֿעלט (אינסטאַלירט xdg-desktop-portal און די ווערסיע פֿאַר אײַער סביבה: -gnome, -kde אָדער -wlr)
+trebuie permis cel puțin un tip de sursă: monitor sau fereastră	מען מוז דערלויבן לכל־הפּחות איין מקור־סאָרט: מאָניטאָר אָדער פֿענצטער
+portalul nu a întors niciun flux video	דער פּאָרטאַל האָט נישט צוריקגעגעבן קיין ווידעאָ־שטראָם
+nu s-a putut porni `{}`	`{}` האָט נישט געקענט ווערן אָנגעהויבן
+starea procesului de înregistrare nu a putut fi citită	דער צושטאַנד פֿון דעם אויפֿנעם־פּראָצעס האָט נישט געקענט ווערן געלייענט
+identificator de proces nevalid	אומגילטיקער פּראָצעס־אידענטיפֿיקאַטאָר
+așteptarea procesului de înregistrare a eșuat	דאָס װאַרטן אויפֿן אויפֿנעם־פּראָצעס האָט דורכגעפֿאַלן

@@ -7,6 +7,7 @@
 //! contor big-endian pe 32 de biți și marcaj de „ultim bloc”), astfel încât
 //! trunchierea, reordonarea sau modificarea oricărui bloc este detectată.
 
+use crate::tr;
 use anyhow::{anyhow, bail, Result};
 use chacha20poly1305::aead::stream::{DecryptorBE32, EncryptorBE32};
 use chacha20poly1305::{KeyInit, XChaCha20Poly1305};
@@ -20,7 +21,7 @@ const TAG: usize = 16;
 
 fn derive_key(passphrase: &str, salt: &[u8]) -> Result<[u8; 32]> {
     let mut key = [0u8; 32];
-    argon2::Argon2::default().hash_password_into(passphrase.as_bytes(), salt, &mut key).map_err(|e| anyhow!("derivarea cheii a eșuat: {e}"))?;
+    argon2::Argon2::default().hash_password_into(passphrase.as_bytes(), salt, &mut key).map_err(|e| anyhow!("{}", tr!("derivarea cheii a eșuat: {}", e)))?;
     Ok(key)
 }
 
@@ -43,7 +44,7 @@ pub fn is_encrypted(path: &Path) -> bool {
 
 pub fn encrypt_file(src: &Path, dst: &Path, passphrase: &str) -> Result<()> {
     if passphrase.is_empty() {
-        bail!("parola nu poate fi goală");
+        bail!("{}", tr!("parola nu poate fi goală"));
     }
     let mut salt = [0u8; 16];
     let mut nonce = [0u8; 19];
@@ -67,11 +68,11 @@ pub fn encrypt_file(src: &Path, dst: &Path, passphrase: &str) -> Result<()> {
         loop {
             let next_len = read_full(&mut input, &mut next)?;
             if next_len == 0 {
-                let ct = enc.encrypt_last(&cur[..cur_len]).map_err(|_| anyhow!("criptarea a eșuat"))?;
+                let ct = enc.encrypt_last(&cur[..cur_len]).map_err(|_| anyhow!("{}", tr!("criptarea a eșuat")))?;
                 out.write_all(&ct)?;
                 break;
             }
-            let ct = enc.encrypt_next(&cur[..cur_len]).map_err(|_| anyhow!("criptarea a eșuat"))?;
+            let ct = enc.encrypt_next(&cur[..cur_len]).map_err(|_| anyhow!("{}", tr!("criptarea a eșuat")))?;
             out.write_all(&ct)?;
             std::mem::swap(&mut cur, &mut next);
             cur_len = next_len;
@@ -97,11 +98,11 @@ pub fn decrypt_file(src: &Path, dst: &Path, passphrase: &str) -> Result<()> {
     let mut magic = [0u8; 9];
     let mut salt = [0u8; 16];
     let mut nonce = [0u8; 19];
-    input.read_exact(&mut magic).map_err(|_| anyhow!("fișierul nu este criptat cu PELICULA"))?;
+    input.read_exact(&mut magic).map_err(|_| anyhow!("{}", tr!("fișierul nu este criptat cu PELICULA")))?;
     if &magic != MAGIC {
-        bail!("fișierul nu este criptat cu PELICULA");
+        bail!("{}", tr!("fișierul nu este criptat cu PELICULA"));
     }
-    let damaged = |_| anyhow!("fișierul criptat este deteriorat sau trunchiat");
+    let damaged = |_| anyhow!("{}", tr!("fișierul criptat este deteriorat sau trunchiat"));
     input.read_exact(&mut salt).map_err(damaged)?;
     input.read_exact(&mut nonce).map_err(damaged)?;
     let key = derive_key(passphrase, &salt)?;
@@ -116,7 +117,7 @@ pub fn decrypt_file(src: &Path, dst: &Path, passphrase: &str) -> Result<()> {
         let mut cur_len = read_full(&mut input, &mut cur)?;
         loop {
             let next_len = read_full(&mut input, &mut next)?;
-            let wrong = || anyhow!("parolă greșită sau fișier deteriorat");
+            let wrong = || anyhow!("{}", tr!("parolă greșită sau fișier deteriorat"));
             if next_len == 0 {
                 let pt = dec.decrypt_last(&cur[..cur_len]).map_err(|_| wrong())?;
                 out.write_all(&pt)?;

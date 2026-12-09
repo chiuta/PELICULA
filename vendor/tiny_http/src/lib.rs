@@ -1,3 +1,4 @@
+#![allow(unused_imports, dead_code)] // PELICULA: copie a bibliotecii externe, fără alte modificări decât cele din NOTICE
 //! # Simple usage
 //!
 //! ## Creating the server

@@ -5,6 +5,8 @@
 use crate::pixel::{blend_cursor, clamp_region, convert_to_rgba, zpixmap_stride, PixelLayout};
 use crate::Frame;
 use anyhow::{anyhow, bail, Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use x11rb::connection::Connection;
 use x11rb::protocol::xfixes::ConnectionExt as _;
 use x11rb::protocol::xproto::{ConnectionExt as _, ImageFormat, ImageOrder, Window};
@@ -30,17 +32,17 @@ impl Grabber {
         let shown = if display.is_empty() { "$DISPLAY" } else { display };
         // portul TCP al unui afișaj este 6000 + număr; valorile mai mari nu pot exista (și ar depăși u16 în bibliotecă)
         if display_number(display).is_some_and(|n| n > 59_535) {
-            bail!("nume de afișaj X11 nevalid: {display}");
+            bail!("{}", tr!("nume de afișaj X11 nevalid: {}", display));
         }
-        let (conn, screen_num) = x11rb::connect(name).with_context(|| format!("nu s-a putut deschide conexiunea X11 către {shown}"))?;
+        let (conn, screen_num) = x11rb::connect(name).with_context(|| tr!("nu s-a putut deschide conexiunea X11 către {}", shown).to_string())?;
         let setup = conn.setup();
-        let screen = setup.roots.get(screen_num).ok_or_else(|| anyhow!("serverul X11 nu are ecranul {screen_num}"))?;
+        let screen = setup.roots.get(screen_num).ok_or_else(|| anyhow!("{}", tr!("serverul X11 nu are ecranul {}", screen_num)))?;
         let visual = screen
             .allowed_depths
             .iter()
             .flat_map(|d| d.visuals.iter())
             .find(|v| v.visual_id == screen.root_visual)
-            .ok_or_else(|| anyhow!("serverul X11 nu descrie formatul de culoare al ferestrei rădăcină"))?;
+            .ok_or_else(|| anyhow!("{}", tr!("serverul X11 nu descrie formatul de culoare al ferestrei rădăcină")))?;
         let masks = (visual.red_mask, visual.green_mask, visual.blue_mask);
         let formats = setup.pixmap_formats.iter().map(|f| (f.depth, f.bits_per_pixel, f.scanline_pad)).collect();
         let msb_first = setup.image_byte_order == ImageOrder::MSB_FIRST;
@@ -63,7 +65,8 @@ impl Grabber {
 
     /// Dimensiunea curentă a ecranului (a ferestrei rădăcină).
     pub fn size(&self) -> Result<(u32, u32)> {
-        let g = self.conn.get_geometry(self.root).context("cererea X11 GetGeometry a eșuat")?.reply().context("serverul X11 a refuzat GetGeometry")?;
+        let g =
+            self.conn.get_geometry(self.root).context(tr!("cererea X11 GetGeometry a eșuat"))?.reply().context(tr!("serverul X11 a refuzat GetGeometry"))?;
         Ok((g.width as u32, g.height as u32))
     }
 
@@ -74,12 +77,12 @@ impl Grabber {
         let img = self
             .conn
             .get_image(ImageFormat::Z_PIXMAP, self.root, x as i16, y as i16, w as u16, h as u16, u32::MAX)
-            .context("cererea X11 GetImage a eșuat")?
+            .context(tr!("cererea X11 GetImage a eșuat"))?
             .reply()
-            .context("serverul X11 a refuzat captura (GetImage)")?;
+            .context(tr!("serverul X11 a refuzat captura (GetImage)"))?;
         let depth = if img.depth != 0 { img.depth } else { self.root_depth };
         let Some(&(_, bpp, pad)) = self.formats.iter().find(|f| f.0 == depth) else {
-            bail!("serverul X11 nu a anunțat un format de imagine pentru adâncimea {depth}");
+            bail!("{}", tr!("serverul X11 nu a anunțat un format de imagine pentru adâncimea {}", depth));
         };
         let layout = PixelLayout { bits_per_pixel: bpp, msb_first: self.msb_first, red_mask: self.masks.0, green_mask: self.masks.1, blue_mask: self.masks.2 };
         let mut rgba = convert_to_rgba(&img.data, w, h, zpixmap_stride(w, bpp, pad), &layout)?;

@@ -1,0 +1,419 @@
+zonă invalidă „{}”; forma este X,Y,LxH	μη έγκυρη περιοχή «{}»· η μορφή είναι X,Y,LxH
+monitoarele se numără de la 1	οι οθόνες αριθμούνται από το 1
+fișierul nu există: {}	το αρχείο δεν υπάρχει: {}
+parola nu poate fi goală	ο κωδικός πρόσβασης δεν μπορεί να είναι κενός
+ora trebuie scrisă HH:MM, de exemplu 14:30	η ώρα πρέπει να γράφεται HH:MM, για παράδειγμα 14:30
+Link copiat în clipboard.	Ο σύνδεσμος αντιγράφηκε στο πρόχειρο.
+Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.	Ο σύνδεσμος εξυπηρετείται όσο εκτελείται ο διακομιστής: `pelicula serve` ή η καρτέλα Κοινή χρήση της γραφικής διεπαφής.
+FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).	Το FFmpeg δεν βρέθηκε: χρησιμοποιώ τη native μηχανή (μόνο εικόνα, AVI).
+nu pot citi {}	δεν είναι δυνατή η ανάγνωση του {}
+Pornesc peste {} (Ctrl+C renunță).	Εκκίνηση σε {} (Ctrl+C για ακύρωση).
+Evidențierea nu este disponibilă: {}	Η επισήμανση δεν είναι διαθέσιμη: {}
+Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg	Κάμερα δικτύου: σελίδα {} · ροή {}flux.mjpg · καρέ {}cadru.jpg
+Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.	Γίνεται εγγραφή. Το Ctrl+C ή το `pelicula stop` τη σταματά· το `pelicula toggle` κάνει παύση/συνέχιση.
+\nDisc aproape plin: opresc și salvez înregistrarea.	\nΟ δίσκος είναι σχεδόν γεμάτος: σταματώ και αποθηκεύω την εγγραφή.
+Înregistrare abandonată.	Η εγγραφή εγκαταλείφθηκε.
+Adăugat în bibliotecă: {}	Προστέθηκε στη βιβλιοθήκη: {}
+Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.	Η εγγραφή είχε παύσεις, οπότε οι χρονικές στιγμές των συμβάντων δεν αντιστοιχούν πια: κράτησα μόνο {}.
+Nu s-a înregistrat niciun clic sau tastă.	Δεν καταγράφηκε κανένα κλικ ή πλήκτρο.
+Transmisia s-a încheiat.	Η μετάδοση ολοκληρώθηκε.
+nu pot afla dimensiunea clipului	δεν είναι δυνατός ο προσδιορισμός των διαστάσεων του κλιπ
+motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)	η native μηχανή υποστηρίζει προς το παρόν μόνο ολόκληρη την οθόνη ή μια περιοχή (--region)
+Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.	Γίνεται εγγραφή με τη native μηχανή (χωρίς ήχο). Το Ctrl+C ή το `pelicula stop` τη σταματά.
+Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.	Το αρχείο έφτασε το όριο της μορφής AVI (περίπου 1,9 GiB) και η εγγραφή σταμάτησε εκεί.
+Alegeți în fereastra sistemului ce se înregistrează…	Επιλέξτε στο παράθυρο του συστήματος τι θα εγγραφεί…
+Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.	Γίνεται εγγραφή (Wayland, χωρίς ήχο). Το Ctrl+C τη σταματά.
+această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`	αυτή η έκδοση δεν περιλαμβάνει τη λήψη Wayland· κάντε νέα μεταγλώττιση με `cargo build --release -p pelicula-cli --features wayland`
+fișierul de adnotări nu este valid	το αρχείο σχολίων δεν είναι έγκυρο
+{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.	{} φάκελοι εργασίας τροποποιήθηκαν τα τελευταία 15 δευτερόλεπτα και ίσως ανήκουν σε εγγραφή που βρίσκεται σε εξέλιξη· δοκιμάστε ξανά σε λίγα δευτερόλεπτα.
+Nu am găsit înregistrări întrerupte.	Δεν βρέθηκαν διακοπείσες εγγραφές.
+Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).	Δεν ήταν δυνατή η απαρίθμηση των οθονών (στο Linux απαιτείται xrandr ή xdpyinfo).
+Surse audio:	Πηγές ήχου:
+Camere:	Κάμερες:
+Scos din bibliotecă: {}	Αφαιρέθηκε από τη βιβλιοθήκη: {}
+{} intrări curățate.	Καθαρίστηκαν {} καταχωρίσεις.
+{} există deja	το {} υπάρχει ήδη
+parolele nu coincid; nu am criptat nimic	οι κωδικοί πρόσβασης δεν ταιριάζουν· δεν κρυπτογραφήθηκε τίποτα
+cadru invalid	μη έγκυρο καρέ
+Atenție: {}	Προσοχή: {}
+{} cadre, {}×{} px	{} καρέ, {}×{} px
+Server de partajare la {} (Ctrl+C oprește).	Διακομιστής κοινής χρήσης στο {} (Ctrl+C για διακοπή).
+HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.	HTTPS με αυτο-υπογεγραμμένο πιστοποιητικό: το πρόγραμμα περιήγησης θα ζητήσει επιβεβαίωση στο πρώτο άνοιγμα.
+Amprenta SHA-256 de comparat: {}	Αποτύπωμα SHA-256 για σύγκριση: {}
+Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți "share_tls": true în setări.	Σημείωση: οι σύνδεσμοι που τυπώνει το `pelicula share` αρχίζουν με https:// μόνο αν ορίσετε "share_tls": true στις ρυθμίσεις.
+{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}	{}  {}  προβολές: {}  επισκέπτες: {}  χρόνος: {}{}{}
+link necunoscut	άγνωστος σύνδεσμος
+PELICULA {}	PELICULA, έκδοση {}
+Date: {}	Δεδομένα: {}
+FFmpeg: {}	Εργαλείο FFmpeg: {}
+Codec video ales: {}	Επιλεγμένος κωδικοποιητής βίντεο: {}
+Monitoare găsite: {}	Οθόνες που βρέθηκαν: {}
+FFmpeg: LIPSEȘTE — {}	FFmpeg: ΛΕΙΠΕΙ — {}
+Afișaj X11: {}	Οθόνη X11: {}
+ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.	ΠΡΟΣΟΧΗ: συνεδρία Wayland — η λήψη X11 δεν βλέπει τα native παράθυρα Wayland.
+Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):	Wayland (λήψη μέσω portal: `pelicula record --wayland`, έκδοση με --features wayland):
+OCR (tesseract): {}	Αναγνώριση κειμένου (OCR, tesseract): {}
+Transcriere: {}	Απομαγνητοφώνηση: {}
+nu pot crea {}	δεν είναι δυνατή η δημιουργία του {}
+fișierul {} este ținut ocupat de alt proces	το αρχείο {} χρησιμοποιείται από άλλη διεργασία
+există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`	υπάρχει ήδη εγγραφή σε εξέλιξη (διεργασία {}): σταματήστε την με `pelicula stop`
+nu există nicio înregistrare în curs	δεν υπάρχει εγγραφή σε εξέλιξη
+derivarea cheii a eșuat: {}	η παραγωγή του κλειδιού απέτυχε: {}
+criptarea a eșuat	η κρυπτογράφηση απέτυχε
+fișierul nu este criptat cu PELICULA	το αρχείο δεν είναι κρυπτογραφημένο με PELICULA
+fișierul criptat este deteriorat sau trunchiat	το κρυπτογραφημένο αρχείο είναι κατεστραμμένο ή κομμένο
+parolă greșită sau fișier deteriorat	λάθος κωδικός πρόσβασης ή κατεστραμμένο αρχείο
+nu am găsit niciun microfon	δεν βρέθηκε κανένα μικρόφωνο
+nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)	δεν βρέθηκε συσκευή loopback για τον ήχο του συστήματος (Windows: ενεργοποιήστε το «Stereo Mix» ή εγκαταστήστε ένα εικονικό καλώδιο ήχου· macOS: εγκαταστήστε το BlackHole)
+efect necunoscut „{}”; vezi `pelicula effects`	άγνωστο εφέ «{}»· δείτε `pelicula effects`
+FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.	Το FFmpeg δεν βρέθηκε. Εγκαταστήστε το (ffmpeg.org) ή δώστε τη διαδρομή στις Ρυθμίσεις.
+pe Linux fereastra trebuie rezolvată întâi într-o zonă	στο Linux το παράθυρο πρέπει πρώτα να μετατραπεί σε περιοχή
+capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă	η λήψη με βάση τον τίτλο του παραθύρου δεν είναι διαθέσιμη στο macOS· επιλέξτε μια περιοχή
+rezoluția camerei trebuie să fie de forma 1280x720	η ανάλυση της κάμερας πρέπει να έχει τη μορφή 1280x720
+alegeți o cameră web în Setări	επιλέξτε μια κάμερα web στις Ρυθμίσεις
+camera virtuală și camera de rețea au nevoie de imagine	η εικονική κάμερα και η κάμερα δικτύου χρειάζονται εικόνα
+pentru înregistrare doar audio activați microfonul sau sunetul sistemului	για εγγραφή μόνο ήχου ενεργοποιήστε το μικρόφωνο ή τον ήχο του συστήματος
+lipsește adresa fluxului	λείπει η διεύθυνση της ροής
+adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://	η διεύθυνση της ροής πρέπει να αρχίζει με rtmp:// ή rtmps://
+adresa fluxului conține caractere nepermise ( | [ ] )	η διεύθυνση της ροής περιέχει μη επιτρεπτούς χαρακτήρες ( | [ ] )
+fluxul RTMP cere H.264; alegeți containerul MP4/MKV	η ροή RTMP απαιτεί H.264· επιλέξτε κοντέινερ MP4/MKV
+camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)	η εικονική κάμερα είναι διαθέσιμη μόνο στο Linux (μονάδα v4l2loopback)
+dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN	η συσκευή της εικονικής κάμερας πρέπει να έχει τη μορφή /dev/videoN
+identificator invalid „{}” (cel puțin 3 caractere hexazecimale)	μη έγκυρο αναγνωριστικό «{}» (τουλάχιστον 3 δεκαεξαδικά ψηφία)
+nu există niciun element cu identificatorul „{}”	δεν υπάρχει στοιχείο με αναγνωριστικό «{}»
+identificatorul „{}” este ambiguu	το αναγνωριστικό «{}» είναι διφορούμενο
+calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual	η διαδρομή του αρχείου είναι σχετική («{}»)· δεν το διαγράφω, για να μην πειράξω άλλο αρχείο. Διαγράψτε το χειροκίνητα
+nu pot deschide portul {}: {}	δεν είναι δυνατό το άνοιγμα της θύρας {}: {}
+nu pot deschide portul {} pentru HTTPS: {}	δεν είναι δυνατό το άνοιγμα της θύρας {} για HTTPS: {}
+interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)	μη έγκυρο διάστημα: το τέλος πρέπει να είναι μετά την αρχή (πεπερασμένες τιμές, σε δευτερόλεπτα)
+format necunoscut: {}	άγνωστη μορφή: {}
+viteza trebuie să fie între 0,25 și 4	η ταχύτητα πρέπει να είναι μεταξύ 0,25 και 4
+indicați în Setări executabilul whisper-cli	δώστε στις Ρυθμίσεις το εκτελέσιμο whisper-cli
+indicați în Setări modelul Whisper (.bin)	δώστε στις Ρυθμίσεις το μοντέλο Whisper (.bin)
+nu pot porni {}: {}	δεν είναι δυνατή η εκκίνηση του {}: {}
+transcrierea a eșuat: {}	η απομαγνητοφώνηση απέτυχε: {}
+imaginea nu există: {}	η εικόνα δεν υπάρχει: {}
+am nevoie de un fișier de subtitrări .vtt sau .srt existent	χρειάζομαι ένα υπάρχον αρχείο υποτίτλων .vtt ή .srt
+alegeți cel puțin una dintre reducerea zgomotului și normalizare	επιλέξτε τουλάχιστον μία από τις επιλογές μείωση θορύβου και ομαλοποίηση
+clipul nu are sunet	το κλιπ δεν έχει ήχο
+culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b	το χρώμα πρέπει να γράφεται ως RRGGBB, για παράδειγμα 1e293b
+culoare invalidă	μη έγκυρο χρώμα
+pentru lipire este nevoie de cel puțin două clipuri	για την ένωση χρειάζονται τουλάχιστον δύο κλιπ
+primul fișier nu are imagine	το πρώτο αρχείο δεν έχει εικόνα
+toate fișierele trebuie să aibă imagine	όλα τα αρχεία πρέπει να έχουν εικόνα
+textul nu încape într-un cod QR: {}	το κείμενο δεν χωρά σε κωδικό QR: {}
+sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum.	η συνεδρία εκτελείται σε Wayland, όπου η λήψη X11 δεν βλέπει τα native παράθυρα. Ξεκινήστε συνεδρία X11 (Xorg) ή ορίστε PELICULA_ALLOW_WAYLAND=1 για να δοκιμάσετε ούτως ή άλλως.
+monitorul {} nu există	η οθόνη {} δεν υπάρχει
+nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)	δεν βρέθηκε το παράθυρο «{}» (απαιτείται το εργαλείο xwininfo)
+spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire	ανεπαρκής χώρος στον δίσκο ({} MiB ελεύθερα)· ελευθερώστε χώρο ή επιλέξτε άλλον φάκελο εξόδου
+durata maximă a fost atinsă	επιτεύχθηκε η μέγιστη διάρκεια
+nu pot porni FFmpeg	δεν είναι δυνατή η εκκίνηση του FFmpeg
+FFmpeg s-a oprit imediat:\n{}	το FFmpeg σταμάτησε αμέσως:\n{}
+FFmpeg nu și-a deschis ieșirea	το FFmpeg δεν άνοιξε την έξοδό του
+pauza este disponibilă doar la înregistrarea în fișier	η παύση είναι διαθέσιμη μόνο στην εγγραφή σε αρχείο
+înregistrarea nu a produs date:\n{}	η εγγραφή δεν παρήγαγε δεδομένα:\n{}
+finalizarea a eșuat: {}	η ολοκλήρωση απέτυχε: {}
+o înregistrare este în curs în acest proces	μια εγγραφή βρίσκεται σε εξέλιξη σε αυτή τη διεργασία
+culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b	μη έγκυρο χρώμα «{}»· η μορφή είναι RRGGBB, για παράδειγμα 1e293b
+textul nu poate fi desenat: nu am găsit niciun font de sistem	δεν είναι δυνατή η σχεδίαση του κειμένου: δεν βρέθηκε γραμματοσειρά συστήματος
+textul este prea mare pentru a fi desenat (cel mult {} pixeli)	το κείμενο είναι πολύ μεγάλο για σχεδίαση (το πολύ {} pixel)
+textul nu conține nimic de desenat	το κείμενο δεν περιέχει τίποτα για σχεδίαση
+fișierul scenei nu este un JSON valid pentru o scenă	το αρχείο της σκηνής δεν είναι έγκυρο JSON για σκηνή
+dimensiunile pânzei trebuie să fie între 16 și {} pixeli	οι διαστάσεις του καμβά πρέπει να είναι από 16 έως {} pixel
+dimensiunile pânzei trebuie să fie numere pare	οι διαστάσεις του καμβά πρέπει να είναι άρτιοι αριθμοί
+scena nu are niciun strat	η σκηνή δεν έχει κανένα επίπεδο
+scena are prea multe straturi ({}; cel mult {})	η σκηνή έχει πάρα πολλά επίπεδα ({}· το πολύ {})
+stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero	επίπεδο {}: το πλάτος και το ύψος πρέπει να είναι μεγαλύτερα από μηδέν
+stratul {}: dimensiunea depășește {} pixeli	επίπεδο {}: η διάσταση υπερβαίνει τα {} pixel
+stratul {}: înălțimea se poate da doar împreună cu lățimea	επίπεδο {}: το ύψος μπορεί να δοθεί μόνο μαζί με το πλάτος
+stratul {}: poziția este în afara limitelor (±{})	επίπεδο {}: η θέση είναι εκτός ορίων (±{})
+stratul {}: opacitatea trebuie să fie între 0 și 1	επίπεδο {}: η αδιαφάνεια πρέπει να είναι μεταξύ 0 και 1
+stratul {}: un strat de ecran are nevoie de lățime (w)	επίπεδο {}: ένα επίπεδο οθόνης χρειάζεται πλάτος (w)
+stratul {}: zona de ecran este prea mică	επίπεδο {}: η περιοχή οθόνης είναι πολύ μικρή
+stratul {}: un strat de cameră are nevoie de lățime (w)	επίπεδο {}: ένα επίπεδο κάμερας χρειάζεται πλάτος (w)
+stratul {}	επίπεδο {}
+stratul {}: rezoluția camerei trebuie să fie de forma 1280x720	επίπεδο {}: η ανάλυση της κάμερας πρέπει να έχει τη μορφή 1280x720
+stratul {}: fișierul „{}” nu există	επίπεδο {}: το αρχείο «{}» δεν υπάρχει
+stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp	επίπεδο {}: η εικόνα πρέπει να είναι png, jpg, jpeg, webp ή bmp
+stratul {}: textul este gol	επίπεδο {}: το κείμενο είναι κενό
+stratul {}: textul este prea lung (cel mult 2000 de caractere)	επίπεδο {}: το κείμενο είναι πολύ μακρύ (το πολύ 2000 χαρακτήρες)
+stratul {}: mărimea textului trebuie să fie între 6 și 400	επίπεδο {}: το μέγεθος του κειμένου πρέπει να είναι μεταξύ 6 και 400
+stratul {}: marginea casetei este prea mare (cel mult 400)	επίπεδο {}: το περιθώριο του πλαισίου είναι πολύ μεγάλο (το πολύ 400)
+nu pot scrie {}	δεν είναι δυνατή η εγγραφή του {}
+dimensiunile pânzei sunt în afara limitelor	οι διαστάσεις του καμβά είναι εκτός ορίων
+scena trebuie să aibă între 1 și {} straturi	η σκηνή πρέπει να έχει από 1 έως {} επίπεδα
+stratul {}: dimensiune nepermisă	επίπεδο {}: μη επιτρεπτή διάσταση
+stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)	επίπεδο {}: τα επίπεδα κειμένου πρέπει πρώτα να προετοιμαστούν (Scene::resolve)
+stratul {}: camera rotundă are nevoie de lățime (w)	επίπεδο {}: η στρογγυλή κάμερα χρειάζεται πλάτος (w)
+ținta nu poate fi capturată nativ	ο στόχος δεν μπορεί να καταγραφεί με τη native μηχανή
+cadru nativ invalid	μη έγκυρο native καρέ
+{} Captura nativă a eșuat și ea: {}	{} Και η native λήψη απέτυχε: {}
+nu am găsit fereastra „{}”	δεν βρέθηκε το παράθυρο «{}»
+captura a eșuat: {}	η λήψη απέτυχε: {}
+fotografia a eșuat: {}	η φωτογράφιση απέτυχε: {}
+fișierul este criptat; decriptați-l înainte de a-l partaja	το αρχείο είναι κρυπτογραφημένο· αποκρυπτογραφήστε το πριν το κοινοποιήσετε
+dați cel puțin primele 6 caractere ale jetonului	δώστε τουλάχιστον τους 6 πρώτους χαρακτήρες του διακριτικού
+nu există niciun link care începe cu „{}”	δεν υπάρχει σύνδεσμος που να αρχίζει με «{}»
+cale fără nume de fișier	διαδρομή χωρίς όνομα αρχείου
+adresa trebuie să înceapă cu https:// (sau http://)	η διεύθυνση πρέπει να αρχίζει με https:// (ή http://)
+refuz să trimit parola WebDAV necriptat: folosiți o adresă https://	αρνούμαι να στείλω τον κωδικό πρόσβασης WebDAV μη κρυπτογραφημένο: χρησιμοποιήστε διεύθυνση https://
+serverul WebDAV a răspuns cu {}	ο διακομιστής WebDAV απάντησε με {}
+încărcarea a eșuat: {}	η μεταφόρτωση απέτυχε: {}
+serverul a răspuns cu {}	ο διακομιστής απάντησε με {}
+răspunsul nu este JSON	η απάντηση δεν είναι JSON
+cheia „{}” lipsește din răspuns	το κλειδί «{}» λείπει από την απάντηση
+cheia „{}” nu este text	το κλειδί «{}» δεν είναι κείμενο
+PELICULA: scurtătura globală nu a putut fi înregistrată: {}	PELICULA: δεν ήταν δυνατή η καταχώριση της καθολικής συντόμευσης: {}
+PELICULA: scurtăturile globale nu sunt disponibile în această sesiune	PELICULA: οι καθολικές συντομεύσεις δεν είναι διαθέσιμες σε αυτή τη συνεδρία
+PELICULA: {}	PELICULA — σφάλμα: {}
+PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită	PELICULA — εγγραφή οθόνης, σχολιασμένα στιγμιότυπα και αυτο-φιλοξενούμενη κοινή χρήση
+Înregistrează ecranul, camera și/sau sunetul	Καταγράφει την οθόνη, την κάμερα ή/και τον ήχο
+Zonă: X,Y,LxH (de exemplu 100,50,1280x720)	Περιοχή: X,Y,LxH (για παράδειγμα 100,50,1280x720)
+Numărul monitorului (1 = primul)	Αριθμός οθόνης (1 = η πρώτη)
+Titlul ferestrei	Τίτλος παραθύρου
+Durata în secunde (implicit: până la oprire)	Διάρκεια σε δευτερόλεπτα (προεπιλογή: μέχρι τη διακοπή)
+Microfon: off, default sau numele dispozitivului	Μικρόφωνο: off, default ή όνομα συσκευής
+Sunetul calculatorului: off, default sau numele sursei	Ήχος υπολογιστή: off, default ή όνομα πηγής
+Fără numărătoare inversă	Χωρίς αντίστροφη μέτρηση
+Transmite live către o adresă rtmp:// în loc să salveze	Ζωντανή μετάδοση σε διεύθυνση rtmp:// αντί για αποθήκευση
+Tampon de reluare: la oprire se salvează doar ultimele secunde	Buffer επανάληψης: κατά τη διακοπή αποθηκεύονται μόνο τα τελευταία δευτερόλεπτα
+Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe	Εικονική κάμερα (Linux, v4l2loopback): στέλνει την εικόνα σε άλλα προγράμματα
+Cameră de rețea: servește imaginea ca MJPEG prin HTTP	Κάμερα δικτύου: προσφέρει την εικόνα ως MJPEG μέσω HTTP
+Efect pentru cameră (se poate repeta; vezi `pelicula effects`)	Εφέ για την κάμερα (επαναλαμβάνεται· δείτε `pelicula effects`)
+Camera: dispozitiv, fișier video/imagine sau adresă de flux	Κάμερα: συσκευή, αρχείο βίντεο/εικόνας ή διεύθυνση ροής
+Camera ca bulă rotundă	Η κάμερα ως στρογγυλή φυσαλίδα
+Reduce zgomotul microfonului	Μειώνει τον θόρυβο του μικροφώνου
+Microfonul și sunetul sistemului pe piste separate	Μικρόφωνο και ήχος συστήματος σε χωριστά κανάλια
+Zona capturată urmărește cursorul (Linux/X11)	Η καταγραφόμενη περιοχή ακολουθεί τον δρομέα (Linux/X11)
+Desenează chenarul zonei capturate (Linux/X11)	Σχεδιάζει το περίγραμμα της καταγραφόμενης περιοχής (Linux/X11)
+Oprește când fișierul atinge atâția MiB	Σταματά όταν το αρχείο φτάσει τόσα MiB
+Pornește după atâtea secunde (înregistrare programată)	Ξεκινά μετά από τόσα δευτερόλεπτα (προγραμματισμένη εγγραφή)
+Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)	Ξεκινά την ορισμένη ώρα, HH:MM (σήμερα ή αύριο αν η ώρα έχει περάσει)
+Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)	Επισημαίνει τα κλικ του ποντικιού στο κλιπ που προκύπτει (Linux/X11)
+Arată tastele apăsate: implicit doar scurtăturile și tastele speciale	Εμφανίζει τα πλήκτρα που πατήθηκαν: από προεπιλογή μόνο συντομεύσεις και ειδικά πλήκτρα
+Arată TOATE tastele, inclusiv textul tastat (atenție la parole)	Εμφανίζει ΟΛΑ τα πλήκτρα, μαζί με το κείμενο που πληκτρολογήθηκε (προσοχή στους κωδικούς πρόσβασης)
+Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG	Native μηχανή, χωρίς FFmpeg: μόνο εικόνα, αρχείο AVI/MJPEG
+Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)	Λήψη σε Wayland μέσω portal του συστήματος (απαιτεί μεταγλώττιση με --features wayland)
+Creează un link de partajare la final	Δημιουργεί σύνδεσμο κοινής χρήσης στο τέλος
+Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)	Ελεύθερη σύνθεση: αρχείο JSON με μια σκηνή (δείτε `pelicula scene-example`)
+Oprește înregistrarea pornită în alt proces	Σταματά την εγγραφή που ξεκίνησε σε άλλη διεργασία
+Pune pe pauză înregistrarea în curs	Θέτει σε παύση την τρέχουσα εγγραφή
+Reia înregistrarea	Συνεχίζει την εγγραφή
+Pauză/reluare (bună de legat la o scurtătură globală)	Παύση/συνέχιση (κατάλληλο για σύνδεση με καθολική συντόμευση)
+Renunță la înregistrarea în curs	Εγκαταλείπει την τρέχουσα εγγραφή
+Face o captură de ecran	Τραβά στιγμιότυπο οθόνης
+Întârziere în secunde	Καθυστέρηση σε δευτερόλεπτα
+Fișier JSON cu adnotări de aplicat	Αρχείο JSON με σχόλια προς εφαρμογή
+Aplică adnotări (JSON) pe o imagine existentă	Εφαρμόζει σχόλια (JSON) σε υπάρχουσα εικόνα
+Face o fotografie cu camera (cu efectele alese)	Τραβά φωτογραφία με την κάμερα (με τα επιλεγμένα εφέ)
+Listează efectele disponibile pentru cameră	Εμφανίζει τα διαθέσιμα εφέ κάμερας
+Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`	Τυπώνει μια σκηνή εκκίνησης (JSON) για το `pelicula record --scene`
+Recuperează înregistrările rămase neterminate după o oprire forțată	Ανακτά τις εγγραφές που έμειναν ημιτελείς μετά από αναγκαστική διακοπή
+Listează monitoarele	Εμφανίζει τις οθόνες
+Listează microfoanele și camerele	Εμφανίζει τα μικρόφωνα και τις κάμερες
+Biblioteca: etichete, colecții, căutare	Βιβλιοθήκη: ετικέτες, συλλογές, αναζήτηση
+Listează (opțional filtrat: cuvinte sau #etichetă)	Εμφανίζει (προαιρετικά φιλτραρισμένα: λέξεις ή #ετικέτα)
+Adaugă un fișier existent	Προσθέτει ένα υπάρχον αρχείο
+Adaugă sau scoate o etichetă	Προσθέτει ή αφαιρεί μια ετικέτα
+Pune într-o colecție sau scoate din ea	Τοποθετεί σε συλλογή ή αφαιρεί από αυτήν
+Scoate din bibliotecă (cu --delete-file șterge și fișierul)	Αφαιρεί από τη βιβλιοθήκη (με --delete-file διαγράφει και το αρχείο)
+Curăță intrările ale căror fișiere au dispărut	Καθαρίζει τις καταχωρίσεις των οποίων τα αρχεία έχουν εξαφανιστεί
+Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast	Κόβει ένα κλιπ μεταξύ δύο χρονικών στιγμών (δευτερόλεπτα)· ακριβώς στο καρέ ή γρήγορα με --fast
+Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)	Χωρίς επανακωδικοποίηση (η αρχή στρογγυλοποιείται στο προηγούμενο βασικό καρέ)
+Transformă un clip în GIF animat	Μετατρέπει ένα κλιπ σε κινούμενο GIF
+Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)	Μετατρέπει σε mp4, webm, mkv, apng ή webp (τα δύο τελευταία: κινούμενες εικόνες χωρίς ήχο)
+Extrage pista audio	Εξάγει το κανάλι ήχου
+Schimbă viteza (0,25–4)	Αλλάζει την ταχύτητα (0,25–4)
+Transcrie local în subtitrări .vtt (cere whisper-cli configurat)	Απομαγνητοφωνεί τοπικά σε υπότιτλους .vtt (απαιτεί ρυθμισμένο whisper-cli)
+Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)	Κρυπτογραφεί ένα αρχείο με κωδικό πρόσβασης (PELICULA_PASSWORD ή ερώτηση)
+Decriptează un fișier .pelicula	Αποκρυπτογραφεί ένα αρχείο .pelicula
+Creează un link de partajare pentru un fișier sau un element din bibliotecă	Δημιουργεί σύνδεσμο κοινής χρήσης για ένα αρχείο ή ένα στοιχείο της βιβλιοθήκης
+Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)	Κωδικός πρόσβασης του συνδέσμου· το «-» τον διαβάζει από το PELICULA_PASSWORD ή τον ζητά (δεν εμφανίζεται στη λίστα διεργασιών)
+Linkul se închide după atâtea vizionări (0 = nelimitat)	Ο σύνδεσμος κλείνει μετά από τόσες προβολές (0 = απεριόριστες)
+Pagina nu oferă buton de descărcare	Η σελίδα δεν προσφέρει κουμπί λήψης
+Arată și un cod QR în terminal	Εμφανίζει και έναν κωδικό QR στο τερματικό
+Arată un cod QR pentru un text sau o adresă	Εμφανίζει έναν κωδικό QR για ένα κείμενο ή μια διεύθυνση
+Estompează definitiv o zonă X,Y,LxH pe toată durata clipului	Θολώνει μόνιμα μια περιοχή X,Y,LxH σε όλη τη διάρκεια του κλιπ
+Suprapune o siglă (imagine) în colțul clipului	Επιθέτει ένα λογότυπο (εικόνα) στη γωνία του κλιπ
+Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)	Εγγράφει τους υπότιτλους στην εικόνα (προεπιλογή: το αρχείο .vtt δίπλα στο κλιπ)
+Curăță sunetul: reduce zgomotul și normalizează volumul	Καθαρίζει τον ήχο: μειώνει τον θόρυβο και ομαλοποιεί την ένταση
+Încadrează clipul pe un fundal colorat	Τοποθετεί το κλιπ σε έγχρωμο φόντο
+Lipește mai multe clipuri într-unul	Ενώνει πολλά κλιπ σε ένα
+Încadrează o captură pe fundal, cu colțuri rotunjite și umbră	Τοποθετεί ένα στιγμιότυπο σε φόντο, με στρογγυλεμένες γωνίες και σκιά
+Pornește serverul de partajare (Ctrl+C îl oprește)	Ξεκινά τον διακομιστή κοινής χρήσης (το Ctrl+C τον σταματά)
+HTTPS cu certificatul autosemnat al acestei instalări	HTTPS με το αυτο-υπογεγραμμένο πιστοποιητικό αυτής της εγκατάστασης
+Citește textul dintr-o imagine (cere programul tesseract instalat)	Διαβάζει το κείμενο μιας εικόνας (απαιτεί εγκατεστημένο το tesseract)
+Limbi tesseract, de exemplu ron sau eng (se poate repeta)	Γλώσσες tesseract, για παράδειγμα ron ή eng (επαναλαμβάνεται)
+Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)	Μακρύ στιγμιότυπο: κυλά μόνο του μια περιοχή X,Y,LxH και συρράπτει τα καρέ (Linux/X11)
+Câte „clicuri” de rotiță între cadre	Πόσα «κλικ» τροχού ανάμεσα στα καρέ
+Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente	Επιθέτει σε ένα κλιπ τα κλικ και τα πλήκτρα από ένα αρχείο συμβάντων
+Fișierul .evenimente.json (implicit cel de lângă clip)	Το αρχείο .evenimente.json (προεπιλογή: αυτό δίπλα στο κλιπ)
+Listează linkurile și vizionările lor	Εμφανίζει τους συνδέσμους και τις προβολές τους
+Arată cine a vizionat un link, când și cât	Δείχνει ποιος είδε έναν σύνδεσμο, πότε και για πόσο
+Retrage un link	Ανακαλεί έναν σύνδεσμο
+Încarcă pe WebDAV sau la adresa personalizată din setări	Μεταφορτώνει σε WebDAV ή στην προσαρμοσμένη διεύθυνση των ρυθμίσεων
+Verifică mediul: FFmpeg, codificatoare, afișaj	Ελέγχει το περιβάλλον: FFmpeg, κωδικοποιητές, οθόνη
+Arată setările și locul lor	Εμφανίζει τις ρυθμίσεις και τη θέση τους
+Eroare	Σφάλμα
+Utilizare	Χρήση
+Argumente	Ορίσματα
+Comenzi	Εντολές
+Opțiuni	Επιλογές
+Arată ajutorul	Εμφανίζει τη βοήθεια
+Arată acest mesaj sau ajutorul subcomenzii date	Εμφανίζει αυτό το μήνυμα ή τη βοήθεια της δοθείσας υποεντολής
+nu există niciun dispozitiv de redare implicit	δεν υπάρχει προεπιλεγμένη συσκευή αναπαραγωγής
+nu pot afla formatul dispozitivului de redare: {}	δεν μπορώ να βρω τη μορφή της συσκευής αναπαραγωγής: {}
+nu pot deschide captura sunetului de sistem (WASAPI loopback): {}	δεν μπορώ να ανοίξω τη λήψη ήχου συστήματος (WASAPI loopback): {}
+format de eșantion nesuportat al dispozitivului de redare: {}	μη υποστηριζόμενη μορφή δείγματος της συσκευής αναπαραγωγής: {}
+nu pot porni captura sunetului de sistem: {}	δεν μπορώ να ξεκινήσω τη λήψη ήχου συστήματος: {}
+nu pot porni firul de captură a sunetului	δεν μπορώ να ξεκινήσω το νήμα λήψης ήχου
+dispozitivul de redare nu a răspuns la deschiderea capturii	η συσκευή αναπαραγωγής δεν ανταποκρίθηκε στο άνοιγμα της λήψης
+nu pot deschide soclul local pentru sunet	δεν μπορώ να ανοίξω την τοπική υποδοχή ήχου
+nu pot afla portul soclului pentru sunet	δεν μπορώ να βρω τη θύρα της υποδοχής ήχου
+nu pot configura soclul pentru sunet	δεν μπορώ να ρυθμίσω την υποδοχή ήχου
+nu pot porni firul de sunet	δεν μπορώ να ξεκινήσω το νήμα ήχου
+cod de limbă gol	κενός κωδικός γλώσσας
+cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)	μη έγκυρος κωδικός γλώσσας: «{}» (επιτρέπονται μόνο ASCII γράμματα, ψηφία και «_»)
+tesseract --list-langs a eșuat: {}	το tesseract --list-langs απέτυχε: {}
+cale nevalidă: {}	μη έγκυρη διαδρομή: {}
+limba „{}” nu este instalată pentru tesseract (limbi instalate: {})	η γλώσσα «{}» δεν είναι εγκατεστημένη για το tesseract (εγκατεστημένες γλώσσες: {})
+tesseract a eșuat: {}	το tesseract απέτυχε: {}
+tesseract a întors text care nu este UTF-8	το tesseract επέστρεψε κείμενο που δεν είναι UTF-8
+nu pot crea fișierul temporar pentru OCR	δεν μπορώ να δημιουργήσω το προσωρινό αρχείο για OCR
+nu pot scrie imaginea temporară pentru OCR	δεν μπορώ να γράψω την προσωρινή εικόνα για OCR
+nu pot șterge fișierul temporar pentru OCR	δεν μπορώ να διαγράψω το προσωρινό αρχείο για OCR
+numărul maxim de cadre trebuie să fie cel puțin 1	ο μέγιστος αριθμός καρέ πρέπει να είναι τουλάχιστον 1
+captura cadrului {} a eșuat	η λήψη του καρέ {} απέτυχε
+dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})	το μέγεθος της οθόνης άλλαξε κατά τη λήψη με κύλιση ({}x{} -> {}x{})
+derularea după cadrul {} a eșuat	η κύλιση μετά το καρέ {} απέτυχε
+nu mă pot conecta la serverul X „{}”	δεν μπορώ να συνδεθώ στον διακομιστή X «{}»
+serverul X nu are ecranul cerut	ο διακομιστής X δεν έχει την ζητούμενη οθόνη
+coordonate în afara ecranului: ({}, {})	συντεταγμένες εκτός οθόνης: ({}, {})
+prea mulți pași de rotiță: {} (maximum 1000)	πάρα πολλά βήματα τροχού: {} (το μέγιστο είναι 1000)
+serverul X nu oferă extensia XTEST, necesară pentru derulare	ο διακομιστής X δεν παρέχει την επέκταση XTEST, απαραίτητη για την κύλιση
+mutarea indicatorului a eșuat	η μετακίνηση του δείκτη απέτυχε
+trimiterea rotiței a eșuat	η αποστολή του τροχού απέτυχε
+sincronizarea cu serverul X a eșuat	ο συγχρονισμός με τον διακομιστή X απέτυχε
+interogarea indicatorului a eșuat	η ανάγνωση του δείκτη απέτυχε
+derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)	η αυτόματη κύλιση δεν υποστηρίζεται ακόμη σε αυτό το σύστημα (μόνο Linux/X11)
+citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)	η ανάγνωση της θέσης του δείκτη δεν υποστηρίζεται ακόμη σε αυτό το σύστημα (μόνο Linux/X11)
+nu există niciun cadru de lipit	δεν υπάρχει κανένα καρέ για συρραφή
+cadrele au dimensiune zero	τα καρέ έχουν μηδενικό μέγεθος
+cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune	το καρέ {} είναι {}x{}, αλλά το πρώτο καρέ είναι {}x{}· όλα τα καρέ πρέπει να έχουν το ίδιο μέγεθος
+imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre	η συρραμμένη εικόνα θα ξεπερνούσε το μέγιστο ύψος {} px (στο καρέ {})· χρησιμοποιήστε λιγότερα καρέ
+imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre	η συρραμμένη εικόνα θα ξεπερνούσε το μέγιστο ύψος {} px· χρησιμοποιήστε λιγότερα καρέ
+Cale FFmpeg nevalidă: {}	Μη έγκυρη διαδρομή FFmpeg: {}
+Cale video nevalidă: {}	Μη έγκυρη διαδρομή βίντεο: {}
+Cale de ieșire nevalidă: {}	Μη έγκυρη διαδρομή εξόδου: {}
+Fișierul video nu există: {}	Το αρχείο βίντεο δεν υπάρχει: {}
+Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}	Το αρχείο εξόδου πρέπει να διαφέρει από το αρχείο εισόδου: {}
+Nu am putut crea directorul temporar pentru suprapunere	Δεν ήταν δυνατή η δημιουργία του προσωρινού καταλόγου για την επικάλυψη
+Nu am putut restrânge drepturile directorului temporar	Δεν ήταν δυνατός ο περιορισμός των δικαιωμάτων του προσωρινού καταλόγου
+Nu am putut scrie scriptul ASS temporar	Δεν ήταν δυνατή η εγγραφή του προσωρινού σεναρίου ASS
+Nu am putut porni FFmpeg ({})	Δεν ήταν δυνατή η εκκίνηση του FFmpeg ({})
+FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}	Το FFmpeg απέτυχε να επικαλύψει τα κλικ και τα πλήκτρα ({}): {}
+Nu am putut șterge directorul temporar al suprapunerii	Δεν ήταν δυνατή η διαγραφή του προσωρινού καταλόγου της επικάλυψης
+Nu am putut serializa evenimentele de intrare	Δεν ήταν δυνατή η σειριοποίηση των συμβάντων εισόδου
+Nu am putut crea fișierul de evenimente {}	Δεν ήταν δυνατή η δημιουργία του αρχείου συμβάντων {}
+Nu am putut scrie fișierul de evenimente {}	Δεν ήταν δυνατή η εγγραφή του αρχείου συμβάντων {}
+Nu am putut citi fișierul de evenimente {}	Δεν ήταν δυνατή η ανάγνωση του αρχείου συμβάντων {}
+Fișierul de evenimente {} nu este valid	Το αρχείο συμβάντων {} δεν είναι έγκυρο
+Evidențierea clicurilor și a tastelor este nesuportată încă pe acest sistem (deocamdată funcționează doar pe Linux/BSD cu X11).	Η επισήμανση κλικ και πλήκτρων δεν υποστηρίζεται ακόμη σε αυτό το σύστημα (προς το παρόν λειτουργεί μόνο σε Linux/BSD με X11).
+Nu am putut citi tabela de taste X11	Δεν ήταν δυνατή η ανάγνωση του πίνακα πλήκτρων X11
+Nu m-am putut conecta la afișajul X11 „{}”	Δεν ήταν δυνατή η σύνδεση στην οθόνη X11 «{}»
+Afișajul X11 „{}” nu are ecranul {}	Η οθόνη X11 «{}» δεν έχει την οθόνη {}
+Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor	Ο διακομιστής X11 δεν έχει την επέκταση XInput2, απαραίτητη για την επισήμανση κλικ και πλήκτρων
+Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0	Ο διακομιστής X11 έχει XInput {}.{}, αλλά απαιτείται τουλάχιστον 2.0
+Nu am putut cere evenimentele brute XInput2	Δεν ήταν δυνατό το αίτημα για ακατέργαστα συμβάντα XInput2
+Nu am putut citi starea indicatorului	Δεν ήταν δυνατή η ανάγνωση της κατάστασης του δείκτη
+Nu am putut porni firul de jurnalizare	Δεν ήταν δυνατή η εκκίνηση του νήματος καταγραφής
+codificarea JPEG a cadrului a eșuat	η κωδικοποίηση JPEG του καρέ απέτυχε
+dimensiuni video nevalide pentru JPEG: {}x{}	μη έγκυρες διαστάσεις βίντεο για JPEG: {}x{}
+număr de cadre pe secundă nevalid: {} (permis: 1–240)	μη έγκυρος αριθμός καρέ ανά δευτερόλεπτο: {} (επιτρέπεται: 1–240)
+nu s-a putut crea fișierul {}	δεν ήταν δυνατή η δημιουργία του αρχείου {}
+nu s-a putut scrie antetul AVI	δεν ήταν δυνατή η εγγραφή της κεφαλίδας AVI
+cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}	το καρέ είναι {}x{}, αλλά το αρχείο δημιουργήθηκε για {}x{}
+nu există încă niciun cadru de repetat	δεν υπάρχει ακόμη κανένα καρέ για επανάληψη
+fișierul AVI a fost deja încheiat	το αρχείο AVI έχει ήδη ολοκληρωθεί
+datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)	τα δεδομένα του καρέ δεν είναι έγκυρο JPEG (λείπει ο δείκτης SOI)
+nu s-au putut scrie ultimele cadre în fișierul AVI	δεν ήταν δυνατή η εγγραφή των τελευταίων καρέ στο αρχείο AVI
+nu s-a putut deschide {}	δεν ήταν δυνατό το άνοιγμα του {}
+nu s-a putut citi mărimea fișierului	δεν ήταν δυνατή η ανάγνωση του μεγέθους του αρχείου
+{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat	το {} δεν είναι αρχείο AVI-MJPEG γραμμένο από το PELICULA· δεν μπορεί να επισκευαστεί
+citirea fișierului AVI a eșuat	η ανάγνωση του αρχείου AVI απέτυχε
+cadru nevalid: {}x{} cu {} octeți (ar trebui {})	μη έγκυρο καρέ: {}x{} με {} byte (θα έπρεπε {})
+nu s-a putut salva imaginea PNG în {}	δεν ήταν δυνατή η αποθήκευση της εικόνας PNG στο {}
+format de pixel nesuportat: {} biți pe pixel	μη υποστηριζόμενη μορφή pixel: {} bit ανά pixel
+linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți	πολύ σύντομη γραμμή εικόνας: {} byte για {} pixel των {} byte
+date de imagine incomplete: {} octeți primiți, {} necesari	ελλιπή δεδομένα εικόνας: ελήφθησαν {} byte, απαιτούνται {}
+ecranul are dimensiune zero	η οθόνη έχει μηδενικό μέγεθος
+regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}	η περιοχή {}x{}+{}+{} δεν τέμνεται με την οθόνη {}x{}
+Windows nu a raportat dimensiunea ecranului	Τα Windows δεν ανέφεραν το μέγεθος της οθόνης
+nu s-a putut obține contextul grafic al ecranului (GetDC)	δεν ήταν δυνατή η λήψη του γραφικού περιβάλλοντος της οθόνης (GetDC)
+captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)	η λήψη της οθόνης μέσω GDI απέτυχε (BitBlt/GetDIBits)
+nume de afișaj X11 nevalid: {}	μη έγκυρο όνομα οθόνης X11: {}
+nu s-a putut deschide conexiunea X11 către {}	δεν ήταν δυνατό το άνοιγμα της σύνδεσης X11 προς {}
+serverul X11 nu are ecranul {}	ο διακομιστής X11 δεν έχει την οθόνη {}
+serverul X11 nu descrie formatul de culoare al ferestrei rădăcină	ο διακομιστής X11 δεν περιγράφει τη μορφή χρώματος του ριζικού παραθύρου
+cererea X11 GetGeometry a eșuat	το αίτημα X11 GetGeometry απέτυχε
+serverul X11 a refuzat GetGeometry	ο διακομιστής X11 απέρριψε το GetGeometry
+cererea X11 GetImage a eșuat	το αίτημα X11 GetImage απέτυχε
+serverul X11 a refuzat captura (GetImage)	ο διακομιστής X11 απέρριψε τη λήψη (GetImage)
+serverul X11 nu a anunțat un format de imagine pentru adâncimea {}	ο διακομιστής X11 δεν ανήγγειλε μορφή εικόνας για βάθος {}
+DER trunchiat: lipsește eticheta	DER κομμένο: λείπει η ετικέτα
+DER: etichetele pe mai mulți octeți nu sunt acceptate	DER: οι ετικέτες πολλών byte δεν υποστηρίζονται
+DER trunchiat: lipsește lungimea	DER κομμένο: λείπει το μήκος
+DER: lungime invalidă	DER: μη έγκυρο μήκος
+DER trunchiat: conținut mai scurt decât lungimea declarată	DER κομμένο: το περιεχόμενο είναι συντομότερο από το δηλωμένο μήκος
+la citirea câmpului {}	κατά την ανάγνωση του πεδίου {}
+DER: dată care nu este text ASCII	DER: ημερομηνία που δεν είναι κείμενο ASCII
+DER: data nu este în UTC (lipsește „Z”)	DER: η ημερομηνία δεν είναι σε UTC (λείπει το «Z»)
+DER: dată cu caractere nepermise	DER: ημερομηνία με μη επιτρεπόμενους χαρακτήρες
+DER: format de dată necunoscut	DER: άγνωστη μορφή ημερομηνίας
+DER: dată în afara intervalelor permise	DER: ημερομηνία εκτός των επιτρεπόμενων ορίων
+la citirea numărului de serie	κατά την ανάγνωση του σειριακού αριθμού
+la citirea notBefore	κατά την ανάγνωση του notBefore
+la citirea notAfter	κατά την ανάγνωση του notAfter
+limitele proxy-ului TLS trebuie să fie mai mari decât zero	τα όρια του διαμεσολαβητή TLS πρέπει να είναι μεγαλύτερα από μηδέν
+nu pot asculta TLS pe {}	δεν μπορώ να ακούσω TLS στο {}
+nu pot afla adresa locală a proxy-ului TLS	δεν μπορώ να βρω την τοπική διεύθυνση του διαμεσολαβητή TLS
+nu pot porni firul de acceptare TLS	δεν μπορώ να ξεκινήσω το νήμα αποδοχής TLS
+nu pot crea starea TLS	δεν μπορώ να δημιουργήσω την κατάσταση TLS
+proxy-ul se oprește	ο διαμεσολαβητής τερματίζεται
+negocierea TLS a depășit timpul permis	η διαπραγμάτευση TLS ξεπέρασε το χρονικό όριο
+scriere eșuată în timpul negocierii TLS	η εγγραφή απέτυχε κατά τη διαπραγμάτευση TLS
+clientul a închis conexiunea în timpul negocierii TLS	ο πελάτης έκλεισε τη σύνδεση κατά τη διαπραγμάτευση TLS
+negociere TLS eșuată: {}	η διαπραγμάτευση TLS απέτυχε: {}
+citire eșuată în timpul negocierii TLS	η ανάγνωση απέτυχε κατά τη διαπραγμάτευση TLS
+backend-ul local nu răspunde	το τοπικό backend δεν ανταποκρίνεται
+nu pot crea directorul {}	δεν μπορώ να δημιουργήσω τον κατάλογο {}
+certificatul abia generat nu poate fi reîncărcat	το πρόσφατα δημιουργημένο πιστοποιητικό δεν μπορεί να φορτωθεί ξανά
+nu pot citi certificatul {}	δεν μπορώ να διαβάσω το πιστοποιητικό {}
+nu pot citi cheia privată {}	δεν μπορώ να διαβάσω το ιδιωτικό κλειδί {}
+identitate TLS invalidă ({} / {})	μη έγκυρη ταυτότητα TLS ({} / {})
+certificat PEM invalid: {}	μη έγκυρο πιστοποιητικό PEM: {}
+fișierul de certificat nu conține niciun certificat PEM	το αρχείο πιστοποιητικού δεν περιέχει κανένα πιστοποιητικό PEM
+cheie privată PEM invalidă: {}	μη έγκυρο ιδιωτικό κλειδί PEM: {}
+versiunile TLS implicite nu sunt disponibile	οι προεπιλεγμένες εκδόσεις TLS δεν είναι διαθέσιμες
+certificatul și cheia privată nu pot fi folosite împreună	το πιστοποιητικό και το ιδιωτικό κλειδί δεν μπορούν να χρησιμοποιηθούν μαζί
+nume nepotrivit pentru certificat: {}	μη ταιριαστό όνομα για το πιστοποιητικό: {}
+nu pot genera cheia privată: {}	δεν μπορώ να δημιουργήσω το ιδιωτικό κλειδί: {}
+nu pot semna certificatul: {}	δεν μπορώ να υπογράψω το πιστοποιητικό: {}
+cale fără nume de fișier: {}	διαδρομή χωρίς όνομα αρχείου: {}
+nu se poate crea dosarul {}	δεν μπορεί να δημιουργηθεί ο φάκελος {}
+nu se poate scrie jetonul de restaurare în {}	δεν μπορεί να γραφτεί το διακριτικό επαναφοράς στο {}
+valoare goală într-o conductă GStreamer	κενή τιμή σε pipeline GStreamer
+numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})	ο αριθμός καρέ ανά δευτερόλεπτο πρέπει να είναι μεταξύ 1 και 240 (ελήφθη {})
+debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})	ο ρυθμός bit βίντεο πρέπει να είναι μεταξύ 100 και 200000 kbit/s (ελήφθη {})
+descriptor de fișier nevalid: {}	μη έγκυρος περιγραφέας αρχείου: {}
+calea fișierului de ieșire nu este UTF-8 valid	η διαδρομή του αρχείου εξόδου δεν είναι έγκυρο UTF-8
+calea fișierului de ieșire trebuie să fie absolută: {}	η διαδρομή του αρχείου εξόδου πρέπει να είναι απόλυτη: {}
+sesiunea portalului nu a putut fi închisă: {}	δεν ήταν δυνατό το κλείσιμο της συνεδρίας του portal: {}
+{}: cererea de captură a fost refuzată sau anulată de utilizator	{}: το αίτημα λήψης απορρίφθηκε ή ακυρώθηκε από τον χρήστη
+{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)	{}: το portal ScreenCast λείπει (εγκαταστήστε το xdg-desktop-portal και την παραλλαγή για το περιβάλλον σας: -gnome, -kde ή -wlr)
+trebuie permis cel puțin un tip de sursă: monitor sau fereastră	πρέπει να επιτραπεί τουλάχιστον ένας τύπος πηγής: οθόνη ή παράθυρο
+portalul nu a întors niciun flux video	το portal δεν επέστρεψε καμία ροή βίντεο
+nu s-a putut porni `{}`	δεν ήταν δυνατή η εκκίνηση του `{}`
+starea procesului de înregistrare nu a putut fi citită	δεν ήταν δυνατή η ανάγνωση της κατάστασης της διεργασίας εγγραφής
+identificator de proces nevalid	μη έγκυρο αναγνωριστικό διεργασίας
+așteptarea procesului de înregistrare a eșuat	η αναμονή της διεργασίας εγγραφής απέτυχε

@@ -12,6 +12,8 @@
 
 use crate::Frame;
 use anyhow::{bail, Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::fmt;
 use std::fs::{File, OpenOptions};
 use std::io::{BufWriter, Read, Seek, SeekFrom, Write};
@@ -158,7 +160,7 @@ pub fn encode_jpeg(frame: &Frame, quality: u8) -> Result<Vec<u8>> {
     let mut buf = Vec::with_capacity(rgb.len() / 8 + 1024);
     image::codecs::jpeg::JpegEncoder::new_with_quality(&mut buf, quality.clamp(1, 100))
         .encode(&rgb, frame.width, frame.height, image::ExtendedColorType::Rgb8)
-        .context("codificarea JPEG a cadrului a eșuat")?;
+        .context(tr!("codificarea JPEG a cadrului a eșuat"))?;
     Ok(buf)
 }
 
@@ -208,10 +210,10 @@ impl AviMjpegWriter {
     /// Creează fișierul și scrie antetul. `fps` trebuie să fie între 1 și 240.
     pub fn create(path: &Path, width: u32, height: u32, fps: u32) -> Result<Self> {
         if width == 0 || height == 0 || width > 65_535 || height > 65_535 {
-            bail!("dimensiuni video nevalide pentru JPEG: {width}x{height}");
+            bail!("{}", tr!("dimensiuni video nevalide pentru JPEG: {}x{}", width, height));
         }
         if fps == 0 || fps > 240 {
-            bail!("număr de cadre pe secundă nevalid: {fps} (permis: 1–240)");
+            bail!("{}", tr!("număr de cadre pe secundă nevalid: {} (permis: 1–240)", fps));
         }
         let file = OpenOptions::new()
             .read(true)
@@ -219,10 +221,10 @@ impl AviMjpegWriter {
             .create(true)
             .truncate(true)
             .open(path)
-            .with_context(|| format!("nu s-a putut crea fișierul {}", path.display()))?;
+            .with_context(|| tr!("nu s-a putut crea fișierul {}", path.display()).to_string())?;
         let mut out = BufWriter::with_capacity(256 * 1024, file);
-        out.write_all(&build_header(width, height, fps)).context("nu s-a putut scrie antetul AVI")?;
-        out.flush().context("nu s-a putut scrie antetul AVI")?;
+        out.write_all(&build_header(width, height, fps)).context(tr!("nu s-a putut scrie antetul AVI"))?;
+        out.flush().context(tr!("nu s-a putut scrie antetul AVI"))?;
         Ok(Self {
             out,
             width,
@@ -258,7 +260,7 @@ impl AviMjpegWriter {
     /// Codifică și adaugă un cadru. Dimensiunile trebuie să fie cele date la creare.
     pub fn write_frame(&mut self, frame: &Frame, quality: u8) -> Result<()> {
         if frame.width != self.width || frame.height != self.height {
-            bail!("cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}", frame.width, frame.height, self.width, self.height);
+            bail!("{}", tr!("cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}", frame.width, frame.height, self.width, self.height));
         }
         let jpeg = encode_jpeg(frame, quality)?;
         self.write_jpeg(&jpeg)?;
@@ -269,7 +271,7 @@ impl AviMjpegWriter {
     /// Adaugă încă o dată ultimul cadru scris (pentru a păstra durata reală când captura rămâne în urmă).
     pub fn repeat_last(&mut self) -> Result<()> {
         if self.last_jpeg.is_empty() {
-            bail!("nu există încă niciun cadru de repetat");
+            bail!("{}", tr!("nu există încă niciun cadru de repetat"));
         }
         let jpeg = std::mem::take(&mut self.last_jpeg);
         let r = self.write_jpeg(&jpeg);
@@ -280,10 +282,10 @@ impl AviMjpegWriter {
     /// Adaugă un cadru deja codificat JPEG (trebuie să înceapă cu marcajul SOI, `FF D8`).
     pub fn write_jpeg(&mut self, jpeg: &[u8]) -> Result<()> {
         if self.finished {
-            bail!("fișierul AVI a fost deja încheiat");
+            bail!("{}", tr!("fișierul AVI a fost deja încheiat"));
         }
         if jpeg.len() < 4 || jpeg[0] != 0xFF || jpeg[1] != 0xD8 {
-            bail!("datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)");
+            bail!("{}", tr!("datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)"));
         }
         let padded = jpeg.len() as u64 + (jpeg.len() as u64 & 1);
         if final_size(self.pos + 8 + padded, self.index.len() as u64 + 1) > self.max_bytes {
@@ -311,7 +313,7 @@ impl AviMjpegWriter {
         if self.finished {
             return Ok(());
         }
-        self.out.flush().context("nu s-au putut scrie ultimele cadre în fișierul AVI")?;
+        self.out.flush().context(tr!("nu s-au putut scrie ultimele cadre în fișierul AVI"))?;
         finalize(self.out.get_mut(), self.pos, &self.index)?;
         self.finished = true;
         Ok(())
@@ -322,8 +324,8 @@ impl AviMjpegWriter {
 /// parcurge bucățile `00dc` întregi, taie restul, rescrie indexul și corectează antetul.
 /// Întoarce numărul de cadre păstrate. Pe un fișier deja încheiat nu schimbă conținutul.
 pub fn repair(path: &Path) -> Result<u32> {
-    let mut file = OpenOptions::new().read(true).write(true).open(path).with_context(|| format!("nu s-a putut deschide {}", path.display()))?;
-    let len = file.metadata().context("nu s-a putut citi mărimea fișierului")?.len();
+    let mut file = OpenOptions::new().read(true).write(true).open(path).with_context(|| tr!("nu s-a putut deschide {}", path.display()).to_string())?;
+    let len = file.metadata().context(tr!("nu s-a putut citi mărimea fișierului"))?.len();
     let mut head = vec![0u8; OFF_FIRST_CHUNK as usize];
     let recognised = len >= OFF_FIRST_CHUNK
         && file.read_exact(&mut head).is_ok()
@@ -333,14 +335,14 @@ pub fn repair(path: &Path) -> Result<u32> {
         && &head[212..216] == b"LIST"
         && &head[220..224] == b"movi";
     if !recognised {
-        bail!("{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat", path.display());
+        bail!("{}", tr!("{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat", path.display()));
     }
     let mut index = Vec::new();
     let mut pos = OFF_FIRST_CHUNK;
     let mut hdr = [0u8; 10];
     while pos + 10 <= len {
-        file.seek(SeekFrom::Start(pos)).context("citirea fișierului AVI a eșuat")?;
-        file.read_exact(&mut hdr).context("citirea fișierului AVI a eșuat")?;
+        file.seek(SeekFrom::Start(pos)).context(tr!("citirea fișierului AVI a eșuat"))?;
+        file.read_exact(&mut hdr).context(tr!("citirea fișierului AVI a eșuat"))?;
         let size = u32::from_le_bytes([hdr[4], hdr[5], hdr[6], hdr[7]]) as u64;
         let padded = size + (size & 1);
         // o bucată este păstrată numai dacă e întreagă și începe cu marcajul JPEG SOI

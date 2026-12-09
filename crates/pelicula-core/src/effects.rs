@@ -2,6 +2,7 @@
 //! Efecte video pentru cameră, exprimate ca filtre FFmpeg standard.
 //! Numele sunt chei stabile (salvate în setări); denumirile afișate sunt în `i18n` (`fx_<cheie>`).
 
+use crate::tr;
 use anyhow::{bail, Result};
 
 /// (cheie, filtru FFmpeg)
@@ -37,7 +38,7 @@ pub fn chain(keys: &[String]) -> Result<Vec<&'static str>> {
     for k in keys {
         match filter_of(k) {
             Some(f) => out.push(f),
-            None => bail!("efect necunoscut „{k}”; vezi `pelicula effects`"),
+            None => bail!("{}", tr!("efect necunoscut „{}”; vezi `pelicula effects`", k)),
         }
     }
     Ok(out)

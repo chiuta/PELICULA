@@ -4,6 +4,7 @@
 
 use crate::config::{data_dir, write_atomic};
 use crate::random_hex;
+use crate::tr;
 use anyhow::{anyhow, Result};
 use chrono::{DateTime, Local};
 use serde::{Deserialize, Serialize};
@@ -149,13 +150,13 @@ impl Library {
     fn resolve<'a>(items: &'a [Item], id: &str) -> Result<&'a Item> {
         // Un prefix gol sau de o literă ar putea nimeri (și șterge) un element neintenționat.
         if id.len() < 3 || !id.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return Err(anyhow!("identificator invalid „{id}” (cel puțin 3 caractere hexazecimale)"));
+            return Err(anyhow!("{}", tr!("identificator invalid „{}” (cel puțin 3 caractere hexazecimale)", id)));
         }
         let hits: Vec<&Item> = items.iter().filter(|i| i.id.starts_with(id)).collect();
         match hits.len() {
             1 => Ok(hits[0]),
-            0 => Err(anyhow!("nu există niciun element cu identificatorul „{id}”")),
-            _ => Err(anyhow!("identificatorul „{id}” este ambiguu")),
+            0 => Err(anyhow!("{}", tr!("nu există niciun element cu identificatorul „{}”", id))),
+            _ => Err(anyhow!("{}", tr!("identificatorul „{}” este ambiguu", id))),
         }
     }
 
@@ -216,8 +217,8 @@ impl Library {
             if delete_file && items[pos].path.exists() {
                 if items[pos].path.is_relative() {
                     anyhow::bail!(
-                        "calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual",
-                        items[pos].path.display()
+                        "{}",
+                        tr!("calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual", items[pos].path.display())
                     );
                 }
                 std::fs::remove_file(&items[pos].path)?;

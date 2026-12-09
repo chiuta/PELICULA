@@ -2,6 +2,8 @@
 //! Funcții pure pe pixeli: conversia din formatul serverului în RGBA, suprapunerea cursorului, decuparea regiunii.
 
 use anyhow::{bail, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 
 /// Descrierea formatului în care serverul grafic livrează pixelii (ZPixmap la X11, DIB la Windows).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,13 +41,13 @@ pub fn convert_to_rgba(data: &[u8], width: u32, height: u32, stride: usize, layo
         16 => 2,
         24 => 3,
         32 => 4,
-        n => bail!("format de pixel nesuportat: {n} biți pe pixel"),
+        n => bail!("{}", tr!("format de pixel nesuportat: {} biți pe pixel", n)),
     };
     if stride < w * bytes {
-        bail!("linie de imagine prea scurtă: {stride} octeți pentru {w} pixeli a câte {bytes} octeți");
+        bail!("{}", tr!("linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți", stride, w, bytes));
     }
     if h > 0 && data.len() < stride * (h - 1) + w * bytes {
-        bail!("date de imagine incomplete: {} octeți primiți, {} necesari", data.len(), stride * (h - 1) + w * bytes);
+        bail!("{}", tr!("date de imagine incomplete: {} octeți primiți, {} necesari", data.len(), stride * (h - 1) + w * bytes));
     }
     let mut out = vec![255u8; w * h * 4];
     let fast = *layout == PixelLayout::BGRX;
@@ -88,7 +90,7 @@ pub fn zpixmap_stride(width: u32, bits_per_pixel: u8, scanline_pad: u8) -> usize
 /// Intersectează regiunea cerută `(x, y, lățime, înălțime)` cu ecranul; `None` înseamnă tot ecranul.
 pub fn clamp_region(region: Option<(i32, i32, u32, u32)>, screen_w: u32, screen_h: u32) -> Result<(u32, u32, u32, u32)> {
     if screen_w == 0 || screen_h == 0 {
-        bail!("ecranul are dimensiune zero");
+        bail!("{}", tr!("ecranul are dimensiune zero"));
     }
     let Some((x, y, w, h)) = region else {
         return Ok((0, 0, screen_w, screen_h));
@@ -98,7 +100,7 @@ pub fn clamp_region(region: Option<(i32, i32, u32, u32)>, screen_w: u32, screen_
     let x1 = (x as i64 + w as i64).clamp(0, screen_w as i64);
     let y1 = (y as i64 + h as i64).clamp(0, screen_h as i64);
     if x1 <= x0 || y1 <= y0 {
-        bail!("regiunea {w}x{h}+{x}+{y} nu se intersectează cu ecranul de {screen_w}x{screen_h}");
+        bail!("{}", tr!("regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}", w, h, x, y, screen_w, screen_h));
     }
     Ok((x0 as u32, y0 as u32, (x1 - x0) as u32, (y1 - y0) as u32))
 }

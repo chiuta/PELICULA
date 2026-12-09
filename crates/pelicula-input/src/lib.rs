@@ -10,6 +10,8 @@
 //! doar dacă `LogOptions { all_keys: true }` este cerut explicit. Decizia se ia în [`keys::should_record`].
 
 use anyhow::{Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use serde::{Deserialize, Serialize};
 use std::io::Write;
 use std::path::Path;
@@ -69,7 +71,7 @@ pub struct LogOptions {
 
 /// Scrie evenimentele ca JSON. Pe Unix fișierul este creat cu drepturi 0600 (conține date despre tastare).
 pub fn save(path: &Path, events: &[InputEvent]) -> Result<()> {
-    let json = serde_json::to_vec_pretty(events).context("Nu am putut serializa evenimentele de intrare")?;
+    let json = serde_json::to_vec_pretty(events).context(tr!("Nu am putut serializa evenimentele de intrare"))?;
     let mut opts = std::fs::OpenOptions::new();
     opts.write(true).create(true).truncate(true);
     #[cfg(unix)]
@@ -77,15 +79,15 @@ pub fn save(path: &Path, events: &[InputEvent]) -> Result<()> {
         use std::os::unix::fs::OpenOptionsExt;
         opts.mode(0o600);
     }
-    let mut f = opts.open(path).with_context(|| format!("Nu am putut crea fișierul de evenimente {}", path.display()))?;
-    f.write_all(&json).with_context(|| format!("Nu am putut scrie fișierul de evenimente {}", path.display()))?;
+    let mut f = opts.open(path).with_context(|| tr!("Nu am putut crea fișierul de evenimente {}", path.display()).to_string())?;
+    f.write_all(&json).with_context(|| tr!("Nu am putut scrie fișierul de evenimente {}", path.display()).to_string())?;
     Ok(())
 }
 
 /// Citește evenimentele salvate cu [`save`].
 pub fn load(path: &Path) -> Result<Vec<InputEvent>> {
-    let data = std::fs::read(path).with_context(|| format!("Nu am putut citi fișierul de evenimente {}", path.display()))?;
-    serde_json::from_slice(&data).with_context(|| format!("Fișierul de evenimente {} nu este valid", path.display()))
+    let data = std::fs::read(path).with_context(|| tr!("Nu am putut citi fișierul de evenimente {}", path.display()).to_string())?;
+    serde_json::from_slice(&data).with_context(|| tr!("Fișierul de evenimente {} nu este valid", path.display()).to_string())
 }
 
 #[cfg(test)]

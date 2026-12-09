@@ -4,6 +4,7 @@
 
 use crate::config::Settings;
 use crate::quiet_command;
+use crate::tr;
 use anyhow::{anyhow, bail, Result};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
@@ -11,7 +12,7 @@ use std::process::Stdio;
 fn run(ffmpeg: &Path, args: &[String]) -> Result<()> {
     let out = quiet_command(ffmpeg).args(["-hide_banner", "-loglevel", "error", "-y"]).args(args).stdin(Stdio::null()).output()?;
     if !out.status.success() {
-        bail!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim());
+        bail!("{}", tr!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim()));
     }
     // Ultimul argument este fișierul rezultat: rămâne privat, ca și originalul.
     if let Some(dst) = args.last() {
@@ -42,7 +43,7 @@ pub fn derived(src: &Path, suffix: &str, ext: &str) -> PathBuf {
 /// cu `fast` copiază fluxurile, dar începutul se rotunjește la cadrul-cheie anterior.
 pub fn trim(ffmpeg: &Path, src: &Path, start: f64, end: f64, fast: bool) -> Result<PathBuf> {
     if !(start.is_finite() && end.is_finite() && start >= 0.0 && end > start) {
-        bail!("interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)");
+        bail!("{}", tr!("interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)"));
     }
     let ext = src.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
     let dst = derived(src, "taiat", ext);
@@ -91,7 +92,7 @@ pub fn convert(ffmpeg: &Path, src: &Path, ext: &str) -> Result<PathBuf> {
         // Animații fără sunet, redate direct de browsere și de programele de mesagerie.
         "apng" => a.extend(["-vf", "fps=12", "-an", "-plays", "0", "-f", "apng"].map(String::from)),
         "webp" => a.extend(["-vf", "fps=15", "-an", "-c:v", "libwebp", "-q:v", "70", "-loop", "0"].map(String::from)),
-        _ => bail!("format necunoscut: {ext}"),
+        _ => bail!("{}", tr!("format necunoscut: {}", ext)),
     }
     a.push(p(&dst));
     run(ffmpeg, &a)?;
@@ -107,7 +108,7 @@ pub fn extract_audio(ffmpeg: &Path, src: &Path) -> Result<PathBuf> {
 /// Schimbă viteza (0,25–4×), video și audio.
 pub fn speed(ffmpeg: &Path, src: &Path, factor: f64) -> Result<PathBuf> {
     if !(0.25..=4.0).contains(&factor) {
-        bail!("viteza trebuie să fie între 0,25 și 4");
+        bail!("{}", tr!("viteza trebuie să fie între 0,25 și 4"));
     }
     let ext = src.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
     let dst = derived(src, "viteza", ext);
@@ -145,8 +146,8 @@ pub fn thumbnail(ffmpeg: &Path, src: &Path, dst: &Path, width: u32) -> Result<()
 /// whisper.cpp (`whisper-cli`) și un model indicate în Setări. Nimic nu
 /// părăsește calculatorul.
 pub fn transcribe(settings: &Settings, ffmpeg: &Path, src: &Path, language: &str) -> Result<PathBuf> {
-    let bin = settings.whisper_bin.clone().ok_or_else(|| anyhow!("indicați în Setări executabilul whisper-cli"))?;
-    let model = settings.whisper_model.clone().ok_or_else(|| anyhow!("indicați în Setări modelul Whisper (.bin)"))?;
+    let bin = settings.whisper_bin.clone().ok_or_else(|| anyhow!("{}", tr!("indicați în Setări executabilul whisper-cli")))?;
+    let model = settings.whisper_model.clone().ok_or_else(|| anyhow!("{}", tr!("indicați în Setări modelul Whisper (.bin)")))?;
     let wav = crate::config::private_tmp()?.join(format!("pelicula-{}.wav", crate::random_hex(6)));
     run(ffmpeg, &["-i".into(), p(src), "-vn".into(), "-ac".into(), "1".into(), "-ar".into(), "16000".into(), "-c:a".into(), "pcm_s16le".into(), p(&wav)])?;
     let base = src.with_extension("");
@@ -160,10 +161,10 @@ pub fn transcribe(settings: &Settings, ffmpeg: &Path, src: &Path, language: &str
         .stdin(Stdio::null())
         .output();
     let _ = std::fs::remove_file(&wav);
-    let out = out.map_err(|e| anyhow!("nu pot porni {}: {e}", bin.display()))?;
+    let out = out.map_err(|e| anyhow!("{}", tr!("nu pot porni {}: {}", bin.display(), e)))?;
     let vtt = PathBuf::from(format!("{}.vtt", base.to_string_lossy()));
     if !out.status.success() || !vtt.exists() {
-        bail!("transcrierea a eșuat: {}", String::from_utf8_lossy(&out.stderr).lines().last().unwrap_or(""));
+        bail!("{}", tr!("transcrierea a eșuat: {}", String::from_utf8_lossy(&out.stderr).lines().last().unwrap_or("")));
     }
     Ok(vtt)
 }
@@ -210,7 +211,7 @@ fn ext_of(src: &Path) -> &str {
 
 /// Estompează definitiv o zonă pe toată durata clipului (o parolă, un e-mail, o față).
 pub fn blur_region(ffmpeg: &Path, src: &Path, r: crate::ffmpeg::Rect) -> Result<PathBuf> {
-    let (Some((vw, vh)), _) = probe_streams(ffmpeg, src) else { bail!("nu pot afla dimensiunea clipului") };
+    let (Some((vw, vh)), _) = probe_streams(ffmpeg, src) else { bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
     let x = (r.x.max(0) as u32).min(vw.saturating_sub(4));
     let y = (r.y.max(0) as u32).min(vh.saturating_sub(4));
     let w = r.w.min(vw - x).max(4) & !1;
@@ -228,9 +229,9 @@ pub fn blur_region(ffmpeg: &Path, src: &Path, r: crate::ffmpeg::Rect) -> Result<
 /// Suprapune o siglă (imagine) într-un colț, la 15 % din lățimea clipului.
 pub fn watermark(ffmpeg: &Path, src: &Path, image: &Path, opacity: f32) -> Result<PathBuf> {
     if !image.is_file() {
-        bail!("imaginea nu există: {}", image.display());
+        bail!("{}", tr!("imaginea nu există: {}", image.display()));
     }
-    let (Some((vw, _)), _) = probe_streams(ffmpeg, src) else { bail!("nu pot afla dimensiunea clipului") };
+    let (Some((vw, _)), _) = probe_streams(ffmpeg, src) else { bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
     let ww = ((vw * 15 / 100).max(32)) & !1;
     let dst = derived(src, "sigla", ext_of(src));
     let fc = format!("[1:v]scale={ww}:-1,format=rgba,colorchannelmixer=aa={:.2}[w];[0:v][w]overlay=W-w-16:16[v]", opacity.clamp(0.05, 1.0));
@@ -248,7 +249,7 @@ pub fn watermark(ffmpeg: &Path, src: &Path, image: &Path, opacity: f32) -> Resul
 pub fn burn_subtitles(ffmpeg: &Path, src: &Path, subs: &Path) -> Result<PathBuf> {
     let ext = subs.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
     if !subs.is_file() || !matches!(ext.as_str(), "vtt" | "srt") {
-        bail!("am nevoie de un fișier de subtitrări .vtt sau .srt existent");
+        bail!("{}", tr!("am nevoie de un fișier de subtitrări .vtt sau .srt existent"));
     }
     let work = crate::config::private_tmp()?.join(format!("sub-{}", crate::random_hex(4)));
     std::fs::create_dir_all(&work)?;
@@ -263,7 +264,7 @@ pub fn burn_subtitles(ffmpeg: &Path, src: &Path, subs: &Path) -> Result<PathBuf>
     let _ = std::fs::remove_dir_all(&work);
     let out = out?;
     if !out.status.success() {
-        bail!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim());
+        bail!("{}", tr!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim()));
     }
     crate::config::restrict(&dst);
     Ok(dst)
@@ -279,10 +280,10 @@ pub fn audio_fix(ffmpeg: &Path, src: &Path, denoise: bool, normalize: bool) -> R
         af.push("loudnorm=I=-16:TP=-1.5:LRA=11");
     }
     if af.is_empty() {
-        bail!("alegeți cel puțin una dintre reducerea zgomotului și normalizare");
+        bail!("{}", tr!("alegeți cel puțin una dintre reducerea zgomotului și normalizare"));
     }
     if !probe_streams(ffmpeg, src).1 {
-        bail!("clipul nu are sunet");
+        bail!("{}", tr!("clipul nu are sunet"));
     }
     let ext = ext_of(src);
     let dst = derived(src, "sunet", ext);
@@ -298,9 +299,9 @@ pub fn audio_fix(ffmpeg: &Path, src: &Path, denoise: bool, normalize: bool) -> R
 pub fn parse_hex_color(hex: &str) -> Result<[u8; 3]> {
     let h = hex.trim().trim_start_matches('#');
     if h.len() != 6 || !h.bytes().all(|b| b.is_ascii_hexdigit()) {
-        bail!("culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b");
+        bail!("{}", tr!("culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b"));
     }
-    let v = u32::from_str_radix(h, 16).map_err(|_| anyhow!("culoare invalidă"))?;
+    let v = u32::from_str_radix(h, 16).map_err(|_| anyhow!("{}", tr!("culoare invalidă")))?;
     Ok([(v >> 16) as u8, (v >> 8) as u8, v as u8])
 }
 
@@ -321,12 +322,12 @@ pub fn frame(ffmpeg: &Path, src: &Path, padding_percent: u32, color: &str) -> Re
 /// dimensiunea primului; sunetul se păstrează doar dacă îl au toate.
 pub fn join(ffmpeg: &Path, parts: &[PathBuf]) -> Result<PathBuf> {
     if parts.len() < 2 {
-        bail!("pentru lipire este nevoie de cel puțin două clipuri");
+        bail!("{}", tr!("pentru lipire este nevoie de cel puțin două clipuri"));
     }
     let probes: Vec<(Option<(u32, u32)>, bool)> = parts.iter().map(|f| probe_streams(ffmpeg, f)).collect();
-    let Some((w, h)) = probes[0].0 else { bail!("primul fișier nu are imagine") };
+    let Some((w, h)) = probes[0].0 else { bail!("{}", tr!("primul fișier nu are imagine")) };
     if probes.iter().any(|(size, _)| size.is_none()) {
-        bail!("toate fișierele trebuie să aibă imagine");
+        bail!("{}", tr!("toate fișierele trebuie să aibă imagine"));
     }
     let (w, h) = (w & !1, h & !1);
     let with_audio = probes.iter().all(|(_, a)| *a);

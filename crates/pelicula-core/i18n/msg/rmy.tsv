@@ -1,0 +1,419 @@
+zonă invalidă „{}”; forma este X,Y,LxH	zona na si lačhi „{}”; i forma si X,Y,LxH
+monitoarele se numără de la 1	o monitorura ginon katar o 1
+fișierul nu există: {}	o file nai: {}
+parola nu poate fi goală	i parola našti isi zuri
+ora trebuie scrisă HH:MM, de exemplu 14:30	o ceasi trubul te del-pe HH:MM, sar 14:30
+Link copiat în clipboard.	O link kopiimo ando clipboard.
+Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.	O link del-pe avri so ćhidel o servero: `pelicula serve` vaj o tab Del avri andar i grafiko interfaca.
+FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).	FFmpeg na arakhlo: lav o nativo motoro (numaj fotografia, AVI).
+nu pot citi {}	našti ćhinav {}
+Pornesc peste {} (Ctrl+C renunță).	Startuiv pala {} (Ctrl+C ačhavel).
+Evidențierea nu este disponibilă: {}	O ripirdo na si ando dromo: {}
+Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg	Kamera ando rrjeti: vilo {} · fluxo {}flux.mjpg · kadro {}cadru.jpg
+Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.	Zapisarel. Ctrl+C vaj `pelicula stop` ačhavel; `pelicula toggle` kerel pauza/kerdžan.
+\nDisc aproape plin: opresc și salvez înregistrarea.	\nO disko si pašo pherdo: ačhav the zapisarav o zapisaripe.
+Înregistrare abandonată.	O zapisaripe si čhido avri.
+Adăugat în bibliotecă: {}	Thovdo ando biblioteka: {}
+Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.	O zapisaripe sas pauzi, vašoleske o vremi e eventenqo na si ladžo: ačhardem numaj {}.
+Nu s-a înregistrat niciun clic sau tastă.	Ni jekh klik vaj tasta na zapisardile.
+Transmisia s-a încheiat.	O del dromeste agorisardilo.
+nu pot afla dimensiunea clipului	našti džanav o baripe e kliposqo
+motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)	o nativo motoro džanel akana numaj sa o ekrano vaj jekh zona (--region)
+Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.	Zapisarel e nativone motoresa (bi glaso). Ctrl+C vaj `pelicula stop` ačhavel.
+Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.	O file ažundilo ko limit e formatosqo AVI (pašo 1,9 GiB) the o zapisaripe ačhilo odoj.
+Alegeți în fereastra sistemului ce se înregistrează…	Alos ando sistemosqo prozoro so zapisarel…
+Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.	Zapisarel (Wayland, bi glaso). Ctrl+C ačhavel.
+această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`	kadi konstrukcia na ćidel Wayland; keren pale e `cargo build --release -p pelicula-cli --features wayland`
+fișierul de adnotări nu este valid	o file e adnotacijenqo na si lačho
+{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.	{} dosar(e) vaš buti sas paruvde ando paluno 15 sekundi the šaj si e dzivone zapisaripeske; probaren pale pala nekobor sekundi.
+Nu am găsit înregistrări întrerupte.	Ni arakhlem zapisaripa so ačhile.
+Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).	Našti ginavav o monitorura (pe Linux trubul xrandr vaj xdpyinfo).
+Surse audio:	Glasoske sursi:
+Camere:	Kameri:
+Scos din bibliotecă: {}	Ćhido avri andar i biblioteka: {}
+{} intrări curățate.	{} intrimata si ćisto.
+{} există deja	{} si dija
+parolele nu coincid; nu am criptat nimic	e parolja na si jekhe; ni kriptisardem khanči
+cadru invalid	kadro na si lačho
+Atenție: {}	Dikh: {}
+{} cadre, {}×{} px	{} kadre, {}×{} px
+Server de partajare la {} (Ctrl+C oprește).	Servero vaš del avri ko {} (Ctrl+C ačhavel).
+HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.	HTTPS e certifikatosa so korkoro ramolo: o brauzeri mangela jekh confirmacia ko ešto putaripe.
+Amprenta SHA-256 de comparat: {}	SHA-256 amprenta vaš te sikavel: {}
+Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți "share_tls": true în setări.	Nota: o linkuri so ramon `pelicula share` startuin e https:// numaj te ćhiven "share_tls": true ando alosaripe.
+{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}	{}  {}  dikhimata: {}  dikhne: {}  vremi: {}{}{}
+link necunoscut	link na džanlo
+PELICULA {}	PELICULA {}
+Date: {}	Datumi: {}
+FFmpeg: {}	FFmpeg: {}
+Codec video ales: {}	Video kodeko alosardo: {}
+Monitoare găsite: {}	Monitorura arakhle: {}
+FFmpeg: LIPSEȘTE — {}	FFmpeg: NAI — {}
+Afișaj X11: {}	X11 ekrano: {}
+ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.	DIKH: Wayland sesia — o X11 ćidipe na dikhel e nativone Wayland prozora.
+Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):	Wayland (ćidipe e portalosa: `pelicula record --wayland`, konstrukcia e --features wayland):
+OCR (tesseract): {}	OCR (tesseract): {}
+Transcriere: {}	Transkripcia: {}
+nu pot crea {}	našti kerav {}
+fișierul {} este ținut ocupat de alt proces	o file {} si zuvlo vaj aver procesosa
+există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`	si ja jekh zapisaripe so džal (procesi {}); ačhar les e `pelicula stop`
+nu există nicio înregistrare în curs	ni jekh zapisaripe naj so džal
+derivarea cheii a eșuat: {}	o kheipe e čavesqo naštisardilo: {}
+criptarea a eșuat	o kriptisaripe naštisardilo
+fișierul nu este criptat cu PELICULA	o file na si kriptisardo e PELICULA-sa
+fișierul criptat este deteriorat sau trunchiat	o kriptisardo file si phagado vaj ćhindo
+parolă greșită sau fișier deteriorat	sasti parola vaj phagado file
+nu am găsit niciun microfon	ni arakhlem ni jekh mikrofono
+nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)	ni arakhlem jekh dromeski mašina vaš o sistemosqo glaso (Windows: ćhiv „Stereo Mix” vaj instalisar jekh virtualno audio kabli; macOS: instalisar BlackHole)
+efect necunoscut „{}”; vezi `pelicula effects`	efekto na džanlo „{}”; dikh `pelicula effects`
+FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.	FFmpeg na arakhlo. Instalisar les (ffmpeg.org) vaj sikav o drom ando Alosaripe.
+pe Linux fereastra trebuie rezolvată întâi într-o zonă	pe Linux o prozoro trubul te rezolvil-pe majpehleder ande jekh zona
+capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă	o ćidipe pala o anav e prozoresqo nai pe macOS; alos jekh zona
+rezoluția camerei trebuie să fie de forma 1280x720	i rezolucia e kamerakiri trubul te avel sar 1280x720
+alegeți o cameră web în Setări	alos jekh webkamera ando Alosaripe
+camera virtuală și camera de rețea au nevoie de imagine	i virtualno kamera the i kamera ando rrjeti trubun fotografia
+pentru înregistrare doar audio activați microfonul sau sunetul sistemului	vaš zapisaripe numaj glaso, putar o mikrofono vaj o sistemosqo glaso
+lipsește adresa fluxului	naj i adresa e fluxosqi
+adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://	i adresa e fluxosqi trubul te startuil e rtmp:// vaj rtmps://
+adresa fluxului conține caractere nepermise ( | [ ] )	i adresa e fluxosqi si ande nalače karakteri ( | [ ] )
+fluxul RTMP cere H.264; alegeți containerul MP4/MKV	o RTMP fluxo mangel H.264; alos o container MP4/MKV
+camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)	i virtualno kamera si numaj pe Linux (o modulo v4l2loopback)
+dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN	i mašina e virtualone kamerakiri trubul te avel sar /dev/videoN
+identificator invalid „{}” (cel puțin 3 caractere hexazecimale)	identifikatori na si lačho „{}” (bar 3 hexadecimalne karakteri)
+nu există niciun element cu identificatorul „{}”	ni jekh element naj e identifikatorosa „{}”
+identificatorul „{}” este ambiguu	o identifikatori „{}” si dujšaj
+calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual	o drom e file si relativo („{}”); na našavav les, te na ćinav aver file. Našav les korkoro
+nu pot deschide portul {}: {}	našti putrav o porto {}: {}
+nu pot deschide portul {} pentru HTTPS: {}	našti putrav o porto {} vaš HTTPS: {}
+interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)	interval na si lačho: o agor trubul te avel palo startuipe (finito vrednosti, ande sekundi)
+format necunoscut: {}	format na džanlo: {}
+viteza trebuie să fie între 0,25 și 4	i sigaripe trubul te avel maškar 0,25 the 4
+indicați în Setări executabilul whisper-cli	sikav ando Alosaripe o executabilo whisper-cli
+indicați în Setări modelul Whisper (.bin)	sikav ando Alosaripe o Whisper model (.bin)
+nu pot porni {}: {}	našti startuiv {}: {}
+transcrierea a eșuat: {}	i transkripcia naštisardilo: {}
+imaginea nu există: {}	i fotografia nai: {}
+am nevoie de un fișier de subtitrări .vtt sau .srt existent	trubul man jekh file e subtitlurenqo .vtt vaj .srt so si
+alegeți cel puțin una dintre reducerea zgomotului și normalizare	alos bar jekh andar o ćistipe e zgomotosqo the o normalizaripe
+clipul nu are sunet	o klipo naj glaso
+culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b	i ranga trubul te ramol-pe sar RRGGBB, sar 1e293b
+culoare invalidă	ranga na si lači
+pentru lipire este nevoie de cel puțin două clipuri	vaš te ćhines trubun bar duj klipura
+primul fișier nu are imagine	o ešto file naj fotografia
+toate fișierele trebuie să aibă imagine	sa e file trubun te avel fotografia
+textul nu încape într-un cod QR: {}	o teksto našti ažundol ande jekh QR kodo: {}
+sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum.	i sesia džal pe Wayland, kaj o X11 ćidipe na dikhel e nativone prozora. Startuin jekh X11 sesia (Xorg) vaj thov PELICULA_ALLOW_WAYLAND=1 te probares sar-sar.
+monitorul {} nu există	o monitoro {} nai
+nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)	ni arakhlem o prozoro „{}” (trubul o xwininfo)
+spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire	na si dosta than ando disko ({} MiB slobodo); slobodin than vaj alos aver dosar vaš o avrial
+durata maximă a fost atinsă	o maksimum vremi ažundilo
+nu pot porni FFmpeg	našti startuiv FFmpeg
+FFmpeg s-a oprit imediat:\n{}	FFmpeg ačhilo sigo:\n{}
+FFmpeg nu și-a deschis ieșirea	FFmpeg na putardja o avrial
+pauza este disponibilă doar la înregistrarea în fișier	i pauza si numaj kana zapisarel ando file
+înregistrarea nu a produs date:\n{}	o zapisaripe na kerdja datumi:\n{}
+finalizarea a eșuat: {}	o agorisaripe naštisardilo: {}
+o înregistrare este în curs în acest proces	jekh zapisaripe džal ando kado proceso
+culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b	ranga na si lači „{}”; i forma si RRGGBB, sar 1e293b
+textul nu poate fi desenat: nu am găsit niciun font de sistem	o teksto našti ramol-pe: ni arakhlem ni jekh sistemosqo font
+textul este prea mare pentru a fi desenat (cel mult {} pixeli)	o teksto si but baro te ramol-pe (maksimum {} pikselurá)
+textul nu conține nimic de desenat	o teksto naj so te ramol-pe
+fișierul scenei nu este un JSON valid pentru o scenă	o file e scenakoro na si lačho JSON vaš jekh scena
+dimensiunile pânzei trebuie să fie între 16 și {} pixeli	o bareripe e pânzakoro trubul te avel maškar 16 the {} pikselurá
+dimensiunile pânzei trebuie să fie numere pare	o bareripe e pânzakoro trubul te avel džuvle numera
+scena nu are niciun strat	i scena naj ni jekh sluj
+scena are prea multe straturi ({}; cel mult {})	i scena si but sluja ({}; maksimum {})
+stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero	o sluj {}: i phari the i lungimos trubun te avel maj bare sar zero
+stratul {}: dimensiunea depășește {} pixeli	o sluj {}: o bareripe ažundel {} pikselurá
+stratul {}: înălțimea se poate da doar împreună cu lățimea	o sluj {}: i lungimos del-pe numaj e pharipasa
+stratul {}: poziția este în afara limitelor (±{})	o sluj {}: i pozicia si avri andar o limiti (±{})
+stratul {}: opacitatea trebuie să fie între 0 și 1	o sluj {}: i opacitato trubul te avel maškar 0 the 1
+stratul {}: un strat de ecran are nevoie de lățime (w)	o sluj {}: jekh ekranosko sluj mangel phari (w)
+stratul {}: zona de ecran este prea mică	o sluj {}: i ekranosko zona si but cikni
+stratul {}: un strat de cameră are nevoie de lățime (w)	o sluj {}: jekh kamerakoro sluj mangel phari (w)
+stratul {}	o sluj {}
+stratul {}: rezoluția camerei trebuie să fie de forma 1280x720	o sluj {}: i rezolucia e kamerakiri trubul te avel sar 1280x720
+stratul {}: fișierul „{}” nu există	o sluj {}: o file „{}” nai
+stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp	o sluj {}: i fotografia trubul te avel png, jpg, jpeg, webp vaj bmp
+stratul {}: textul este gol	o sluj {}: o teksto si zuri
+stratul {}: textul este prea lung (cel mult 2000 de caractere)	o sluj {}: o teksto si but lungo (maksimum 2000 karakteri)
+stratul {}: mărimea textului trebuie să fie între 6 și 400	o sluj {}: o bareripe e tekstosqo trubul te avel maškar 6 the 400
+stratul {}: marginea casetei este prea mare (cel mult 400)	o sluj {}: o kraj e kutijako si but baro (maksimum 400)
+nu pot scrie {}	našti ramov {}
+dimensiunile pânzei sunt în afara limitelor	o bareripe e pânzakoro si avri andar o limiti
+scena trebuie să aibă între 1 și {} straturi	i scena trubul te avel maškar 1 the {} sluja
+stratul {}: dimensiune nepermisă	o sluj {}: bareripe na lelo
+stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)	o sluj {}: o tekstosqe sluja trubun te garavdon majpehleder (Scene::resolve)
+stratul {}: camera rotundă are nevoie de lățime (w)	o sluj {}: i kruglo kamera mangel phari (w)
+ținta nu poate fi capturată nativ	o ciljo našti ćidel-pe nativo
+cadru nativ invalid	nativo kadro na si lačho
+{} Captura nativă a eșuat și ea: {}	{} O nativo ćidipe naštisardilo the: {}
+nu am găsit fereastra „{}”	ni arakhlem o prozoro „{}”
+captura a eșuat: {}	o ćidipe naštisardilo: {}
+fotografia a eșuat: {}	i fotografia naštisardili: {}
+fișierul este criptat; decriptați-l înainte de a-l partaja	o file si kriptisardo; dekriptisar les angla te del les avri
+dați cel puțin primele 6 caractere ale jetonului	del bar e ešte 6 karakteri e jetonosqe
+nu există niciun link care începe cu „{}”	ni jekh link naj so startuil e „{}”
+cale fără nume de fișier	drom bi anav e file-oskoro
+adresa trebuie să înceapă cu https:// (sau http://)	i adresa trubul te startuil e https:// (vaj http://)
+refuz să trimit parola WebDAV necriptat: folosiți o adresă https://	o parol WebDAV na bičhavel-pe bi kriptisaripe: ramol https:// adresa
+serverul WebDAV a răspuns cu {}	o servero WebDAV dendja {}
+încărcarea a eșuat: {}	o ladipe naštisardilo: {}
+serverul a răspuns cu {}	o servero dendja {}
+răspunsul nu este JSON	o dendipe na si JSON
+cheia „{}” lipsește din răspuns	o ključi „{}” naj ando dendipe
+cheia „{}” nu este text	o ključi „{}” na si teksto
+PELICULA: scurtătura globală nu a putut fi înregistrată: {}	PELICULA: o globalno ščipsko našti zapisardilo: {}
+PELICULA: scurtăturile globale nu sunt disponibile în această sesiune	PELICULA: o globalne ščipske naj ando kadi sesia
+PELICULA: {}	PELICULA: {}
+PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită	PELICULA — zapisaripe e ekranosqo, adnotisarde ćidipa the del avri korkoro
+Înregistrează ecranul, camera și/sau sunetul	Zapisarel o ekrano, i kamera the/vaj o glaso
+Zonă: X,Y,LxH (de exemplu 100,50,1280x720)	Zona: X,Y,LxH (sar 100,50,1280x720)
+Numărul monitorului (1 = primul)	Numero e monitorosqo (1 = o ešto)
+Titlul ferestrei	Anav e prozoresqo
+Durata în secunde (implicit: până la oprire)	Vremi ande sekundi (sar si: dži kaj ačharel)
+Microfon: off, default sau numele dispozitivului	Mikrofono: off, default vaj anav e mašinako
+Sunetul calculatorului: off, default sau numele sursei	Glaso e kompjuterosqo: off, default vaj anav e sursako
+Fără numărătoare inversă	Bi gindipe pale
+Transmite live către o adresă rtmp:// în loc să salveze	Del dromeste pe jekh rtmp:// adresa, na te zapisarel
+Tampon de reluare: la oprire se salvează doar ultimele secunde	Bufer vaš dikhipe pale: kana ačharel, zapisarel numaj o paluno sekundi
+Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe	Virtualno kamera (Linux, v4l2loopback): bičhavel i fotografia ke aver programi
+Cameră de rețea: servește imaginea ca MJPEG prin HTTP	Kamera ando rrjeti: del i fotografia sar MJPEG pe HTTP
+Efect pentru cameră (se poate repeta; vezi `pelicula effects`)	Efekto vaš i kamera (šaj ripin-pe; dikh `pelicula effects`)
+Camera: dispozitiv, fișier video/imagine sau adresă de flux	Kamera: mašina, video/fotografia file vaj adresa e fluxosqi
+Camera ca bulă rotundă	Kamera sar kruglo bula
+Reduce zgomotul microfonului	Zamutinel o zgomoto e mikrofonosqo
+Microfonul și sunetul sistemului pe piste separate	O mikrofono the o sistemosqo glaso pe aver pisti
+Zona capturată urmărește cursorul (Linux/X11)	I zona so ćidel-pe džal palo kursoro (Linux/X11)
+Desenează chenarul zonei capturate (Linux/X11)	Ramol o kraj e zonako so ćidel-pe (Linux/X11)
+Oprește când fișierul atinge atâția MiB	Ačhavel kana o file ažundel atoska MiB
+Pornește după atâtea secunde (înregistrare programată)	Startuil pala atoska sekundi (planisardo zapisaripe)
+Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)	Startuil ko dino ceasi, HH:MM (adźi, vaj tehara te nakhlo o ceasi)
+Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)	Ripirel e mausoskere klikuri ando klipo so avel avri
+Arată tastele apăsate: implicit doar scurtăturile și tastele speciale	Sikavel e tasti so thoven: sar si numaj e skurtimata the e specijale tasti
+Arată TOATE tastele, inclusiv textul tastat (atenție la parole)	Sikavel SA e tasti, the o teksto so ramolo (dikh e parolenqe)
+Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG	O nativo motoro, bi FFmpeg: numaj fotografia, AVI/MJPEG file
+Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)	Ćidipe pe Wayland e sistemosqo portalosa (mangel kompilisaripe e --features wayland)
+Creează un link de partajare la final	Kerel jekh link vaš te del avri ando agor
+Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)	Slobodno kompozicia: JSON file jekh scenasa (dikh `pelicula scene-example`)
+Oprește înregistrarea pornită în alt proces	Ačhavel o zapisaripe so startuilo ande aver proceso
+Pune pe pauză înregistrarea în curs	Kerel pauza ando zapisaripe so džal
+Reia înregistrarea	Kerdžan o zapisaripe
+Pauză/reluare (bună de legat la o scurtătură globală)	Pauza/kerdžan (lačho te phandes les e globalone skurtimasa)
+Renunță la înregistrarea în curs	Čhivel avri o zapisaripe so džal
+Face o captură de ecran	Kerel jekh ćidipe e ekranosqo
+Întârziere în secunde	Pauza ande sekundi
+Fișier JSON cu adnotări de aplicat	JSON file e adnotacijenqo vaš te thol
+Aplică adnotări (JSON) pe o imagine existentă	Thol adnotaciji (JSON) pe jekh fotografia so si
+Face o fotografie cu camera (cu efectele alese)	Kerel jekh fotografia e kamerasa (e alosarde efektonenca)
+Listează efectele disponibile pentru cameră	Listisarel e efektonen so si vaš i kamera
+Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`	Ramol jekh scena vaš startuipe (JSON) vaš `pelicula record --scene`
+Recuperează înregistrările rămase neterminate după o oprire forțată	Arakhel o zapisaripa so ačhile bi agor palo zuralo ačhaviben
+Listează monitoarele	Listisarel o monitorura
+Listează microfoanele și camerele	Listisarel o mikrofonura the e kameri
+Biblioteca: etichete, colecții, căutare	Biblioteka: etiketi, kolekcie, rodipe
+Listează (opțional filtrat: cuvinte sau #etichetă)	Listisarel (sar kames filtrisardo: lava vaj #etiketa)
+Adaugă un fișier existent	Thovel jekh file so si
+Adaugă sau scoate o etichetă	Thovel vaj lel jekh etiketa
+Pune într-o colecție sau scoate din ea	Thovel ande jekh kolekcia vaj lel les andar late
+Scoate din bibliotecă (cu --delete-file șterge și fișierul)	Ćhivel avri andar i biblioteka (e --delete-file našavel the o file)
+Curăță intrările ale căror fișiere au dispărut	Ćistinel e intrimata so lengere file našle
+Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast	Ćhinel jekh klipo maškar duj momentura (sekundi); exakto pe kadro, vaj sigo e --fast
+Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)	Bi pale kodisaripe (o startuipe zaokruzil-pe ko angluno kluči-kadro)
+Transformă un clip în GIF animat	Kerel jekh klipo animisardo GIF
+Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)	Paruvel ande mp4, webm, mkv, apng vaj webp (o palune duj: animaciji bi glaso)
+Extrage pista audio	Lel avri i audio pista
+Schimbă viteza (0,25–4)	Paruvel i sigaripe (0,25–4)
+Transcrie local în subtitrări .vtt (cere whisper-cli configurat)	Transkripil ko than ande subtitluri .vtt (mangel whisper-cli kerdo)
+Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)	Kriptisarel jekh file parolasa (PELICULA_PASSWORD vaj phučipe)
+Decriptează un fișier .pelicula	Dekriptisarel jekh file .pelicula
+Creează un link de partajare pentru un fișier sau un element din bibliotecă	Kerel jekh link vaš te del avri jekh file vaj jekh element andar i biblioteka
+Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)	Parola e linkosqi; „-” les ginavel andar PELICULA_PASSWORD vaj mangel la (na sikavel-pe ando lil e procesenqo)
+Linkul se închide după atâtea vizionări (0 = nelimitat)	O link phandlol pala atoska dikhimata (0 = bi limiti)
+Pagina nu oferă buton de descărcare	I pagina na del buton vaš te ladel
+Arată și un cod QR în terminal	Sikavel the jekh QR kodo ando terminali
+Arată un cod QR pentru un text sau o adresă	Sikavel jekh QR kodo vaš jekh teksto vaj adresa
+Estompează definitiv o zonă X,Y,LxH pe toată durata clipului	Zamutinel sa ka avri jekh zona X,Y,LxH ande sa o klipo
+Suprapune o siglă (imagine) în colțul clipului	Thovel jekh logo (fotografia) ando kuti e klipostar
+Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)	Phabarel e subtitluren ande fotografia (sar si o file .vtt paše o klipo)
+Curăță sunetul: reduce zgomotul și normalizează volumul	Ćistinel o glaso: ćhinel o zgomoto the normalizil o volumo
+Încadrează clipul pe un fundal colorat	Thovel o klipo pe jekh rangutno fonoso
+Lipește mai multe clipuri într-unul	Phandel but klipura ande jekh
+Încadrează o captură pe fundal, cu colțuri rotunjite și umbră	Thovel jekh ćidipe pe fono, e kruglone kutenca the sjaso
+Pornește serverul de partajare (Ctrl+C îl oprește)	Startuil o servero vaš del avri (Ctrl+C ačhavel les)
+HTTPS cu certificatul autosemnat al acestei instalări	HTTPS e certifikatosa so korkoro ramolo e kadi instalacia
+Citește textul dintr-o imagine (cere programul tesseract instalat)	Ginavel o teksto andar jekh fotografia (mangel o program tesseract instalisardo)
+Limbi tesseract, de exemplu ron sau eng (se poate repeta)	Tesseract čhiba, sar ron vaj eng (šaj ripin-pe)
+Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)	Lungo ćidipe: korkoro vartel jekh zona X,Y,LxH the phandel e kadre (Linux/X11)
+Câte „clicuri” de rotiță între cadre	Sode „klikuri” e rotakere maškar e kadre
+Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente	Thovel pe jekh klipo e klikuri the e tasti andar jekh file e eventenqo
+Fișierul .evenimente.json (implicit cel de lângă clip)	O file .evenimente.json (sar si o file paše o klipo)
+Listează linkurile și vizionările lor	Listisarel e linkuren the lengere dikhimata
+Arată cine a vizionat un link, când și cât	Sikavel kon dikhlja jekh link, kana the sode
+Retrage un link	Lel palpale jekh link
+Încarcă pe WebDAV sau la adresa personalizată din setări	Ladel pe WebDAV vaj ko aver adresa andar o alosaripe
+Verifică mediul: FFmpeg, codificatoare, afișaj	Dikhel o mediumo: FFmpeg, kodekura, ekrano
+Arată setările și locul lor	Sikavel o alosaripe the o than lengoro
+Eroare	Greši
+Utilizare	Xasnaripe
+Argumente	Argumenti
+Comenzi	Komandi
+Opțiuni	Alosaripa
+Arată ajutorul	Sikavel o zorarimos
+Arată acest mesaj sau ajutorul subcomenzii date	Sikavel kadi mesaj vaj o zorarimos e dine podkomandako
+nu există niciun dispozitiv de redare implicit	nai ni jekh implicito aparato vaš o bašaviben
+nu pot afla formatul dispozitivului de redare: {}	našti arakhav o formato e aparatosko vaš o bašaviben: {}
+nu pot deschide captura sunetului de sistem (WASAPI loopback): {}	našti kholav o ćidipe e sistemosko glaso (WASAPI loopback): {}
+format de eșantion nesuportat al dispozitivului de redare: {}	o formato e semnosko e aparatosko vaš o bašaviben na si ladžo: {}
+nu pot porni captura sunetului de sistem: {}	našti startuiv o ćidipe e sistemosko glaso: {}
+nu pot porni firul de captură a sunetului	našti startuiv o thread vaš o ćidipe e glasosko
+dispozitivul de redare nu a răspuns la deschiderea capturii	o aparato vaš o bašaviben na achilja ko kholipe e ćidipeskoro
+nu pot deschide soclul local pentru sunet	našti kholav o lokalno soketo vaš o glaso
+nu pot afla portul soclului pentru sunet	našti arakhav o portosko soketo vaš o glaso
+nu pot configura soclul pentru sunet	našti keravav o soketo vaš o glaso
+nu pot porni firul de sunet	našti startuiv o thread vaš o glaso
+cod de limbă gol	zuri koda e čhibaqiri
+cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)	na si lačhi koda e čhibaqiri: „{}“ (si ladže numaj ASCII lila, cifre the „_“)
+tesseract --list-langs a eșuat: {}	`tesseract --list-langs` na kerda: {}
+cale nevalidă: {}	na si lačho drom: {}
+limba „{}” nu este instalată pentru tesseract (limbi instalate: {})	i čhib „{}“ na si instalimi vaš `tesseract` (instalime čhiba: {})
+tesseract a eșuat: {}	`tesseract` na kerda: {}
+tesseract a întors text care nu este UTF-8	`tesseract` phirdja tekst so na si UTF-8
+nu pot crea fișierul temporar pentru OCR	našti kerav o temporalno file vaš OCR
+nu pot scrie imaginea temporară pentru OCR	našti ćhinav o temporalno fotografia vaš OCR
+nu pot șterge fișierul temporar pentru OCR	našti čhivav avri o temporalno file vaš OCR
+numărul maxim de cadre trebuie să fie cel puțin 1	o maximalno numero e kadrongo trubul te isi sar tele 1
+captura cadrului {} a eșuat	o ćidipe e kadrosko {} na kerda
+dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})	o baripe e ekranosko parudilo ko ćidipe e ladžaripesa ({}x{} -> {}x{})
+derularea după cadrul {} a eșuat	o ladžaripe palal o kadro {} na kerda
+nu mă pot conecta la serverul X „{}”	našti zuravav me e X servereske „{}“
+serverul X nu are ecranul cerut	o X servero nai les o mangle ekrano
+coordonate în afara ecranului: ({}, {})	koordinati avri e ekranostar: ({}, {})
+prea mulți pași de rotiță: {} (maximum 1000)	but pasa e rotakere: {} (maximum 1000)
+serverul X nu oferă extensia XTEST, necesară pentru derulare	o X servero nai les o XTEST, so trubul vaš o ladžaripe
+mutarea indicatorului a eșuat	o ladžaripe e ripirdoske na kerda
+trimiterea rotiței a eșuat	o bičhaldipe e rotakere na kerda
+sincronizarea cu serverul X a eșuat	i sinkronizacia e X servereja na kerda
+interogarea indicatorului a eșuat	i phučipe e ripirdoske na kerda
+derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)	o korkoro ladžaripe nai ni akana pe kado sistemo (numaj Linux/X11)
+citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)	o ginavipe e ripirdoske pozicia nai ni akana pe kado sistemo (numaj Linux/X11)
+nu există niciun cadru de lipit	nai ni jekh kadro vaš te phandel
+cadrele au dimensiune zero	o kadre si zuri baripe
+cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune	o kadro {} si {}x{}, numaj o prvo kadro si {}x{}; sa o kadre trubun te isi jek baripe
+imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre	i phandli fotografia dolhi o maximalno baripe e {} px (ko kadro {}); kerde maj cikne kadre
+imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre	i phandli fotografia dolhi o maximalno baripe e {} px; kerde maj cikne kadre
+Cale FFmpeg nevalidă: {}	Na si lačho drom vaš FFmpeg: {}
+Cale video nevalidă: {}	Na si lačho drom vaš o video: {}
+Cale de ieșire nevalidă: {}	Na si lačho drom vaš avri: {}
+Fișierul video nu există: {}	O video file nai: {}
+Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}	O file avri trubul te si aver sar o file andre: {}
+Nu am putut crea directorul temporar pentru suprapunere	Našti kerdem o temporalno direktorijumi vaš e dolhipe
+Nu am putut restrânge drepturile directorului temporar	Našti ciknjardem e temporalne direktorijumosqe zakonia
+Nu am putut scrie scriptul ASS temporar	Našti ćhindem o temporalno ASS skripto
+Nu am putut porni FFmpeg ({})	Našti startuisardem FFmpeg ({})
+FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}	FFmpeg na kerda te thovel opral o klikuri the e tasti ({}): {}
+Nu am putut șterge directorul temporar al suprapunerii	Našti čhidem avri o temporalno direktorijumi e dolhipeskoro
+Nu am putut serializa evenimentele de intrare	Našti serializisardem e andre eventa
+Nu am putut crea fișierul de evenimente {}	Našti kerdem o file e eventenqo {}
+Nu am putut scrie fișierul de evenimente {}	Našti ćhindem o file e eventenqo {}
+Nu am putut citi fișierul de evenimente {}	Našti ćindem o file e eventenqo {}
+Fișierul de evenimente {} nu este valid	O file e eventenqo {} na si lačho
+Evidențierea clicurilor și a tastelor este nesuportată încă pe acest sistem (deocamdată funcționează doar pe Linux/BSD cu X11).	O sikavipe e klikurenqo the e tastenqo nai ni akana pe kado sistemo (akana kerel buti numaj pe Linux/BSD e X11-esa).
+Nu am putut citi tabela de taste X11	Našti ćindem i tabela e tastenqiri X11
+Nu m-am putut conecta la afișajul X11 „{}”	Našti zuravdem me e X11 ekraneske „{}“
+Afișajul X11 „{}” nu are ecranul {}	O X11 ekrano „{}“ nai les o ekrano {}
+Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor	O X11 servero nai les o XInput2, so trubul vaš o sikavipe e klikurenqo the e tastenqo
+Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0	O X11 servero si les XInput {}.{}, numaj trubul sar tele 2.0
+Nu am putut cere evenimentele brute XInput2	Našti mangdem e kručne eventa XInput2
+Nu am putut citi starea indicatorului	Našti ćindem i pozicia e ripirdoskiri
+Nu am putut porni firul de jurnalizare	Našti startuisardem o thread vaš o žurnalo
+codificarea JPEG a cadrului a eșuat	o kodipe JPEG e kadrosko na kerda
+dimensiuni video nevalide pentru JPEG: {}x{}	na si lačhe videosqe baripa vaš JPEG: {}x{}
+număr de cadre pe secundă nevalid: {} (permis: 1–240)	na si lačho numero e kadrongo ande sekunda: {} (si ladžo: 1–240)
+nu s-a putut crea fișierul {}	našti kerdilo o file {}
+nu s-a putut scrie antetul AVI	našti ćhindilo o AVI antetosko
+cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}	o kadro si {}x{}, numaj o file kerdilo vaš {}x{}
+nu există încă niciun cadru de repetat	nai ni akana kadro vaš te kerel pale
+fișierul AVI a fost deja încheiat	o AVI file si dija agorisardo
+datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)	o datenqe e kadrosqe na si lačho JPEG (nai o SOI markeri)
+nu s-au putut scrie ultimele cadre în fișierul AVI	našti ćhindile o paluni kadre ando AVI file
+nu s-a putut deschide {}	našti kholdilo {}
+nu s-a putut citi mărimea fișierului	našti ćindilo o baripe e filesko
+{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat	{} na si AVI-MJPEG file ćhindo katar PELICULA; našti thovel pale
+citirea fișierului AVI a eșuat	o ginavipe e AVI filesko na kerda
+cadru nevalid: {}x{} cu {} octeți (ar trebui {})	na si lačho kadro: {}x{} e {} bajtonsa (trubulas te isi {})
+nu s-a putut salva imaginea PNG în {}	našti rakhdilo i PNG fotografia ande {}
+format de pixel nesuportat: {} biți pe pixel	o formato e pikselosko na si ladžo: {} biti ko piksel
+linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți	but cikni linija e fotografiaki: {} bajtura vaš {} pikseli sakone {} bajtonsa
+date de imagine incomplete: {} octeți primiți, {} necesari	na si pherdo o datenqe e fotografiaqe: {} bajtura lile, {} trubun
+ecranul are dimensiune zero	o ekrano si zuri baripe
+regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}	i regiuna {}x{}+{}+{} na ćhinel e ekraneja {}x{}
+Windows nu a raportat dimensiunea ecranului	Windows na phendja o baripe e ekranosko
+nu s-a putut obține contextul grafic al ecranului (GetDC)	našti lelo o grafiko kontekstosko e ekranosko (GetDC)
+captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)	o ćidipe e ekranosko GDI-sa na kerda (BitBlt/GetDIBits)
+nume de afișaj X11 nevalid: {}	na si lačho anav vaš X11 ekrano: {}
+nu s-a putut deschide conexiunea X11 către {}	našti kholdi i X11 zuravdi ande {}
+serverul X11 nu are ecranul {}	o X11 servero nai les o ekrano {}
+serverul X11 nu descrie formatul de culoare al ferestrei rădăcină	o X11 servero na sikavel o formato e rangosko e kokalosko prozoreskoro
+cererea X11 GetGeometry a eșuat	o X11 mangipe GetGeometry na kerda
+serverul X11 a refuzat GetGeometry	o X11 servero na ladžardja GetGeometry
+cererea X11 GetImage a eșuat	o X11 mangipe GetImage na kerda
+serverul X11 a refuzat captura (GetImage)	o X11 servero na ladžardja o ćidipe (GetImage)
+serverul X11 nu a anunțat un format de imagine pentru adâncimea {}	o X11 servero na phendja formato fotografiaqo vaš o dubiipe {}
+DER trunchiat: lipsește eticheta	ćhindo DER: nai i etiketa
+DER: etichetele pe mai mulți octeți nu sunt acceptate	DER: e etiketi but bajtonsa na si ladže
+DER trunchiat: lipsește lungimea	ćhindo DER: nai o lungipe
+DER: lungime invalidă	DER: na si lačho lungipe
+DER trunchiat: conținut mai scurt decât lungimea declarată	ćhindo DER: o sa si maj cikno sar o phendo lungipe
+la citirea câmpului {}	ko ginavipe e poleskoro {}
+DER: dată care nu este text ASCII	DER: data so na si ASCII tekst
+DER: data nu este în UTC (lipsește „Z”)	DER: i data na si ande UTC (nai „Z“)
+DER: dată cu caractere nepermise	DER: data e na ladže semnonsa
+DER: format de dată necunoscut	DER: na džanav o formato e datako
+DER: dată în afara intervalelor permise	DER: data avri e ladže intervalendar
+la citirea numărului de serie	ko ginavipe e serijaloskoro numero
+la citirea notBefore	ko ginavipe `notBefore`
+la citirea notAfter	ko ginavipe `notAfter`
+limitele proxy-ului TLS trebuie să fie mai mari decât zero	e limiti e TLS proxy-eskere trubun te si maj bare sar zuri
+nu pot asculta TLS pe {}	našti šunav TLS pe {}
+nu pot afla adresa locală a proxy-ului TLS	našti arakhav i lokalno adresa e TLS proxy-eskiri
+nu pot porni firul de acceptare TLS	našti startuiv o thread vaš TLS lipe
+nu pot crea starea TLS	našti kerav i TLS stare
+proxy-ul se oprește	o proxy ačhel pes
+negocierea TLS a depășit timpul permis	i TLS negociacia dija o ladžo vremi
+scriere eșuată în timpul negocierii TLS	ćhindipe na kerda ko TLS negociacia
+clientul a închis conexiunea în timpul negocierii TLS	o klienti phandla i konekcia ko TLS negociacia
+negociere TLS eșuată: {}	TLS negociacia na kerda: {}
+citire eșuată în timpul negocierii TLS	ginavipe na kerda ko TLS negociacia
+backend-ul local nu răspunde	o lokalno backend na del ašundipe
+nu pot crea directorul {}	našti kerav o direktorijumi {}
+certificatul abia generat nu poate fi reîncărcat	o certifikato nasvalo kerdo našti pale lel pes
+nu pot citi certificatul {}	našti ćindem o certifikato {}
+nu pot citi cheia privată {}	našti ćindem o privatno kheipe {}
+identitate TLS invalidă ({} / {})	na si lačhi TLS identiteta ({} / {})
+certificat PEM invalid: {}	na si lačho PEM certifikato: {}
+fișierul de certificat nu conține niciun certificat PEM	o certifikatosko file na si ni jekh PEM certifikato
+cheie privată PEM invalidă: {}	na si lačho PEM privatno kheipe: {}
+versiunile TLS implicite nu sunt disponibile	e implicite TLS versie nane
+certificatul și cheia privată nu pot fi folosite împreună	o certifikato the o privatno kheipe našti užarde khetane
+nume nepotrivit pentru certificat: {}	na si lačho anav vaš o certifikato: {}
+nu pot genera cheia privată: {}	našti kerav o privatno kheipe: {}
+nu pot semna certificatul: {}	našti thovav semna e certifikatoske: {}
+cale fără nume de fișier: {}	drom bi anav e filesko: {}
+nu se poate crea dosarul {}	našti kerdilo o dosaro {}
+nu se poate scrie jetonul de restaurare în {}	našti ćhindilo o token vaš pale ladžaripe ande {}
+valoare goală într-o conductă GStreamer	zuri valuta ande jekh GStreamer conducta
+numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})	o numero e kadrongo ande sekunda trubul te si maškar 1 the 240 (lelo {})
+debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})	o video debito trubul te si maškar 100 the 200000 kbit/s (lelo {})
+descriptor de fișier nevalid: {}	na si lačho deskriptori e filesko: {}
+calea fișierului de ieșire nu este UTF-8 valid	o drom e avri filesko na si lačho UTF-8
+calea fișierului de ieșire trebuie să fie absolută: {}	o drom e avri filesko trubul te si apsoluto: {}
+sesiunea portalului nu a putut fi închisă: {}	i sesia e portalosqiri našti phandli: {}
+{}: cererea de captură a fost refuzată sau anulată de utilizator	{}: o mangipe vaš ćidipe sas čhido avri vaj anulime e manušestar
+{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)	{}: o portalo ScreenCast nai (instalin xdg-desktop-portal the e variant vaš tumaro ambijento: -gnome, -kde vaj -wlr)
+trebuie permis cel puțin un tip de sursă: monitor sau fereastră	trubul te ladžarel pes sar tele jekh sorto e sursako: monitoro vaj prozoro
+portalul nu a întors niciun flux video	o portalo na andja ni jekh video fluxo
+nu s-a putut porni `{}`	našti startuisardilo `{}`
+starea procesului de înregistrare nu a putut fi citită	o stare e procesosko vaš o zapisaripe našti ćindilo
+identificator de proces nevalid	na si lačho identifikatori e procesosko
+așteptarea procesului de înregistrare a eșuat	o užaripe e procesoskoro vaš o zapisaripe na kerda

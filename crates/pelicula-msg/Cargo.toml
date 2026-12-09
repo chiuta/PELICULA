@@ -1,0 +1,9 @@
+[package]
+name = "pelicula-msg"
+description = "PELICULA — mesajele de eroare și de linie de comandă în 27 de limbi (macroul tr!)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true

@@ -10,6 +10,7 @@
 
 use crate::annotate::{self, Shape};
 use crate::ffmpeg::{self, CamSource, GrabOpts, Rect, Target};
+use crate::tr;
 use crate::Os;
 use anyhow::{bail, Context, Result};
 use image::{Rgba, RgbaImage};
@@ -153,7 +154,7 @@ pub struct Graph {
 pub fn parse_color(text: &str) -> Result<[u8; 3]> {
     let hex = text.strip_prefix('#').unwrap_or(text);
     if hex.len() != 6 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
-        bail!("culoare invalidă „{text}”; forma este RRGGBB, de exemplu 1e293b");
+        bail!("{}", tr!("culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b", text));
     }
     let byte = |i: usize| u8::from_str_radix(&hex[i..i + 2], 16).unwrap_or(0);
     Ok([byte(0), byte(2), byte(4)])
@@ -170,11 +171,11 @@ pub fn render_text(text: &str, size: f32, color: [u8; 3], background: Option<[u8
     let lines = text.lines().count().max(1) as f32;
     let widest = text.lines().map(|l| annotate::text_width(l, size)).fold(0.0f32, f32::max);
     if widest <= 0.0 {
-        bail!("textul nu poate fi desenat: nu am găsit niciun font de sistem");
+        bail!("{}", tr!("textul nu poate fi desenat: nu am găsit niciun font de sistem"));
     }
     let (cw, ch) = ((widest + size).ceil() as u32, (lines * size * 1.8 + size).ceil() as u32);
     if cw > MAX_DIM || ch > MAX_DIM {
-        bail!("textul este prea mare pentru a fi desenat (cel mult {MAX_DIM} pixeli)");
+        bail!("{}", tr!("textul este prea mare pentru a fi desenat (cel mult {} pixeli)", MAX_DIM));
     }
     // Pânză transparentă având deja culoarea textului: după desenare, canalul
     // alfa este exact acoperirea fiecărui pixel, fără margini întunecate.
@@ -191,7 +192,7 @@ pub fn render_text(text: &str, size: f32, color: [u8; 3], background: Option<[u8
         }
     }
     if x0 > x1 || y0 > y1 {
-        bail!("textul nu conține nimic de desenat");
+        bail!("{}", tr!("textul nu conține nimic de desenat"));
     }
     let pad = padding.min(400);
     let fill = match background {
@@ -228,7 +229,7 @@ impl Layer {
 impl Scene {
     /// Citește o scenă dintr-un text JSON.
     pub fn from_json(text: &str) -> Result<Scene> {
-        serde_json::from_str(text).context("fișierul scenei nu este un JSON valid pentru o scenă")
+        serde_json::from_str(text).context(tr!("fișierul scenei nu este un JSON valid pentru o scenă"))
     }
 
     /// O scenă de pornire, bună de editat (vezi `pelicula scene-example`).
@@ -270,82 +271,82 @@ impl Scene {
     pub fn validate(&self) -> Result<()> {
         let c = &self.canvas;
         if !(16..=MAX_DIM).contains(&c.width) || !(16..=MAX_DIM).contains(&c.height) {
-            bail!("dimensiunile pânzei trebuie să fie între 16 și {MAX_DIM} pixeli");
+            bail!("{}", tr!("dimensiunile pânzei trebuie să fie între 16 și {} pixeli", MAX_DIM));
         }
         if c.width % 2 == 1 || c.height % 2 == 1 {
-            bail!("dimensiunile pânzei trebuie să fie numere pare");
+            bail!("{}", tr!("dimensiunile pânzei trebuie să fie numere pare"));
         }
         parse_color(&c.background)?;
         if self.layers.is_empty() {
-            bail!("scena nu are niciun strat");
+            bail!("{}", tr!("scena nu are niciun strat"));
         }
         if self.layers.len() > MAX_LAYERS {
-            bail!("scena are prea multe straturi ({}; cel mult {MAX_LAYERS})", self.layers.len());
+            bail!("{}", tr!("scena are prea multe straturi ({}; cel mult {})", self.layers.len(), MAX_LAYERS));
         }
         for (i, l) in self.layers.iter().enumerate() {
             let n = i + 1;
             if l.w == Some(0) || l.h == Some(0) {
-                bail!("stratul {n}: lățimea și înălțimea trebuie să fie mai mari decât zero");
+                bail!("{}", tr!("stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero", n));
             }
             if l.w.unwrap_or(1) > MAX_DIM || l.h.unwrap_or(1) > MAX_DIM {
-                bail!("stratul {n}: dimensiunea depășește {MAX_DIM} pixeli");
+                bail!("{}", tr!("stratul {}: dimensiunea depășește {} pixeli", n, MAX_DIM));
             }
             if l.h.is_some() && l.w.is_none() {
-                bail!("stratul {n}: înălțimea se poate da doar împreună cu lățimea");
+                bail!("{}", tr!("stratul {}: înălțimea se poate da doar împreună cu lățimea", n));
             }
             if l.x.abs() > MAX_POS || l.y.abs() > MAX_POS {
-                bail!("stratul {n}: poziția este în afara limitelor (±{MAX_POS})");
+                bail!("{}", tr!("stratul {}: poziția este în afara limitelor (±{})", n, MAX_POS));
             }
             if !(l.opacity.is_finite() && (0.0..=1.0).contains(&l.opacity)) {
-                bail!("stratul {n}: opacitatea trebuie să fie între 0 și 1");
+                bail!("{}", tr!("stratul {}: opacitatea trebuie să fie între 0 și 1", n));
             }
             match &l.kind {
                 LayerKind::Screen { region } => {
                     if l.w.is_none() {
-                        bail!("stratul {n}: un strat de ecran are nevoie de lățime (w)");
+                        bail!("{}", tr!("stratul {}: un strat de ecran are nevoie de lățime (w)", n));
                     }
                     if let Some(r) = region {
                         if r.w < 2 || r.h < 2 {
-                            bail!("stratul {n}: zona de ecran este prea mică");
+                            bail!("{}", tr!("stratul {}: zona de ecran este prea mică", n));
                         }
                     }
                 }
                 LayerKind::Camera { source, cam_size, effects, .. } => {
                     if l.w.is_none() {
-                        bail!("stratul {n}: un strat de cameră are nevoie de lățime (w)");
+                        bail!("{}", tr!("stratul {}: un strat de cameră are nevoie de lățime (w)", n));
                     }
-                    crate::effects::chain(effects).with_context(|| format!("stratul {n}"))?;
+                    crate::effects::chain(effects).with_context(|| tr!("stratul {}", n))?;
                     if !cam_size.is_empty() && !ffmpeg::valid_size(cam_size) {
-                        bail!("stratul {n}: rezoluția camerei trebuie să fie de forma 1280x720");
+                        bail!("{}", tr!("stratul {}: rezoluția camerei trebuie să fie de forma 1280x720", n));
                     }
                     if matches!(ffmpeg::cam_source_kind(source), CamSource::Image | CamSource::Video) && !crate::config::absolute(Path::new(source)).is_file() {
-                        bail!("stratul {n}: fișierul „{source}” nu există");
+                        bail!("{}", tr!("stratul {}: fișierul „{}” nu există", n, source));
                     }
                 }
                 LayerKind::Image { path, .. } => {
                     if ffmpeg::cam_source_kind(&path.to_string_lossy()) != CamSource::Image {
-                        bail!("stratul {n}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp");
+                        bail!("{}", tr!("stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp", n));
                     }
                     if !crate::config::absolute(path).is_file() {
-                        bail!("stratul {n}: fișierul „{}” nu există", path.display());
+                        bail!("{}", tr!("stratul {}: fișierul „{}” nu există", n, path.display()));
                     }
                 }
                 LayerKind::Text { text, size, color, background, padding } => {
                     if text.trim().is_empty() {
-                        bail!("stratul {n}: textul este gol");
+                        bail!("{}", tr!("stratul {}: textul este gol", n));
                     }
                     if text.chars().count() > 2000 {
-                        bail!("stratul {n}: textul este prea lung (cel mult 2000 de caractere)");
+                        bail!("{}", tr!("stratul {}: textul este prea lung (cel mult 2000 de caractere)", n));
                     }
                     if !(size.is_finite() && (6.0..=400.0).contains(size)) {
-                        bail!("stratul {n}: mărimea textului trebuie să fie între 6 și 400");
+                        bail!("{}", tr!("stratul {}: mărimea textului trebuie să fie între 6 și 400", n));
                     }
                     if *padding > 400 {
-                        bail!("stratul {n}: marginea casetei este prea mare (cel mult 400)");
+                        bail!("{}", tr!("stratul {}: marginea casetei este prea mare (cel mult 400)", n));
                     }
-                    parse_color(color).with_context(|| format!("stratul {n}"))?;
+                    parse_color(color).with_context(|| tr!("stratul {}", n))?;
                     if let Some(b) = background {
-                        parse_color(b).with_context(|| format!("stratul {n}"))?;
+                        parse_color(b).with_context(|| tr!("stratul {}", n))?;
                     }
                 }
             }
@@ -368,9 +369,9 @@ impl Scene {
                             Some(b) => Some(parse_color(b)?),
                             None => None,
                         };
-                        let img = render_text(text, *size, parse_color(color)?, bg, *padding).with_context(|| format!("stratul {}", i + 1))?;
+                        let img = render_text(text, *size, parse_color(color)?, bg, *padding).with_context(|| tr!("stratul {}", i + 1))?;
                         let path = tmp_dir.join(format!("{TMP_PREFIX}{}.png", crate::random_hex(8)));
-                        img.save(&path).with_context(|| format!("nu pot scrie {}", path.display()))?;
+                        img.save(&path).with_context(|| tr!("nu pot scrie {}", path.display()))?;
                         crate::config::restrict(&path);
                         l.kind = LayerKind::Image { path, temp: true };
                     }
@@ -412,10 +413,10 @@ impl Scene {
         let c = &self.canvas;
         let bg = parse_color(&c.background)?;
         if c.width < 2 || c.height < 2 || c.width > MAX_DIM || c.height > MAX_DIM {
-            bail!("dimensiunile pânzei sunt în afara limitelor");
+            bail!("{}", tr!("dimensiunile pânzei sunt în afara limitelor"));
         }
         if self.layers.is_empty() || self.layers.len() > MAX_LAYERS {
-            bail!("scena trebuie să aibă între 1 și {MAX_LAYERS} straturi");
+            bail!("{}", tr!("scena trebuie să aibă între 1 și {} straturi", MAX_LAYERS));
         }
         let fps = fps.clamp(1, 240);
         let mut inputs: Vec<String> = Vec::new();
@@ -427,10 +428,10 @@ impl Scene {
             let n = i + 1;
             let idx = first_input + i;
             if l.w == Some(0) || l.h == Some(0) || l.w.unwrap_or(1) > MAX_DIM || l.h.unwrap_or(1) > MAX_DIM {
-                bail!("stratul {n}: dimensiune nepermisă");
+                bail!("{}", tr!("stratul {}: dimensiune nepermisă", n));
             }
             if !(l.opacity.is_finite() && (0.0..=1.0).contains(&l.opacity)) {
-                bail!("stratul {n}: opacitatea trebuie să fie între 0 și 1");
+                bail!("{}", tr!("stratul {}: opacitatea trebuie să fie între 0 și 1", n));
             }
             let mut chain: Vec<String> = Vec::new();
             let mut circle = false;
@@ -456,7 +457,7 @@ impl Scene {
                     inputs.extend(["-thread_queue_size", "1024", "-loop", "1", "-framerate"].map(String::from));
                     inputs.extend([fps.min(30).to_string(), "-i".to_string(), abs_string(path)]);
                 }
-                LayerKind::Text { .. } => bail!("stratul {n}: straturile de text trebuie pregătite întâi (Scene::resolve)"),
+                LayerKind::Text { .. } => bail!("{}", tr!("stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)", n)),
             }
             match (circle, l.w, l.h) {
                 (true, Some(w), _) => {
@@ -466,7 +467,7 @@ impl Scene {
                     chain.push("format=yuva420p".into());
                     chain.push("geq=lum='p(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='if(lte(hypot(X-W/2,Y-H/2),W/2),alpha(X,Y),0)'".into());
                 }
-                (true, None, _) => bail!("stratul {n}: camera rotundă are nevoie de lățime (w)"),
+                (true, None, _) => bail!("{}", tr!("stratul {}: camera rotundă are nevoie de lățime (w)", n)),
                 (false, Some(w), Some(h)) => chain.push(format!("scale={w}:{h}")),
                 (false, Some(w), None) => chain.push(format!("scale={w}:-1")),
                 (false, None, _) => {}

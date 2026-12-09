@@ -3,6 +3,8 @@
 
 use crate::der::{cert_info, civil_from_days, CertInfo};
 use anyhow::{anyhow, bail, Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use rustls::pki_types::pem::PemObject;
 use rustls::pki_types::{CertificateDer, PrivateKeyDer};
 use rustls::ServerConfig;
@@ -51,7 +53,7 @@ impl Identity {
     /// sau nu acoperă un nume cerut. La regenerare se păstrează și numele din certificatul vechi.
     /// Atenție: regenerarea schimbă amprenta, deci privitorii trebuie să o verifice din nou.
     pub fn load_or_create(dir: &Path, extra_names: &[String]) -> Result<Identity> {
-        std::fs::create_dir_all(dir).with_context(|| format!("nu pot crea directorul {}", dir.display()))?;
+        std::fs::create_dir_all(dir).with_context(|| tr!("nu pot crea directorul {}", dir.display()).to_string())?;
         let (cert_path, key_path) = (dir.join(CERT_FILE), dir.join(KEY_FILE));
         let mut names = wanted_names(extra_names);
         let now = unix_now();
@@ -66,23 +68,23 @@ impl Identity {
         let (cert_pem, key_pem) = generate_self_signed(&names, now)?;
         write_private(&key_path, key_pem.as_bytes())?;
         write_private(&cert_path, cert_pem.as_bytes())?;
-        Identity::from_pem_files(&cert_path, &key_path).context("certificatul abia generat nu poate fi reîncărcat")
+        Identity::from_pem_files(&cert_path, &key_path).context(tr!("certificatul abia generat nu poate fi reîncărcat"))
     }
 
     /// Încarcă un certificat furnizat de utilizator (PEM; fișierul poate conține tot lanțul) și cheia lui.
     pub fn from_pem_files(cert: &Path, key: &Path) -> Result<Identity> {
-        let cert_bytes = std::fs::read(cert).with_context(|| format!("nu pot citi certificatul {}", cert.display()))?;
-        let key_bytes = std::fs::read(key).with_context(|| format!("nu pot citi cheia privată {}", key.display()))?;
-        Identity::from_pem(&cert_bytes, &key_bytes).with_context(|| format!("identitate TLS invalidă ({} / {})", cert.display(), key.display()))
+        let cert_bytes = std::fs::read(cert).with_context(|| tr!("nu pot citi certificatul {}", cert.display()).to_string())?;
+        let key_bytes = std::fs::read(key).with_context(|| tr!("nu pot citi cheia privată {}", key.display()).to_string())?;
+        Identity::from_pem(&cert_bytes, &key_bytes).with_context(|| tr!("identitate TLS invalidă ({} / {})", cert.display(), key.display()).to_string())
     }
 
     /// Varianta din memorie a lui [`Identity::from_pem_files`].
     pub fn from_pem(cert_pem: &[u8], key_pem: &[u8]) -> Result<Identity> {
-        let chain = CertificateDer::pem_slice_iter(cert_pem).collect::<Result<Vec<_>, _>>().map_err(|e| anyhow!("certificat PEM invalid: {e}"))?;
+        let chain = CertificateDer::pem_slice_iter(cert_pem).collect::<Result<Vec<_>, _>>().map_err(|e| anyhow!("{}", tr!("certificat PEM invalid: {}", e)))?;
         if chain.is_empty() {
-            bail!("fișierul de certificat nu conține niciun certificat PEM");
+            bail!("{}", tr!("fișierul de certificat nu conține niciun certificat PEM"));
         }
-        let key = PrivateKeyDer::from_pem_slice(key_pem).map_err(|e| anyhow!("cheie privată PEM invalidă: {e}"))?;
+        let key = PrivateKeyDer::from_pem_slice(key_pem).map_err(|e| anyhow!("{}", tr!("cheie privată PEM invalidă: {}", e)))?;
         let identity = Identity { chain, key };
         // Verifică de pe acum că perechea este utilizabilă (tip de cheie acceptat, cheia corespunde certificatului).
         identity.server_config()?;
@@ -107,10 +109,10 @@ impl Identity {
         let provider = Arc::new(rustls::crypto::ring::default_provider());
         let config = ServerConfig::builder_with_provider(provider)
             .with_safe_default_protocol_versions()
-            .context("versiunile TLS implicite nu sunt disponibile")?
+            .context(tr!("versiunile TLS implicite nu sunt disponibile"))?
             .with_no_client_auth()
             .with_single_cert(self.chain.clone(), self.key.clone_key())
-            .context("certificatul și cheia privată nu pot fi folosite împreună")?;
+            .context(tr!("certificatul și cheia privată nu pot fi folosite împreună"))?;
         Ok(Arc::new(config))
     }
 }
@@ -172,15 +174,15 @@ fn generate_self_signed(names: &[String], now_unix: i64) -> Result<(String, Stri
         let (year, month, day) = civil_from_days(days);
         rcgen::date_time_ymd(year, month, day)
     };
-    let mut params = rcgen::CertificateParams::new(names.to_vec()).map_err(|e| anyhow!("nume nepotrivit pentru certificat: {e}"))?;
+    let mut params = rcgen::CertificateParams::new(names.to_vec()).map_err(|e| anyhow!("{}", tr!("nume nepotrivit pentru certificat: {}", e)))?;
     // O zi în urmă, pentru ceasuri ușor decalate ale privitorilor.
     params.not_before = date(today - 1);
     params.not_after = date(today + VALIDITY_DAYS + 1);
     let mut subject = rcgen::DistinguishedName::new();
     subject.push(rcgen::DnType::CommonName, "PELICULA");
     params.distinguished_name = subject;
-    let key = rcgen::KeyPair::generate().map_err(|e| anyhow!("nu pot genera cheia privată: {e}"))?;
-    let cert = params.self_signed(&key).map_err(|e| anyhow!("nu pot semna certificatul: {e}"))?;
+    let key = rcgen::KeyPair::generate().map_err(|e| anyhow!("{}", tr!("nu pot genera cheia privată: {}", e)))?;
+    let cert = params.self_signed(&key).map_err(|e| anyhow!("{}", tr!("nu pot semna certificatul: {}", e)))?;
     Ok((cert.pem(), key.serialize_pem()))
 }
 
@@ -190,7 +192,7 @@ fn format_fingerprint(digest: &[u8]) -> String {
 
 /// Scrie într-un fișier temporar (mod 0600 pe Unix) din același director, apoi îl redenumește peste țintă.
 fn write_private(path: &Path, bytes: &[u8]) -> Result<()> {
-    let file_name = path.file_name().and_then(|n| n.to_str()).ok_or_else(|| anyhow!("cale fără nume de fișier: {}", path.display()))?;
+    let file_name = path.file_name().and_then(|n| n.to_str()).ok_or_else(|| anyhow!("{}", tr!("cale fără nume de fișier: {}", path.display())))?;
     let tmp = path.with_file_name(format!(".{file_name}.{}.tmp", std::process::id()));
     let _ = std::fs::remove_file(&tmp);
     let mut options = std::fs::OpenOptions::new();
@@ -210,7 +212,7 @@ fn write_private(path: &Path, bytes: &[u8]) -> Result<()> {
     if result.is_err() {
         let _ = std::fs::remove_file(&tmp);
     }
-    result.with_context(|| format!("nu pot scrie {}", path.display()))
+    result.with_context(|| tr!("nu pot scrie {}", path.display()).to_string())
 }
 
 #[cfg(test)]

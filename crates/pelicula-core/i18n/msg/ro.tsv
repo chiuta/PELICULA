@@ -1,0 +1,419 @@
+zonă invalidă „{}”; forma este X,Y,LxH	zonă invalidă „{}”; forma este X,Y,LxH
+monitoarele se numără de la 1	monitoarele se numără de la 1
+fișierul nu există: {}	fișierul nu există: {}
+parola nu poate fi goală	parola nu poate fi goală
+ora trebuie scrisă HH:MM, de exemplu 14:30	ora trebuie scrisă HH:MM, de exemplu 14:30
+Link copiat în clipboard.	Link copiat în clipboard.
+Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.	Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.
+FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).	FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).
+nu pot citi {}	nu pot citi {}
+Pornesc peste {} (Ctrl+C renunță).	Pornesc peste {} (Ctrl+C renunță).
+Evidențierea nu este disponibilă: {}	Evidențierea nu este disponibilă: {}
+Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg	Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg
+Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.	Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.
+\nDisc aproape plin: opresc și salvez înregistrarea.	\nDisc aproape plin: opresc și salvez înregistrarea.
+Înregistrare abandonată.	Înregistrare abandonată.
+Adăugat în bibliotecă: {}	Adăugat în bibliotecă: {}
+Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.	Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.
+Nu s-a înregistrat niciun clic sau tastă.	Nu s-a înregistrat niciun clic sau tastă.
+Transmisia s-a încheiat.	Transmisia s-a încheiat.
+nu pot afla dimensiunea clipului	nu pot afla dimensiunea clipului
+motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)	motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)
+Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.	Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.
+Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.	Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.
+Alegeți în fereastra sistemului ce se înregistrează…	Alegeți în fereastra sistemului ce se înregistrează…
+Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.	Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.
+această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`	această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`
+fișierul de adnotări nu este valid	fișierul de adnotări nu este valid
+{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.	{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.
+Nu am găsit înregistrări întrerupte.	Nu am găsit înregistrări întrerupte.
+Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).	Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).
+Surse audio:	Surse audio:
+Camere:	Camere:
+Scos din bibliotecă: {}	Scos din bibliotecă: {}
+{} intrări curățate.	{} intrări curățate.
+{} există deja	{} există deja
+parolele nu coincid; nu am criptat nimic	parolele nu coincid; nu am criptat nimic
+cadru invalid	cadru invalid
+Atenție: {}	Atenție: {}
+{} cadre, {}×{} px	{} cadre, {}×{} px
+Server de partajare la {} (Ctrl+C oprește).	Server de partajare la {} (Ctrl+C oprește).
+HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.	HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.
+Amprenta SHA-256 de comparat: {}	Amprenta SHA-256 de comparat: {}
+Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți "share_tls": true în setări.	Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți "share_tls": true în setări.
+{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}	{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}
+link necunoscut	link necunoscut
+PELICULA {}	PELICULA {}
+Date: {}	Date: {}
+FFmpeg: {}	FFmpeg: {}
+Codec video ales: {}	Codec video ales: {}
+Monitoare găsite: {}	Monitoare găsite: {}
+FFmpeg: LIPSEȘTE — {}	FFmpeg: LIPSEȘTE — {}
+Afișaj X11: {}	Afișaj X11: {}
+ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.	ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.
+Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):	Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):
+OCR (tesseract): {}	OCR (tesseract): {}
+Transcriere: {}	Transcriere: {}
+nu pot crea {}	nu pot crea {}
+fișierul {} este ținut ocupat de alt proces	fișierul {} este ținut ocupat de alt proces
+există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`	există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`
+nu există nicio înregistrare în curs	nu există nicio înregistrare în curs
+derivarea cheii a eșuat: {}	derivarea cheii a eșuat: {}
+criptarea a eșuat	criptarea a eșuat
+fișierul nu este criptat cu PELICULA	fișierul nu este criptat cu PELICULA
+fișierul criptat este deteriorat sau trunchiat	fișierul criptat este deteriorat sau trunchiat
+parolă greșită sau fișier deteriorat	parolă greșită sau fișier deteriorat
+nu am găsit niciun microfon	nu am găsit niciun microfon
+nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)	nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)
+efect necunoscut „{}”; vezi `pelicula effects`	efect necunoscut „{}”; vezi `pelicula effects`
+FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.	FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.
+pe Linux fereastra trebuie rezolvată întâi într-o zonă	pe Linux fereastra trebuie rezolvată întâi într-o zonă
+capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă	capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă
+rezoluția camerei trebuie să fie de forma 1280x720	rezoluția camerei trebuie să fie de forma 1280x720
+alegeți o cameră web în Setări	alegeți o cameră web în Setări
+camera virtuală și camera de rețea au nevoie de imagine	camera virtuală și camera de rețea au nevoie de imagine
+pentru înregistrare doar audio activați microfonul sau sunetul sistemului	pentru înregistrare doar audio activați microfonul sau sunetul sistemului
+lipsește adresa fluxului	lipsește adresa fluxului
+adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://	adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://
+adresa fluxului conține caractere nepermise ( | [ ] )	adresa fluxului conține caractere nepermise ( | [ ] )
+fluxul RTMP cere H.264; alegeți containerul MP4/MKV	fluxul RTMP cere H.264; alegeți containerul MP4/MKV
+camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)	camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)
+dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN	dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN
+identificator invalid „{}” (cel puțin 3 caractere hexazecimale)	identificator invalid „{}” (cel puțin 3 caractere hexazecimale)
+nu există niciun element cu identificatorul „{}”	nu există niciun element cu identificatorul „{}”
+identificatorul „{}” este ambiguu	identificatorul „{}” este ambiguu
+calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual	calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual
+nu pot deschide portul {}: {}	nu pot deschide portul {}: {}
+nu pot deschide portul {} pentru HTTPS: {}	nu pot deschide portul {} pentru HTTPS: {}
+interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)	interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)
+format necunoscut: {}	format necunoscut: {}
+viteza trebuie să fie între 0,25 și 4	viteza trebuie să fie între 0,25 și 4
+indicați în Setări executabilul whisper-cli	indicați în Setări executabilul whisper-cli
+indicați în Setări modelul Whisper (.bin)	indicați în Setări modelul Whisper (.bin)
+nu pot porni {}: {}	nu pot porni {}: {}
+transcrierea a eșuat: {}	transcrierea a eșuat: {}
+imaginea nu există: {}	imaginea nu există: {}
+am nevoie de un fișier de subtitrări .vtt sau .srt existent	am nevoie de un fișier de subtitrări .vtt sau .srt existent
+alegeți cel puțin una dintre reducerea zgomotului și normalizare	alegeți cel puțin una dintre reducerea zgomotului și normalizare
+clipul nu are sunet	clipul nu are sunet
+culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b	culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b
+culoare invalidă	culoare invalidă
+pentru lipire este nevoie de cel puțin două clipuri	pentru lipire este nevoie de cel puțin două clipuri
+primul fișier nu are imagine	primul fișier nu are imagine
+toate fișierele trebuie să aibă imagine	toate fișierele trebuie să aibă imagine
+textul nu încape într-un cod QR: {}	textul nu încape într-un cod QR: {}
+sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum.	sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum.
+monitorul {} nu există	monitorul {} nu există
+nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)	nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)
+spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire	spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire
+durata maximă a fost atinsă	durata maximă a fost atinsă
+nu pot porni FFmpeg	nu pot porni FFmpeg
+FFmpeg s-a oprit imediat:\n{}	FFmpeg s-a oprit imediat:\n{}
+FFmpeg nu și-a deschis ieșirea	FFmpeg nu și-a deschis ieșirea
+pauza este disponibilă doar la înregistrarea în fișier	pauza este disponibilă doar la înregistrarea în fișier
+înregistrarea nu a produs date:\n{}	înregistrarea nu a produs date:\n{}
+finalizarea a eșuat: {}	finalizarea a eșuat: {}
+o înregistrare este în curs în acest proces	o înregistrare este în curs în acest proces
+culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b	culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b
+textul nu poate fi desenat: nu am găsit niciun font de sistem	textul nu poate fi desenat: nu am găsit niciun font de sistem
+textul este prea mare pentru a fi desenat (cel mult {} pixeli)	textul este prea mare pentru a fi desenat (cel mult {} pixeli)
+textul nu conține nimic de desenat	textul nu conține nimic de desenat
+fișierul scenei nu este un JSON valid pentru o scenă	fișierul scenei nu este un JSON valid pentru o scenă
+dimensiunile pânzei trebuie să fie între 16 și {} pixeli	dimensiunile pânzei trebuie să fie între 16 și {} pixeli
+dimensiunile pânzei trebuie să fie numere pare	dimensiunile pânzei trebuie să fie numere pare
+scena nu are niciun strat	scena nu are niciun strat
+scena are prea multe straturi ({}; cel mult {})	scena are prea multe straturi ({}; cel mult {})
+stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero	stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero
+stratul {}: dimensiunea depășește {} pixeli	stratul {}: dimensiunea depășește {} pixeli
+stratul {}: înălțimea se poate da doar împreună cu lățimea	stratul {}: înălțimea se poate da doar împreună cu lățimea
+stratul {}: poziția este în afara limitelor (±{})	stratul {}: poziția este în afara limitelor (±{})
+stratul {}: opacitatea trebuie să fie între 0 și 1	stratul {}: opacitatea trebuie să fie între 0 și 1
+stratul {}: un strat de ecran are nevoie de lățime (w)	stratul {}: un strat de ecran are nevoie de lățime (w)
+stratul {}: zona de ecran este prea mică	stratul {}: zona de ecran este prea mică
+stratul {}: un strat de cameră are nevoie de lățime (w)	stratul {}: un strat de cameră are nevoie de lățime (w)
+stratul {}	stratul {}
+stratul {}: rezoluția camerei trebuie să fie de forma 1280x720	stratul {}: rezoluția camerei trebuie să fie de forma 1280x720
+stratul {}: fișierul „{}” nu există	stratul {}: fișierul „{}” nu există
+stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp	stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp
+stratul {}: textul este gol	stratul {}: textul este gol
+stratul {}: textul este prea lung (cel mult 2000 de caractere)	stratul {}: textul este prea lung (cel mult 2000 de caractere)
+stratul {}: mărimea textului trebuie să fie între 6 și 400	stratul {}: mărimea textului trebuie să fie între 6 și 400
+stratul {}: marginea casetei este prea mare (cel mult 400)	stratul {}: marginea casetei este prea mare (cel mult 400)
+nu pot scrie {}	nu pot scrie {}
+dimensiunile pânzei sunt în afara limitelor	dimensiunile pânzei sunt în afara limitelor
+scena trebuie să aibă între 1 și {} straturi	scena trebuie să aibă între 1 și {} straturi
+stratul {}: dimensiune nepermisă	stratul {}: dimensiune nepermisă
+stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)	stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)
+stratul {}: camera rotundă are nevoie de lățime (w)	stratul {}: camera rotundă are nevoie de lățime (w)
+ținta nu poate fi capturată nativ	ținta nu poate fi capturată nativ
+cadru nativ invalid	cadru nativ invalid
+{} Captura nativă a eșuat și ea: {}	{} Captura nativă a eșuat și ea: {}
+nu am găsit fereastra „{}”	nu am găsit fereastra „{}”
+captura a eșuat: {}	captura a eșuat: {}
+fotografia a eșuat: {}	fotografia a eșuat: {}
+fișierul este criptat; decriptați-l înainte de a-l partaja	fișierul este criptat; decriptați-l înainte de a-l partaja
+dați cel puțin primele 6 caractere ale jetonului	dați cel puțin primele 6 caractere ale jetonului
+nu există niciun link care începe cu „{}”	nu există niciun link care începe cu „{}”
+cale fără nume de fișier	cale fără nume de fișier
+adresa trebuie să înceapă cu https:// (sau http://)	adresa trebuie să înceapă cu https:// (sau http://)
+refuz să trimit parola WebDAV necriptat: folosiți o adresă https://	refuz să trimit parola WebDAV necriptat: folosiți o adresă https://
+serverul WebDAV a răspuns cu {}	serverul WebDAV a răspuns cu {}
+încărcarea a eșuat: {}	încărcarea a eșuat: {}
+serverul a răspuns cu {}	serverul a răspuns cu {}
+răspunsul nu este JSON	răspunsul nu este JSON
+cheia „{}” lipsește din răspuns	cheia „{}” lipsește din răspuns
+cheia „{}” nu este text	cheia „{}” nu este text
+PELICULA: scurtătura globală nu a putut fi înregistrată: {}	PELICULA: scurtătura globală nu a putut fi înregistrată: {}
+PELICULA: scurtăturile globale nu sunt disponibile în această sesiune	PELICULA: scurtăturile globale nu sunt disponibile în această sesiune
+PELICULA: {}	PELICULA: {}
+PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită	PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită
+Înregistrează ecranul, camera și/sau sunetul	Înregistrează ecranul, camera și/sau sunetul
+Zonă: X,Y,LxH (de exemplu 100,50,1280x720)	Zonă: X,Y,LxH (de exemplu 100,50,1280x720)
+Numărul monitorului (1 = primul)	Numărul monitorului (1 = primul)
+Titlul ferestrei	Titlul ferestrei
+Durata în secunde (implicit: până la oprire)	Durata în secunde (implicit: până la oprire)
+Microfon: off, default sau numele dispozitivului	Microfon: off, default sau numele dispozitivului
+Sunetul calculatorului: off, default sau numele sursei	Sunetul calculatorului: off, default sau numele sursei
+Fără numărătoare inversă	Fără numărătoare inversă
+Transmite live către o adresă rtmp:// în loc să salveze	Transmite live către o adresă rtmp:// în loc să salveze
+Tampon de reluare: la oprire se salvează doar ultimele secunde	Tampon de reluare: la oprire se salvează doar ultimele secunde
+Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe	Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe
+Cameră de rețea: servește imaginea ca MJPEG prin HTTP	Cameră de rețea: servește imaginea ca MJPEG prin HTTP
+Efect pentru cameră (se poate repeta; vezi `pelicula effects`)	Efect pentru cameră (se poate repeta; vezi `pelicula effects`)
+Camera: dispozitiv, fișier video/imagine sau adresă de flux	Camera: dispozitiv, fișier video/imagine sau adresă de flux
+Camera ca bulă rotundă	Camera ca bulă rotundă
+Reduce zgomotul microfonului	Reduce zgomotul microfonului
+Microfonul și sunetul sistemului pe piste separate	Microfonul și sunetul sistemului pe piste separate
+Zona capturată urmărește cursorul (Linux/X11)	Zona capturată urmărește cursorul (Linux/X11)
+Desenează chenarul zonei capturate (Linux/X11)	Desenează chenarul zonei capturate (Linux/X11)
+Oprește când fișierul atinge atâția MiB	Oprește când fișierul atinge atâția MiB
+Pornește după atâtea secunde (înregistrare programată)	Pornește după atâtea secunde (înregistrare programată)
+Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)	Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)
+Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)	Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)
+Arată tastele apăsate: implicit doar scurtăturile și tastele speciale	Arată tastele apăsate: implicit doar scurtăturile și tastele speciale
+Arată TOATE tastele, inclusiv textul tastat (atenție la parole)	Arată TOATE tastele, inclusiv textul tastat (atenție la parole)
+Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG	Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG
+Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)	Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)
+Creează un link de partajare la final	Creează un link de partajare la final
+Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)	Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)
+Oprește înregistrarea pornită în alt proces	Oprește înregistrarea pornită în alt proces
+Pune pe pauză înregistrarea în curs	Pune pe pauză înregistrarea în curs
+Reia înregistrarea	Reia înregistrarea
+Pauză/reluare (bună de legat la o scurtătură globală)	Pauză/reluare (bună de legat la o scurtătură globală)
+Renunță la înregistrarea în curs	Renunță la înregistrarea în curs
+Face o captură de ecran	Face o captură de ecran
+Întârziere în secunde	Întârziere în secunde
+Fișier JSON cu adnotări de aplicat	Fișier JSON cu adnotări de aplicat
+Aplică adnotări (JSON) pe o imagine existentă	Aplică adnotări (JSON) pe o imagine existentă
+Face o fotografie cu camera (cu efectele alese)	Face o fotografie cu camera (cu efectele alese)
+Listează efectele disponibile pentru cameră	Listează efectele disponibile pentru cameră
+Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`	Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`
+Recuperează înregistrările rămase neterminate după o oprire forțată	Recuperează înregistrările rămase neterminate după o oprire forțată
+Listează monitoarele	Listează monitoarele
+Listează microfoanele și camerele	Listează microfoanele și camerele
+Biblioteca: etichete, colecții, căutare	Biblioteca: etichete, colecții, căutare
+Listează (opțional filtrat: cuvinte sau #etichetă)	Listează (opțional filtrat: cuvinte sau #etichetă)
+Adaugă un fișier existent	Adaugă un fișier existent
+Adaugă sau scoate o etichetă	Adaugă sau scoate o etichetă
+Pune într-o colecție sau scoate din ea	Pune într-o colecție sau scoate din ea
+Scoate din bibliotecă (cu --delete-file șterge și fișierul)	Scoate din bibliotecă (cu --delete-file șterge și fișierul)
+Curăță intrările ale căror fișiere au dispărut	Curăță intrările ale căror fișiere au dispărut
+Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast	Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast
+Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)	Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)
+Transformă un clip în GIF animat	Transformă un clip în GIF animat
+Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)	Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)
+Extrage pista audio	Extrage pista audio
+Schimbă viteza (0,25–4)	Schimbă viteza (0,25–4)
+Transcrie local în subtitrări .vtt (cere whisper-cli configurat)	Transcrie local în subtitrări .vtt (cere whisper-cli configurat)
+Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)	Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)
+Decriptează un fișier .pelicula	Decriptează un fișier .pelicula
+Creează un link de partajare pentru un fișier sau un element din bibliotecă	Creează un link de partajare pentru un fișier sau un element din bibliotecă
+Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)	Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)
+Linkul se închide după atâtea vizionări (0 = nelimitat)	Linkul se închide după atâtea vizionări (0 = nelimitat)
+Pagina nu oferă buton de descărcare	Pagina nu oferă buton de descărcare
+Arată și un cod QR în terminal	Arată și un cod QR în terminal
+Arată un cod QR pentru un text sau o adresă	Arată un cod QR pentru un text sau o adresă
+Estompează definitiv o zonă X,Y,LxH pe toată durata clipului	Estompează definitiv o zonă X,Y,LxH pe toată durata clipului
+Suprapune o siglă (imagine) în colțul clipului	Suprapune o siglă (imagine) în colțul clipului
+Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)	Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)
+Curăță sunetul: reduce zgomotul și normalizează volumul	Curăță sunetul: reduce zgomotul și normalizează volumul
+Încadrează clipul pe un fundal colorat	Încadrează clipul pe un fundal colorat
+Lipește mai multe clipuri într-unul	Lipește mai multe clipuri într-unul
+Încadrează o captură pe fundal, cu colțuri rotunjite și umbră	Încadrează o captură pe fundal, cu colțuri rotunjite și umbră
+Pornește serverul de partajare (Ctrl+C îl oprește)	Pornește serverul de partajare (Ctrl+C îl oprește)
+HTTPS cu certificatul autosemnat al acestei instalări	HTTPS cu certificatul autosemnat al acestei instalări
+Citește textul dintr-o imagine (cere programul tesseract instalat)	Citește textul dintr-o imagine (cere programul tesseract instalat)
+Limbi tesseract, de exemplu ron sau eng (se poate repeta)	Limbi tesseract, de exemplu ron sau eng (se poate repeta)
+Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)	Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)
+Câte „clicuri” de rotiță între cadre	Câte „clicuri” de rotiță între cadre
+Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente	Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente
+Fișierul .evenimente.json (implicit cel de lângă clip)	Fișierul .evenimente.json (implicit cel de lângă clip)
+Listează linkurile și vizionările lor	Listează linkurile și vizionările lor
+Arată cine a vizionat un link, când și cât	Arată cine a vizionat un link, când și cât
+Retrage un link	Retrage un link
+Încarcă pe WebDAV sau la adresa personalizată din setări	Încarcă pe WebDAV sau la adresa personalizată din setări
+Verifică mediul: FFmpeg, codificatoare, afișaj	Verifică mediul: FFmpeg, codificatoare, afișaj
+Arată setările și locul lor	Arată setările și locul lor
+Eroare	Eroare
+Utilizare	Utilizare
+Argumente	Argumente
+Comenzi	Comenzi
+Opțiuni	Opțiuni
+Arată ajutorul	Arată ajutorul
+Arată acest mesaj sau ajutorul subcomenzii date	Arată acest mesaj sau ajutorul subcomenzii date
+nu există niciun dispozitiv de redare implicit	nu există niciun dispozitiv de redare implicit
+nu pot afla formatul dispozitivului de redare: {}	nu pot afla formatul dispozitivului de redare: {}
+nu pot deschide captura sunetului de sistem (WASAPI loopback): {}	nu pot deschide captura sunetului de sistem (WASAPI loopback): {}
+format de eșantion nesuportat al dispozitivului de redare: {}	format de eșantion nesuportat al dispozitivului de redare: {}
+nu pot porni captura sunetului de sistem: {}	nu pot porni captura sunetului de sistem: {}
+nu pot porni firul de captură a sunetului	nu pot porni firul de captură a sunetului
+dispozitivul de redare nu a răspuns la deschiderea capturii	dispozitivul de redare nu a răspuns la deschiderea capturii
+nu pot deschide soclul local pentru sunet	nu pot deschide soclul local pentru sunet
+nu pot afla portul soclului pentru sunet	nu pot afla portul soclului pentru sunet
+nu pot configura soclul pentru sunet	nu pot configura soclul pentru sunet
+nu pot porni firul de sunet	nu pot porni firul de sunet
+cod de limbă gol	cod de limbă gol
+cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)	cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)
+tesseract --list-langs a eșuat: {}	tesseract --list-langs a eșuat: {}
+cale nevalidă: {}	cale nevalidă: {}
+limba „{}” nu este instalată pentru tesseract (limbi instalate: {})	limba „{}” nu este instalată pentru tesseract (limbi instalate: {})
+tesseract a eșuat: {}	tesseract a eșuat: {}
+tesseract a întors text care nu este UTF-8	tesseract a întors text care nu este UTF-8
+nu pot crea fișierul temporar pentru OCR	nu pot crea fișierul temporar pentru OCR
+nu pot scrie imaginea temporară pentru OCR	nu pot scrie imaginea temporară pentru OCR
+nu pot șterge fișierul temporar pentru OCR	nu pot șterge fișierul temporar pentru OCR
+numărul maxim de cadre trebuie să fie cel puțin 1	numărul maxim de cadre trebuie să fie cel puțin 1
+captura cadrului {} a eșuat	captura cadrului {} a eșuat
+dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})	dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})
+derularea după cadrul {} a eșuat	derularea după cadrul {} a eșuat
+nu mă pot conecta la serverul X „{}”	nu mă pot conecta la serverul X „{}”
+serverul X nu are ecranul cerut	serverul X nu are ecranul cerut
+coordonate în afara ecranului: ({}, {})	coordonate în afara ecranului: ({}, {})
+prea mulți pași de rotiță: {} (maximum 1000)	prea mulți pași de rotiță: {} (maximum 1000)
+serverul X nu oferă extensia XTEST, necesară pentru derulare	serverul X nu oferă extensia XTEST, necesară pentru derulare
+mutarea indicatorului a eșuat	mutarea indicatorului a eșuat
+trimiterea rotiței a eșuat	trimiterea rotiței a eșuat
+sincronizarea cu serverul X a eșuat	sincronizarea cu serverul X a eșuat
+interogarea indicatorului a eșuat	interogarea indicatorului a eșuat
+derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)	derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)
+citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)	citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)
+nu există niciun cadru de lipit	nu există niciun cadru de lipit
+cadrele au dimensiune zero	cadrele au dimensiune zero
+cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune	cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune
+imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre	imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre
+imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre	imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre
+Cale FFmpeg nevalidă: {}	Cale FFmpeg nevalidă: {}
+Cale video nevalidă: {}	Cale video nevalidă: {}
+Cale de ieșire nevalidă: {}	Cale de ieșire nevalidă: {}
+Fișierul video nu există: {}	Fișierul video nu există: {}
+Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}	Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}
+Nu am putut crea directorul temporar pentru suprapunere	Nu am putut crea directorul temporar pentru suprapunere
+Nu am putut restrânge drepturile directorului temporar	Nu am putut restrânge drepturile directorului temporar
+Nu am putut scrie scriptul ASS temporar	Nu am putut scrie scriptul ASS temporar
+Nu am putut porni FFmpeg ({})	Nu am putut porni FFmpeg ({})
+FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}	FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}
+Nu am putut șterge directorul temporar al suprapunerii	Nu am putut șterge directorul temporar al suprapunerii
+Nu am putut serializa evenimentele de intrare	Nu am putut serializa evenimentele de intrare
+Nu am putut crea fișierul de evenimente {}	Nu am putut crea fișierul de evenimente {}
+Nu am putut scrie fișierul de evenimente {}	Nu am putut scrie fișierul de evenimente {}
+Nu am putut citi fișierul de evenimente {}	Nu am putut citi fișierul de evenimente {}
+Fișierul de evenimente {} nu este valid	Fișierul de evenimente {} nu este valid
+Evidențierea clicurilor și a tastelor este nesuportată încă pe acest sistem (deocamdată funcționează doar pe Linux/BSD cu X11).	Evidențierea clicurilor și a tastelor este nesuportată încă pe acest sistem (deocamdată funcționează doar pe Linux/BSD cu X11).
+Nu am putut citi tabela de taste X11	Nu am putut citi tabela de taste X11
+Nu m-am putut conecta la afișajul X11 „{}”	Nu m-am putut conecta la afișajul X11 „{}”
+Afișajul X11 „{}” nu are ecranul {}	Afișajul X11 „{}” nu are ecranul {}
+Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor	Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor
+Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0	Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0
+Nu am putut cere evenimentele brute XInput2	Nu am putut cere evenimentele brute XInput2
+Nu am putut citi starea indicatorului	Nu am putut citi starea indicatorului
+Nu am putut porni firul de jurnalizare	Nu am putut porni firul de jurnalizare
+codificarea JPEG a cadrului a eșuat	codificarea JPEG a cadrului a eșuat
+dimensiuni video nevalide pentru JPEG: {}x{}	dimensiuni video nevalide pentru JPEG: {}x{}
+număr de cadre pe secundă nevalid: {} (permis: 1–240)	număr de cadre pe secundă nevalid: {} (permis: 1–240)
+nu s-a putut crea fișierul {}	nu s-a putut crea fișierul {}
+nu s-a putut scrie antetul AVI	nu s-a putut scrie antetul AVI
+cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}	cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}
+nu există încă niciun cadru de repetat	nu există încă niciun cadru de repetat
+fișierul AVI a fost deja încheiat	fișierul AVI a fost deja încheiat
+datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)	datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)
+nu s-au putut scrie ultimele cadre în fișierul AVI	nu s-au putut scrie ultimele cadre în fișierul AVI
+nu s-a putut deschide {}	nu s-a putut deschide {}
+nu s-a putut citi mărimea fișierului	nu s-a putut citi mărimea fișierului
+{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat	{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat
+citirea fișierului AVI a eșuat	citirea fișierului AVI a eșuat
+cadru nevalid: {}x{} cu {} octeți (ar trebui {})	cadru nevalid: {}x{} cu {} octeți (ar trebui {})
+nu s-a putut salva imaginea PNG în {}	nu s-a putut salva imaginea PNG în {}
+format de pixel nesuportat: {} biți pe pixel	format de pixel nesuportat: {} biți pe pixel
+linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți	linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți
+date de imagine incomplete: {} octeți primiți, {} necesari	date de imagine incomplete: {} octeți primiți, {} necesari
+ecranul are dimensiune zero	ecranul are dimensiune zero
+regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}	regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}
+Windows nu a raportat dimensiunea ecranului	Windows nu a raportat dimensiunea ecranului
+nu s-a putut obține contextul grafic al ecranului (GetDC)	nu s-a putut obține contextul grafic al ecranului (GetDC)
+captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)	captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)
+nume de afișaj X11 nevalid: {}	nume de afișaj X11 nevalid: {}
+nu s-a putut deschide conexiunea X11 către {}	nu s-a putut deschide conexiunea X11 către {}
+serverul X11 nu are ecranul {}	serverul X11 nu are ecranul {}
+serverul X11 nu descrie formatul de culoare al ferestrei rădăcină	serverul X11 nu descrie formatul de culoare al ferestrei rădăcină
+cererea X11 GetGeometry a eșuat	cererea X11 GetGeometry a eșuat
+serverul X11 a refuzat GetGeometry	serverul X11 a refuzat GetGeometry
+cererea X11 GetImage a eșuat	cererea X11 GetImage a eșuat
+serverul X11 a refuzat captura (GetImage)	serverul X11 a refuzat captura (GetImage)
+serverul X11 nu a anunțat un format de imagine pentru adâncimea {}	serverul X11 nu a anunțat un format de imagine pentru adâncimea {}
+DER trunchiat: lipsește eticheta	DER trunchiat: lipsește eticheta
+DER: etichetele pe mai mulți octeți nu sunt acceptate	DER: etichetele pe mai mulți octeți nu sunt acceptate
+DER trunchiat: lipsește lungimea	DER trunchiat: lipsește lungimea
+DER: lungime invalidă	DER: lungime invalidă
+DER trunchiat: conținut mai scurt decât lungimea declarată	DER trunchiat: conținut mai scurt decât lungimea declarată
+la citirea câmpului {}	la citirea câmpului {}
+DER: dată care nu este text ASCII	DER: dată care nu este text ASCII
+DER: data nu este în UTC (lipsește „Z”)	DER: data nu este în UTC (lipsește „Z”)
+DER: dată cu caractere nepermise	DER: dată cu caractere nepermise
+DER: format de dată necunoscut	DER: format de dată necunoscut
+DER: dată în afara intervalelor permise	DER: dată în afara intervalelor permise
+la citirea numărului de serie	la citirea numărului de serie
+la citirea notBefore	la citirea notBefore
+la citirea notAfter	la citirea notAfter
+limitele proxy-ului TLS trebuie să fie mai mari decât zero	limitele proxy-ului TLS trebuie să fie mai mari decât zero
+nu pot asculta TLS pe {}	nu pot asculta TLS pe {}
+nu pot afla adresa locală a proxy-ului TLS	nu pot afla adresa locală a proxy-ului TLS
+nu pot porni firul de acceptare TLS	nu pot porni firul de acceptare TLS
+nu pot crea starea TLS	nu pot crea starea TLS
+proxy-ul se oprește	proxy-ul se oprește
+negocierea TLS a depășit timpul permis	negocierea TLS a depășit timpul permis
+scriere eșuată în timpul negocierii TLS	scriere eșuată în timpul negocierii TLS
+clientul a închis conexiunea în timpul negocierii TLS	clientul a închis conexiunea în timpul negocierii TLS
+negociere TLS eșuată: {}	negociere TLS eșuată: {}
+citire eșuată în timpul negocierii TLS	citire eșuată în timpul negocierii TLS
+backend-ul local nu răspunde	backend-ul local nu răspunde
+nu pot crea directorul {}	nu pot crea directorul {}
+certificatul abia generat nu poate fi reîncărcat	certificatul abia generat nu poate fi reîncărcat
+nu pot citi certificatul {}	nu pot citi certificatul {}
+nu pot citi cheia privată {}	nu pot citi cheia privată {}
+identitate TLS invalidă ({} / {})	identitate TLS invalidă ({} / {})
+certificat PEM invalid: {}	certificat PEM invalid: {}
+fișierul de certificat nu conține niciun certificat PEM	fișierul de certificat nu conține niciun certificat PEM
+cheie privată PEM invalidă: {}	cheie privată PEM invalidă: {}
+versiunile TLS implicite nu sunt disponibile	versiunile TLS implicite nu sunt disponibile
+certificatul și cheia privată nu pot fi folosite împreună	certificatul și cheia privată nu pot fi folosite împreună
+nume nepotrivit pentru certificat: {}	nume nepotrivit pentru certificat: {}
+nu pot genera cheia privată: {}	nu pot genera cheia privată: {}
+nu pot semna certificatul: {}	nu pot semna certificatul: {}
+cale fără nume de fișier: {}	cale fără nume de fișier: {}
+nu se poate crea dosarul {}	nu se poate crea dosarul {}
+nu se poate scrie jetonul de restaurare în {}	nu se poate scrie jetonul de restaurare în {}
+valoare goală într-o conductă GStreamer	valoare goală într-o conductă GStreamer
+numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})	numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})
+debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})	debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})
+descriptor de fișier nevalid: {}	descriptor de fișier nevalid: {}
+calea fișierului de ieșire nu este UTF-8 valid	calea fișierului de ieșire nu este UTF-8 valid
+calea fișierului de ieșire trebuie să fie absolută: {}	calea fișierului de ieșire trebuie să fie absolută: {}
+sesiunea portalului nu a putut fi închisă: {}	sesiunea portalului nu a putut fi închisă: {}
+{}: cererea de captură a fost refuzată sau anulată de utilizator	{}: cererea de captură a fost refuzată sau anulată de utilizator
+{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)	{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)
+trebuie permis cel puțin un tip de sursă: monitor sau fereastră	trebuie permis cel puțin un tip de sursă: monitor sau fereastră
+portalul nu a întors niciun flux video	portalul nu a întors niciun flux video
+nu s-a putut porni `{}`	nu s-a putut porni `{}`
+starea procesului de înregistrare nu a putut fi citită	starea procesului de înregistrare nu a putut fi citită
+identificator de proces nevalid	identificator de proces nevalid
+așteptarea procesului de înregistrare a eșuat	așteptarea procesului de înregistrare a eșuat

@@ -1,0 +1,419 @@
+zonă invalidă „{}”; forma este X,Y,LxH	yaramaz saha „{}”; şekli X,Y,LxH
+monitoarele se numără de la 1	monitorlar 1 den sayılır
+fișierul nu există: {}	fayl yoq: {}
+parola nu poate fi goală	parol boş ola bilmez
+ora trebuie scrisă HH:MM, de exemplu 14:30	saat HH:MM şeklinde yazılmalı, meselâ 14:30
+Link copiat în clipboard.	Link panoğa kopiyalandı.
+Linkul este servit cât timp rulează serverul: `pelicula serve` sau fila Partajare din interfața grafică.	Link server işlegen vaqıtta hızmet ete: `pelicula serve` yaki grafik arayüzdeki Paylaşuv sekmesi.
+FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).	FFmpeg tapılmadı: yerli motor qullanıla (yalñız körünti, AVI).
+nu pot citi {}	{} oqup olmayım
+Pornesc peste {} (Ctrl+C renunță).	{} üstünden başlayım (Ctrl+C vazgeçe).
+Evidențierea nu este disponibilă: {}	Ayırıp köstermek mümkün degil: {}
+Cameră de rețea: pagină {} · flux {}flux.mjpg · cadru {}cadru.jpg	Tarmaq kamerası: saife {} · aqım {}flux.mjpg · kadr {}cadru.jpg
+Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.	Kayd ketmekte. Ctrl+C yaki `pelicula stop` toqtata; `pelicula toggle` fasıla bere/devam ete.
+\nDisc aproape plin: opresc și salvez înregistrarea.	\nDisk deyerli tolu: toqtatıp kaydnı saqlayım.
+Înregistrare abandonată.	Kayd vazgeçildi.
+Adăugat în bibliotecă: {}	Kitaphanege ekleldi: {}
+Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.	Kaydda fasılalar bar edi, onıñ içün vaqialarnıñ vaqıtları kelişmey: yalñız {} saqlandı.
+Nu s-a înregistrat niciun clic sau tastă.	Bir de tıqlama yaki tuş kayd etilmedi.
+Transmisia s-a încheiat.	Yayım tamamlandı.
+nu pot afla dimensiunea clipului	klipniñ ölçüsini bilip olmayım
+motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)	yerli motor şimdilik yalñız bütün ekranını yaki bir sahanı (--region) bile
+Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.	Yerli motor ile kayd ketmekte (sessiz). Ctrl+C yaki `pelicula stop` toqtata.
+Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.	Fayl AVI formatınıñ çegine yetti (taqriben 1,9 GiB) ve kayd orada toqtadı.
+Alegeți în fereastra sistemului ce se înregistrează…	Sistema penceresinde neni kayd etmekni saylañız…
+Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.	Kayd ketmekte (Wayland, sessiz). Ctrl+C toqtata.
+această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`	bu yığım Wayland körüntisini ihtiva etmey; `cargo build --release -p pelicula-cli --features wayland` ile yañıdan yığıñız
+fișierul de adnotări nu este valid	añlatma fayl yaramaz
+{} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.	soñki 15 saniyede {} çalışma cüzdanı deñiştirildi, olar canlı kaydğa añlaşılğan ola bile; bir qaç saniyeden soñ yañıdan deneñiz.
+Nu am găsit înregistrări întrerupte.	Toqtağan kaydlar tapılmadı.
+Nu am putut enumera monitoarele (pe Linux este nevoie de xrandr sau xdpyinfo).	Monitorlarnı sayıp olmadım (Linux'ta xrandr yaki xdpyinfo kerek).
+Surse audio:	Ses menbaları:
+Camere:	Kameralar:
+Scos din bibliotecă: {}	Kitaphaneden çıqarıldı: {}
+{} intrări curățate.	{} yazı tazalandı.
+{} există deja	{} endi bar
+parolele nu coincid; nu am criptat nimic	paroller kelişmey; hiç bir şey şifrelenmedi
+cadru invalid	yaramaz kadr
+Atenție: {}	Diqqat: {}
+{} cadre, {}×{} px	{} kadr, {}×{} px
+Server de partajare la {} (Ctrl+C oprește).	Paylaşuv serveri {} adresinde (Ctrl+C toqtata).
+HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.	Öz-imzalı sertifikatlı HTTPS: brauzer ilk açılğanda tasdıqlav soraycaq.
+Amprenta SHA-256 de comparat: {}	Qıyaslamaq içün SHA-256 izi: {}
+Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți "share_tls": true în setări.	Not: `pelicula share` basqan linkler yalñız ayarlarda "share_tls": true yazılsa https:// ile başlay.
+{}  {}  vizionări: {}  vizitatori: {}  timp: {}{}{}	{}  {}  baqışlar: {}  ziyaretçiler: {}  vaqıt: {}{}{}
+link necunoscut	añıqlanmağan link
+PELICULA {}	PELICULA {}
+Date: {}	Berilgenler: {}
+FFmpeg: {}	FFmpeg: {}
+Codec video ales: {}	Saylanğan video kodek: {}
+Monitoare găsite: {}	Tapılğan monitorlar: {}
+FFmpeg: LIPSEȘTE — {}	FFmpeg: YOQ — {}
+Afișaj X11: {}	X11 körsetüvi: {}
+ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.	DİQQAT: Wayland seansı — X11 körüntisi Wayland'nıñ öz pencerelerini körmey.
+Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):	Wayland (portal vastasınen körünti: `pelicula record --wayland`, --features wayland ile yığım):
+OCR (tesseract): {}	OCR (tesseract): {}
+Transcriere: {}	Yazıya çevirüv: {}
+nu pot crea {}	{} yaratıp olmayım
+fișierul {} este ținut ocupat de alt proces	{} fayl başqa cereyan tarafından qullanıla
+există deja o înregistrare în curs (procesul {}); opriți-o cu `pelicula stop`	kayd ketmekte (cereyan {}); `pelicula stop` ile toqtatıñız
+nu există nicio înregistrare în curs	kayd ketmey
+derivarea cheii a eșuat: {}	açar türetüvi muvafaqiyetsiz: {}
+criptarea a eșuat	şifrelev muvafaqiyetsiz
+fișierul nu este criptat cu PELICULA	fayl PELICULA ile şifrelenmegen
+fișierul criptat este deteriorat sau trunchiat	şifrelengen fayl zarar körgen yaki kesilgen
+parolă greșită sau fișier deteriorat	yañlış parol yaki zarar körgen fayl
+nu am găsit niciun microfon	mikrofon tapılmadı
+nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)	sistema sesi içün aylana cihazı tapılmadı (Windows: „Stereo Mix” ni qosıñız yaki virtual ses kabelini quruñız; macOS: BlackHole quruñız)
+efect necunoscut „{}”; vezi `pelicula effects`	añıqlanmağan efekt „{}”; `pelicula effects` baqıñız
+FFmpeg nu a fost găsit. Instalați-l (ffmpeg.org) sau indicați calea în Setări.	FFmpeg tapılmadı. Onı quruñız (ffmpeg.org) yaki yolunı Ayarlarda kösteriñiz.
+pe Linux fereastra trebuie rezolvată întâi într-o zonă	Linux'ta pencere avval bir sahağa çevrilmeli
+capturarea după titlul ferestrei nu este disponibilă pe macOS; alegeți o zonă	pencere adı boyunca körünti macOS'ta mümkün degil; saha saylañız
+rezoluția camerei trebuie să fie de forma 1280x720	kameranıñ çözümlügi 1280x720 şeklinde olmalı
+alegeți o cameră web în Setări	Ayarlarda veb-kamera saylañız
+camera virtuală și camera de rețea au nevoie de imagine	virtual kamera ve tarmaq kamerası körüntige muhtac
+pentru înregistrare doar audio activați microfonul sau sunetul sistemului	yalñız ses kaydı içün mikrofonnı yaki sistema sesini açıñız
+lipsește adresa fluxului	aqım adresi yoq
+adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://	aqım adresi rtmp:// yaki rtmps:// ile başlamalı
+adresa fluxului conține caractere nepermise ( | [ ] )	aqım adresinde yasaq işaretler bar ( | [ ] )
+fluxul RTMP cere H.264; alegeți containerul MP4/MKV	RTMP aqımı H.264 ister; MP4/MKV konteynerini saylañız
+camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)	virtual kamera yalñız Linux'ta mümkün (v4l2loopback modulü)
+dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN	virtual kamera cihazı /dev/videoN şeklinde olmalı
+identificator invalid „{}” (cel puțin 3 caractere hexazecimale)	yaramaz kimlik „{}” (eñ az 3 onaltılıq işaret)
+nu există niciun element cu identificatorul „{}”	„{}” kimlikli bir şey yoq
+identificatorul „{}” este ambiguu	„{}” kimligi añlaşılmaz
+calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual	fayl yolu nisbiy („{}”); başqa faylğa tiymemek içün silmeyim. Qolnen siliñiz
+nu pot deschide portul {}: {}	{} portunı açıp olmayım: {}
+nu pot deschide portul {} pentru HTTPS: {}	HTTPS içün {} portunı açıp olmayım: {}
+interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)	yaramaz aralıq: soñu başından soñ olmalı (soñlu qıymetler, saniyelerde)
+format necunoscut: {}	añıqlanmağan format: {}
+viteza trebuie să fie între 0,25 și 4	tezlik 0,25 ile 4 arasında olmalı
+indicați în Setări executabilul whisper-cli	Ayarlarda whisper-cli icra etilgenini kösteriñiz
+indicați în Setări modelul Whisper (.bin)	Ayarlarda Whisper modelini (.bin) kösteriñiz
+nu pot porni {}: {}	{} başlatıp olmayım: {}
+transcrierea a eșuat: {}	yazıya çevirüv muvafaqiyetsiz: {}
+imaginea nu există: {}	körünti yoq: {}
+am nevoie de un fișier de subtitrări .vtt sau .srt existent	mevcut .vtt yaki .srt altyazı faylı kerek
+alegeți cel puțin una dintre reducerea zgomotului și normalizare	gürültini azaltuv ve normallaştıruvdan eñ az birini saylañız
+clipul nu are sunet	klipte ses yoq
+culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b	renk RRGGBB şeklinde yazılmalı, meselâ 1e293b
+culoare invalidă	yaramaz renk
+pentru lipire este nevoie de cel puțin două clipuri	yapıştıruv içün eñ az eki klip kerek
+primul fișier nu are imagine	birinci faylda körünti yoq
+toate fișierele trebuie să aibă imagine	bütün fayllarda körünti olmalı
+textul nu încape într-un cod QR: {}	metin QR kodunağa sığmay: {}
+sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. Porniți o sesiune X11 (Xorg) sau setați PELICULA_ALLOW_WAYLAND=1 pentru a încerca oricum.	seans Wayland'da işley, anda X11 körüntisi öz pencerelerni körmey. X11 (Xorg) seansını başlatıñız yaki yine de deñemek içün PELICULA_ALLOW_WAYLAND=1 qoyuñız.
+monitorul {} nu există	{} monitori yoq
+nu am găsit fereastra „{}” (este nevoie de utilitarul xwininfo)	„{}” penceresi tapılmadı (xwininfo qurallı kerek)
+spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire	diskte yer yetmey ({} MiB boş); yer boşatıñız yaki başqa çıqış cüzdanını saylañız
+durata maximă a fost atinsă	eñ çoq devamlılıq yetildi
+nu pot porni FFmpeg	FFmpeg başlatıp olmayım
+FFmpeg s-a oprit imediat:\n{}	FFmpeg derhal toqtadı:\n{}
+FFmpeg nu și-a deschis ieșirea	FFmpeg çıqışını açmadı
+pauza este disponibilă doar la înregistrarea în fișier	fasıla yalñız faylğa kayd etkende mümkün
+înregistrarea nu a produs date:\n{}	kayd malümat bermedi:\n{}
+finalizarea a eșuat: {}	tamamlav muvafaqiyetsiz: {}
+o înregistrare este în curs în acest proces	bu cereyanda kayd ketmekte
+culoare invalidă „{}”; forma este RRGGBB, de exemplu 1e293b	yaramaz renk „{}”; şekli RRGGBB, meselâ 1e293b
+textul nu poate fi desenat: nu am găsit niciun font de sistem	metin çizilip olmay: sistema şrifti tapılmadı
+textul este prea mare pentru a fi desenat (cel mult {} pixeli)	metin çizilmek içün pek büyük (eñ çoq {} piksel)
+textul nu conține nimic de desenat	metinde çizilecek bir şey yoq
+fișierul scenei nu este un JSON valid pentru o scenă	sahne faylı sahne içün yaramaz JSON
+dimensiunile pânzei trebuie să fie între 16 și {} pixeli	tuval ölçüleri 16 ile {} piksel arasında olmalı
+dimensiunile pânzei trebuie să fie numere pare	tuval ölçüleri çift sanlar olmalı
+scena nu are niciun strat	sahnede tabaqa yoq
+scena are prea multe straturi ({}; cel mult {})	sahnede tabaqa pek çoq ({}; eñ çoq {})
+stratul {}: lățimea și înălțimea trebuie să fie mai mari decât zero	tabaqa {}: enlik ve boy sıfırdan büyük olmalı
+stratul {}: dimensiunea depășește {} pixeli	tabaqa {}: ölçü {} pikselden aşa
+stratul {}: înălțimea se poate da doar împreună cu lățimea	tabaqa {}: boy yalñız enlik ile bile berile
+stratul {}: poziția este în afara limitelor (±{})	tabaqa {}: yer çeklerden taşqan (±{})
+stratul {}: opacitatea trebuie să fie între 0 și 1	tabaqa {}: şeffaflıq 0 ile 1 arasında olmalı
+stratul {}: un strat de ecran are nevoie de lățime (w)	tabaqa {}: ekran tabaqasına enlik (w) kerek
+stratul {}: zona de ecran este prea mică	tabaqa {}: ekran sahası pek kiçik
+stratul {}: un strat de cameră are nevoie de lățime (w)	tabaqa {}: kamera tabaqasına enlik (w) kerek
+stratul {}	tabaqa {}
+stratul {}: rezoluția camerei trebuie să fie de forma 1280x720	tabaqa {}: kameranıñ çözümlügi 1280x720 şeklinde olmalı
+stratul {}: fișierul „{}” nu există	tabaqa {}: „{}” faylı yoq
+stratul {}: imaginea trebuie să fie png, jpg, jpeg, webp sau bmp	tabaqa {}: körünti png, jpg, jpeg, webp yaki bmp olmalı
+stratul {}: textul este gol	tabaqa {}: metin boş
+stratul {}: textul este prea lung (cel mult 2000 de caractere)	tabaqa {}: metin pek uzun (eñ çoq 2000 işaret)
+stratul {}: mărimea textului trebuie să fie între 6 și 400	tabaqa {}: metin ölçüsi 6 ile 400 arasında olmalı
+stratul {}: marginea casetei este prea mare (cel mult 400)	tabaqa {}: qutu qırı pek büyük (eñ çoq 400)
+nu pot scrie {}	{} yazıp olmayım
+dimensiunile pânzei sunt în afara limitelor	tuval ölçüleri çeklerden taşqan
+scena trebuie să aibă între 1 și {} straturi	sahnede 1 ile {} arasında tabaqa olmalı
+stratul {}: dimensiune nepermisă	tabaqa {}: yasaq ölçü
+stratul {}: straturile de text trebuie pregătite întâi (Scene::resolve)	tabaqa {}: metin tabaqaları evel azırlanmalı (Scene::resolve)
+stratul {}: camera rotundă are nevoie de lățime (w)	tabaqa {}: yuvarlaq kameraga enlik (w) kerek
+ținta nu poate fi capturată nativ	maqsat yerli usulnen tutulıp olmay
+cadru nativ invalid	yaramaz yerli kadr
+{} Captura nativă a eșuat și ea: {}	{} Yerli körünti de muvafaqiyetsiz: {}
+nu am găsit fereastra „{}”	„{}” penceresi tapılmadı
+captura a eșuat: {}	körünti muvafaqiyetsiz: {}
+fotografia a eșuat: {}	fotoürüv muvafaqiyetsiz: {}
+fișierul este criptat; decriptați-l înainte de a-l partaja	fayl şifrelengen; paylaşmazdan evel şifrelevni açıñız
+dați cel puțin primele 6 caractere ale jetonului	jetonnıñ eñ az ilk 6 işaretini beriñiz
+nu există niciun link care începe cu „{}”	„{}” ile başlağan link yoq
+cale fără nume de fișier	fayl adısız yol
+adresa trebuie să înceapă cu https:// (sau http://)	adres https:// (yaki http://) ile başlamalı
+refuz să trimit parola WebDAV necriptat: folosiți o adresă https://	WebDAV parolini şifrelemey yibermeyim: https:// adresini qullanıñız
+serverul WebDAV a răspuns cu {}	WebDAV serveri cevap berdi: {}
+încărcarea a eșuat: {}	yüklev muvafaqiyetsiz: {}
+serverul a răspuns cu {}	server cevap berdi: {}
+răspunsul nu este JSON	cevap JSON degil
+cheia „{}” lipsește din răspuns	„{}” açarı cevapta yoq
+cheia „{}” nu este text	„{}” açarı metin degil
+PELICULA: scurtătura globală nu a putut fi înregistrată: {}	PELICULA: global qısqa yol kaydedilip olmadı: {}
+PELICULA: scurtăturile globale nu sunt disponibile în această sesiune	PELICULA: global qısqa yollar bu seansta mümkün degil
+PELICULA: {}	PELICULA: {}
+PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită	PELICULA — ekran kaydı, añlatmalı körüntiler ve öz-server paylaşuvı
+Înregistrează ecranul, camera și/sau sunetul	Ekranını, kamerağa ve/yaki sesni kayd eter
+Zonă: X,Y,LxH (de exemplu 100,50,1280x720)	Saha: X,Y,LxH (meselâ 100,50,1280x720)
+Numărul monitorului (1 = primul)	Monitor nomerası (1 = birinci)
+Titlul ferestrei	Pencere adı
+Durata în secunde (implicit: până la oprire)	Saniye ile devamlılıq (standart: toqtatqanğa qadar)
+Microfon: off, default sau numele dispozitivului	Mikrofon: off, default yaki cihaz adı
+Sunetul calculatorului: off, default sau numele sursei	Kompyuter sesi: off, default yaki menba adı
+Fără numărătoare inversă	Keri sayuvsız
+Transmite live către o adresă rtmp:// în loc să salveze	Saqlamaq yerine rtmp:// adresine canlı yayımla
+Tampon de reluare: la oprire se salvează doar ultimele secunde	Tekrarlav tamponı: toqtatqanda yalñız soñki saniyeler saqlana
+Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe	Virtual kamera (Linux, v4l2loopback): körüntini başqa programlarğa yibere
+Cameră de rețea: servește imaginea ca MJPEG prin HTTP	Tarmaq kamerası: körüntini HTTP ile MJPEG olaraq hızmet ete
+Efect pentru cameră (se poate repeta; vezi `pelicula effects`)	Kamera içün efekt (tekrarlanabilir; `pelicula effects` baqıñız)
+Camera: dispozitiv, fișier video/imagine sau adresă de flux	Kamera: cihaz, video/körünti faylı yaki aqım adresi
+Camera ca bulă rotundă	Kamera yuvarlaq pufçıq olaraq
+Reduce zgomotul microfonului	Mikrofonnıñ gürültisini azalta
+Microfonul și sunetul sistemului pe piste separate	Mikrofon ve sistema sesi ayrı izlerde
+Zona capturată urmărește cursorul (Linux/X11)	Tutulğan saha sıçqannı ize tuta (Linux/X11)
+Desenează chenarul zonei capturate (Linux/X11)	Tutulğan sahanıñ çerçevesini çize (Linux/X11)
+Oprește când fișierul atinge atâția MiB	Fayl bu qadar MiB'ge yetkende toqtata
+Pornește după atâtea secunde (înregistrare programată)	Bu qadar saniyeden soñ başlay (cedvelli kayd)
+Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)	Berilgen saatta başlay, HH:MM (bugün, yaki saat keçse yarın)
+Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)	Sonuç klipte sıçqan tıqlamalarını ayırıp köstere (Linux/X11)
+Arată tastele apăsate: implicit doar scurtăturile și tastele speciale	Basılğan tuşlarnı köstere: standart olaraq yalñız qısqa yollar ve hususiy tuşlar
+Arată TOATE tastele, inclusiv textul tastat (atenție la parole)	BÜTÜN tuşlarnı köstere, yazılğan metin de (parollarğa diqqat)
+Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG	Yerli motor, FFmpeg'siz: yalñız körünti, AVI/MJPEG faylı
+Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)	Wayland'da sistema portalı ile körünti (--features wayland ile yığım kerek)
+Creează un link de partajare la final	Soñunda paylaşuv linki yarata
+Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)	Serbest kompozitsiya: sahneli JSON faylı (`pelicula scene-example` baqıñız)
+Oprește înregistrarea pornită în alt proces	Başqa cereyanda başlağan kaydnı toqtata
+Pune pe pauză înregistrarea în curs	Ketken kaydnı fasılağa qoya
+Reia înregistrarea	Kaydnı devam ettire
+Pauză/reluare (bună de legat la o scurtătură globală)	Fasıla/devam (global qısqa yolğa bağlamaq içün yaraşıqlı)
+Renunță la înregistrarea în curs	Ketken kaydtan vazgeçe
+Face o captură de ecran	Ekran körüntisini ala
+Întârziere în secunde	Saniye ile keçiktirüv
+Fișier JSON cu adnotări de aplicat	Qullanılacaq añlatmalı JSON faylı
+Aplică adnotări (JSON) pe o imagine existentă	Mevcut körüntige añlatmalarnı (JSON) qullana
+Face o fotografie cu camera (cu efectele alese)	Kamera ile fotoürüv yapa (saylanğan efektler ile)
+Listează efectele disponibile pentru cameră	Kamera içün mevcut efektlerni cedvelleştire
+Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`	Başlanğıç sahnesini (JSON) `pelicula record --scene` içün basa
+Recuperează înregistrările rămase neterminate după o oprire forțată	Zorlap toqtatuvdan soñ bitmegen kaydlarnı tikley
+Listează monitoarele	Monitorlarnı cedvelleştire
+Listează microfoanele și camerele	Mikrofonlarnı ve kameralarnı cedvelleştire
+Biblioteca: etichete, colecții, căutare	Kitaphane: etiketler, kolleksiyalar, qıdıruv
+Listează (opțional filtrat: cuvinte sau #etichetă)	Cedvelleştire (istege köre süzülgen: sözler yaki #etiket)
+Adaugă un fișier existent	Mevcut faylnı ekley
+Adaugă sau scoate o etichetă	Etiket ekley yaki çıqara
+Pune într-o colecție sau scoate din ea	Kolleksiyağa qoya yaki andan çıqara
+Scoate din bibliotecă (cu --delete-file șterge și fișierul)	Kitaphaneden çıqara (--delete-file ile faylnı da sile)
+Curăță intrările ale căror fișiere au dispărut	Faylları yoq olğan yazılarnı tazalay
+Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast	Klipni eki an arasında (saniye) kese; kadrğa tüz, yaki --fast ile tez
+Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)	Yañıdan kodlamasız (başlanğıç evelki açar kadrğa yuvarlaqlana)
+Transformă un clip în GIF animat	Klipni animatsiyalı GIF'ke çevire
+Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)	mp4, webm, mkv, apng yaki webp'ke çevire (soñki ekisi: sessiz animatsiyalar)
+Extrage pista audio	Ses izini çıqara
+Schimbă viteza (0,25–4)	Tezlikni deñiştire (0,25–4)
+Transcrie local în subtitrări .vtt (cere whisper-cli configurat)	Yerli olaraq .vtt altyazılarğa yazıya çevire (sazlanğan whisper-cli kerek)
+Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)	Faylnı parol ile şifrele (PELICULA_PASSWORD yaki sual)
+Decriptează un fișier .pelicula	.pelicula faylınıñ şifrelevini aça
+Creează un link de partajare pentru un fișier sau un element din bibliotecă	Fayl yaki kitaphane unsurı içün paylaşuv linki yarata
+Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)	Linkniñ paroli; „-” onı PELICULA_PASSWORD'dan oquy yaki soray (cereyan cedvelinde körünmey)
+Linkul se închide după atâtea vizionări (0 = nelimitat)	Link bu qadar baqıştan soñ yapıla (0 = çeksiz)
+Pagina nu oferă buton de descărcare	Saife yükleme tuğmesini bermey
+Arată și un cod QR în terminal	Terminalda QR kodunı da köstere
+Arată un cod QR pentru un text sau o adresă	Metin yaki adres içün QR kodunı köstere
+Estompează definitiv o zonă X,Y,LxH pe toată durata clipului	X,Y,LxH sahasını klipniñ bütün devamlılığında daimiy bulanıqlaştıra
+Suprapune o siglă (imagine) în colțul clipului	Klipniñ bucağına bir nışan (körünti) qoya
+Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)	Altyazılarnı körüntige yaqa (standart: klipniñ yanındaki .vtt faylı)
+Curăță sunetul: reduce zgomotul și normalizează volumul	Sesni tazalay: gürültini azalta ve sesniñ quvetini normallaştıra
+Încadrează clipul pe un fundal colorat	Klipni renkli fonğa yerleştire
+Lipește mai multe clipuri într-unul	Birçoq klipni bir kenge yapıştıra
+Încadrează o captură pe fundal, cu colțuri rotunjite și umbră	Körüntini fonğa, yuvarlaqlanğan bucaqlar ve kölge ile yerleştire
+Pornește serverul de partajare (Ctrl+C îl oprește)	Paylaşuv serverini başlata (Ctrl+C toqtata)
+HTTPS cu certificatul autosemnat al acestei instalări	Bu quruluşnıñ öz-imzalı sertifikatı ile HTTPS
+Citește textul dintr-o imagine (cere programul tesseract instalat)	Körüntideki metinni oquy (tesseract programı qurulğan olmalı)
+Limbi tesseract, de exemplu ron sau eng (se poate repeta)	Tesseract tilleri, meselâ ron yaki eng (tekrarlanabilir)
+Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)	Uzun körünti: sahanı özü aşağı sürüp kadrlarnı yapıştıra X,Y,LxH (Linux/X11)
+Câte „clicuri” de rotiță între cadre	Kadrlar arasında neçe rulon „tıqlaması”
+Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente	Klipniñ üstüne vaqialar faylındaki tıqlamalarnı ve tuşlarnı qoya
+Fișierul .evenimente.json (implicit cel de lângă clip)	.evenimente.json faylı (standart: klipniñ yanındakisi)
+Listează linkurile și vizionările lor	Linklerni ve olarnıñ baqışlarını cedvelleştire
+Arată cine a vizionat un link, când și cât	Linkni kim, ne vaqıt ve ne qadar baqqanını köstere
+Retrage un link	Linkni keri ala
+Încarcă pe WebDAV sau la adresa personalizată din setări	WebDAV'ğa yaki ayarlarda körsetilgen adresine yükley
+Verifică mediul: FFmpeg, codificatoare, afișaj	Muhitni teşkere: FFmpeg, kodlavcılar, körsetüv
+Arată setările și locul lor	Ayarlarnı ve olarnıñ yerini köstere
+Eroare	Hata
+Utilizare	Qullanuv
+Argumente	Argumentler
+Comenzi	Komandalar
+Opțiuni	Opsiyalar
+Arată ajutorul	Yardımnı köster
+Arată acest mesaj sau ajutorul subcomenzii date	Bu telgrafnı yaki berilgen alt komandanıñ yardımını köster
+nu există niciun dispozitiv de redare implicit	standart oynatuv cihazı yoq
+nu pot afla formatul dispozitivului de redare: {}	oynatuv cihazınıñ formatını bilip olmayım: {}
+nu pot deschide captura sunetului de sistem (WASAPI loopback): {}	sistema sesini tutuvnı (WASAPI loopback) açıp olmayım: {}
+format de eșantion nesuportat al dispozitivului de redare: {}	oynatuv cihazınıñ qullanılmağan örnek formatı: {}
+nu pot porni captura sunetului de sistem: {}	sistema sesini tutuvnı başlap olmayım: {}
+nu pot porni firul de captură a sunetului	ses tutuv ipini başlap olmayım
+dispozitivul de redare nu a răspuns la deschiderea capturii	oynatuv cihazı tutuvnı açqanda cevap bermedi
+nu pot deschide soclul local pentru sunet	ses içün yerli soketni açıp olmayım
+nu pot afla portul soclului pentru sunet	ses soketiniñ portunı bilip olmayım
+nu pot configura soclul pentru sunet	ses soketini sazlap olmayım
+nu pot porni firul de sunet	ses ipini başlap olmayım
+cod de limbă gol	til kodu boş
+cod de limbă nevalid: „{}” (sunt permise doar litere ASCII, cifre și „_”)	yaramaz til kodu: "{}" (yalñız ASCII arifleri, rakamlar ve "_" ruhset)
+tesseract --list-langs a eșuat: {}	tesseract --list-langs muvafaqiyetsiz: {}
+cale nevalidă: {}	yaramaz yol: {}
+limba „{}” nu este instalată pentru tesseract (limbi instalate: {})	"{}" tili tesseract içün qurulmağan (qurulğan tiller: {})
+tesseract a eșuat: {}	tesseract muvafaqiyetsiz: {}
+tesseract a întors text care nu este UTF-8	tesseract UTF-8 olmağan metin qaytardı
+nu pot crea fișierul temporar pentru OCR	OCR içün muvaqqat faylnı yaratıp olmayım
+nu pot scrie imaginea temporară pentru OCR	OCR içün muvaqqat körüntini yazıp olmayım
+nu pot șterge fișierul temporar pentru OCR	OCR içün muvaqqat faylnı silip olmayım
+numărul maxim de cadre trebuie să fie cel puțin 1	eñ çoq kadr sayısı kem de kem 1 olmalı
+captura cadrului {} a eșuat	{} kadrnı tutuv muvafaqiyetsiz
+dimensiunea ecranului s-a schimbat în timpul capturii cu derulare ({}x{} -> {}x{})	ekran ölçüsi aylanuv ile tutuv vaqıtında deñişti ({}x{} -> {}x{})
+derularea după cadrul {} a eșuat	{} kadrdan soñraki aylanuv muvafaqiyetsiz
+nu mă pot conecta la serverul X „{}”	"{}" X serverine bağlanıp olmayım
+serverul X nu are ecranul cerut	X serverinde istengen ekran yoq
+coordonate în afara ecranului: ({}, {})	ekrannıñ daşındaki koordinatlar: ({}, {})
+prea mulți pași de rotiță: {} (maximum 1000)	çarh adımları pek çoq: {} (eñ çoq 1000)
+serverul X nu oferă extensia XTEST, necesară pentru derulare	X serveri aylanuv içün kerekli XTEST kenişletmesini bermey
+mutarea indicatorului a eșuat	köstergiçni kötermek muvafaqiyetsiz
+trimiterea rotiței a eșuat	çarhnı yibermek muvafaqiyetsiz
+sincronizarea cu serverul X a eșuat	X serveri ile eşleştirüv muvafaqiyetsiz
+interogarea indicatorului a eșuat	köstergiç soravı muvafaqiyetsiz
+derularea automată este nesuportată încă pe acest sistem (doar Linux/X11)	özbaşına aylanuv bu sistemada daa qullanılmay (yalñız Linux/X11)
+citirea poziției indicatorului este nesuportată încă pe acest sistem (doar Linux/X11)	köstergiç mevqiini oquv bu sistemada daa qullanılmay (yalñız Linux/X11)
+nu există niciun cadru de lipit	yapıştıracaq kadr yoq
+cadrele au dimensiune zero	kadrlarnıñ ölçüsi sıfır
+cadrul {} are {}x{}, dar primul cadru are {}x{}; toate cadrele trebuie să aibă aceeași dimensiune	{} kadrnıñ ölçüsi {}x{}, amma ilk kadrnıñ ölçüsi {}x{}; bütün kadrlar bir ölçüde olmalı
+imaginea lipită ar depăși înălțimea maximă de {} px (la cadrul {}); folosește mai puține cadre	yapıştırılğan körünti eñ yüksek {} px yüksekligini aşar ({} kadrda); daa az kadr qullanıñız
+imaginea lipită ar depăși înălțimea maximă de {} px; folosește mai puține cadre	yapıştırılğan körünti eñ yüksek {} px yüksekligini aşar; daa az kadr qullanıñız
+Cale FFmpeg nevalidă: {}	Yaramaz FFmpeg yolu: {}
+Cale video nevalidă: {}	Yaramaz video yolu: {}
+Cale de ieșire nevalidă: {}	Yaramaz çıqış yolu: {}
+Fișierul video nu există: {}	Video fayl yoq: {}
+Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}	Çıqış fayl kirişten başqa olmalı: {}
+Nu am putut crea directorul temporar pentru suprapunere	Qaplav içün muvaqqat cüzdannı yaratıp olmadım
+Nu am putut restrânge drepturile directorului temporar	Muvaqqat cüzdannıñ aqlarını daraltıp olmadım
+Nu am putut scrie scriptul ASS temporar	Muvaqqat ASS skriptini yazıp olmadım
+Nu am putut porni FFmpeg ({})	FFmpeg'ni başlap olmadım ({})
+FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}	FFmpeg tıqlamalarnı ve tuşlarnı qaplap olmadı ({}): {}
+Nu am putut șterge directorul temporar al suprapunerii	Qaplavnıñ muvaqqat cüzdanını silip olmadım
+Nu am putut serializa evenimentele de intrare	Kiriş vaqialarını serileştirip olmadım
+Nu am putut crea fișierul de evenimente {}	{} vaqialar faylını yaratıp olmadım
+Nu am putut scrie fișierul de evenimente {}	{} vaqialar faylını yazıp olmadım
+Nu am putut citi fișierul de evenimente {}	{} vaqialar faylını oquıp olmadım
+Fișierul de evenimente {} nu este valid	{} vaqialar fayl yaramaz
+Evidențierea clicurilor și a tastelor este nesuportată încă pe acest sistem (deocamdată funcționează doar pe Linux/BSD cu X11).	Tıqlamalarnı ve tuşlarnı ayırıp köstermek bu sistemada daa qullanılmay (şimdilik yalñız X11 ile Linux/BSD'de işley).
+Nu am putut citi tabela de taste X11	X11 tuş cetvelini oquıp olmadım
+Nu m-am putut conecta la afișajul X11 „{}”	"{}" X11 ekranına bağlanıp olmadım
+Afișajul X11 „{}” nu are ecranul {}	"{}" X11 ekranında {} ekran yoq
+Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor	X11 serverinde tıqlamalarnı ve tuşlarnı ayırıp köstermek içün kerekli XInput2 kenişletmesi yoq
+Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0	X11 serverinde XInput {}.{} bar, amma kem de kem 2.0 kerek
+Nu am putut cere evenimentele brute XInput2	XInput2 işlenmegen vaqialarını istep olmadım
+Nu am putut citi starea indicatorului	Köstergiç alını oquıp olmadım
+Nu am putut porni firul de jurnalizare	Jurnal ipini başlap olmadım
+codificarea JPEG a cadrului a eșuat	kadrnıñ JPEG kodlavı muvafaqiyetsiz
+dimensiuni video nevalide pentru JPEG: {}x{}	JPEG içün yaramaz video ölçüleri: {}x{}
+număr de cadre pe secundă nevalid: {} (permis: 1–240)	yaramaz saniyedeki kadr sayısı: {} (ruhset: 1–240)
+nu s-a putut crea fișierul {}	{} fayl yaratılmadı
+nu s-a putut scrie antetul AVI	AVI başlığı yazılmadı
+cadrul are {}x{}, dar fișierul a fost creat pentru {}x{}	kadrnıñ ölçüsi {}x{}, amma fayl {}x{} içün yaratılğan
+nu există încă niciun cadru de repetat	tekrarlanacaq kadr daa yoq
+fișierul AVI a fost deja încheiat	AVI fayl endi tamamlanğan
+datele cadrului nu sunt un JPEG valid (lipsește marcajul SOI)	kadr malümatı yaramaz JPEG (SOI işareti yoq)
+nu s-au putut scrie ultimele cadre în fișierul AVI	soñki kadrlar AVI faylğa yazılmadı
+nu s-a putut deschide {}	{} açılmadı
+nu s-a putut citi mărimea fișierului	faylnıñ ölçüsi oqulmadı
+{} nu este un fișier AVI-MJPEG scris de PELICULA; nu poate fi reparat	{} PELICULA yazğan AVI-MJPEG fayl degil; tüzetilip olmay
+citirea fișierului AVI a eșuat	AVI faylnı oquv muvafaqiyetsiz
+cadru nevalid: {}x{} cu {} octeți (ar trebui {})	yaramaz kadr: {}x{}, {} bayt ({} olmalı edi)
+nu s-a putut salva imaginea PNG în {}	PNG körünti {} yerine saqlanmadı
+format de pixel nesuportat: {} biți pe pixel	qullanılmağan piksel formatı: piksel başına {} bit
+linie de imagine prea scurtă: {} octeți pentru {} pixeli a câte {} octeți	körünti satırı pek qısqa: {} bayt, her biri {} bayt olğan {} piksel içün
+date de imagine incomplete: {} octeți primiți, {} necesari	körünti malümatı tam degil: {} bayt alındı, {} kerek
+ecranul are dimensiune zero	ekranıñ ölçüsi sıfır
+regiunea {}x{}+{}+{} nu se intersectează cu ecranul de {}x{}	{}x{}+{}+{} saha {}x{} ekran ile kesişmey
+Windows nu a raportat dimensiunea ecranului	Windows ekran ölçüsini bildirmedi
+nu s-a putut obține contextul grafic al ecranului (GetDC)	ekrannıñ grafik bağlamı alınmadı (GetDC)
+captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)	GDI ile ekran tutuvı muvafaqiyetsiz (BitBlt/GetDIBits)
+nume de afișaj X11 nevalid: {}	yaramaz X11 ekran ismi: {}
+nu s-a putut deschide conexiunea X11 către {}	{} adresine X11 bağlantısı açılmadı
+serverul X11 nu are ecranul {}	X11 serverinde {} ekran yoq
+serverul X11 nu descrie formatul de culoare al ferestrei rădăcină	X11 serveri kök pencerenin renk formatını tasvirlemey
+cererea X11 GetGeometry a eșuat	X11 GetGeometry soravı muvafaqiyetsiz
+serverul X11 a refuzat GetGeometry	X11 serveri GetGeometry'ni ret etti
+cererea X11 GetImage a eșuat	X11 GetImage soravı muvafaqiyetsiz
+serverul X11 a refuzat captura (GetImage)	X11 serveri tutuvnı (GetImage) ret etti
+serverul X11 nu a anunțat un format de imagine pentru adâncimea {}	X11 serveri {} çuqurlıq içün körünti formatını bildirmedi
+DER trunchiat: lipsește eticheta	DER kesilgen: etiket yoq
+DER: etichetele pe mai mulți octeți nu sunt acceptate	DER: çoq baytlı etiketler qabul etilmey
+DER trunchiat: lipsește lungimea	DER kesilgen: uzunlıq yoq
+DER: lungime invalidă	DER: yaramaz uzunlıq
+DER trunchiat: conținut mai scurt decât lungimea declarată	DER kesilgen: mündericesi bildirilgen uzunlıqtan qısqa
+la citirea câmpului {}	{} meydanı oqulğanda
+DER: dată care nu este text ASCII	DER: ASCII metin olmağan tarih
+DER: data nu este în UTC (lipsește „Z”)	DER: tarih UTC degil ("Z" yoq)
+DER: dată cu caractere nepermise	DER: ruhset olmağan işaretli tarih
+DER: format de dată necunoscut	DER: belgisiz tarih formatı
+DER: dată în afara intervalelor permise	DER: tarih ruhset etilgen aralıqtan daşında
+la citirea numărului de serie	seriya nomerası oqulğanda
+la citirea notBefore	notBefore oqulğanda
+la citirea notAfter	notAfter oqulğanda
+limitele proxy-ului TLS trebuie să fie mai mari decât zero	TLS proksiniñ çekleri sıfırdan büyük olmalı
+nu pot asculta TLS pe {}	{} üzerinde TLS tıñlap olmayım
+nu pot afla adresa locală a proxy-ului TLS	TLS proksiniñ yerli adresini bilip olmayım
+nu pot porni firul de acceptare TLS	TLS qabul ipini başlap olmayım
+nu pot crea starea TLS	TLS alını yaratıp olmayım
+proxy-ul se oprește	proksi toqtay
+negocierea TLS a depășit timpul permis	TLS kelişüvi ruhset etilgen vaqıtnı aştı
+scriere eșuată în timpul negocierii TLS	TLS kelişüvi vaqtında yazuv muvafaqiyetsiz
+clientul a închis conexiunea în timpul negocierii TLS	müşteri TLS kelişüvi vaqtında bağlantını qapattı
+negociere TLS eșuată: {}	TLS kelişüvi muvafaqiyetsiz: {}
+citire eșuată în timpul negocierii TLS	TLS kelişüvi vaqtında oquv muvafaqiyetsiz
+backend-ul local nu răspunde	yerli backend cevap bermey
+nu pot crea directorul {}	{} cüzdanını yaratıp olmayım
+certificatul abia generat nu poate fi reîncărcat	yañı yaratılğan sertifikatnı yañıdan yüklep olmayım
+nu pot citi certificatul {}	{} sertifikatını oquıp olmayım
+nu pot citi cheia privată {}	{} hususiy açarını oquıp olmayım
+identitate TLS invalidă ({} / {})	yaramaz TLS kimligi ({} / {})
+certificat PEM invalid: {}	yaramaz PEM sertifikat: {}
+fișierul de certificat nu conține niciun certificat PEM	sertifikat faylında PEM sertifikat yoq
+cheie privată PEM invalidă: {}	yaramaz PEM hususiy açar: {}
+versiunile TLS implicite nu sunt disponibile	standart TLS versiyaları mevcut degil
+certificatul și cheia privată nu pot fi folosite împreună	sertifikat ve hususiy açar birge qullanılıp olmay
+nume nepotrivit pentru certificat: {}	sertifikat içün yaramaz isim: {}
+nu pot genera cheia privată: {}	hususiy açarnı yaratıp olmayım: {}
+nu pot semna certificatul: {}	sertifikatnı imzalap olmayım: {}
+cale fără nume de fișier: {}	fayl ismi olmağan yol: {}
+nu se poate crea dosarul {}	{} cüzdanı yaratılıp olmay
+nu se poate scrie jetonul de restaurare în {}	tiklev jetonı {} yerine yazılıp olmay
+valoare goală într-o conductă GStreamer	GStreamer boru hattında boş deger
+numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})	saniyedeki kadr sayısı 1 ile 240 arasında olmalı ({} alındı)
+debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})	video aqımı 100 ile 200000 kbit/s arasında olmalı ({} alındı)
+descriptor de fișier nevalid: {}	yaramaz fayl tasviri: {}
+calea fișierului de ieșire nu este UTF-8 valid	çıqış fayl yolu yaramaz UTF-8
+calea fișierului de ieșire trebuie să fie absolută: {}	çıqış fayl yolu mutlaq olmalı: {}
+sesiunea portalului nu a putut fi închisă: {}	portal seansı qapatılıp olmadı: {}
+{}: cererea de captură a fost refuzată sau anulată de utilizator	{}: körüntini tutuv talabını qullanıcı ret etti yaki vazgeçti
+{}: portalul ScreenCast lipsește (instalați xdg-desktop-portal și varianta pentru mediul dvs.: -gnome, -kde sau -wlr)	{}: ScreenCast portalı yoq (xdg-desktop-portal ve mühitiñiz içün variantnı qurıñız: -gnome, -kde yaki -wlr)
+trebuie permis cel puțin un tip de sursă: monitor sau fereastră	kem de kem bir menba türi ruhset etilmeli: monitor yaki pencere
+portalul nu a întors niciun flux video	portal hiç bir video aqımı qaytarmadı
+nu s-a putut porni `{}`	`{}` başlanmadı
+starea procesului de înregistrare nu a putut fi citită	kayd cereyanınıñ alı oqulmadı
+identificator de proces nevalid	yaramaz cereyan işaretleyici
+așteptarea procesului de înregistrare a eșuat	kayd cereyanını bekleüv muvafaqiyetsiz

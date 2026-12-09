@@ -5,6 +5,8 @@
 
 use crate::detect::{CaptureBackend, H264Encoder};
 use anyhow::{bail, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::path::Path;
 
 /// Ce trebuie înregistrat.
@@ -28,7 +30,7 @@ pub struct RecordSpec<'a> {
 /// citate fără echivoc: cele goale, cele cu ghilimele, bară oblică inversă sau caractere de control.
 pub fn gst_quote(value: &str) -> Result<String> {
     if value.is_empty() {
-        bail!("valoare goală într-o conductă GStreamer");
+        bail!("{}", tr!("valoare goală într-o conductă GStreamer"));
     }
     if let Some(c) = value.chars().find(|c| matches!(c, '"' | '\\') || c.is_control()) {
         bail!("valoarea «{}» conține caracterul {:?}, care nu poate fi citat sigur într-o conductă GStreamer", value.escape_debug(), c);
@@ -38,17 +40,17 @@ pub fn gst_quote(value: &str) -> Result<String> {
 
 fn check(spec: &RecordSpec) -> Result<String> {
     if !(1..=240).contains(&spec.fps) {
-        bail!("numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})", spec.fps);
+        bail!("{}", tr!("numărul de cadre pe secundă trebuie să fie între 1 și 240 (s-a primit {})", spec.fps));
     }
     if !(100..=200_000).contains(&spec.bitrate_kbps) {
-        bail!("debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})", spec.bitrate_kbps);
+        bail!("{}", tr!("debitul video trebuie să fie între 100 și 200000 kbit/s (s-a primit {})", spec.bitrate_kbps));
     }
     if spec.fd.is_some_and(|fd| fd < 0) {
-        bail!("descriptor de fișier nevalid: {}", spec.fd.unwrap_or_default());
+        bail!("{}", tr!("descriptor de fișier nevalid: {}", spec.fd.unwrap_or_default()));
     }
-    let Some(path) = spec.output.to_str() else { bail!("calea fișierului de ieșire nu este UTF-8 valid") };
+    let Some(path) = spec.output.to_str() else { bail!("{}", tr!("calea fișierului de ieșire nu este UTF-8 valid")) };
     if !spec.output.is_absolute() {
-        bail!("calea fișierului de ieșire trebuie să fie absolută: {path}");
+        bail!("{}", tr!("calea fișierului de ieșire trebuie să fie absolută: {}", path));
     }
     gst_quote(path)
 }

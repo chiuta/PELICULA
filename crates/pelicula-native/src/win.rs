@@ -5,6 +5,8 @@
 use crate::pixel::{clamp_region, convert_to_rgba, PixelLayout};
 use crate::Frame;
 use anyhow::{bail, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::ptr::null_mut;
 use windows_sys::Win32::Graphics::Gdi::{
     BitBlt, CreateCompatibleBitmap, CreateCompatibleDC, DeleteDC, DeleteObject, GetDC, GetDIBits, ReleaseDC, SelectObject, BITMAPINFO, BITMAPINFOHEADER,
@@ -38,7 +40,7 @@ impl Grabber {
         // SAFETY: GetSystemMetrics nu are precondiții.
         let (w, h) = unsafe { (GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN)) };
         if w <= 0 || h <= 0 {
-            bail!("Windows nu a raportat dimensiunea ecranului");
+            bail!("{}", tr!("Windows nu a raportat dimensiunea ecranului"));
         }
         Ok((w as u32, h as u32))
     }
@@ -52,7 +54,7 @@ impl Grabber {
         let ok = unsafe {
             let screen = GetDC(null_mut());
             if screen.is_null() {
-                bail!("nu s-a putut obține contextul grafic al ecranului (GetDC)");
+                bail!("{}", tr!("nu s-a putut obține contextul grafic al ecranului (GetDC)"));
             }
             let mem = CreateCompatibleDC(screen);
             let bmp = CreateCompatibleBitmap(screen, w as i32, h as i32);
@@ -86,7 +88,7 @@ impl Grabber {
             ok
         };
         if !ok {
-            bail!("captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)");
+            bail!("{}", tr!("captura ecranului prin GDI a eșuat (BitBlt/GetDIBits)"));
         }
         // DIB de 32 bpp cu BI_RGB: octeți B, G, R, X
         let rgba = convert_to_rgba(&buf, w, h, w as usize * 4, &PixelLayout::BGRX)?;

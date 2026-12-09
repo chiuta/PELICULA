@@ -2,13 +2,14 @@
 //! Cod QR pentru un link: de arătat pe ecran sau în terminal, ca să fie
 //! deschis direct cu telefonul din aceeași rețea.
 
+use crate::tr;
 use anyhow::{anyhow, Result};
 use image::{Rgba, RgbaImage};
 use qrcode::{Color, QrCode};
 
 /// Matricea codului: latura și modulele (adevărat = negru), fără margine.
 pub fn matrix(text: &str) -> Result<(usize, Vec<bool>)> {
-    let code = QrCode::new(text.as_bytes()).map_err(|e| anyhow!("textul nu încape într-un cod QR: {e}"))?;
+    let code = QrCode::new(text.as_bytes()).map_err(|e| anyhow!("{}", tr!("textul nu încape într-un cod QR: {}", e)))?;
     let width = code.width();
     Ok((width, code.to_colors().into_iter().map(|c| c == Color::Dark).collect()))
 }

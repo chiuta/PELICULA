@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //! Setări persistente și directoare de lucru (inclusiv mod portabil).
 
+use crate::tr;
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
@@ -269,7 +270,7 @@ impl Settings {
 
     /// Nume de fișier nou în directorul de ieșire: `prefix_AAAA-LL-ZZ_HH-MM-SS.ext`.
     pub fn new_output_path(&self, prefix: &str, ext: &str) -> Result<PathBuf> {
-        std::fs::create_dir_all(&self.output_dir).with_context(|| format!("nu pot crea {}", self.output_dir.display()))?;
+        std::fs::create_dir_all(&self.output_dir).with_context(|| tr!("nu pot crea {}", self.output_dir.display()))?;
         // Cale absolută: un nume relativ care începe cu „-” ar fi luat de FFmpeg drept opțiune.
         let dir = std::fs::canonicalize(&self.output_dir).unwrap_or_else(|_| absolute(&self.output_dir));
         let stamp = chrono::Local::now().format("%Y-%m-%d_%H-%M-%S");
@@ -375,7 +376,7 @@ pub fn with_lock<R>(target: &Path, f: impl FnOnce() -> Result<R>) -> Result<R> {
                 if stale {
                     let _ = std::fs::remove_file(&lock);
                 } else if start.elapsed().as_secs() >= 5 {
-                    anyhow::bail!("fișierul {} este ținut ocupat de alt proces", target.display());
+                    anyhow::bail!("{}", tr!("fișierul {} este ținut ocupat de alt proces", target.display()));
                 } else {
                     std::thread::sleep(std::time::Duration::from_millis(15));
                 }

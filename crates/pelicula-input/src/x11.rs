@@ -6,6 +6,8 @@
 use crate::keys::{self, KeyClass, ModKind, Mods};
 use crate::{InputEvent, LogOptions};
 use anyhow::{anyhow, bail, Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -40,7 +42,7 @@ impl Keymap {
     fn load(conn: &RustConnection) -> Result<Keymap> {
         let setup = conn.setup();
         let (min, max) = (setup.min_keycode, setup.max_keycode);
-        let r = conn.get_keyboard_mapping(min, max - min + 1)?.reply().context("Nu am putut citi tabela de taste X11")?;
+        let r = conn.get_keyboard_mapping(min, max - min + 1)?.reply().context(tr!("Nu am putut citi tabela de taste X11"))?;
         Ok(Keymap { min_keycode: min, per: usize::from(r.keysyms_per_keycode), syms: r.keysyms })
     }
 
@@ -146,26 +148,26 @@ impl State {
 impl EventLogger {
     /// Pornește jurnalizarea pe afișajul X11 dat (de exemplu `":0"`). Timpii evenimentelor sunt relativi la acest moment.
     pub fn start(display: &str, opts: LogOptions) -> Result<EventLogger> {
-        let (conn, screen) = RustConnection::connect(Some(display)).with_context(|| format!("Nu m-am putut conecta la afișajul X11 „{display}”"))?;
-        let root = conn.setup().roots.get(screen).ok_or_else(|| anyhow!("Afișajul X11 „{display}” nu are ecranul {screen}"))?.root;
+        let (conn, screen) = RustConnection::connect(Some(display)).with_context(|| tr!("Nu m-am putut conecta la afișajul X11 „{}”", display).to_string())?;
+        let root = conn.setup().roots.get(screen).ok_or_else(|| anyhow!("{}", tr!("Afișajul X11 „{}” nu are ecranul {}", display, screen)))?.root;
 
         // XInput 2.1: evenimentele brute ajung la noi și cât timp alt program ține un „grab” (meniuri deschise etc.).
         let ver = conn
             .xinput_xi_query_version(2, 1)
             .map_err(anyhow::Error::from)
             .and_then(|c| c.reply().map_err(anyhow::Error::from))
-            .context("Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor")?;
+            .context(tr!("Serverul X11 nu are extensia XInput2, necesară pentru evidențierea clicurilor și a tastelor"))?;
         if ver.major_version < 2 {
-            bail!("Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0", ver.major_version, ver.minor_version);
+            bail!("{}", tr!("Serverul X11 are XInput {}.{}, dar este nevoie de cel puțin 2.0", ver.major_version, ver.minor_version));
         }
         let keymap = Keymap::load(&conn)?;
         let mask = xinput::EventMask {
             deviceid: ALL_MASTER_DEVICES,
             mask: vec![XIEventMask::RAW_KEY_PRESS | XIEventMask::RAW_KEY_RELEASE | XIEventMask::RAW_BUTTON_PRESS],
         };
-        conn.xinput_xi_select_events(root, &[mask])?.check().context("Nu am putut cere evenimentele brute XInput2")?;
+        conn.xinput_xi_select_events(root, &[mask])?.check().context(tr!("Nu am putut cere evenimentele brute XInput2"))?;
         // Modificatorii deja apăsați (de pildă Ctrl ținut de la scurtătura care a pornit înregistrarea).
-        let m = conn.query_pointer(root)?.reply().context("Nu am putut citi starea indicatorului")?.mask;
+        let m = conn.query_pointer(root)?.reply().context(tr!("Nu am putut citi starea indicatorului"))?.mask;
         let initial = Mods {
             ctrl: m.contains(KeyButMask::CONTROL),
             alt: m.contains(KeyButMask::MOD1),
@@ -190,7 +192,7 @@ impl EventLogger {
                 }
                 st.events
             })
-            .context("Nu am putut porni firul de jurnalizare")?;
+            .context(tr!("Nu am putut porni firul de jurnalizare"))?;
         Ok(EventLogger { stop, thread: Some(thread) })
     }
 

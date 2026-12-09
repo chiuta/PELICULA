@@ -2,6 +2,8 @@
 //! „Arderea” scriptului ASS peste video cu FFmpeg (filtrul `ass`, care cere un FFmpeg construit cu libass).
 
 use anyhow::{bail, Context, Result};
+#[allow(unused_imports)]
+use pelicula_msg::tr;
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -29,7 +31,7 @@ fn resolve_program(ffmpeg: &Path) -> Result<PathBuf> {
     if ffmpeg.components().count() <= 1 && !ffmpeg.is_absolute() {
         Ok(ffmpeg.to_path_buf())
     } else {
-        std::path::absolute(ffmpeg).with_context(|| format!("Cale FFmpeg nevalidă: {}", ffmpeg.display()))
+        std::path::absolute(ffmpeg).with_context(|| tr!("Cale FFmpeg nevalidă: {}", ffmpeg.display()).to_string())
     }
 }
 
@@ -37,24 +39,24 @@ fn resolve_program(ffmpeg: &Path) -> Result<PathBuf> {
 /// Video-ul este recodat (libx264, yuv420p, CRF 20); sunetul, dacă există, este copiat neschimbat.
 /// Scriptul este scris într-un director temporar privat (0700), șters la sfârșit — și la reușită, și la eroare.
 pub fn burn(ffmpeg: &Path, video: &Path, ass_script: &str, out: &Path) -> Result<()> {
-    let video_abs = std::path::absolute(video).with_context(|| format!("Cale video nevalidă: {}", video.display()))?;
-    let out_abs = std::path::absolute(out).with_context(|| format!("Cale de ieșire nevalidă: {}", out.display()))?;
+    let video_abs = std::path::absolute(video).with_context(|| tr!("Cale video nevalidă: {}", video.display()).to_string())?;
+    let out_abs = std::path::absolute(out).with_context(|| tr!("Cale de ieșire nevalidă: {}", out.display()).to_string())?;
     if !video_abs.is_file() {
-        bail!("Fișierul video nu există: {}", video_abs.display());
+        bail!("{}", tr!("Fișierul video nu există: {}", video_abs.display()));
     }
     if video_abs == out_abs || matches!((video_abs.canonicalize(), out_abs.canonicalize()), (Ok(a), Ok(b)) if a == b) {
-        bail!("Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}", out_abs.display());
+        bail!("{}", tr!("Fișierul de ieșire trebuie să fie diferit de cel de intrare: {}", out_abs.display()));
     }
     let program = resolve_program(ffmpeg)?;
 
     // tempfile creează directorul cu drepturi 0700 pe Unix și îl șterge la ieșirea din funcție.
-    let dir = tempfile::Builder::new().prefix("pelicula-input-").tempdir().context("Nu am putut crea directorul temporar pentru suprapunere")?;
+    let dir = tempfile::Builder::new().prefix("pelicula-input-").tempdir().context(tr!("Nu am putut crea directorul temporar pentru suprapunere"))?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o700)).context("Nu am putut restrânge drepturile directorului temporar")?;
+        std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o700)).context(tr!("Nu am putut restrânge drepturile directorului temporar"))?;
     }
-    std::fs::write(dir.path().join(SCRIPT_NAME), ass_script).context("Nu am putut scrie scriptul ASS temporar")?;
+    std::fs::write(dir.path().join(SCRIPT_NAME), ass_script).context(tr!("Nu am putut scrie scriptul ASS temporar"))?;
 
     let result = Command::new(&program)
         .args(burn_args(&video_abs, &out_abs))
@@ -64,14 +66,14 @@ pub fn burn(ffmpeg: &Path, video: &Path, ass_script: &str, out: &Path) -> Result
         .stderr(Stdio::piped())
         .output();
     let closed = dir.close();
-    let output = result.with_context(|| format!("Nu am putut porni FFmpeg ({})", program.display()))?;
+    let output = result.with_context(|| tr!("Nu am putut porni FFmpeg ({})", program.display()).to_string())?;
     if !output.status.success() {
         let err = String::from_utf8_lossy(&output.stderr);
         let tail: Vec<&str> = err.lines().rev().take(6).collect();
         let tail: Vec<&str> = tail.into_iter().rev().collect();
-        bail!("FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}", output.status, tail.join(" | "));
+        bail!("{}", tr!("FFmpeg nu a reușit să suprapună clicurile și tastele ({}): {}", output.status, tail.join(" | ")));
     }
-    closed.context("Nu am putut șterge directorul temporar al suprapunerii")?;
+    closed.context(tr!("Nu am putut șterge directorul temporar al suprapunerii"))?;
     Ok(())
 }
 

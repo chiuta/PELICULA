@@ -2,6 +2,7 @@
 //! Enumerarea microfoanelor, a surselor de sunet de sistem și a camerelor.
 
 use crate::config::AudioSource;
+use crate::tr;
 use crate::{quiet_command, Os};
 use anyhow::{anyhow, Result};
 use std::path::Path;
@@ -122,7 +123,7 @@ pub fn resolve_mic(os: Os, src: &AudioSource, devices: &Devices) -> Result<Optio
                 .iter()
                 .find(|n| !LOOPBACK_HINTS.iter().any(|h| n.to_lowercase().contains(h)))
                 .cloned()
-                .ok_or_else(|| anyhow!("nu am găsit niciun microfon"))?,
+                .ok_or_else(|| anyhow!("{}", tr!("nu am găsit niciun microfon")))?,
         }),
     })
 }
@@ -137,11 +138,7 @@ pub fn resolve_system_audio(os: Os, src: &AudioSource, devices: &Devices) -> Res
             Os::Linux => "@DEFAULT_MONITOR@".to_string(),
             Os::Windows | Os::MacOs => {
                 devices.audio.iter().find(|n| LOOPBACK_HINTS.iter().any(|h| n.to_lowercase().contains(h))).cloned().ok_or_else(|| {
-                    anyhow!(
-                        "nu am găsit un dispozitiv de buclă pentru sunetul sistemului \
-                         (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; \
-                         macOS: instalați BlackHole)"
-                    )
+                    anyhow!("{}", tr!("nu am găsit un dispozitiv de buclă pentru sunetul sistemului (Windows: activați „Stereo Mix” sau instalați un cablu audio virtual; macOS: instalați BlackHole)"))
                 })?
             }
         }),
