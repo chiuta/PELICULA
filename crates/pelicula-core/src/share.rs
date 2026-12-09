@@ -186,6 +186,12 @@ impl Store {
     }
 
     fn save_links(&self, links: &[Link]) -> Result<()> {
+        // Un index stricat nu se suprascrie în tăcere: înainte de scriere se păstrează o copie.
+        if let Ok(old) = std::fs::read_to_string(self.links_path()) {
+            if !old.trim().is_empty() && serde_json::from_str::<Vec<Link>>(&old).is_err() {
+                let _ = std::fs::write(self.links_path().with_extension(format!("json.corupt-{}", Local::now().format("%Y%m%d-%H%M%S"))), old);
+            }
+        }
         write_atomic(&self.links_path(), serde_json::to_string_pretty(links)?.as_bytes())
     }
 
@@ -880,6 +886,21 @@ mod tests {
         assert_eq!(parse_range("bytes=5-2", 1000), None);
         assert_eq!(parse_range("bytes=0-1,5-6", 1000), None);
         assert_eq!(parse_range("items=0-1", 1000), None);
+    }
+
+    #[test]
+    fn corrupt_links_index_is_backed_up_not_silently_overwritten() {
+        // Regresie (audit): `links.json` stricat era înlocuit la următoarea creare, fără nicio copie.
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("a.mp4");
+        std::fs::write(&file, b"x").unwrap();
+        let store = Store::open(&dir.path().join("share"));
+        store.create(&file, &LinkOptions::default()).unwrap();
+        std::fs::write(store.links_path(), "{ stricat").unwrap();
+        store.create(&file, &LinkOptions::default()).unwrap();
+        let backups: Vec<_> = std::fs::read_dir(dir.path().join("share")).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().contains("corupt")).collect();
+        assert_eq!(backups.len(), 1);
+        assert_eq!(std::fs::read_to_string(backups[0].path()).unwrap(), "{ stricat");
     }
 
     #[test]

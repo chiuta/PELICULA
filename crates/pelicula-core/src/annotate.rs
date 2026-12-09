@@ -115,6 +115,21 @@ fn draw_segment(img: &mut RgbaImage, a: P, b: P, color: Color, width: f32) {
 }
 
 fn draw_polyline(img: &mut RgbaImage, pts: &[P], color: Color, width: f32) {
+    // Costul crește cu pixelii × punctele: punctele aproape suprapuse se elimină și numărul se plafonează
+    // (un fișier cu milioane de puncte nu mai ține procesul minute în șir).
+    let mut slim: Vec<P> = Vec::new();
+    for p in pts {
+        if !(p[0].is_finite() && p[1].is_finite()) {
+            continue;
+        }
+        if slim.last().is_none_or(|l| (l[0] - p[0]).hypot(l[1] - p[1]) >= 0.5) {
+            slim.push(*p);
+        }
+    }
+    const MAX_PEN_POINTS: usize = 20_000;
+    let step = slim.len().div_ceil(MAX_PEN_POINTS).max(1);
+    let pts: Vec<P> = slim.iter().step_by(step).copied().collect();
+    let pts = &pts[..];
     // Stratul se compune o singură dată, ca suprapunerile să nu dubleze opacitatea.
     if pts.is_empty() {
         return;
@@ -489,6 +504,11 @@ mod tests {
         let out = render(&base, &shapes);
         assert_eq!((out.width(), out.height()), (100, 80));
         assert!(t.elapsed().as_secs() < 20, "durată: {:?}", t.elapsed());
+        // Penă cu milioane de puncte: se termină repede.
+        let t = std::time::Instant::now();
+        let pen = Shape::Pen { points: (0..2_000_000).map(|i| [(i % 100) as f32, (i % 80) as f32]).collect(), color: [0, 0, 0, 255], width: 3.0 };
+        let _ = render(&base, &[pen]);
+        assert!(t.elapsed().as_secs() < 10, "pen: {:?}", t.elapsed());
     }
 
     #[test]

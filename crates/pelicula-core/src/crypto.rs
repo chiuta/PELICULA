@@ -101,8 +101,9 @@ pub fn decrypt_file(src: &Path, dst: &Path, passphrase: &str) -> Result<()> {
     if &magic != MAGIC {
         bail!("fișierul nu este criptat cu PELICULA");
     }
-    input.read_exact(&mut salt)?;
-    input.read_exact(&mut nonce)?;
+    let damaged = |_| anyhow!("fișierul criptat este deteriorat sau trunchiat");
+    input.read_exact(&mut salt).map_err(damaged)?;
+    input.read_exact(&mut nonce).map_err(damaged)?;
     let key = derive_key(passphrase, &salt)?;
     let cipher = XChaCha20Poly1305::new((&key).into());
     let mut dec = DecryptorBE32::from_aead(cipher, (&nonce).into());

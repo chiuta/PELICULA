@@ -417,6 +417,10 @@ fn resolve_item(item: &str) -> Result<PathBuf> {
     if p.is_file() {
         return Ok(p);
     }
+    // Ce nu seamănă cu un identificator din bibliotecă (3+ cifre hexazecimale) este o cale care nu există.
+    if item.len() < 3 || !item.bytes().all(|b| b.is_ascii_hexdigit()) {
+        bail!("fișierul nu există: {item}");
+    }
     Ok(Library::open_default().find(item)?.path.clone())
 }
 

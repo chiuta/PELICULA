@@ -41,8 +41,8 @@ pub fn derived(src: &Path, suffix: &str, ext: &str) -> PathBuf {
 /// Tăiere între două momente (secunde). Implicit exactă la cadru (recodifică);
 /// cu `fast` copiază fluxurile, dar începutul se rotunjește la cadrul-cheie anterior.
 pub fn trim(ffmpeg: &Path, src: &Path, start: f64, end: f64, fast: bool) -> Result<PathBuf> {
-    if !(start >= 0.0 && end > start) {
-        bail!("interval invalid: sfârșitul trebuie să fie după început");
+    if !(start.is_finite() && end.is_finite() && start >= 0.0 && end > start) {
+        bail!("interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)");
     }
     let ext = src.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
     let dst = derived(src, "taiat", ext);

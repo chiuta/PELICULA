@@ -92,7 +92,16 @@ impl Library {
         let path = self.path.clone();
         let (items, out) = crate::config::with_lock(&path, || {
             let mut items = match std::fs::read_to_string(&path) {
-                Ok(text) => serde_json::from_str::<Library>(&text).map(|l| l.items).unwrap_or_default(),
+                Ok(text) => match serde_json::from_str::<Library>(&text) {
+                    Ok(l) => l.items,
+                    Err(_) => {
+                        // Indexul s-a stricat după deschidere: se păstrează o copie înainte de a scrie peste el.
+                        if !text.trim().is_empty() {
+                            let _ = std::fs::write(path.with_extension(format!("json.corupt-{}", Local::now().format("%Y%m%d-%H%M%S"))), &text);
+                        }
+                        Vec::new()
+                    }
+                },
                 Err(_) => Vec::new(),
             };
             let out = f(&mut items)?;
@@ -112,7 +121,9 @@ impl Library {
 
     /// Adaugă un fișier (sau întoarce intrarea existentă pentru aceeași cale).
     pub fn add(&mut self, path: &Path, duration_secs: Option<f64>) -> Result<String> {
-        let path = path.to_path_buf();
+        // Calea se păstrează absolută: una relativă ar indica alt fișier când se schimbă directorul curent
+        // (și ar putea fi ștearsă din greșeală cu `remove --delete-file`).
+        let path = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
         self.txn(|items| {
             if let Some(it) = items.iter().find(|i| i.path == path) {
                 return Ok(it.id.clone());
@@ -203,6 +214,9 @@ impl Library {
             let pos = items.iter().position(|i| i.id == full).expect("tocmai găsit");
             // Întâi fișierul: dacă ștergerea eșuează, indexul rămâne neschimbat.
             if delete_file && items[pos].path.exists() {
+                if items[pos].path.is_relative() {
+                    anyhow::bail!("calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual", items[pos].path.display());
+                }
                 std::fs::remove_file(&items[pos].path)?;
             }
             Ok(items.remove(pos).path)
@@ -323,5 +337,43 @@ mod tests {
         let lib = Library::open(&idx);
         assert!(lib.items.is_empty());
         assert!(dir.path().join("library.json.corupt").exists());
+    }
+
+    #[test]
+    fn paths_are_stored_absolute_and_relative_ones_are_never_deleted() {
+        // Regresie (audit): o cale relativă din index lovea alt fișier din directorul curent.
+        let dir = tempfile::tempdir().unwrap();
+        let idx = dir.path().join("library.json");
+        let rel = std::path::PathBuf::from(format!("pelicula-test-rel-{}.mp4", std::process::id()));
+        std::fs::write(&rel, b"x").unwrap();
+        let mut lib = Library::open(&idx);
+        let id = lib.add(&rel, None).unwrap();
+        assert!(lib.find(&id).unwrap().path.is_absolute());
+        // Intrare veche, cu cale relativă: ștergerea fișierului este refuzată, indexul rămâne neschimbat.
+        let old = Item { id: "deadbeef".into(), path: rel.clone(), ..lib.find(&id).unwrap().clone() };
+        lib.txn(|items| {
+            items.push(old);
+            Ok(())
+        })
+        .unwrap();
+        assert!(lib.remove("deadbeef", true).is_err());
+        assert!(rel.exists(), "fișierul nu trebuie șters");
+        assert!(lib.find("deadbeef").is_ok());
+        std::fs::remove_file(&rel).unwrap();
+    }
+
+    #[test]
+    fn index_corrupted_after_open_is_backed_up_before_overwrite() {
+        let dir = tempfile::tempdir().unwrap();
+        let idx = dir.path().join("library.json");
+        let f = dir.path().join("a.png");
+        std::fs::write(&f, b"y").unwrap();
+        let mut lib = Library::open(&idx);
+        lib.add(&f, None).unwrap();
+        std::fs::write(&idx, "{ stricat după deschidere").unwrap();
+        lib.add(&dir.path().join("b.png"), None).unwrap();
+        let backups: Vec<_> = std::fs::read_dir(dir.path()).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().contains("corupt")).collect();
+        assert_eq!(backups.len(), 1);
+        assert_eq!(std::fs::read_to_string(backups[0].path()).unwrap(), "{ stricat după deschidere");
     }
 }
