@@ -20,6 +20,10 @@ fiecare idee din cod.
    Bandicam, Flameshot, Greenshot, ksnip, CleanShot X și Monosnap. Niciunul
    dintre aceste programe nu a fost instalat sau rulat, iar codul celor cu
    sursă publică nu a fost deschis.
+   În runda a patra s-au mai consultat rezumate publice despre Gyazo, Jumpshare,
+   Droplr, ScreenPal, Vidyard, Kap, Kazam, Peek, GPU Screen Recorder și Spectacle.
+   Modulele noi au fost scrise de agenți cu aceeași regulă: doar standarde și
+   documentații publice, niciun cod sau executabil al altui program.
    Din aceste pagini s-a reținut exclusiv *ce* face un astfel de program, la nivel de
    enumerare: înregistrare ecran/cameră/sunet, capturi adnotate, link de
    partajare, acces privat, statistici de vizionare, etichete și colecții,
@@ -30,6 +34,11 @@ fiecare idee din cod.
    - RFC 9110 (HTTP, cereri pe intervale de octeți), RFC 7617 (autentificare Basic), RFC 4918 (WebDAV), RFC 7578 (multipart/form-data);
    - RFC 9106 (Argon2), RFC 8439 și construcția STREAM pentru criptare autentificată pe blocuri;
    - specificația WebVTT;
+   - specificația portalului xdg-desktop-portal ScreenCast și documentația elementului GStreamer `pipewiresrc`;
+   - documentația WASAPI (captură în buclă) prin biblioteca `cpal`; documentația GDI pentru captură;
+   - protocolul X11 (GetImage, XFixes, XInput2, XTEST) prin biblioteca `x11rb`;
+   - formatele RIFF/AVI și JPEG; formatul de subtitrări ASS; TLS prin biblioteca `rustls`;
+   - specificația publică PortableApps.com Format, specificația AppImage și structura unui pachet `.app`;
    - standardul codului QR (ISO/IEC 18004), prin biblioteca `qrcode`;
    - documentația filtrelor FFmpeg folosite la prelucrări (chromakey, afftdn, loudnorm, subtitles, pad, concat, overlay);
    - formatul JPEG (marcajele SOI/EOI) și convenția `multipart/x-mixed-replace` pentru MJPEG prin HTTP;

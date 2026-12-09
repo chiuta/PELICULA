@@ -9,6 +9,7 @@ use pelicula_core::ffmpeg::{self, Mode, Rect, Target};
 use pelicula_core::library::Library;
 use pelicula_core::recorder::{self, Kind, Recorder, Request, State};
 use pelicula_core::{annotate, control, crypto, devices, post, screens, screenshot, share, upload, Os};
+#[cfg(target_os = "linux")]
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -105,6 +106,21 @@ struct RecordArgs {
     /// Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)
     #[arg(long, conflicts_with = "start_in")]
     start_at: Option<String>,
+    /// Evidențiază clicurile de mouse în clipul rezultat (Linux/X11)
+    #[arg(long)]
+    clicks: bool,
+    /// Arată tastele apăsate: implicit doar scurtăturile și tastele speciale
+    #[arg(long)]
+    keys: bool,
+    /// Arată TOATE tastele, inclusiv textul tastat (atenție la parole)
+    #[arg(long, requires = "keys")]
+    all_keys: bool,
+    /// Motorul nativ, fără FFmpeg: doar imagine, fișier AVI/MJPEG
+    #[arg(long)]
+    native: bool,
+    /// Captură pe Wayland prin portalul sistemului (cere compilarea cu --features wayland)
+    #[arg(long)]
+    wayland: bool,
     /// Creează un link de partajare la final
     #[arg(long)]
     share: bool,
@@ -304,7 +320,37 @@ enum Cmd {
         out: Option<PathBuf>,
     },
     /// Pornește serverul de partajare (Ctrl+C îl oprește)
-    Serve,
+    Serve {
+        /// HTTPS cu certificatul autosemnat al acestei instalări
+        #[arg(long)]
+        tls: bool,
+    },
+    /// Citește textul dintr-o imagine (cere programul tesseract instalat)
+    Ocr {
+        image: PathBuf,
+        /// Limbi tesseract, de exemplu ron sau eng (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Captură lungă: derulează singur o zonă X,Y,LxH și lipește cadrele (Linux/X11)
+    ScrollShot {
+        region: String,
+        #[arg(long, default_value_t = 20)]
+        frames: usize,
+        /// Câte „clicuri” de rotiță între cadre
+        #[arg(long, default_value_t = 3)]
+        clicks: u32,
+        #[arg(long, default_value_t = 450)]
+        settle_ms: u64,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Suprapune pe un clip clicurile și tastele dintr-un fișier de evenimente
+    Highlight {
+        item: String,
+        /// Fișierul .evenimente.json (implicit cel de lângă clip)
+        events: Option<PathBuf>,
+    },
     /// Listează linkurile și vizionările lor
     Links,
     /// Arată cine a vizionat un link, când și cât
@@ -437,7 +483,7 @@ fn fmt_secs(s: u64) -> String {
 
 fn share_base(settings: &Settings) -> String {
     let host = if settings.share_lan { share::local_ip().map(|ip| ip.to_string()).unwrap_or_else(|| "127.0.0.1".into()) } else { "127.0.0.1".into() };
-    format!("http://{host}:{}", settings.share_port)
+    format!("{}://{host}:{}", if settings.share_tls { "https" } else { "http" }, settings.share_port)
 }
 
 fn make_link(settings: &Settings, path: &Path, opts: &share::LinkOptions, qr: bool) -> Result<()> {
@@ -457,6 +503,17 @@ fn make_link(settings: &Settings, path: &Path, opts: &share::LinkOptions, qr: bo
 
 fn record(a: RecordArgs) -> Result<()> {
     let mut settings = Settings::load();
+    if a.wayland {
+        return record_wayland(&settings, &a);
+    }
+    // Fără FFmpeg, o înregistrare simplă a ecranului se poate face cu motorul nativ.
+    let no_ffmpeg = ffmpeg::locate(&settings).is_err();
+    if a.native || (no_ffmpeg && matches!(a.mode, ModeArg::Screen) && a.stream.is_none() && !a.replay && !a.netcam && !a.virtual_cam && a.scene.is_none()) {
+        if !a.native {
+            eprintln!("FFmpeg nu a fost găsit: folosesc motorul nativ (doar imagine, AVI).");
+        }
+        return record_native(&settings, &a);
+    }
     if let Some(m) = &a.mic {
         settings.mic = audio_of(m);
     }
@@ -530,6 +587,19 @@ fn record(a: RecordArgs) -> Result<()> {
         ctrlc::set_handler(move || flag.store(true, Ordering::SeqCst)).ok();
     }
     let mut rec = Recorder::start(prepared)?;
+    // Jurnalul de clicuri și taste pornește odată cu captura și se oprește odată cu ea.
+    let mut logger = None;
+    let mut log_offset_ms = 0u64;
+    if a.clicks || a.keys {
+        let display = screens::effective_display(&settings.display);
+        match pelicula_input::EventLogger::start(&display, pelicula_input::LogOptions { all_keys: a.all_keys }) {
+            Ok(l) => {
+                log_offset_ms = rec.since_capture_start().as_millis() as u64;
+                logger = Some(l);
+            }
+            Err(e) => eprintln!("Evidențierea nu este disponibilă: {e}"),
+        }
+    }
     if let Some(url) = rec.netcam_url() {
         // Adresa conține un jeton: doar cine o primește poate vedea imaginea.
         println!("{url}");
@@ -580,6 +650,20 @@ fn record(a: RecordArgs) -> Result<()> {
     }
     eprintln!();
     control::clear();
+    let events: Option<Vec<pelicula_input::InputEvent>> = logger.map(|l| {
+        l.stop()
+            .into_iter()
+            .filter(|e| match e.kind {
+                pelicula_input::InputKind::Click { .. } => a.clicks,
+                pelicula_input::InputKind::Key { .. } => a.keys,
+            })
+            .map(|mut e| {
+                e.t_ms += log_offset_ms;
+                e
+            })
+            .collect()
+    });
+    let (origin, pauses) = (rec.capture_origin(), rec.pauses());
     if cancelled {
         rec.cancel();
         eprintln!("Înregistrare abandonată.");
@@ -591,6 +675,19 @@ fn record(a: RecordArgs) -> Result<()> {
             let id = Library::open_default().add(&path, dur)?;
             println!("{}", path.display());
             eprintln!("Adăugat în bibliotecă: {id}");
+            if let Some(ev) = events {
+                let sidecar = events_path(&path);
+                pelicula_input::save(&sidecar, &ev)?;
+                if pauses > 0 {
+                    eprintln!("Înregistrarea a avut pauze, deci momentele evenimentelor nu mai corespund: am păstrat doar {}.", sidecar.display());
+                } else if ev.is_empty() {
+                    eprintln!("Nu s-a înregistrat niciun clic sau tastă.");
+                } else {
+                    let out = burn_highlights(&ffmpeg_path, &path, &ev, origin)?;
+                    Library::open_default().add(&out, ffmpeg::probe_duration(&ffmpeg_path, &out))?;
+                    println!("{}", out.display());
+                }
+            }
             if a.share {
                 make_link(&settings, &path, &share::LinkOptions::default(), false)?;
             }
@@ -598,6 +695,107 @@ fn record(a: RecordArgs) -> Result<()> {
         None => eprintln!("Transmisia s-a încheiat."),
     }
     Ok(())
+}
+
+/// Fișierul de evenimente de lângă un clip: `nume.evenimente.json`.
+fn events_path(video: &Path) -> PathBuf {
+    video.with_extension("evenimente.json")
+}
+
+/// Arde clicurile și tastele într-o copie a clipului.
+fn burn_highlights(ffmpeg_path: &Path, video: &Path, events: &[pelicula_input::InputEvent], origin: (i32, i32)) -> Result<PathBuf> {
+    let (Some((w, h)), _) = post::probe_streams(ffmpeg_path, video) else { bail!("nu pot afla dimensiunea clipului") };
+    let script = pelicula_input::ass_overlay(events, w, h, origin.0, origin.1, &pelicula_input::OverlayStyle::default());
+    let ext = video.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
+    let out = post::derived(video, "evidentiat", ext);
+    pelicula_input::burn(ffmpeg_path, video, &script, &out)?;
+    pelicula_core::config::restrict(&out);
+    Ok(out)
+}
+
+/// Înregistrare cu motorul nativ (fără FFmpeg): doar imagine, AVI/MJPEG.
+fn record_native(settings: &Settings, a: &RecordArgs) -> Result<()> {
+    control::ensure_free()?;
+    let display = screens::effective_display(&settings.display);
+    let region = match target_of(&a.target)? {
+        Target::FullScreen => None,
+        Target::Region(r) => Some((r.x, r.y, r.w, r.h)),
+        _ => bail!("motorul nativ știe deocamdată doar tot ecranul sau o zonă (--region)"),
+    };
+    let out = settings.new_output_path("ecran", "avi")?;
+    let stop = Arc::new(AtomicBool::new(false));
+    {
+        let flag = stop.clone();
+        ctrlc::set_handler(move || flag.store(true, Ordering::SeqCst)).ok();
+    }
+    control::announce("nativ")?;
+    {
+        // `pelicula stop` din alt proces oprește și înregistrarea nativă.
+        let flag = stop.clone();
+        std::thread::spawn(move || {
+            while !flag.load(Ordering::SeqCst) {
+                if matches!(control::take(), Some(control::Command::Stop | control::Command::Cancel)) {
+                    flag.store(true, Ordering::SeqCst);
+                }
+                std::thread::sleep(Duration::from_millis(200));
+            }
+        });
+    }
+    eprintln!("Se înregistrează cu motorul nativ (fără sunet). Ctrl+C sau `pelicula stop` oprește.");
+    let fps = a.fps.unwrap_or(settings.fps).clamp(1, 30);
+    let max = a.duration.or((settings.max_duration_secs > 0).then_some(settings.max_duration_secs));
+    let stats = pelicula_native::record(&display, region, fps, stop.clone(), max, &out, 82);
+    stop.store(true, Ordering::SeqCst);
+    control::clear();
+    let stats = stats?;
+    pelicula_core::config::restrict(&out);
+    Library::open_default().add(&out, Some(stats.duration_secs))?;
+    eprintln!("{} cadre, {:.1} s, {} repetate.", stats.frames, stats.duration_secs, stats.dropped);
+    if stats.limit_reached {
+        eprintln!("Fișierul a atins limita formatului AVI (aproximativ 1,9 GiB) și înregistrarea s-a oprit acolo.");
+    }
+    println!("{}", out.display());
+    Ok(())
+}
+
+#[cfg(feature = "wayland")]
+fn record_wayland(settings: &Settings, a: &RecordArgs) -> Result<()> {
+    let backend = pelicula_wayland::detect_backend().ok_or_else(|| anyhow!("{}", pelicula_wayland::diagnose(&pelicula_wayland::probe_system()).join("\n")))?;
+    let opts = pelicula_wayland::ScreencastOptions {
+        monitor: true,
+        window: true,
+        embed_cursor: settings.show_cursor,
+        restore_token: None,
+        token_file: Some(pelicula_core::config::data_dir().join("wayland.token")),
+    };
+    eprintln!("Alegeți în fereastra sistemului ce se înregistrează…");
+    let stream = pelicula_wayland::request_screencast(&opts)?;
+    let out = settings.new_output_path("ecran", "mkv")?;
+    let mut child = pelicula_wayland::spawn_recorder(&stream, backend, &out, a.fps.unwrap_or(settings.fps))?;
+    let stop = Arc::new(AtomicBool::new(false));
+    {
+        let flag = stop.clone();
+        ctrlc::set_handler(move || flag.store(true, Ordering::SeqCst)).ok();
+    }
+    eprintln!("Se înregistrează (Wayland, fără sunet). Ctrl+C oprește.");
+    let started = std::time::Instant::now();
+    while !stop.load(Ordering::SeqCst) && a.duration.map(|d| started.elapsed().as_secs() < d as u64).unwrap_or(true) {
+        if child.try_wait()?.is_some() {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(200));
+    }
+    pelicula_wayland::stop(&mut child, Duration::from_secs(10))?;
+    stream.close();
+    pelicula_core::config::restrict(&out);
+    Library::open_default().add(&out, None)?;
+    println!("{}", out.display());
+    Ok(())
+}
+
+#[cfg(not(feature = "wayland"))]
+fn record_wayland(_settings: &Settings, _a: &RecordArgs) -> Result<()> {
+    bail!("această construcție nu include captura Wayland; recompilați cu `cargo build --release -p pelicula-cli --features wayland`")
 }
 
 fn load_shapes(path: &Path) -> Result<Vec<annotate::Shape>> {
@@ -819,9 +1017,53 @@ fn run() -> Result<()> {
             let opts = share::LinkOptions { title, expires_hours: hours, password: pass, max_views, no_download };
             make_link(&settings, &resolve_item(&item)?, &opts, qr)?
         }
-        Cmd::Serve => {
-            let server = share::Server::start(share::Store::open_default(), settings.share_port, settings.share_lan)?;
+        Cmd::Ocr { image, langs } => {
+            let langs = if langs.is_empty() { vec!["eng".to_string()] } else { langs };
+            // Imaginea trece prin aceeași pregătire ca în interfață (inversare pe fond închis, mărire).
+            let img = image::open(&image)?.to_rgba8();
+            println!("{}", pelicula_extras::ocr_image(&img, &langs)?);
+        }
+        Cmd::ScrollShot { region, frames, clicks, settle_ms, out } => {
+            let r = parse_region(&region)?;
+            let display = screens::effective_display(&settings.display);
+            let grabber = pelicula_native::Grabber::open(&display)?;
+            let grab = || -> Result<image::RgbaImage> {
+                let f = grabber.grab(Some((r.x, r.y, r.w, r.h)))?;
+                image::RgbaImage::from_raw(f.width, f.height, f.rgba).ok_or_else(|| anyhow!("cadru invalid"))
+            };
+            let (cx, cy) = (r.x + r.w as i32 / 2, r.y + r.h as i32 / 2);
+            let scroll = || pelicula_extras::x11_scroll(&display, cx, cy, clicks);
+            let (img, report) = pelicula_extras::capture_scrolling(grab, scroll, frames.clamp(2, 200), Duration::from_millis(settle_ms))?;
+            for w in &report.warnings {
+                eprintln!("Atenție: {w}");
+            }
+            let path = match out {
+                Some(p) => p,
+                None => settings.new_output_path("derulare", "png")?,
+            };
+            screenshot::save(&img, &path)?;
+            Library::open_default().add(&path, None)?;
+            eprintln!("{} cadre, {}×{} px", report.frames, report.width, report.height);
+            println!("{}", path.display());
+        }
+        Cmd::Highlight { item, events } => {
+            let src = resolve_item(&item)?;
+            let events = events.unwrap_or_else(|| events_path(&src));
+            let ev = pelicula_input::load(&events)?;
+            let out = burn_highlights(&ffmpeg::locate(&settings)?, &src, &ev, (0, 0))?;
+            finish(out, &settings)?
+        }
+        Cmd::Serve { tls } => {
+            let identity = if tls || settings.share_tls { Some(share::tls_identity()?) } else { None };
+            let server = share::Server::start_with(share::Store::open_default(), settings.share_port, settings.share_lan, identity.as_ref())?;
             eprintln!("Server de partajare la {} (Ctrl+C oprește).", server.base_url());
+            if let Some(fp) = &server.fingerprint {
+                eprintln!("HTTPS cu certificat autosemnat: browserul va cere o confirmare la prima deschidere.");
+                eprintln!("Amprenta SHA-256 de comparat: {fp}");
+                if !settings.share_tls {
+                    eprintln!("Notă: linkurile tipărite de `pelicula share` încep cu https:// doar dacă puneți \"share_tls\": true în setări.");
+                }
+            }
             let stop = Arc::new(AtomicBool::new(false));
             let flag = stop.clone();
             ctrlc::set_handler(move || flag.store(true, Ordering::SeqCst)).ok();
@@ -907,6 +1149,13 @@ fn doctor(settings: &Settings) {
             println!("ATENȚIE: sesiune Wayland — captura X11 nu vede ferestrele native Wayland.");
         }
     }
+    if pelicula_wayland::session_from_env() == pelicula_wayland::SessionKind::Wayland {
+        println!("Wayland (captura prin portal: `pelicula record --wayland`, construcție cu --features wayland):");
+        for line in pelicula_wayland::diagnose(&pelicula_wayland::probe_system()) {
+            println!("  {line}");
+        }
+    }
+    println!("OCR (tesseract): {}", if pelicula_extras::ocr_available() { "disponibil" } else { "lipsește (opțional)" });
     println!("Transcriere: {}", if settings.whisper_bin.is_some() && settings.whisper_model.is_some() { "configurată" } else { "neconfigurată (opțional)" });
 }
 

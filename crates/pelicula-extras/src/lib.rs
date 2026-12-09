@@ -11,6 +11,6 @@ mod ocr;
 mod scroll;
 mod stitch;
 
-pub use ocr::{ocr, ocr_available, ocr_image, ocr_languages, parse_language_list, validate_language, Tesseract, TESSERACT_ENV};
+pub use ocr::{ocr, ocr_available, ocr_image, ocr_languages, parse_language_list, prepare_for_ocr, validate_language, Tesseract, TESSERACT_ENV};
 pub use scroll::{capture_scrolling, same_view, x11_pointer, x11_scroll};
 pub use stitch::{stitch, stitch_with_report, PairShift, StitchReport, MAX_OUTPUT_HEIGHT};

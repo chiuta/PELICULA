@@ -9,9 +9,40 @@ use image::RgbaImage;
 use std::path::Path;
 
 /// Capturează un cadru din ținta dată.
+/// Captură fără FFmpeg, prin motorul nativ (X11; pe Windows doar ca rezervă, neverificat).
+fn native_capture(display: &str, target: &Target, cursor: bool) -> Result<RgbaImage> {
+    let region = match target {
+        Target::FullScreen => None,
+        Target::Region(r) | Target::Monitor { rect: Some(r), .. } => Some((r.x, r.y, r.w, r.h)),
+        _ => bail!("ținta nu poate fi capturată nativ"),
+    };
+    let mut grabber = pelicula_native::Grabber::open(display)?;
+    grabber.set_draw_cursor(cursor);
+    let frame = grabber.grab(region)?;
+    RgbaImage::from_raw(frame.width, frame.height, frame.rgba).ok_or_else(|| anyhow!("cadru nativ invalid"))
+}
+
 pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<RgbaImage> {
     let os = Os::current();
-    let ffmpeg_path = ffmpeg::locate(settings)?;
+    // Pe Linux/X11 captura se face nativ, fără FFmpeg; FFmpeg rămâne rezervă.
+    // Pe celelalte sisteme ordinea este inversă (motorul nativ nu a fost încă rulat acolo).
+    let native_display = screens::effective_display(&settings.display);
+    let simple = matches!(target, Target::FullScreen | Target::Region(_) | Target::Monitor { rect: Some(_), .. });
+    if os == Os::Linux && simple {
+        if let Ok(img) = native_capture(&native_display, target, cursor) {
+            return Ok(img);
+        }
+    }
+    let ffmpeg_path = match ffmpeg::locate(settings) {
+        Ok(p) => p,
+        Err(e) => {
+            return if simple {
+                native_capture(&native_display, target, cursor).map_err(|n| anyhow!("{e} Captura nativă a eșuat și ea: {n}"))
+            } else {
+                Err(e)
+            };
+        }
+    };
     let display = screens::effective_display(&settings.display);
     let mut target = target.clone();
     if let Target::Monitor { index, rect: None } = &target {

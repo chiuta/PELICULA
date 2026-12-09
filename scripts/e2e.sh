@@ -124,4 +124,30 @@ echo "$PAGE" | grep -q 'lang="de"'
 if echo "$PAGE" | grep -q 'dl=1'; then echo "pagina nu trebuia să ofere descărcarea"; exit 1; fi
 test "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' "$BASE/v/$OT")" = 410
 kill -INT $SRV; wait $SRV 2>/dev/null || true
+echo "10. motor nativ, sunet PCM intern, scenă, evidențiere, HTTPS, OCR"
+NAT="$("$P" record --native --duration 2 --region 0,0,640x360 2>/dev/null)"
+test "$(ffprobe -v error -select_streams v -show_entries stream=codec_name,width,height -of csv=p=0 "$NAT")" = "mjpeg,640,360"
+printf '{"output_dir":"%s","countdown_secs":0,"copy_link":false,"system_audio":{"device":"pelicula-ton"}}' "$WORK/out" > "$PELICULA_HOME/settings.json"
+TONE="$("$P" record --duration 2 2>/dev/null)"
+test "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$TONE" | wc -l)" = 1
+LEVEL="$(ffmpeg -hide_banner -i "$TONE" -af volumedetect -vn -f null - 2>&1 | sed -n 's/.*mean_volume: \(-\?[0-9]*\).*/\1/p')"
+test "$LEVEL" -gt -40
+printf '{"output_dir":"%s","countdown_secs":0,"copy_link":false}' "$WORK/out" > "$PELICULA_HOME/settings.json"
+printf '{"canvas":{"width":800,"height":450,"background":"102030"},"layers":[{"kind":"screen","x":0,"y":0,"w":800},{"kind":"camera","source":"%s","x":600,"y":290,"w":180,"circle":true},{"kind":"text","text":"Lecția 1 — ăîâșț","x":20,"y":20,"size":28,"color":"ffffff","background":"aa0000","padding":8}]}' "$WORK/cam.mp4" > "$WORK/scena.json"
+SCN="$("$P" record --scene "$WORK/scena.json" --duration 2 2>/dev/null)"
+test "$(ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 "$SCN")" = "800,450"
+printf '[{"t_ms":500,"type":"click","x":200,"y":150,"button":1},{"t_ms":900,"type":"key","label":"Ctrl+S"}]' > "${MIX%.mp4}.evenimente.json"
+test -s "$("$P" highlight "$MIX")"
+"$P" serve --tls 2>/dev/null &
+SRV=$!
+sleep 2
+LINK="$("$P" share "$MIX" 2>/dev/null)"
+test "$(curl -sk --noproxy '*' -o /dev/null -w '%{http_code}' "https://127.0.0.1:7878/v/${LINK##*/}")" = 200
+kill -INT $SRV; wait $SRV 2>/dev/null || true
+if command -v tesseract >/dev/null; then
+  ffmpeg -hide_banner -loglevel error -y -f lavfi -i color=c=white:s=900x200 -frames:v 1 -update 1 "$WORK/alb.png"
+  printf '[{"kind":"text","at":[40,50],"text":"PELICULA 2026","size":90,"color":[0,0,0,255]}]' > "$WORK/text.json"
+  "$P" annotate "$WORK/alb.png" "$WORK/text.json" --out "$WORK/cu-text.png" >/dev/null
+  "$P" ocr "$WORK/cu-text.png" | grep -q "PELICULA"
+fi
 echo "TOATE VERIFICĂRILE AU TRECUT"

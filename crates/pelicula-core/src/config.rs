@@ -127,6 +127,8 @@ pub struct Settings {
     pub display: String,
     pub share_port: u16,
     pub share_lan: bool,
+    /// Servește linkurile și camera de rețea prin HTTPS, cu un certificat propriu autosemnat.
+    pub share_tls: bool,
     /// Păstrează adresele IP ale vizitatorilor (altfel doar un pseudonim nereversibil).
     pub share_log_ips: bool,
     /// Dispozitivul v4l2loopback pentru camera virtuală (Linux).
@@ -146,6 +148,10 @@ pub struct Settings {
     pub show_region: bool,
     /// Mărimea maximă a fișierului, în MiB (0 = fără limită).
     pub max_size_mb: u32,
+    /// Evidențiază clicurile în clipul rezultat (Linux/X11).
+    pub highlight_clicks: bool,
+    /// Arată scurtăturile și tastele speciale apăsate (niciodată textul tastat).
+    pub highlight_keys: bool,
     /// Scurtături globale în interfața grafică (F9, F10, F8 cu Ctrl+Alt).
     pub global_hotkeys: bool,
     pub minimize_on_record: bool,
@@ -184,6 +190,7 @@ impl Default for Settings {
             display: String::new(),
             share_port: 7878,
             share_lan: true,
+            share_tls: false,
             share_log_ips: false,
             virtual_cam_device: "/dev/video10".into(),
             netcam_port: 8090,
@@ -194,6 +201,8 @@ impl Default for Settings {
             follow_mouse: false,
             show_region: false,
             max_size_mb: 0,
+            highlight_clicks: false,
+            highlight_keys: false,
             global_hotkeys: true,
             minimize_on_record: true,
             screenshot_jpeg: false,

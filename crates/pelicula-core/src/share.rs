@@ -113,6 +113,8 @@ const MAX_BEACONS_PER_VIEW: u32 = 3_000;
 #[derive(Default)]
 struct Guard {
     /// Antete de autentificare deja verificate (Argon2 este scump intenționat).
+    /// Adresele reale ale clienților, când cererile sosesc prin proxy-ul TLS.
+    peers: Option<pelicula_tls::PeerMap>,
     auth_ok: Mutex<HashSet<(String, String)>>,
     /// Linkurile, recitite de pe disc doar când fișierul s-a schimbat (o redare face sute de cereri).
     links: Mutex<(Option<std::time::SystemTime>, Vec<Link>)>,
@@ -348,17 +350,45 @@ pub struct Server {
     handle: Option<std::thread::JoinHandle<()>>,
     pub port: u16,
     pub lan: bool,
+    /// Proxy-ul TLS din față, când serverul este pornit cu HTTPS.
+    front: Option<pelicula_tls::TlsFront>,
+    /// Amprenta SHA-256 a certificatului, de citit vizitatorului la prima deschidere.
+    pub fingerprint: Option<String>,
+}
+
+/// Certificatul autosemnat al acestei instalări (creat la prima folosire, în directorul de date).
+pub fn tls_identity() -> Result<pelicula_tls::Identity> {
+    let extra: Vec<String> = local_ip().map(|ip| ip.to_string()).into_iter().collect();
+    pelicula_tls::Identity::load_or_create(&data_dir().join("tls"), &extra)
 }
 
 impl Server {
     /// Pornește serverul. `lan` = accesibil din rețeaua locală (altfel doar de pe acest calculator).
     pub fn start(store: Store, port: u16, lan: bool) -> Result<Server> {
+        Self::start_with(store, port, lan, None)
+    }
+
+    /// Ca `start`, dar cu HTTPS când se dă un certificat: serverul HTTP ascultă doar
+    /// pe bucla locală, iar în față stă un proxy TLS care îi trece conexiunile.
+    pub fn start_with(store: Store, port: u16, lan: bool, tls: Option<&pelicula_tls::Identity>) -> Result<Server> {
         let host = if lan { "0.0.0.0" } else { "127.0.0.1" };
-        let server = tiny_http::Server::http((host, port)).map_err(|e| anyhow!("nu pot deschide portul {port}: {e}"))?;
-        let port = server.server_addr().to_ip().map(|a| a.port()).unwrap_or(port);
+        let inner = if tls.is_some() { ("127.0.0.1", 0) } else { (host, port) };
+        let server = tiny_http::Server::http(inner).map_err(|e| anyhow!("nu pot deschide portul {port}: {e}"))?;
+        let inner_port = server.server_addr().to_ip().map(|a| a.port()).unwrap_or(port);
+        let (front, public_port, fingerprint) = match tls {
+            Some(identity) => {
+                let listen: std::net::SocketAddr = format!("{host}:{port}").parse()?;
+                let backend: std::net::SocketAddr = format!("127.0.0.1:{inner_port}").parse()?;
+                let front = pelicula_tls::TlsFront::start(listen, backend, identity).map_err(|e| anyhow!("nu pot deschide portul {port} pentru HTTPS: {e}"))?;
+                let public = front.local_addr().port();
+                (Some(front), public, Some(identity.fingerprint_sha256()))
+            }
+            None => (None, inner_port, None),
+        };
         let stop = Arc::new(AtomicBool::new(false));
         let stop2 = stop.clone();
-        let guard = Arc::new(Guard::default());
+        // Prin proxy, serverul vede doar bucla locală: adresa reală vine din tabela proxy-ului.
+        let guard = Arc::new(Guard { peers: front.as_ref().map(|f| f.peer_map()), ..Default::default() });
         let _ = store.compact_log(COMPACT_ABOVE);
         let handle = std::thread::spawn(move || {
             while !stop2.load(Ordering::Relaxed) {
@@ -381,12 +411,12 @@ impl Server {
                 }
             }
         });
-        Ok(Server { stop, handle: Some(handle), port, lan })
+        Ok(Server { stop, handle: Some(handle), port: public_port, lan, front, fingerprint })
     }
 
     pub fn base_url(&self) -> String {
         let host = if self.lan { local_ip().map(|ip| ip.to_string()).unwrap_or_else(|| "127.0.0.1".into()) } else { "127.0.0.1".into() };
-        format!("http://{host}:{}", self.port)
+        format!("{}://{host}:{}", if self.front.is_some() { "https" } else { "http" }, self.port)
     }
 
     pub fn stop(mut self) {
@@ -394,6 +424,9 @@ impl Server {
     }
 
     fn shutdown(&mut self) {
+        if let Some(front) = self.front.take() {
+            front.stop();
+        }
         self.stop.store(true, Ordering::Relaxed);
         if let Some(h) = self.handle.take() {
             let _ = h.join();
@@ -670,7 +703,13 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
         let _ = req.respond(text(410, "Fișierul partajat nu mai este disponibil."));
         return;
     }
-    let real_ip = req.remote_addr().map(|a| a.ip().to_string()).unwrap_or_default();
+    let real_ip = req
+        .remote_addr()
+        .map(|a| match &guard.peers {
+            Some(peers) if a.ip().is_loopback() => peers.lookup(a.port()).unwrap_or(a.ip()).to_string(),
+            _ => a.ip().to_string(),
+        })
+        .unwrap_or_default();
     match authorized(&req, &link, guard, &real_ip) {
         Auth::Ok => {}
         Auth::Locked => {
@@ -866,6 +905,42 @@ mod tests {
         assert_eq!(code(ureq::get(&link_url(&base, &open.token)).call()), 410);
         assert_eq!(code(ureq::get(&format!("{base}/v/{}", "0".repeat(32))).call()), 404);
         assert_eq!(code(ureq::get(&format!("{base}/f/../../etc/passwd")).call()), 404);
+        server.stop();
+    }
+
+    #[test]
+    #[allow(deprecated)]
+    fn https_front_serves_links_and_sees_the_real_client_address() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("clip.mp4");
+        std::fs::write(&file, vec![7u8; 4096]).unwrap();
+        let store = Store::open(&dir.path().join("share")).with_ip_logging(true);
+        let link = store.create(&file, &LinkOptions::default()).unwrap();
+        let identity = pelicula_tls::Identity::load_or_create(&dir.path().join("tls"), &[]).unwrap();
+        let server = Server::start_with(store.clone(), 0, false, Some(&identity)).unwrap();
+        let base = server.base_url();
+        assert!(base.starts_with("https://127.0.0.1:"));
+        assert_eq!(server.fingerprint.as_deref(), Some(identity.fingerprint_sha256().as_str()));
+
+        // Client care are încredere doar în certificatul acestei instalări.
+        let mut roots = rustls::RootCertStore::empty();
+        roots.add(rustls::pki_types::CertificateDer::from(identity.leaf_der().to_vec())).unwrap();
+        let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
+        let cfg = rustls::ClientConfig::builder_with_provider(provider)
+            .with_safe_default_protocol_versions()
+            .unwrap()
+            .with_root_certificates(roots)
+            .with_no_client_auth();
+        let agent = ureq::AgentBuilder::new().tls_config(std::sync::Arc::new(cfg)).build();
+        let page = agent.get(&link_url(&base, &link.token)).call().unwrap().into_string().unwrap();
+        assert!(page.contains("<video"));
+        let resp = agent.get(&format!("{base}/f/{}", link.token)).set("Range", "bytes=0-9").call().unwrap();
+        assert_eq!(resp.status(), 206);
+        // Adresa din jurnal este cea a clientului, nu a proxy-ului (aici ambele sunt bucla locală,
+        // dar trecerea prin tabela proxy-ului este cea verificată în pelicula-tls).
+        assert_eq!(store.views(&link.token)[0].ip, "127.0.0.1");
+        // Fără TLS pe portul HTTPS nu se obține nimic.
+        assert!(ureq::get(&base.replace("https://", "http://")).call().is_err());
         server.stop();
     }
 }

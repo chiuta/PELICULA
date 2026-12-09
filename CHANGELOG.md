@@ -1,5 +1,19 @@
 # Jurnal de modificări
 
+## 0.1.0-alpha.4 — 2026-12-09
+
+Cele nouă puncte din propuneri, lucrate cu agenți în pachete separate (vezi AUDIT.md, runda 3).
+
+- HTTPS integrat pentru partajare și camera de rețea, cu certificat autosemnat și amprentă afișată.
+- Scene: ecran, camere, imagini și text pe o pânză (`record --scene`).
+- Evidențierea clicurilor și a scurtăturilor; captură lungă cu derulare; OCR prin tesseract.
+- Editor vizual de tăiere în interfață.
+- Motor nativ fără FFmpeg pe Linux/X11 (imagine, AVI/MJPEG); capturi de ecran native.
+- Sunet de sistem nativ pe Windows prin WASAPI (compilat, nerulat).
+- Captură Wayland prin portal, opțională (`--features wayland`; compilată, nerulată).
+- Pachete: AppImage (construit și rulat), format PortableApps și DMG (scripturi).
+- Tot spațiul de lucru trece verificarea de compilare pentru Windows și macOS (`scripts/cross-check.sh`).
+
 ## 0.1.0-alpha.3 — 2026-12-09
 
 A doua rundă de audit (vezi AUDIT.md): 15 corecturi și 19 funcții noi, după funcțiile publice a 17 programe din categorie.

@@ -339,7 +339,22 @@ pub fn audio_is_file_or_url(name: &str) -> bool {
     matches!(lower.rsplit_once('.').map(|(_, e)| e), Some("mp3" | "wav" | "flac" | "ogg" | "opus" | "m4a" | "aac" | "mp4" | "mkv" | "webm"))
 }
 
+/// Marcaj pentru o sursă audio livrată de PELICULA însăși printr-un soclu local:
+/// „pcm:PORT:FRECVENȚĂ:CANALE” (vezi `pelicula-audio`).
+pub fn pcm_marker(port: u16, rate: u32, channels: u16) -> String {
+    format!("pcm:{port}:{rate}:{channels}")
+}
+
+fn pcm_args(name: &str) -> Option<Vec<String>> {
+    let mut it = name.strip_prefix("pcm:")?.split(':');
+    let (port, rate, ch): (u16, u32, u16) = (it.next()?.parse().ok()?, it.next()?.parse().ok()?, it.next()?.parse().ok()?);
+    Some(vec![s("-thread_queue_size"), s("1024"), s("-f"), s("s16le"), s("-ar"), s(rate), s("-ac"), s(ch), s("-i"), format!("tcp://127.0.0.1:{port}")])
+}
+
 fn audio_input_args(os: Os, name: &str) -> Vec<String> {
+    if let Some(args) = pcm_args(name) {
+        return args;
+    }
     let mut a = vec![s("-thread_queue_size"), s("1024")];
     if audio_is_file_or_url(name) {
         let src = if name.contains("://") { s(name) } else { crate::config::absolute(Path::new(name)).to_string_lossy().into_owned() };
@@ -807,6 +822,15 @@ mod tests {
         assert!(j.contains("format=bgr0[vout]") && j.contains("-c:v libx264rgb -preset ultrafast -qp 0"), "{j}");
         p.output = Output::Rtmp("rtmp://a/b".into());
         assert!(build_record_args(&p).is_err(), "RGB fără pierderi nu se transmite prin RTMP");
+    }
+
+    #[test]
+    fn native_pcm_audio_source() {
+        let mut p = plan(Os::Windows);
+        p.system_audio = Some(pcm_marker(50123, 48000, 2));
+        let j = joined(&p);
+        assert!(j.contains("-f s16le -ar 48000 -ac 2 -i tcp://127.0.0.1:50123"), "{j}");
+        assert!(!j.contains("dshow -i audio=pcm"));
     }
 
     #[test]

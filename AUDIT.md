@@ -1,16 +1,79 @@
 # Audit adversarial — PELICULA
 
-Două runde, ambele din 9 decembrie 2026. Metodă: recitirea întregului cod cu
-intenția de a-l strica (pierdere de date, scurgeri, falsificare, blocare),
-urmată de reproducerea practică a problemelor acolo unde mediul a permis.
-„Măsurat” înseamnă că defectul și corectura au fost observate rulând programul.
+Trei runde, toate din 9 decembrie 2026. Metodă: recitirea codului cu intenția
+de a-l strica (pierdere de date, scurgeri, falsificare, blocare), urmată de
+reproducerea practică a problemelor acolo unde mediul a permis. „Măsurat”
+înseamnă că defectul și corectura au fost observate rulând programul.
 
-| | Runda 1 (alpha.1 → alpha.2) | Runda 2 (alpha.2 → alpha.3) |
+| | Runda 1 (→ alpha.2) | Runda 2 (→ alpha.3) | Runda 3 (→ alpha.4) |
+|---|---|---|---|
+| Probleme corectate | 25 | 15 | 5 |
+| Funcții noi | 7 | 19 | 13 |
+
+Starea la zi a problemelor deschise este în tabelul R3.3.
+
+# Runda 3 (alpha.3 → alpha.4)
+
+Runda aceasta a fost dedicată celor nouă puncte rămase din propuneri. Modulele
+noi au fost scrise de agenți care au lucrat în paralel, fiecare într-un pachet
+separat, și au fost apoi legate în aplicație și verificate împreună.
+
+## R3.1 Cele nouă puncte cerute
+
+| # | Punct | Ce există acum | Verificat prin rulare? |
+|---|---|---|---|
+| 1 | Windows și macOS | Tot spațiul de lucru trece verificarea de tipuri pentru ambele (`scripts/cross-check.sh`, compilator încrucișat Zig). | **Nu a rulat** pe niciunul. Este prima dată când codul este măcar compilat pentru ele. |
+| 2 | TLS și jeton | HTTPS integrat pentru partajare și camera de rețea (`serve --tls`, setarea `share_tls`), cu certificat autosemnat și amprentă afișată. Jetonul camerei de rețea exista din alpha.3. | Da: cap-coadă, inclusiv refuzul HTTP simplu pe portul HTTPS. |
+| 3 | Wayland prin portal | Pachetul `pelicula-wayland`: cererea către portalul ScreenCast și pornirea unui înregistrator GStreamer; `record --wayland`, doar în construcția cu `--features wayland`. | **Nu.** Aici nu există compozitor Wayland, PipeWire sau GStreamer; codul doar se compilează. |
+| 4 | Sunet de sistem pe Windows; scurtături globale | Captură WASAPI în `pelicula-audio`, livrată către FFmpeg printr-un soclu local; folosită automat pe Windows când nu există un dispozitiv de buclă. Scurtăturile globale existau din alpha.3. | Lanțul de livrare: da (ton de probă, durate și niveluri măsurate). Captura WASAPI: **nu**, doar compilată pentru Windows. |
+| 5 | Blocare de fișier | Era deja făcută în alpha.3 (corectura 29). | Da. |
+| 6 | Compoziție liberă | Scene JSON: ecran, mai multe camere, imagini și text pe o pânză (`record --scene`, `scene-example`). | Da, pe Linux. Doar din linia de comandă; interfața grafică nu are încă editor de scene. |
+| 7 | Clicuri și taste; derulare; OCR | Evidențierea clicurilor și a scurtăturilor (`record --clicks --keys`, bife în interfață); captură lungă cu lipire (`scroll-shot`); OCR prin programul tesseract (`ocr`, buton în editor). | Clicuri: da, inel la poziția și momentul corect. Lipire: exactă la pixel pe pagini sintetice, dar **derularea reală nu a putut fi observată**. OCR: da. |
+| 8 | Editor vizual de tăiere; pachete | Editor cu film de miniaturi și două mânere. Scripturi pentru AppImage, pachet în format PortableApps și DMG. | Editor: da, cu clicuri. AppImage: construit și rulat. Pachetul portabil: doar cu fișiere de probă. DMG: **niciodată construit**. |
+| 9 | Motor nativ | Captură X11 și scriere AVI/MJPEG fără FFmpeg (`record --native`; folosit automat dacă FFmpeg lipsește); capturile de ecran pe Linux nu mai cer FFmpeg. | Da pe Linux. Doar imagine, fără sunet. Varianta Windows este doar compilată; macOS nu este acoperit. |
+
+## R3.2 Corectate în această rundă
+
+| # | Gravitate | Problemă | Corectură |
+|---|---|---|---|
+| 41 | Medie | Parola linkului circula necriptat (fosta D2). | HTTPS integrat, opțional. **Măsurat:** 200 prin HTTPS, nimic prin HTTP pe același port. |
+| 42 | Medie | OCR nu citea nimic de pe o captură de interfață cu fond închis (găsit apăsând butonul nou). | Inversare pe fond închis, mărire, binarizare adaptivă și o a doua încercare în mod „bloc”. **Măsurat:** captura interfeței PELICULA este citită. |
+| 43 | Medie | Capturile de ecran depindeau de FFmpeg. | Pe Linux/X11 se fac nativ; FFmpeg rămâne rezervă. |
+| 44 | Mică | Un import nefolosit pe Windows și macOS (găsit de prima compilare încrucișată). | Corectat. |
+| 45 | Mică | Dependențele noi nu fuseseră auditate. | `cargo audit` reluat: **0 vulnerabilități**, 6 avertismente de biblioteci neîntreținute (3 vin din lanțul opțional Wayland). |
+
+## R3.3 Rămase deschise (starea la zi)
+
+| # | Gravitate | Problemă |
 |---|---|---|
-| Probleme corectate | 25 | 15 |
-| Funcții noi | 7 | 19 |
+| D1 | Mare | Windows și macOS: codul se compilează, dar **nu a rulat niciodată**. Captura GDI, sunetul WASAPI, scurtăturile și pachetele pentru aceste sisteme sunt neverificate. |
+| D20 | Mare | Captura Wayland nu a rulat niciodată; cere GStreamer cu `pipewiresrc`, nu are sunet și este în afara construcției implicite. |
+| D21 | Medie | HTTPS folosește un certificat autosemnat: browserul cere o confirmare, iar amprenta trebuie comparată de mână. |
+| D14 | Medie | Declanșarea scurtăturilor globale rămâne neverificată. |
+| D15 | Medie | Conexiunile lente pot ține ocupat serverul de partajare. |
+| D22 | Medie | Momentul clicurilor este aproximativ (se presupune că FFmpeg începe captura la circa 150 ms de la pornire); cu pauze, evidențierea nu se mai aplică. Jurnalul există doar pe Linux/X11. |
+| D23 | Medie | `--all-keys` scrie în clip și în fișierul de evenimente tot ce se tastează, inclusiv parole. Este oprit implicit și nu există în interfața grafică. |
+| D4 | Medie | Blocarea la ghicirea parolei este pe adresă; prin HTTPS, dacă adresa reală nu poate fi aflată, toți clienții împart același contor. |
+| D6 | Medie | Ștergerea originalului după criptare nu îl suprascrie. |
+| D16 | Medie | Parola WebDAV stă în setări ca text (0600). |
+| D17 | Medie | Biblioteci neîntreținute: `chrono`, `ttf-parser`, `paste`, `tiny_http` și lanțul `zbus` al portalului. |
+| D24 | Mică | Motorul nativ: doar imagine, MJPEG (fișiere mari), cel mult circa 1,9 GiB pe fișier. |
+| D25 | Mică | Captura cu derulare nu a fost văzută derulând o aplicație reală; merge doar în jos. |
+| D26 | Mică | OCR în română cere datele `ron` ale tesseract (aici lipsesc, deci diacriticele au ieșit greșit la probă). |
+| D27 | Mică | Scenele se scriu de mână în JSON; cu flux RTMP sau cameră virtuală sunt acoperite doar de teste pe comandă. |
+| D28 | Mică | Pachetul portabil nu este un `.paf.exe` oficial; DMG-ul este nesemnat; AppImage-ul cere glibc 2.39 și nu include FFmpeg. |
+| D9 | Mică | Camere reale, microfon, sunet de sistem, cameră virtuală, transcriere: neverificate. |
+| D10 | Mică | În interfață, bifele noi (HTTPS, evidențierea clicurilor) sunt compilate, dar neîncercate cu clicuri. |
+| D11 | Mică | Linia de comandă este doar în română; traducerile nu sunt revizuite. |
+| D12 | Mică | Fluxurile CI nu au rulat niciodată (depozitul nu este publicat). |
 
-Rămân **15 probleme deschise**, enumerate la sfârșitul rundei 2.
+## R3.4 Ce trebuie făcut de un om, în ordine
+
+1. Publicarea depozitului și prima rulare a CI pe Windows și macOS.
+2. Pe Windows: o înregistrare cu sunet de sistem, o captură, scurtăturile globale, pachetul portabil.
+3. Pe o sesiune Wayland (GNOME, KDE): `pelicula doctor`, apoi `pelicula record --wayland` construit cu `--features wayland`.
+4. Pe macOS: construirea DMG-ului și o înregistrare.
+5. Instalarea datelor `ron` pentru tesseract și o probă de OCR în română.
 
 # Runda 2 (alpha.2 → alpha.3)
 

@@ -63,6 +63,7 @@ pub struct NetCam {
     threads: Vec<std::thread::JoinHandle<()>>,
     pub port: u16,
     pub lan: bool,
+    front: Option<pelicula_tls::TlsFront>,
 }
 
 const PAGE: &str =
@@ -147,11 +148,27 @@ fn serve_client(mut sock: TcpStream, frames: Arc<Frames>) {
 
 impl NetCam {
     /// Pornește serverul și citește cadrele din `source` (ieșirea FFmpeg).
-    pub fn start(mut source: impl Read + Send + 'static, port: u16, lan: bool) -> Result<NetCam> {
+    pub fn start(source: impl Read + Send + 'static, port: u16, lan: bool) -> Result<NetCam> {
+        Self::start_with(source, port, lan, None)
+    }
+
+    /// Ca `start`, dar prin HTTPS când se dă un certificat (proxy TLS în fața serverului local).
+    pub fn start_with(mut source: impl Read + Send + 'static, port: u16, lan: bool, tls: Option<&pelicula_tls::Identity>) -> Result<NetCam> {
         let host = if lan { "0.0.0.0" } else { "127.0.0.1" };
-        let listener = TcpListener::bind((host, port)).map_err(|e| anyhow!("nu pot deschide portul {port}: {e}"))?;
+        let inner = if tls.is_some() { ("127.0.0.1", 0) } else { (host, port) };
+        let listener = TcpListener::bind(inner).map_err(|e| anyhow!("nu pot deschide portul {port}: {e}"))?;
         listener.set_nonblocking(true)?;
-        let port = listener.local_addr().map(|a| a.port()).unwrap_or(port);
+        let inner_port = listener.local_addr().map(|a| a.port()).unwrap_or(port);
+        let (front, port) = match tls {
+            Some(identity) => {
+                let listen: std::net::SocketAddr = format!("{host}:{port}").parse()?;
+                let backend: std::net::SocketAddr = format!("127.0.0.1:{inner_port}").parse()?;
+                let front = pelicula_tls::TlsFront::start(listen, backend, identity).map_err(|e| anyhow!("nu pot deschide portul {port} pentru HTTPS: {e}"))?;
+                let public = front.local_addr().port();
+                (Some(front), public)
+            }
+            None => (None, inner_port),
+        };
         let frames = Arc::new(Frames { token: crate::random_hex(8), ..Default::default() });
 
         let f1 = frames.clone();
@@ -195,15 +212,18 @@ impl NetCam {
                 }
             }
         });
-        Ok(NetCam { frames, threads: vec![reader, http], port, lan })
+        Ok(NetCam { frames, threads: vec![reader, http], port, lan, front })
     }
 
     pub fn url(&self) -> String {
         let host = if self.lan { crate::share::local_ip().map(|ip| ip.to_string()).unwrap_or_else(|| "127.0.0.1".into()) } else { "127.0.0.1".into() };
-        format!("http://{host}:{}/{}/", self.port, self.frames.token)
+        format!("{}://{host}:{}/{}/", if self.front.is_some() { "https" } else { "http" }, self.port, self.frames.token)
     }
 
     pub fn stop(mut self) {
+        if let Some(front) = self.front.take() {
+            front.stop();
+        }
         self.frames.stop.store(true, Ordering::Relaxed);
         self.frames.fresh.notify_all();
         // Firul cititor se încheie când FFmpeg își închide ieșirea.

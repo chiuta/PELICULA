@@ -8,7 +8,7 @@ PELICULA este o implementare *clean-room*, scrisă de la zero, a categoriei de
 programe „înregistrez ecranul și trimit imediat un link”. Diferența de fond:
 linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 
-> Stare: `0.1.0-alpha.3`. Verificat cap-coadă pe Linux/X11. Windows și macOS
+> Stare: `0.1.0-alpha.4`. Verificat cap-coadă pe Linux/X11. Windows și macOS
 > sunt scrise și acoperite de teste unitare, dar **nu au fost încă rulate pe
 > mașini reale** — vezi [Limitări cunoscute](#limitări-cunoscute).
 
@@ -50,6 +50,12 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Prelucrări noi**: estomparea unei zone, siglă, subtitrări arse în imagine, curățarea sunetului, încadrare pe fundal, lipirea clipurilor, animații APNG/WebP.
 - **Editor**: acoperire opacă (pentru date sensibile), reflector, „refă”, încadrare cu colțuri rotunjite și umbră.
 - **Partajare**: cod QR, număr limitat de vizionări, pagină fără buton de descărcare, viteză de redare, pagină în limba vizitatorului.
+- **HTTPS integrat** pentru partajare și camera de rețea (`pelicula serve --tls`), cu certificat propriu.
+- **Scene**: ecran, mai multe camere, imagini și text așezate pe o pânză (`pelicula record --scene scena.json`).
+- **Evidențierea clicurilor și a scurtăturilor apăsate** (`--clicks --keys`), **captură lungă cu derulare** (`scroll-shot`), **OCR** pe capturi (`ocr`, cere tesseract).
+- **Editor vizual de tăiere** în interfață, cu film de miniaturi.
+- **Motor nativ fără FFmpeg** pe Linux (`record --native`; capturile de ecran nu mai cer FFmpeg).
+- **Pachete**: AppImage, pachet în format PortableApps, DMG (vezi `packaging/`).
 - **Siguranță**: fișierele produse sunt private (0600), pornirea este refuzată când discul e aproape plin, pornire programată, mărime maximă de fișier, ecran verde pentru cameră.
 - **Încărcare pe infrastructura proprie**: WebDAV (Nextcloud) sau un punct HTTP personalizat.
 - **Control din alt proces**: `pelicula stop|pause|resume|toggle|cancel` — se leagă la scurtăturile globale ale sistemului.
@@ -87,6 +93,12 @@ pelicula subtitles a1b2 && pelicula audio-fix a1b2 && pelicula frame a1b2
 pelicula join a1b2 c3d4                      # lipește clipuri
 pelicula beautify captura.png                # captură pe fundal, cu umbră
 pelicula share a1b2 --max-views 3 --no-download --qr
+pelicula record --clicks --keys              # inel la fiecare clic, scurtăturile apăsate
+pelicula scene-example > scena.json && pelicula record --scene scena.json
+pelicula record --native --region 0,0,1280x720    # fără FFmpeg: doar imagine, AVI
+pelicula scroll-shot 100,100,800x600         # captură lungă (Linux/X11)
+pelicula ocr captura.png --lang ron          # cere tesseract cu datele limbii
+pelicula serve --tls                         # HTTPS cu certificat autosemnat
 pelicula photo --effect gray                 # fotografie cu camera
 pelicula effects                             # lista efectelor
 pelicula recover                             # după o pană de curent
@@ -137,9 +149,9 @@ criptarea — este cod Rust propriu.
 
 ## Limitări cunoscute
 
-- **Windows și macOS nu au fost încă testate pe mașini reale.** Comenzile lor sunt generate și verificate prin teste unitare, iar CI-ul compilează pe toate cele trei sisteme, dar prima rulare reală vă aparține; rapoartele sunt binevenite.
-- **Wayland**: captura folosește X11; într-o sesiune Wayland ferestrele native nu sunt vizibile. Folosiți o sesiune Xorg. Captura prin portalul PipeWire este pe foaia de parcurs.
-- **Sunetul calculatorului**: pe Linux merge direct (monitorul PulseAudio/PipeWire). Pe Windows cere „Stereo Mix” sau un cablu audio virtual, iar pe macOS un dispozitiv de buclă precum BlackHole.
+- **Windows și macOS nu au rulat niciodată.** De la alpha.4 tot codul trece verificarea de compilare pentru ambele (`scripts/cross-check.sh`), dar prima rulare reală vă aparține; rapoartele sunt binevenite.
+- **Wayland**: captura obișnuită folosește X11. Există o cale prin portalul sistemului (`pelicula record --wayland`, doar în construcția cu `--features wayland`, cere GStreamer), dar **nu a fost rulată niciodată**; până la confirmare, folosiți o sesiune Xorg.
+- **Sunetul calculatorului**: pe Linux merge direct (monitorul PulseAudio/PipeWire). Pe Windows se ia nativ prin WASAPI când nu există „Stereo Mix” (cod neverificat la rulare). Pe macOS cere un dispozitiv de buclă precum BlackHole.
 - **Camerele reale, microfonul, sunetul de sistem, camera virtuală și transcrierea** nu au putut fi verificate în mediul de construcție (fără dispozitive); căile lor sunt acoperite doar de teste pe comenzile generate. Efectele și imaginea-în-imagine au fost verificate cu un fișier folosit drept cameră, iar RTMP cu un server local.
 - Lista completă a problemelor cunoscute este în [AUDIT.md](AUDIT.md).
 - **Scurtăturile globale** din interfață sunt înregistrate la sistem, dar declanșarea lor nu a putut fi verificată în mediul de construcție; ca rezervă, legați `pelicula toggle` și `pelicula stop` în setările sistemului.

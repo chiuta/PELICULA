@@ -8,7 +8,7 @@ PELICULA is a clean-room, from-scratch implementation of the "record my screen
 and send a link straight away" category of tools. The key difference: the link
 points to **your own computer or server**, not to someone else's cloud.
 
-> Status: `0.1.0-alpha.3`. Verified end to end on Linux/X11. Windows and macOS
+> Status: `0.1.0-alpha.4`. Verified end to end on Linux/X11. Windows and macOS
 > code paths are written and unit-tested but **have not yet been run on real
 > machines** — see [Known limitations](#known-limitations).
 
@@ -53,6 +53,14 @@ watermark, **burned-in subtitles**, audio clean-up, background framing, clip
 joining, APNG/WebP · opaque **redaction** and spotlight tools · **QR codes**,
 view-limited links, playback speed and a localised viewer page · private
 output files (0600), low-disk guard, scheduled start, green-screen camera.
+
+New in alpha.4: built-in **HTTPS** for sharing (`serve --tls`) · **scenes**
+(screen, several cameras, images and text on a canvas) · **click and shortcut
+highlighting** · scrolling capture · **OCR** through tesseract · a visual
+**trim editor** · a **native engine** that needs no FFmpeg on Linux (video
+only) · AppImage / PortableApps-format / DMG packaging scripts · an untested
+Wayland portal path and Windows WASAPI system-audio capture. The whole
+workspace now type-checks for Windows and macOS, but has still never run there.
 
 ## Install
 

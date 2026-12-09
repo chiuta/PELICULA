@@ -35,6 +35,8 @@ pub struct Prepared {
     pub replay_seconds: u32,
     pub netcam_port: u16,
     pub lan: bool,
+    /// Camera de rețea prin HTTPS.
+    pub tls: bool,
 }
 
 /// Aduce o zonă în interiorul desktopului (FFmpeg refuză capturile care ies din ecran).
@@ -61,6 +63,61 @@ pub enum State {
 }
 
 const REPLAY_SEG_SECS: u32 = 5;
+/// Sursă audio specială: sunetul sistemului capturat de PELICULA (WASAPI pe Windows).
+pub const NATIVE_AUDIO: &str = "pelicula-nativ";
+/// Sursă audio de probă: un ton de 440 Hz generat intern (verifică lanțul PCM pe orice sistem).
+pub const TEST_TONE: &str = "pelicula-ton";
+
+/// Producătorul de eșantioane al unei surse PCM interne.
+enum PcmSource {
+    Loopback(pelicula_audio::LoopbackHandle),
+    Tone(std::sync::Arc<std::sync::atomic::AtomicBool>),
+}
+
+struct PcmFeed {
+    server: pelicula_audio::PcmServer,
+    source: PcmSource,
+}
+
+impl PcmFeed {
+    fn start(kind: &str) -> Result<(PcmFeed, String)> {
+        let format =
+            if kind == NATIVE_AUDIO { pelicula_audio::default_output_format()? } else { pelicula_audio::PcmFormat { sample_rate: 48_000, channels: 2 } };
+        let server = pelicula_audio::PcmServer::start(format)?;
+        let writer = server.writer();
+        let source = if kind == NATIVE_AUDIO {
+            PcmSource::Loopback(pelicula_audio::start_system_audio(writer, format)?)
+        } else {
+            let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+            let flag = stop.clone();
+            std::thread::spawn(move || {
+                let mut n = 0u64;
+                while !flag.load(std::sync::atomic::Ordering::Relaxed) {
+                    // 10 ms de ton pe ciclu, în timp real.
+                    let mut buf = Vec::with_capacity(960);
+                    for _ in 0..480 {
+                        let v = ((n as f64 * 440.0 * std::f64::consts::TAU / 48_000.0).sin() * 9000.0) as i16;
+                        buf.extend([v, v]);
+                        n += 1;
+                    }
+                    writer.write(&buf);
+                    std::thread::sleep(Duration::from_millis(10));
+                }
+            });
+            PcmSource::Tone(stop)
+        };
+        let marker = ffmpeg::pcm_marker(server.port(), format.sample_rate, format.channels);
+        Ok((PcmFeed { server, source }, marker))
+    }
+
+    fn stop(self) {
+        match self.source {
+            PcmSource::Loopback(h) => h.stop(),
+            PcmSource::Tone(flag) => flag.store(true, std::sync::atomic::Ordering::Relaxed),
+        }
+        let _ = self.server.stop();
+    }
+}
 /// Sub acest prag nu se pornește o înregistrare.
 const MIN_FREE_START: u64 = 300 * 1024 * 1024;
 /// Sub acest prag o înregistrare în curs trebuie oprită, cât încă se mai poate finaliza.
@@ -123,7 +180,12 @@ pub fn prepare_scene(settings: &Settings, req: &Request, scene: Option<&crate::s
     let need_devices = settings.mic == AudioSource::Default || settings.system_audio == AudioSource::Default;
     let devs = if need_devices && os != Os::Linux { devices::list(os, &ffmpeg_path) } else { devices::Devices::default() };
     let mic = devices::resolve_mic(os, &settings.mic, &devs)?;
-    let system_audio = devices::resolve_system_audio(os, &settings.system_audio, &devs)?;
+    // Pe Windows, dacă nu există un dispozitiv de buclă, sunetul sistemului se ia nativ (WASAPI).
+    let system_audio = match devices::resolve_system_audio(os, &settings.system_audio, &devs) {
+        Ok(v) => v,
+        Err(_) if os == Os::Windows && settings.system_audio == AudioSource::Default => Some(NATIVE_AUDIO.to_string()),
+        Err(e) => return Err(e),
+    };
 
     let webm = settings.container == Container::Webm;
     let mut codec = ffmpeg::resolve_codec(settings.encoder, settings.container, &encoders);
@@ -203,7 +265,15 @@ pub fn prepare_scene(settings: &Settings, req: &Request, scene: Option<&crate::s
         }
         return Err(e);
     }
-    Ok(Prepared { ffmpeg: ffmpeg_path, plan, final_path, replay_seconds: settings.replay_seconds, netcam_port: settings.netcam_port, lan: settings.share_lan })
+    Ok(Prepared {
+        ffmpeg: ffmpeg_path,
+        plan,
+        final_path,
+        replay_seconds: settings.replay_seconds,
+        netcam_port: settings.netcam_port,
+        lan: settings.share_lan,
+        tls: settings.share_tls,
+    })
 }
 
 pub struct Recorder {
@@ -220,11 +290,15 @@ pub struct Recorder {
     replay_seconds: u32,
     netcam: Option<crate::netcam::NetCam>,
     netcam_cfg: (u16, bool),
+    netcam_tls: bool,
+    pcm: Vec<PcmFeed>,
+    spawned: Instant,
+    pauses: u32,
 }
 
 impl Recorder {
     pub fn start(prepared: Prepared) -> Result<Recorder> {
-        let Prepared { ffmpeg, plan, final_path, replay_seconds, netcam_port, lan } = prepared;
+        let Prepared { ffmpeg, plan, final_path, replay_seconds, netcam_port, lan, tls } = prepared;
         let base = final_path.as_ref().and_then(|p| p.parent().map(|d| d.to_path_buf())).unwrap_or_else(std::env::temp_dir);
         let work = base.join(format!(".pelicula-{}", random_hex(4)));
         std::fs::create_dir_all(&work).with_context(|| format!("nu pot crea {}", work.display()))?;
@@ -245,6 +319,10 @@ impl Recorder {
             replay_seconds,
             netcam: None,
             netcam_cfg: (netcam_port, lan),
+            netcam_tls: tls,
+            pcm: Vec::new(),
+            spawned: Instant::now(),
+            pauses: 0,
         };
         if let Err(e) = r.start_segment() {
             let _ = std::fs::remove_dir_all(&r.work);
@@ -270,7 +348,18 @@ impl Recorder {
             }
             plan.max_duration_secs = left as u32;
         }
+        // Sursele audio interne: câte un server PCM nou pe segment (FFmpeg se conectează o singură dată).
+        for slot in [&mut plan.mic, &mut plan.system_audio] {
+            if let Some(kind) = slot.as_deref().filter(|k| *k == NATIVE_AUDIO || *k == TEST_TONE).map(|k| k.to_string()) {
+                let (feed, marker) = PcmFeed::start(&kind)?;
+                self.pcm.push(feed);
+                *slot = Some(marker);
+            }
+        }
         let args = ffmpeg::build_record_args(&plan)?;
+        if self.segments.len() <= 1 {
+            self.spawned = Instant::now();
+        }
         let pipe_out = matches!(plan.output, Output::MjpegPipe);
         let logf = std::fs::OpenOptions::new().create(true).append(true).open(&self.log)?;
         let mut child = quiet_command(&self.ffmpeg)
@@ -288,7 +377,8 @@ impl Recorder {
         }
         if pipe_out {
             let stdout = child.stdout.take().ok_or_else(|| anyhow!("FFmpeg nu și-a deschis ieșirea"))?;
-            match crate::netcam::NetCam::start(stdout, self.netcam_cfg.0, self.netcam_cfg.1) {
+            let identity = if self.netcam_tls { Some(crate::share::tls_identity()?) } else { None };
+            match crate::netcam::NetCam::start_with(stdout, self.netcam_cfg.0, self.netcam_cfg.1, identity.as_ref()) {
                 Ok(cam) => self.netcam = Some(cam),
                 Err(e) => {
                     let _ = child.kill();
@@ -325,6 +415,9 @@ impl Recorder {
                 self.elapsed += self.seg_started.elapsed();
             }
         }
+        for feed in self.pcm.drain(..) {
+            feed.stop();
+        }
     }
 
     pub fn state(&self) -> State {
@@ -359,6 +452,25 @@ impl Recorder {
         matches!(self.plan.output, Output::File(_) | Output::Replay { .. }) && free_space(&self.work).map(|f| f < MIN_FREE_RUNNING).unwrap_or(false)
     }
 
+    /// Timpul scurs de la pornirea capturii primului segment (aproximativ: FFmpeg
+    /// are nevoie de o fracțiune de secundă până la primul cadru).
+    pub fn since_capture_start(&self) -> Duration {
+        self.spawned.elapsed().saturating_sub(Duration::from_millis(150))
+    }
+
+    /// De câte ori a fost pusă pe pauză înregistrarea.
+    pub fn pauses(&self) -> u32 {
+        self.pauses
+    }
+
+    /// Colțul din stânga-sus al zonei capturate, în coordonatele ecranului.
+    pub fn capture_origin(&self) -> (i32, i32) {
+        match &self.plan.target {
+            Target::Region(r) | Target::Monitor { rect: Some(r), .. } => (r.x, r.y),
+            _ => (0, 0),
+        }
+    }
+
     /// Adresa camerei de rețea, dacă sesiunea este una.
     pub fn netcam_url(&self) -> Option<String> {
         self.netcam.as_ref().map(|c| c.url())
@@ -375,6 +487,7 @@ impl Recorder {
         if self.poll() == State::Recording {
             self.stop_child();
             self.state = State::Paused;
+            self.pauses += 1;
         }
         Ok(())
     }

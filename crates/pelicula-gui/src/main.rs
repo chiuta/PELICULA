@@ -61,6 +61,8 @@ struct Shared {
     hot_start: bool,
     hot_shot: bool,
     low_disk: bool,
+    /// Datele necesare evidențierii, lăsate de firul de supraveghere la oprire: (origine, pauze).
+    capture_info: Option<((i32, i32), u32)>,
     grab: Option<(Result<image::RgbaImage, String>, Option<Purpose>)>,
 }
 
@@ -114,6 +116,7 @@ struct App {
     stats: (Instant, std::collections::HashMap<String, share::Stats>),
     qr: Option<(String, egui::TextureHandle)>,
     _hotkeys: Option<global_hotkey::GlobalHotKeyManager>,
+    logger: Option<(pelicula_input::EventLogger, u64)>,
     share_hours: u32,
     share_pass: String,
     store: share::Store,
@@ -225,6 +228,7 @@ impl App {
             stats: (Instant::now() - Duration::from_secs(60), Default::default()),
             qr: None,
             _hotkeys: hotkeys,
+            logger: None,
             share_hours: 0,
             share_pass: String::new(),
             store: share::Store::open_default(),
@@ -293,6 +297,13 @@ impl App {
                 if let Ok(mut g) = self.shared.lock() {
                     g.live = Some((State::Recording, Duration::ZERO, rec.can_pause()));
                     g.netcam_url = rec.netcam_url();
+                    // Jurnalul de clicuri/scurtături pornește odată cu captura (doar la înregistrarea în fișier).
+                    if (self.s.highlight_clicks || self.s.highlight_keys) && req.kind == Kind::File {
+                        let display = screens::effective_display(&self.s.display);
+                        if let Ok(l) = pelicula_input::EventLogger::start(&display, pelicula_input::LogOptions { all_keys: false }) {
+                            self.logger = Some((l, rec.since_capture_start().as_millis() as u64));
+                        }
+                    }
                     g.rec = Some(rec);
                     g.done = None;
                 }
@@ -334,9 +345,46 @@ impl App {
 
     fn ensure_server(&mut self) -> Result<String, String> {
         if self.server.is_none() {
-            self.server = Some(share::Server::start(self.store.clone(), self.s.share_port, self.s.share_lan).map_err(|e| e.to_string())?);
+            let identity = if self.s.share_tls { Some(share::tls_identity().map_err(|e| e.to_string())?) } else { None };
+            self.server =
+                Some(share::Server::start_with(self.store.clone(), self.s.share_port, self.s.share_lan, identity.as_ref()).map_err(|e| e.to_string())?);
         }
         Ok(self.server.as_ref().map(|s| s.base_url()).unwrap_or_default())
+    }
+
+    /// La sfârșitul înregistrării: oprește jurnalul și arde clicurile/scurtăturile într-o copie a clipului.
+    fn burn_highlights(&mut self, ctx: &egui::Context, path: &std::path::Path) {
+        let Some((logger, offset)) = self.logger.take() else { return };
+        let (clicks, keys) = (self.s.highlight_clicks, self.s.highlight_keys);
+        let events: Vec<pelicula_input::InputEvent> = logger
+            .stop()
+            .into_iter()
+            .filter(|e| match e.kind {
+                pelicula_input::InputKind::Click { .. } => clicks,
+                pelicula_input::InputKind::Key { .. } => keys,
+            })
+            .map(|mut e| {
+                e.t_ms += offset;
+                e
+            })
+            .collect();
+        let info = self.shared.lock().ok().and_then(|mut g| g.capture_info.take());
+        let Some((origin, pauses)) = info else { return };
+        // Cu pauze, momentele nu mai corespund clipului: nu se arde nimic.
+        if events.is_empty() || pauses > 0 {
+            return;
+        }
+        let (s, video) = (self.s.clone(), path.to_path_buf());
+        self.run_job(ctx, move || {
+            let ff = ffmpeg::locate(&s)?;
+            let (Some((w, h)), _) = post::probe_streams(&ff, &video) else { anyhow::bail!("nu pot afla dimensiunea clipului") };
+            let script = pelicula_input::ass_overlay(&events, w, h, origin.0, origin.1, &pelicula_input::OverlayStyle::default());
+            let ext = video.extension().and_then(|e| e.to_str()).unwrap_or("mp4").to_string();
+            let out = post::derived(&video, "evidentiat", &ext);
+            pelicula_input::burn(&ff, &video, &script, &out)?;
+            pelicula_core::config::restrict(&out);
+            finish_job(&s, out)
+        });
     }
 
     fn show_qr(&mut self, ctx: &egui::Context, url: &str) {
@@ -388,6 +436,7 @@ impl App {
             ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
             match done {
                 Ok(Some(path)) => {
+                    self.burn_highlights(ctx, &path);
                     let dur = ffmpeg::locate(&self.s).ok().and_then(|f| ffmpeg::probe_duration(&f, &path));
                     match self.lib.add(&path, dur) {
                         Ok(id) => {
@@ -660,6 +709,10 @@ impl App {
                 ui.checkbox(&mut self.s.show_region, t("show_region"));
             }
             ui.checkbox(&mut self.s.auto_share, t("auto_share"));
+            if Os::current() == Os::Linux {
+                ui.checkbox(&mut self.s.highlight_clicks, t("highlight_clicks"));
+                ui.checkbox(&mut self.s.highlight_keys, t("highlight_keys"));
+            }
         });
         if self.s != before {
             self.settings_dirty = Some(Instant::now());
@@ -771,7 +824,7 @@ impl App {
                 ui.add(egui::TextEdit::singleline(&mut self.text_input).hint_text(t("t_text")).desired_width(220.0));
             }
             ui.separator();
-            for (key, a) in [("undo", 0), ("redo", 4), ("clear", 1), ("beautify", 5), ("save", 2), ("copy", 3)] {
+            for (key, a) in [("undo", 0), ("redo", 4), ("clear", 1), ("beautify", 5), ("save", 2), ("copy", 3), ("ocr", 6)] {
                 if ui.button(t(key)).clicked() {
                     action = Some(a);
                 }
@@ -784,6 +837,20 @@ impl App {
                 Some(0) => ed.undo(ctx),
                 Some(4) => ed.redo(ctx),
                 Some(5) => ed.beautify(ctx, [30, 41, 59]),
+                Some(6) => {
+                    // Recunoaștere de text prin programul extern tesseract; rezultatul ajunge în clipboard.
+                    let img = ed.rendered();
+                    let want = if lang == "ro" { "ron" } else { "eng" };
+                    let copied = t("ocr_copied");
+                    self.run_job(ctx, move || {
+                        let have = pelicula_extras::ocr_languages()?;
+                        let mut langs: Vec<String> = [want, "eng"].iter().filter(|l| have.iter().any(|h| h == *l)).map(|l| l.to_string()).collect();
+                        langs.dedup();
+                        let text = pelicula_extras::ocr_image(&img, &langs)?;
+                        copy_text(&text);
+                        Ok(format!("{copied}: {}", text.chars().take(120).collect::<String>().replace('\n', " ")))
+                    });
+                }
                 Some(1) => ed.clear(ctx),
                 Some(2) => {
                     let ext = if self.s.screenshot_jpeg { "jpg" } else { "png" };
@@ -1117,6 +1184,9 @@ impl App {
         ui.horizontal(|ui| {
             if let Some(base) = self.server.as_ref().map(|s| s.base_url()) {
                 ui.colored_label(egui::Color32::from_rgb(67, 160, 71), format!("⏺ {} {base}", t("server_running")));
+                if let Some(fp) = self.server.as_ref().and_then(|s| s.fingerprint.clone()) {
+                    ui.label(format!("{}: {}…", t("fingerprint"), &fp[..fp.len().min(29)])).on_hover_text(fp);
+                }
                 if ui.button(t("server_stop")).clicked() {
                     if let Some(s) = self.server.take() {
                         s.stop();
@@ -1352,6 +1422,7 @@ impl App {
             ui.checkbox(&mut self.s.minimize_on_record, t("minimize"));
             ui.checkbox(&mut self.s.copy_link, t("auto_copy"));
             ui.checkbox(&mut self.s.share_lan, t("lan"));
+            ui.checkbox(&mut self.s.share_tls, t("https"));
             ui.checkbox(&mut self.s.share_log_ips, t("log_ips"));
             ui.checkbox(&mut self.s.global_hotkeys, t("hotkeys_global"));
             ui.checkbox(&mut self.s.pip.circle, t("pip_circle"));
@@ -1440,6 +1511,7 @@ fn spawn_watcher(shared: Arc<Mutex<Shared>>, ctx: egui::Context, hot_ids: [u32; 
         }
         if finish || cancel {
             let rec = g.rec.take().expect("verificat");
+            g.capture_info = Some((rec.capture_origin(), rec.pauses()));
             g.live = None;
             g.netcam_url = None;
             drop(g);

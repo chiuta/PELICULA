@@ -105,7 +105,18 @@ impl Tesseract {
             bail!("tesseract a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
         }
         let text = String::from_utf8(out.stdout).context("tesseract a întors text care nu este UTF-8")?;
-        Ok(text.trim().to_string())
+        if !text.trim().is_empty() {
+            return Ok(text.trim().to_string());
+        }
+        // Analiza automată a paginii nu găsește nimic pe capturile de interfață (text rar, fără
+        // paragrafe): se mai încearcă o dată tratând imaginea ca un singur bloc de text.
+        args.push("--psm".as_ref());
+        args.push("6".as_ref());
+        let out = self.run(&args)?;
+        if !out.status.success() {
+            return Ok(String::new());
+        }
+        Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
     }
 
     /// Citește textul dintr-o imagine aflată în memorie: o scrie ca PNG într-un fișier temporar privat
@@ -115,11 +126,60 @@ impl Tesseract {
             validate_language(l)?;
         }
         let tmp = tempfile::Builder::new().prefix("pelicula-ocr-").suffix(".png").tempfile().context("nu pot crea fișierul temporar pentru OCR")?;
-        image.save_with_format(tmp.path(), image::ImageFormat::Png).context("nu pot scrie imaginea temporară pentru OCR")?;
+        // Capturile de interfață au text mic, adesea deschis pe fond închis: se pregătesc înainte de recunoaștere.
+        prepare_for_ocr(image).save_with_format(tmp.path(), image::ImageFormat::Png).context("nu pot scrie imaginea temporară pentru OCR")?;
         let text = self.ocr(tmp.path(), langs);
         tmp.close().context("nu pot șterge fișierul temporar pentru OCR")?;
         text
     }
+}
+
+/// Pregătește o captură pentru recunoaștere: tonuri de gri, inversare dacă fondul este
+/// închis (motoarele OCR așteaptă text închis pe fond deschis) și mărire când textul este mic.
+pub fn prepare_for_ocr(image: &RgbaImage) -> RgbaImage {
+    let mut gray = image::DynamicImage::ImageRgba8(image.clone()).to_luma8();
+    let total: u64 = gray.pixels().map(|p| p.0[0] as u64).sum();
+    let mean = total / (gray.width() as u64 * gray.height() as u64).max(1);
+    if mean < 128 {
+        for p in gray.pixels_mut() {
+            p.0[0] = 255 - p.0[0];
+        }
+    }
+    // Sub ~2000 px lățime textul de interfață are 10–14 px înălțime: se dublează.
+    let scale = if gray.width() <= 2000 { 2 } else { 1 };
+    let resized =
+        if scale > 1 { image::imageops::resize(&gray, gray.width() * scale, gray.height() * scale, image::imageops::FilterType::CatmullRom) } else { gray };
+    image::DynamicImage::ImageLuma8(binarize_local(&resized)).to_rgba8()
+}
+
+/// Binarizare adaptivă: un pixel devine negru dacă este vizibil mai închis decât media
+/// vecinătății lui. Spre deosebire de un prag global, nu este păcălită de interfețele cu
+/// mai multe nuanțe de fond (panouri, bare, zone goale).
+fn binarize_local(gray: &image::GrayImage) -> image::GrayImage {
+    let (w, h) = (gray.width() as usize, gray.height() as usize);
+    let src = gray.as_raw();
+    // Imagine integrală, pentru media oricărei ferestre în timp constant.
+    let mut integral = vec![0u64; (w + 1) * (h + 1)];
+    for y in 0..h {
+        let mut row = 0u64;
+        for x in 0..w {
+            row += src[y * w + x] as u64;
+            integral[(y + 1) * (w + 1) + x + 1] = integral[y * (w + 1) + x + 1] + row;
+        }
+    }
+    let radius = 20usize;
+    let mut out = image::GrayImage::new(w as u32, h as u32);
+    for y in 0..h {
+        let (y0, y1) = (y.saturating_sub(radius), (y + radius + 1).min(h));
+        for x in 0..w {
+            let (x0, x1) = (x.saturating_sub(radius), (x + radius + 1).min(w));
+            let sum = integral[y1 * (w + 1) + x1] + integral[y0 * (w + 1) + x0] - integral[y0 * (w + 1) + x1] - integral[y1 * (w + 1) + x0];
+            let mean = sum / ((x1 - x0) * (y1 - y0)) as u64;
+            let dark = (src[y * w + x] as u64) + 14 < mean;
+            out.put_pixel(x as u32, y as u32, image::Luma([if dark { 0 } else { 255 }]));
+        }
+    }
+    out
 }
 
 /// Adevărat dacă programul `tesseract` este instalat și poate fi pornit.
@@ -323,5 +383,15 @@ mod tests {
         assert_eq!(lines.next().unwrap(), "600");
         assert!(lines.next().unwrap().ends_with(" stdout -l eng"));
         assert!(!Path::new(path).exists(), "fișierul temporar nu a fost șters");
+    }
+
+    #[test]
+    fn pregatirea_inverseaza_fondul_inchis_si_mareste() {
+        let dark = RgbaImage::from_pixel(100, 40, Rgba([20, 20, 20, 255]));
+        let out = prepare_for_ocr(&dark);
+        assert_eq!((out.width(), out.height()), (200, 80));
+        assert!(out.get_pixel(10, 10).0[0] > 200, "fondul închis devine deschis");
+        let light = RgbaImage::from_pixel(100, 40, Rgba([240, 240, 240, 255]));
+        assert!(prepare_for_ocr(&light).get_pixel(10, 10).0[0] > 200, "fondul deschis rămâne deschis");
     }
 }
