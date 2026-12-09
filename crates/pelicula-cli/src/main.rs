@@ -246,6 +246,13 @@ enum Cmd {
         #[arg(long)]
         denoise: bool,
     },
+    /// Acoperă automat datele sensibile (e-mail, carduri, IBAN, chei, parole) cu OCR; verificați rezultatul
+    Redact {
+        item: String,
+        /// Limbi tesseract (ex. eng ron)
+        #[arg(long)]
+        langs: Vec<String>,
+    },
     /// Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)
     Convert { item: String, format: String },
     /// Extrage pista audio
@@ -1034,6 +1041,11 @@ fn run() -> Result<()> {
             let r = pelicula_core::compact::compact(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &o)?;
             let pct = if r.before > 0 { 100.0 - r.after as f64 * 100.0 / r.before as f64 } else { 0.0 };
             eprintln!("{}", tr!("profil: {}; {} → {} octeți (−{}%)", r.profile, r.before, r.after, format!("{pct:.0}")));
+            finish(r.dst, &settings)?
+        }
+        Cmd::Redact { item, langs } => {
+            let r = pelicula_core::redact::redact(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &langs)?;
+            eprintln!("{}", tr!("zone acoperite: {}", r.zones));
             finish(r.dst, &settings)?
         }
         Cmd::Gif { item, fps, width } => finish(post::to_gif(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, fps, width)?, &settings)?,

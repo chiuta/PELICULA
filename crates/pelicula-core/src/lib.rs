@@ -21,6 +21,7 @@ pub mod netcam;
 pub mod post;
 pub mod qr;
 pub mod recorder;
+pub mod redact;
 pub mod scene;
 pub mod screens;
 pub mod screenshot;

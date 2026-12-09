@@ -424,3 +424,6 @@ dimensiunea țintă este prea mică pentru durata clipului	el tamaño objetivo e
 fișierul nu conține imagine video	el archivo no contiene vídeo
 codec necunoscut: {}	códec desconocido: {}
 profil: {}; {} → {} octeți (−{}%)	perfil: {}; {} → {} bytes (−{} %)
+tesseract nu este instalat; este necesar pentru a găsi datele sensibile	tesseract nu este instalat; este necesar pentru a găsi datele sensibile
+nu am găsit date sensibile în clip	nu am găsit date sensibile în clip
+zone acoperite: {}	zone acoperite: {}

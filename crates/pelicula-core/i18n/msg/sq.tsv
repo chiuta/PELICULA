@@ -424,3 +424,6 @@ dimensiunea țintă este prea mică pentru durata clipului	madhësia e synuar ë
 fișierul nu conține imagine video	skedari nuk përmban video
 codec necunoscut: {}	kodek i panjohur: {}
 profil: {}; {} → {} octeți (−{}%)	profili: {}; {} → {} bajte (−{}%)
+tesseract nu este instalat; este necesar pentru a găsi datele sensibile	tesseract nu este instalat; este necesar pentru a găsi datele sensibile
+nu am găsit date sensibile în clip	nu am găsit date sensibile în clip
+zone acoperite: {}	zone acoperite: {}

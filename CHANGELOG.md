@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- **Estompare automată a datelor sensibile** (`pelicula redact <clip>`): OCR pe un cadru pe secundă; acoperă e-mailuri, numere de card, IBAN, chei/token-uri și valoarea de după „parola:” doar cât sunt vizibile. Euristică: verificați rezultatul. Butonul „Compact” în interfață; mesajele de comprimare sunt traduse în toate limbile (cele trei mesaje de `redact` rămân deocamdată doar în română și engleză).
+
 - **Comprimare compactă** (`pelicula compact <clip> [--codec auto|x265|x264|av1] [--target-mib N] [--denoise]`): analizează clipul (cât din imagine se schimbă, cu `mpdecimate`) și alege singur codecul, CRF-ul, presetul și filtrele; ecranele statice primesc cadre variabile fără dubluri. Cu `--target-mib` se face codare în două treceri spre dimensiunea cerută. Optimizarea este euristică (analiză de conținut), nu o rețea neuronală. Mesajele noi sunt traduse doar în română și engleză deocamdată (restul folosesc textul român ca rezervă).
 
 - Variante mobile: aplicație Android (telefon și tabletă; înregistrare, captură, bibliotecă, interfață adaptivă) și aplicație iOS (iPhone și iPad; extensie ReplayKit, bibliotecă), în 27 de limbi, cu CI propriu (`mobile/`). Netestate pe dispozitive reale.
