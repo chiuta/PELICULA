@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) și contribuitorii PELICULA
+//! Nucleul PELICULA — înregistrare de ecran, capturi adnotate, bibliotecă
+//! locală, criptare și partajare auto-găzduită.
+//!
+//! Implementare clean-room: vezi `CLEANROOM.md` în rădăcina depozitului.
+
+pub mod annotate;
+pub mod config;
+pub mod control;
+pub mod crypto;
+pub mod devices;
+pub mod ffmpeg;
+pub mod i18n;
+pub mod library;
+pub mod post;
+pub mod recorder;
+pub mod screens;
+pub mod screenshot;
+pub mod share;
+pub mod upload;
+
+pub const APP_NAME: &str = "PELICULA";
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// Sistemul de operare pentru care se construiesc comenzile de captură.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Os {
+    Linux,
+    Windows,
+    MacOs,
+}
+
+impl Os {
+    pub fn current() -> Os {
+        if cfg!(target_os = "windows") {
+            Os::Windows
+        } else if cfg!(target_os = "macos") {
+            Os::MacOs
+        } else {
+            Os::Linux
+        }
+    }
+}
+
+/// Identificator aleator hexazecimal (n octeți de entropie).
+pub fn random_hex(n: usize) -> String {
+    let mut buf = vec![0u8; n];
+    getrandom::getrandom(&mut buf).expect("sursa de entropie a sistemului nu este disponibilă");
+    buf.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Rulează un proces fără fereastră de consolă pe Windows.
+pub fn quiet_command(program: impl AsRef<std::ffi::OsStr>) -> std::process::Command {
+    #[allow(unused_mut)]
+    let mut c = std::process::Command::new(program);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        c.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    }
+    c
+}

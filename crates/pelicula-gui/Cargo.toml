@@ -1,0 +1,22 @@
+[package]
+name = "pelicula-gui"
+description = "Interfața grafică a PELICULA (Windows, macOS, Linux)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "pelicula-gui"
+path = "src/main.rs"
+
+[dependencies]
+pelicula-core = { path = "../pelicula-core" }
+anyhow.workspace = true
+image.workspace = true
+chrono.workspace = true
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+arboard = "3"
+open = "5"

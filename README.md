@@ -1,0 +1,126 @@
+# PELICULA
+
+**Înregistrare de ecran, capturi adnotate și partajare auto-găzduită — în Rust, fără cont, fără nor, fără urmărire.**
+
+🇷🇴 Română · [🇬🇧 English](README.en.md)
+
+PELICULA este o implementare *clean-room*, scrisă de la zero, a categoriei de
+programe „înregistrez ecranul și trimit imediat un link”. Diferența de fond:
+linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
+
+> Stare: `0.1.0-alpha.1`. Verificat cap-coadă pe Linux/X11. Windows și macOS
+> sunt scrise și acoperite de teste unitare, dar **nu au fost încă rulate pe
+> mașini reale** — vezi [Limitări cunoscute](#limitări-cunoscute).
+
+## Ce face
+
+| Funcție | Cum este făcută în PELICULA |
+|---|---|
+| Înregistrare dintr-un clic, fără limită de timp | `pelicula record` / butonul din interfață; durata maximă e opțională |
+| Ecran întreg, un monitor, o zonă aleasă cu mouse-ul, o fereastră | selector de zonă pe captură înghețată; `--region`, `--monitor`, `--window` |
+| Microfon + sunetul calculatorului, mixate | surse alese în interfață sau `--mic`, `--system` |
+| Cameră web: doar camera sau ecran + cameră (imagine în imagine) | colț și mărime reglabile |
+| Capturi de ecran cu adnotări | săgeată, linie, dreptunghi, elipsă, evidențiere, pixelare, creion, text, pași numerotați |
+| Link de partajare copiat în clipboard | server HTTP propriu, jeton aleator de 128 de biți |
+| Acces privat | parolă pe link (Argon2id), termen de expirare, retragere |
+| Cine a vizionat, când și cât timp | statistică locală pe fiecare link |
+| Cod de încorporare | `<iframe>` către pagina de redare |
+| Etichete și colecții | bibliotecă locală cu căutare |
+| Criptare | XChaCha20-Poly1305 pe blocuri, cu parolă, pentru fișierele din bibliotecă |
+| Dictare / transcriere | subtitrări `.vtt` generate local printr-un executabil whisper.cpp (opțional) |
+| Windows, macOS, Linux; 8 limbi | ro, en, fr, it, es, pt, de, hu |
+
+### În plus față de categoria de bază
+
+- **Pauză și reluare** (segmente lipite fără recodificare).
+- **Tampon de reluare**: înregistrează continuu și salvează doar ultimele N secunde.
+- **Transmisie live RTMP** către propriul server (PeerTube, Owncast etc.).
+- **GIF animat** cu paletă optimizată, **tăiere** fără recodificare, **conversie** MP4/WebM/MKV, **extragere audio**, **schimbarea vitezei**.
+- **Numărătoare inversă**, ascunderea cursorului, FPS și calitate reglabile, codificare hardware (NVENC, QSV, VideoToolbox) cu degradare automată.
+- **Înregistrare doar audio.**
+- **Încărcare pe infrastructura proprie**: WebDAV (Nextcloud) sau un punct HTTP personalizat.
+- **Control din alt proces**: `pelicula stop|pause|resume|toggle|cancel` — se leagă la scurtăturile globale ale sistemului.
+- **Rezistență la întreruperi**: se înregistrează în Matroska și se mută în MP4 abia la final; dacă finalizarea eșuează, segmentul brut rămâne pe disc.
+- **Mod portabil**: un dosar `Data/` lângă executabil ține setările și biblioteca.
+
+## Instalare
+
+Este nevoie de [FFmpeg](https://ffmpeg.org) în `PATH`, lângă executabil sau indicat în Setări.
+
+```bash
+git clone https://github.com/chiuta/PELICULA && cd PELICULA
+cargo build --release
+# target/release/pelicula       — linia de comandă
+# target/release/pelicula-gui   — interfața grafică
+pelicula doctor                 # verifică mediul
+```
+
+## Folosire rapidă
+
+```bash
+pelicula record                              # tot ecranul, până la Ctrl+C
+pelicula record --region 100,50,1280x720 --mic default --system default
+pelicula record --mode screen-cam --duration 60 --share
+pelicula record --replay                     # la `pelicula stop` salvează ultimele secunde
+pelicula record --stream rtmp://server/live/cheie
+
+pelicula shot --delay 3                      # captură după 3 secunde
+pelicula shot --annotate forme.json          # captură cu adnotări
+
+pelicula library list '#tutorial'
+pelicula gif a1b2 --width 640                # elementele se pot numi prin prefixul identificatorului
+pelicula trim a1b2 5 42.5
+pelicula encrypt a1b2                        # parola: PELICULA_PASSWORD sau întrebare
+
+pelicula share a1b2 --hours 48 --password taina
+pelicula serve                               # servește linkurile
+pelicula links                               # vizionări, vizitatori, timp vizionat
+```
+
+Scurtături în interfața grafică: **F9** pornește/oprește, **F10** pauză, **F8** captură.
+Pentru scurtături valabile în tot sistemul, legați `pelicula toggle` și `pelicula stop`
+la combinațiile dorite din setările mediului de lucru.
+
+### Partajarea, pe scurt
+
+Linkurile sunt servite de PELICULA însăși (implicit portul 7878), în rețeaua
+locală. Pentru acces din internet puneți în față propriul proxy invers cu HTTPS
+(Caddy, nginx, YunoHost) sau un tunel; parola linkului călătorește ca „Basic
+auth”, deci **în afara rețelei locale folosiți numai HTTPS**. Alternativ,
+încărcați fișierul pe WebDAV-ul propriu și trimiteți acea adresă.
+
+## Arhitectură
+
+```
+crates/pelicula-core   nucleu: comenzi de captură, înregistrare, adnotare, bibliotecă, criptare, partajare, i18n
+crates/pelicula-cli    binarul `pelicula`
+crates/pelicula-gui    binarul `pelicula-gui` (egui/eframe)
+scripts/e2e.sh         test cap-coadă într-un afișaj virtual
+```
+
+Captura și codificarea sunt făcute de FFmpeg, pornit ca proces extern (x11grab
+pe Linux, gdigrab/dshow pe Windows, AVFoundation pe macOS). Restul — construirea
+comenzilor, segmentele, rasterizorul de adnotări, serverul de partajare,
+criptarea — este cod Rust propriu.
+
+## Limitări cunoscute
+
+- **Windows și macOS nu au fost încă testate pe mașini reale.** Comenzile lor sunt generate și verificate prin teste unitare, iar CI-ul compilează pe toate cele trei sisteme, dar prima rulare reală vă aparține; rapoartele sunt binevenite.
+- **Wayland**: captura folosește X11; într-o sesiune Wayland ferestrele native nu sunt vizibile. Folosiți o sesiune Xorg. Captura prin portalul PipeWire este pe foaia de parcurs.
+- **Sunetul calculatorului**: pe Linux merge direct (monitorul PulseAudio/PipeWire). Pe Windows cere „Stereo Mix” sau un cablu audio virtual, iar pe macOS un dispozitiv de buclă precum BlackHole.
+- **Camera, microfonul, RTMP și transcrierea** nu au putut fi verificate în mediul de construcție (fără dispozitive); căile lor sunt acoperite doar de teste pe comenzile generate.
+- **Scurtăturile globale** se fac deocamdată prin legarea comenzilor CLI în sistem.
+- Minimizarea ferestrei la înregistrare depinde de administratorul de ferestre.
+- Traducerile în fr, it, es, pt, de, hu au nevoie de revizuirea unor vorbitori nativi.
+
+## Foaie de parcurs
+
+Captură Wayland prin PipeWire · sunet de sistem nativ pe Windows (WASAPI loopback) · scurtături globale native · evidențierea clicurilor și a tastelor apăsate · captură cu derulare · OCR pe capturi · editor de tăiere vizual · pachete PortableApps/AppImage/DMG · pagina de prezentare `pelicula.chiuta.ro`.
+
+## Licență și proveniență
+
+[Apache-2.0](LICENSE). Vezi [CLEANROOM.md](CLEANROOM.md) pentru regulile de
+proveniență și [NOTICE](NOTICE) pentru componentele terțe. Numele produselor
+altor firme sunt mărci ale deținătorilor lor și apar doar ca termen de comparație.
+
+Parte din familia de aplicații „fără frontiere” de pe [chiuta.ro](https://chiuta.ro).

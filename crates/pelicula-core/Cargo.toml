@@ -1,0 +1,28 @@
+[package]
+name = "pelicula-core"
+description = "Nucleul PELICULA: captură de ecran, înregistrare video, adnotare, bibliotecă, criptare și partajare auto-găzduită"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+image.workspace = true
+directories = "5"
+getrandom = "0.2"
+chacha20poly1305 = { version = "0.10", features = ["stream"] }
+argon2 = "0.5"
+tiny_http = "0.12"
+ureq = "2"
+base64 = "0.22"
+ab_glyph = "0.2"
+fontdb = "0.23"
+
+[dev-dependencies]
+tempfile = "3"

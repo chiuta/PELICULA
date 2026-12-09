@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/pelicula-core", "crates/pelicula-cli", "crates/pelicula-gui"]
+
+[workspace.package]
+version = "0.1.0-alpha.1"
+edition = "2021"
+rust-version = "1.82"
+license = "Apache-2.0"
+authors = ["Alexio (Alexandru-Ionuț Chiuță) <alexio@trom.tf>"]
+repository = "https://github.com/chiuta/PELICULA"
+homepage = "https://pelicula.chiuta.ro"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

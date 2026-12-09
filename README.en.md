@@ -1,0 +1,83 @@
+# PELICULA
+
+**Screen recording, annotated screenshots and self-hosted sharing — in Rust, with no account, no cloud and no tracking.**
+
+[🇷🇴 Română](README.md) · 🇬🇧 English
+
+PELICULA is a clean-room, from-scratch implementation of the "record my screen
+and send a link straight away" category of tools. The key difference: the link
+points to **your own computer or server**, not to someone else's cloud.
+
+> Status: `0.1.0-alpha.1`. Verified end to end on Linux/X11. Windows and macOS
+> code paths are written and unit-tested but **have not yet been run on real
+> machines** — see [Known limitations](#known-limitations).
+
+## Features
+
+| Feature | How PELICULA does it |
+|---|---|
+| One-click recording, no time limit | `pelicula record` / the GUI button; a maximum duration is optional |
+| Full screen, one monitor, a mouse-selected region, a window | region picker on a frozen capture; `--region`, `--monitor`, `--window` |
+| Microphone + computer audio, mixed | pick sources in the GUI or with `--mic`, `--system` |
+| Webcam only, or screen + webcam (picture in picture) | adjustable corner and size |
+| Annotated screenshots | arrow, line, rectangle, ellipse, highlight, pixelate, pen, text, numbered steps |
+| Share link copied to the clipboard | built-in HTTP server, random 128-bit token |
+| Private access | per-link password (Argon2id), expiry, revocation |
+| Who watched, when and for how long | local per-link statistics |
+| Embed code | `<iframe>` to the player page |
+| Tags and collections | local searchable library |
+| Encryption | chunked XChaCha20-Poly1305 with a passphrase for library files |
+| Dictation / transcription | local `.vtt` subtitles through a whisper.cpp executable (optional) |
+| Windows, macOS, Linux; 8 languages | ro, en, fr, it, es, pt, de, hu |
+
+### Beyond the basics
+
+Pause/resume · replay buffer ("save the last N seconds") · RTMP live streaming
+to your own server · optimised GIF export · lossless trim · MP4/WebM/MKV
+conversion · audio extraction · speed change · countdown · hardware encoders
+with automatic fallback · audio-only recording · upload to your own WebDAV or
+custom HTTP endpoint · control from another process (`pelicula stop|pause|resume|toggle|cancel`,
+bindable to system-wide shortcuts) · crash-resistant Matroska intermediate ·
+portable mode (`Data/` folder next to the executable).
+
+## Install
+
+[FFmpeg](https://ffmpeg.org) must be on `PATH`, next to the executable, or set in Settings.
+
+```bash
+git clone https://github.com/chiuta/PELICULA && cd PELICULA
+cargo build --release
+pelicula doctor
+```
+
+## Quick start
+
+```bash
+pelicula record                                   # whole screen until Ctrl+C
+pelicula record --region 100,50,1280x720 --mic default --system default
+pelicula record --mode screen-cam --duration 60 --share
+pelicula shot --delay 3
+pelicula share a1b2 --hours 48 --password secret && pelicula serve
+pelicula links
+```
+
+GUI shortcuts: **F9** start/stop, **F10** pause, **F8** screenshot.
+
+Links are served by PELICULA itself on the local network (port 7878 by
+default). For internet access put your own HTTPS reverse proxy or a tunnel in
+front; link passwords travel as Basic auth, so **use HTTPS outside your LAN**.
+
+## Known limitations
+
+- **Windows and macOS are untested on real hardware.** Their capture commands are generated and unit-tested, and CI builds all three systems, but the first real run is yours; reports are welcome.
+- **Wayland**: capture uses X11; native Wayland windows are not visible. Use an Xorg session. PipeWire portal capture is on the roadmap.
+- **Computer audio** works out of the box on Linux; Windows needs "Stereo Mix" or a virtual audio cable, macOS a loopback device such as BlackHole.
+- **Webcam, microphone, RTMP and transcription** could not be exercised in the build environment (no devices).
+- **Global shortcuts** are done by binding the CLI commands in your desktop settings for now.
+- The fr, it, es, pt, de and hu translations need review by native speakers.
+
+## Licence and provenance
+
+[Apache-2.0](LICENSE). See [CLEANROOM.md](CLEANROOM.md) for the provenance rules
+and [NOTICE](NOTICE) for third-party components. Other companies' product names
+are trademarks of their owners and are mentioned only for comparison.

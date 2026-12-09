@@ -1,0 +1,11 @@
+PELICULA
+Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) și contribuitorii PELICULA
+
+Acest produs este distribuit sub licența Apache, versiunea 2.0 (vezi LICENSE).
+
+PELICULA pornește FFmpeg (https://ffmpeg.org) ca proces extern, prin linia sa
+de comandă publică. FFmpeg nu este inclus în acest depozit și are propria
+licență (LGPL/GPL, după cum a fost compilat).
+
+Dependențele Rust și licențele lor sunt listate în Cargo.lock; se pot
+inventaria cu `cargo license` sau `cargo deny`.

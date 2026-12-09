@@ -1,0 +1,163 @@
+// SPDX-License-Identifier: Apache-2.0
+//! Textele interfeței în cele 8 limbi ale aplicațiilor de pe chiuta.ro.
+
+pub const LANGS: [(&str, &str); 8] =
+    [("ro", "Română"), ("en", "English"), ("fr", "Français"), ("it", "Italiano"), ("es", "Español"), ("pt", "Português"), ("de", "Deutsch"), ("hu", "Magyar")];
+
+/// Traduce cheia în limba cerută; cade pe română, apoi pe cheia însăși.
+pub fn t(lang: &str, key: &'static str) -> &'static str {
+    let col = LANGS.iter().position(|(c, _)| *c == lang).unwrap_or(0);
+    match TABLE.iter().find(|(k, _)| *k == key) {
+        Some((_, row)) => {
+            if row[col].is_empty() {
+                row[0]
+            } else {
+                row[col]
+            }
+        }
+        None => key,
+    }
+}
+
+// Ordinea coloanelor: ro, en, fr, it, es, pt, de, hu.
+#[rustfmt::skip]
+pub static TABLE: &[(&str, [&str; 8])] = &[
+    ("tab_record", ["Înregistrare", "Record", "Enregistrer", "Registra", "Grabar", "Gravar", "Aufnahme", "Felvétel"]),
+    ("tab_capture", ["Captură", "Screenshot", "Capture", "Cattura", "Captura", "Captura", "Screenshot", "Képernyőkép"]),
+    ("tab_library", ["Bibliotecă", "Library", "Bibliothèque", "Libreria", "Biblioteca", "Biblioteca", "Bibliothek", "Könyvtár"]),
+    ("tab_share", ["Partajare", "Sharing", "Partage", "Condivisione", "Compartir", "Partilha", "Teilen", "Megosztás"]),
+    ("tab_settings", ["Setări", "Settings", "Réglages", "Impostazioni", "Ajustes", "Definições", "Einstellungen", "Beállítások"]),
+    ("tab_about", ["Despre", "About", "À propos", "Informazioni", "Acerca de", "Acerca", "Über", "Névjegy"]),
+    ("mode", ["Ce se înregistrează", "What to record", "Quoi enregistrer", "Cosa registrare", "Qué grabar", "O que gravar", "Was aufnehmen", "Mit rögzítsen"]),
+    ("mode_screen", ["Ecran", "Screen", "Écran", "Schermo", "Pantalla", "Ecrã", "Bildschirm", "Képernyő"]),
+    ("mode_screen_cam", ["Ecran + cameră", "Screen + camera", "Écran + caméra", "Schermo + webcam", "Pantalla + cámara", "Ecrã + câmara", "Bildschirm + Kamera", "Képernyő + kamera"]),
+    ("mode_cam", ["Doar camera", "Camera only", "Caméra seule", "Solo webcam", "Solo cámara", "Só câmara", "Nur Kamera", "Csak kamera"]),
+    ("mode_audio", ["Doar sunet", "Audio only", "Audio seul", "Solo audio", "Solo audio", "Só áudio", "Nur Ton", "Csak hang"]),
+    ("target", ["Zona capturată", "Capture area", "Zone capturée", "Area di cattura", "Área de captura", "Área de captura", "Aufnahmebereich", "Rögzített terület"]),
+    ("full_screen", ["Tot ecranul", "Full screen", "Plein écran", "Schermo intero", "Pantalla completa", "Ecrã inteiro", "Ganzer Bildschirm", "Teljes képernyő"]),
+    ("monitor", ["Monitor", "Monitor", "Moniteur", "Monitor", "Monitor", "Monitor", "Monitor", "Monitor"]),
+    ("region", ["Zonă aleasă", "Selected region", "Zone choisie", "Area scelta", "Región elegida", "Região escolhida", "Gewählter Bereich", "Kijelölt terület"]),
+    ("window", ["Fereastră", "Window", "Fenêtre", "Finestra", "Ventana", "Janela", "Fenster", "Ablak"]),
+    ("window_title", ["Titlul ferestrei", "Window title", "Titre de la fenêtre", "Titolo della finestra", "Título de la ventana", "Título da janela", "Fenstertitel", "Ablak címe"]),
+    ("pick_region", ["Alege zona…", "Pick region…", "Choisir la zone…", "Scegli l'area…", "Elegir región…", "Escolher região…", "Bereich wählen…", "Terület kijelölése…"]),
+    ("drag_hint", ["Trageți cu mouse-ul pentru a alege zona. Esc anulează.", "Drag with the mouse to select the region. Esc cancels.", "Faites glisser pour choisir la zone. Échap annule.", "Trascina per scegliere l'area. Esc annulla.", "Arrastre para elegir la región. Esc cancela.", "Arraste para escolher a região. Esc cancela.", "Ziehen Sie mit der Maus, um den Bereich zu wählen. Esc bricht ab.", "Húzza az egeret a terület kijelöléséhez. Esc: mégse."]),
+    ("mic", ["Microfon", "Microphone", "Microphone", "Microfono", "Micrófono", "Microfone", "Mikrofon", "Mikrofon"]),
+    ("system_audio", ["Sunetul calculatorului", "Computer audio", "Son de l'ordinateur", "Audio del computer", "Audio del equipo", "Áudio do computador", "Computerton", "A számítógép hangja"]),
+    ("off", ["Oprit", "Off", "Désactivé", "Spento", "Apagado", "Desligado", "Aus", "Ki"]),
+    ("default_dev", ["Implicit", "Default", "Par défaut", "Predefinito", "Predeterminado", "Predefinido", "Standard", "Alapértelmezett"]),
+    ("device", ["Dispozitiv…", "Device…", "Périphérique…", "Dispositivo…", "Dispositivo…", "Dispositivo…", "Gerät…", "Eszköz…"]),
+    ("start", ["Pornește înregistrarea", "Start recording", "Démarrer l'enregistrement", "Avvia registrazione", "Iniciar grabación", "Iniciar gravação", "Aufnahme starten", "Felvétel indítása"]),
+    ("stop", ["Oprește", "Stop", "Arrêter", "Ferma", "Detener", "Parar", "Stopp", "Leállítás"]),
+    ("pause", ["Pauză", "Pause", "Pause", "Pausa", "Pausa", "Pausa", "Pause", "Szünet"]),
+    ("resume", ["Continuă", "Resume", "Reprendre", "Riprendi", "Reanudar", "Retomar", "Fortsetzen", "Folytatás"]),
+    ("cancel", ["Renunță", "Cancel", "Annuler", "Annulla", "Cancelar", "Cancelar", "Abbrechen", "Mégse"]),
+    ("replay_start", ["Pornește tamponul de reluare", "Start replay buffer", "Démarrer le tampon de relecture", "Avvia buffer di replay", "Iniciar búfer de repetición", "Iniciar buffer de repetição", "Wiederholungspuffer starten", "Visszajátszási puffer indítása"]),
+    ("replay_save", ["Salvează ultimele secunde", "Save the last seconds", "Enregistrer les dernières secondes", "Salva gli ultimi secondi", "Guardar los últimos segundos", "Guardar os últimos segundos", "Letzte Sekunden speichern", "Utolsó másodpercek mentése"]),
+    ("stream", ["Transmite live (RTMP)", "Go live (RTMP)", "Diffuser en direct (RTMP)", "Trasmetti in diretta (RTMP)", "Emitir en directo (RTMP)", "Transmitir em direto (RTMP)", "Live senden (RTMP)", "Élő adás (RTMP)"]),
+    ("stream_url", ["Adresa fluxului", "Stream URL", "Adresse du flux", "Indirizzo del flusso", "Dirección del flujo", "Endereço do fluxo", "Stream-Adresse", "Adatfolyam címe"]),
+    ("recording", ["Se înregistrează", "Recording", "Enregistrement en cours", "Registrazione in corso", "Grabando", "A gravar", "Aufnahme läuft", "Felvétel folyamatban"]),
+    ("paused", ["În pauză", "Paused", "En pause", "In pausa", "En pausa", "Em pausa", "Pausiert", "Szüneteltetve"]),
+    ("ready", ["Gata de înregistrare", "Ready to record", "Prêt à enregistrer", "Pronto a registrare", "Listo para grabar", "Pronto para gravar", "Aufnahmebereit", "Felvételre kész"]),
+    ("saved", ["Salvat", "Saved", "Enregistré", "Salvato", "Guardado", "Guardado", "Gespeichert", "Mentve"]),
+    ("shot_now", ["Capturează acum", "Capture now", "Capturer maintenant", "Cattura ora", "Capturar ahora", "Capturar agora", "Jetzt aufnehmen", "Rögzítés most"]),
+    ("shot_delay", ["Capturează peste 3 s", "Capture in 3 s", "Capturer dans 3 s", "Cattura tra 3 s", "Capturar en 3 s", "Capturar em 3 s", "In 3 s aufnehmen", "Rögzítés 3 mp múlva"]),
+    ("shot_region", ["Capturează o zonă…", "Capture a region…", "Capturer une zone…", "Cattura un'area…", "Capturar una región…", "Capturar uma região…", "Bereich aufnehmen…", "Terület rögzítése…"]),
+    ("t_arrow", ["Săgeată", "Arrow", "Flèche", "Freccia", "Flecha", "Seta", "Pfeil", "Nyíl"]),
+    ("t_line", ["Linie", "Line", "Ligne", "Linea", "Línea", "Linha", "Linie", "Vonal"]),
+    ("t_rect", ["Dreptunghi", "Rectangle", "Rectangle", "Rettangolo", "Rectángulo", "Retângulo", "Rechteck", "Téglalap"]),
+    ("t_ellipse", ["Elipsă", "Ellipse", "Ellipse", "Ellisse", "Elipse", "Elipse", "Ellipse", "Ellipszis"]),
+    ("t_highlight", ["Evidențiere", "Highlight", "Surlignage", "Evidenzia", "Resaltar", "Realce", "Markieren", "Kiemelés"]),
+    ("t_blur", ["Pixelare", "Pixelate", "Pixeliser", "Pixela", "Pixelar", "Pixelizar", "Verpixeln", "Pixelesítés"]),
+    ("t_pen", ["Creion", "Pen", "Crayon", "Matita", "Lápiz", "Lápis", "Stift", "Toll"]),
+    ("t_text", ["Text", "Text", "Texte", "Testo", "Texto", "Texto", "Text", "Szöveg"]),
+    ("t_step", ["Pas numerotat", "Numbered step", "Étape numérotée", "Passo numerato", "Paso numerado", "Passo numerado", "Nummerierter Schritt", "Számozott lépés"]),
+    ("undo", ["Anulează ultima", "Undo", "Annuler la dernière", "Annulla ultima", "Deshacer", "Desfazer", "Rückgängig", "Visszavonás"]),
+    ("clear", ["Șterge tot", "Clear all", "Tout effacer", "Cancella tutto", "Borrar todo", "Limpar tudo", "Alles löschen", "Összes törlése"]),
+    ("save", ["Salvează", "Save", "Enregistrer", "Salva", "Guardar", "Guardar", "Speichern", "Mentés"]),
+    ("copy", ["Copiază", "Copy", "Copier", "Copia", "Copiar", "Copiar", "Kopieren", "Másolás"]),
+    ("thickness", ["Grosime", "Thickness", "Épaisseur", "Spessore", "Grosor", "Espessura", "Stärke", "Vastagság"]),
+    ("color", ["Culoare", "Colour", "Couleur", "Colore", "Color", "Cor", "Farbe", "Szín"]),
+    ("no_image", ["Nicio captură încă. Faceți una cu butoanele de mai sus.", "No screenshot yet. Take one with the buttons above.", "Aucune capture pour l'instant. Utilisez les boutons ci-dessus.", "Ancora nessuna cattura. Usa i pulsanti qui sopra.", "Aún no hay capturas. Use los botones de arriba.", "Ainda sem capturas. Use os botões acima.", "Noch kein Screenshot. Nutzen Sie die Schaltflächen oben.", "Még nincs képernyőkép. Használja a fenti gombokat."]),
+    ("search", ["Caută (cuvinte sau #etichetă)", "Search (words or #tag)", "Rechercher (mots ou #étiquette)", "Cerca (parole o #etichetta)", "Buscar (palabras o #etiqueta)", "Procurar (palavras ou #etiqueta)", "Suchen (Wörter oder #Tag)", "Keresés (szavak vagy #címke)"]),
+    ("tags", ["Etichete", "Tags", "Étiquettes", "Etichette", "Etiquetas", "Etiquetas", "Tags", "Címkék"]),
+    ("collections", ["Colecții", "Collections", "Collections", "Raccolte", "Colecciones", "Coleções", "Sammlungen", "Gyűjtemények"]),
+    ("add", ["Adaugă", "Add", "Ajouter", "Aggiungi", "Añadir", "Adicionar", "Hinzufügen", "Hozzáadás"]),
+    ("open", ["Deschide", "Open", "Ouvrir", "Apri", "Abrir", "Abrir", "Öffnen", "Megnyitás"]),
+    ("folder", ["Arată în dosar", "Show in folder", "Afficher dans le dossier", "Mostra nella cartella", "Mostrar en carpeta", "Mostrar na pasta", "Im Ordner zeigen", "Megjelenítés mappában"]),
+    ("share", ["Partajează", "Share", "Partager", "Condividi", "Compartir", "Partilhar", "Teilen", "Megosztás"]),
+    ("trim", ["Taie", "Trim", "Couper", "Taglia", "Recortar", "Cortar", "Schneiden", "Vágás"]),
+    ("gif", ["Fă GIF", "Make GIF", "Créer un GIF", "Crea GIF", "Crear GIF", "Criar GIF", "GIF erstellen", "GIF készítése"]),
+    ("encrypt", ["Criptează", "Encrypt", "Chiffrer", "Cifra", "Cifrar", "Cifrar", "Verschlüsseln", "Titkosítás"]),
+    ("decrypt", ["Decriptează", "Decrypt", "Déchiffrer", "Decifra", "Descifrar", "Decifrar", "Entschlüsseln", "Visszafejtés"]),
+    ("delete", ["Șterge", "Delete", "Supprimer", "Elimina", "Eliminar", "Eliminar", "Löschen", "Törlés"]),
+    ("transcribe", ["Transcrie", "Transcribe", "Transcrire", "Trascrivi", "Transcribir", "Transcrever", "Transkribieren", "Átírás"]),
+    ("password", ["Parolă", "Password", "Mot de passe", "Password", "Contraseña", "Palavra-passe", "Passwort", "Jelszó"]),
+    ("from_s", ["De la (s)", "From (s)", "De (s)", "Da (s)", "Desde (s)", "De (s)", "Von (s)", "Ettől (mp)"]),
+    ("to_s", ["Până la (s)", "To (s)", "À (s)", "A (s)", "Hasta (s)", "Até (s)", "Bis (s)", "Eddig (mp)"]),
+    ("empty_library", ["Biblioteca este goală.", "The library is empty.", "La bibliothèque est vide.", "La libreria è vuota.", "La biblioteca está vacía.", "A biblioteca está vazia.", "Die Bibliothek ist leer.", "A könyvtár üres."]),
+    ("server_start", ["Pornește serverul de partajare", "Start the sharing server", "Démarrer le serveur de partage", "Avvia il server di condivisione", "Iniciar el servidor de compartición", "Iniciar o servidor de partilha", "Freigabeserver starten", "Megosztószerver indítása"]),
+    ("server_stop", ["Oprește serverul", "Stop the server", "Arrêter le serveur", "Ferma il server", "Detener el servidor", "Parar o servidor", "Server stoppen", "Szerver leállítása"]),
+    ("server_running", ["Serverul rulează la", "Server running at", "Serveur actif sur", "Server attivo su", "Servidor activo en", "Servidor ativo em", "Server läuft unter", "A szerver itt fut:"]),
+    ("server_off", ["Serverul este oprit; linkurile nu sunt accesibile.", "The server is stopped; links are not reachable.", "Le serveur est arrêté ; les liens sont inaccessibles.", "Il server è fermo; i link non sono raggiungibili.", "El servidor está detenido; los enlaces no son accesibles.", "O servidor está parado; as ligações não estão acessíveis.", "Der Server ist gestoppt; Links sind nicht erreichbar.", "A szerver leállt; a hivatkozások nem érhetők el."]),
+    ("link_copied", ["Link copiat în clipboard", "Link copied to clipboard", "Lien copié dans le presse-papiers", "Link copiato negli appunti", "Enlace copiado al portapapeles", "Ligação copiada", "Link in die Zwischenablage kopiert", "Hivatkozás a vágólapra másolva"]),
+    ("copy_link", ["Copiază linkul", "Copy link", "Copier le lien", "Copia link", "Copiar enlace", "Copiar ligação", "Link kopieren", "Hivatkozás másolása"]),
+    ("copy_embed", ["Copiază codul de încorporare", "Copy embed code", "Copier le code d'intégration", "Copia codice di incorporamento", "Copiar código de inserción", "Copiar código de incorporação", "Einbettungscode kopieren", "Beágyazókód másolása"]),
+    ("views", ["Vizionări", "Views", "Vues", "Visualizzazioni", "Vistas", "Visualizações", "Aufrufe", "Megtekintések"]),
+    ("visitors", ["Vizitatori", "Visitors", "Visiteurs", "Visitatori", "Visitantes", "Visitantes", "Besucher", "Látogatók"]),
+    ("watch_time", ["Timp vizionat", "Watch time", "Temps de visionnage", "Tempo di visione", "Tiempo visto", "Tempo visto", "Wiedergabezeit", "Megtekintési idő"]),
+    ("revoke", ["Retrage linkul", "Revoke link", "Révoquer le lien", "Revoca link", "Revocar enlace", "Revogar ligação", "Link widerrufen", "Hivatkozás visszavonása"]),
+    ("revoked", ["retras/expirat", "revoked/expired", "révoqué/expiré", "revocato/scaduto", "revocado/caducado", "revogado/expirado", "widerrufen/abgelaufen", "visszavonva/lejárt"]),
+    ("expires_hours", ["Expiră după (ore, 0 = niciodată)", "Expires after (hours, 0 = never)", "Expire après (heures, 0 = jamais)", "Scade dopo (ore, 0 = mai)", "Caduca tras (horas, 0 = nunca)", "Expira após (horas, 0 = nunca)", "Läuft ab nach (Stunden, 0 = nie)", "Lejár (óra, 0 = soha)"]),
+    ("upload_webdav", ["Încarcă pe WebDAV", "Upload to WebDAV", "Envoyer vers WebDAV", "Carica su WebDAV", "Subir a WebDAV", "Enviar para WebDAV", "Auf WebDAV hochladen", "Feltöltés WebDAV-ra"]),
+    ("upload_custom", ["Încarcă la adresa proprie", "Upload to custom endpoint", "Envoyer vers l'adresse personnalisée", "Carica su endpoint personalizzato", "Subir a destino propio", "Enviar para destino próprio", "Auf eigenen Endpunkt hochladen", "Feltöltés saját végpontra"]),
+    ("no_links", ["Niciun link încă. Partajați un element din Bibliotecă.", "No links yet. Share an item from the Library.", "Aucun lien. Partagez un élément de la bibliothèque.", "Nessun link. Condividi un elemento dalla libreria.", "Sin enlaces. Comparta un elemento de la biblioteca.", "Sem ligações. Partilhe um elemento da biblioteca.", "Noch keine Links. Teilen Sie ein Element aus der Bibliothek.", "Még nincs hivatkozás. Osszon meg egy elemet a könyvtárból."]),
+    ("language", ["Limbă", "Language", "Langue", "Lingua", "Idioma", "Idioma", "Sprache", "Nyelv"]),
+    ("output_dir", ["Dosar de ieșire", "Output folder", "Dossier de sortie", "Cartella di uscita", "Carpeta de salida", "Pasta de saída", "Ausgabeordner", "Kimeneti mappa"]),
+    ("fps", ["Cadre pe secundă", "Frames per second", "Images par seconde", "Fotogrammi al secondo", "Fotogramas por segundo", "Fotogramas por segundo", "Bilder pro Sekunde", "Képkocka/mp"]),
+    ("quality", ["Calitate", "Quality", "Qualité", "Qualità", "Calidad", "Qualidade", "Qualität", "Minőség"]),
+    ("q_low", ["Mică", "Low", "Basse", "Bassa", "Baja", "Baixa", "Niedrig", "Alacsony"]),
+    ("q_medium", ["Medie", "Medium", "Moyenne", "Media", "Media", "Média", "Mittel", "Közepes"]),
+    ("q_high", ["Mare", "High", "Haute", "Alta", "Alta", "Alta", "Hoch", "Magas"]),
+    ("q_lossless", ["Fără pierderi", "Lossless", "Sans perte", "Senza perdita", "Sin pérdida", "Sem perdas", "Verlustfrei", "Veszteségmentes"]),
+    ("container", ["Format", "Format", "Format", "Formato", "Formato", "Formato", "Format", "Formátum"]),
+    ("encoder", ["Codificator", "Encoder", "Encodeur", "Codificatore", "Codificador", "Codificador", "Encoder", "Kódoló"]),
+    ("cursor", ["Arată cursorul", "Show cursor", "Afficher le curseur", "Mostra il cursore", "Mostrar el cursor", "Mostrar o cursor", "Mauszeiger anzeigen", "Kurzor megjelenítése"]),
+    ("countdown", ["Numărătoare inversă (s)", "Countdown (s)", "Compte à rebours (s)", "Conto alla rovescia (s)", "Cuenta atrás (s)", "Contagem decrescente (s)", "Countdown (s)", "Visszaszámlálás (mp)"]),
+    ("max_duration", ["Durată maximă (s, 0 = nelimitat)", "Maximum duration (s, 0 = unlimited)", "Durée maximale (s, 0 = illimitée)", "Durata massima (s, 0 = illimitata)", "Duración máxima (s, 0 = ilimitada)", "Duração máxima (s, 0 = ilimitada)", "Maximale Dauer (s, 0 = unbegrenzt)", "Maximális időtartam (mp, 0 = korlátlan)"]),
+    ("webcam", ["Cameră web", "Webcam", "Webcam", "Webcam", "Cámara web", "Câmara web", "Webcam", "Webkamera"]),
+    ("pip_size", ["Mărimea camerei (%)", "Camera size (%)", "Taille de la caméra (%)", "Dimensione webcam (%)", "Tamaño de cámara (%)", "Tamanho da câmara (%)", "Kameragröße (%)", "Kamera mérete (%)"]),
+    ("pip_corner", ["Colțul camerei", "Camera corner", "Coin de la caméra", "Angolo della webcam", "Esquina de la cámara", "Canto da câmara", "Kameraecke", "Kamera sarka"]),
+    ("minimize", ["Minimizează fereastra la înregistrare", "Minimise the window while recording", "Réduire la fenêtre pendant l'enregistrement", "Riduci la finestra durante la registrazione", "Minimizar la ventana al grabar", "Minimizar a janela ao gravar", "Fenster bei Aufnahme minimieren", "Ablak kis méretre felvétel közben"]),
+    ("auto_copy", ["Copiază automat linkul după partajare", "Copy the link automatically after sharing", "Copier le lien automatiquement après le partage", "Copia automaticamente il link dopo la condivisione", "Copiar el enlace automáticamente al compartir", "Copiar a ligação automaticamente ao partilhar", "Link nach dem Teilen automatisch kopieren", "Hivatkozás automatikus másolása megosztás után"]),
+    ("port", ["Port", "Port", "Port", "Porta", "Puerto", "Porta", "Port", "Port"]),
+    ("lan", ["Accesibil din rețeaua locală", "Reachable from the local network", "Accessible depuis le réseau local", "Raggiungibile dalla rete locale", "Accesible desde la red local", "Acessível a partir da rede local", "Im lokalen Netz erreichbar", "Elérhető a helyi hálózatról"]),
+    ("ffmpeg_path", ["Calea către FFmpeg (gol = automat)", "Path to FFmpeg (empty = automatic)", "Chemin de FFmpeg (vide = automatique)", "Percorso di FFmpeg (vuoto = automatico)", "Ruta de FFmpeg (vacío = automático)", "Caminho do FFmpeg (vazio = automático)", "Pfad zu FFmpeg (leer = automatisch)", "FFmpeg elérési útja (üres = automatikus)"]),
+    ("replay_secs", ["Tampon de reluare (s)", "Replay buffer (s)", "Tampon de relecture (s)", "Buffer di replay (s)", "Búfer de repetición (s)", "Buffer de repetição (s)", "Wiederholungspuffer (s)", "Visszajátszási puffer (mp)"]),
+    ("save_settings", ["Salvează setările", "Save settings", "Enregistrer les réglages", "Salva impostazioni", "Guardar ajustes", "Guardar definições", "Einstellungen speichern", "Beállítások mentése"]),
+    ("no_ffmpeg", ["FFmpeg nu a fost găsit. Instalați-l sau indicați calea în Setări.", "FFmpeg was not found. Install it or set its path in Settings.", "FFmpeg est introuvable. Installez-le ou indiquez son chemin dans les réglages.", "FFmpeg non trovato. Installalo o indica il percorso nelle impostazioni.", "No se encontró FFmpeg. Instálelo o indique su ruta en Ajustes.", "FFmpeg não encontrado. Instale-o ou indique o caminho nas Definições.", "FFmpeg wurde nicht gefunden. Installieren Sie es oder geben Sie den Pfad in den Einstellungen an.", "Az FFmpeg nem található. Telepítse, vagy adja meg az útvonalát a Beállításokban."]),
+    ("about_text", ["Înregistrare de ecran, capturi adnotate și partajare auto-găzduită. Liber, fără cont, fără nor, fără urmărire.", "Screen recording, annotated screenshots and self-hosted sharing. Free, no account, no cloud, no tracking.", "Enregistrement d'écran, captures annotées et partage auto-hébergé. Libre, sans compte, sans nuage, sans pistage.", "Registrazione dello schermo, catture annotate e condivisione self-hosted. Libero, senza account, senza cloud, senza tracciamento.", "Grabación de pantalla, capturas anotadas y compartición autoalojada. Libre, sin cuenta, sin nube, sin rastreo.", "Gravação de ecrã, capturas anotadas e partilha auto-alojada. Livre, sem conta, sem nuvem, sem rastreio.", "Bildschirmaufnahme, kommentierte Screenshots und selbst gehostetes Teilen. Frei, ohne Konto, ohne Cloud, ohne Tracking.", "Képernyőfelvétel, jegyzetelt képernyőképek és saját üzemeltetésű megosztás. Szabad, fiók, felhő és követés nélkül."]),
+    ("shortcuts", ["Scurtături: F9 pornește/oprește · F10 pauză · F8 captură", "Shortcuts: F9 start/stop · F10 pause · F8 screenshot", "Raccourcis : F9 démarrer/arrêter · F10 pause · F8 capture", "Scorciatoie: F9 avvia/ferma · F10 pausa · F8 cattura", "Atajos: F9 iniciar/detener · F10 pausa · F8 captura", "Atalhos: F9 iniciar/parar · F10 pausa · F8 captura", "Tastenkürzel: F9 Start/Stopp · F10 Pause · F8 Screenshot", "Gyorsbillentyűk: F9 indítás/leállítás · F10 szünet · F8 képernyőkép"]),
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_key_is_translated_in_all_languages_and_unique() {
+        let mut seen = std::collections::HashSet::new();
+        for (key, row) in TABLE {
+            assert!(seen.insert(*key), "cheie dublată: {key}");
+            for (i, s) in row.iter().enumerate() {
+                assert!(!s.trim().is_empty(), "{key} lipsește în {}", LANGS[i].0);
+            }
+        }
+    }
+
+    #[test]
+    fn lookup_and_fallbacks() {
+        assert_eq!(t("hu", "pause"), "Szünet");
+        assert_eq!(t("xx", "pause"), "Pauză");
+        assert_eq!(t("en", "cheie_inexistenta"), "cheie_inexistenta");
+    }
+}

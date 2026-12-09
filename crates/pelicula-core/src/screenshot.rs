@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: Apache-2.0
+//! Capturi de ecran (un singur cadru) și salvarea lor.
+
+use crate::config::Settings;
+use crate::ffmpeg::{self, Rect, Target};
+use crate::{quiet_command, random_hex, screens, Os};
+use anyhow::{anyhow, bail, Result};
+use image::RgbaImage;
+use std::path::Path;
+
+/// Capturează un cadru din ținta dată.
+pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<RgbaImage> {
+    let os = Os::current();
+    let ffmpeg_path = ffmpeg::locate(settings)?;
+    let display = screens::effective_display(&settings.display);
+    let mut target = target.clone();
+    if let Target::Monitor { index, rect: None } = &target {
+        let mons = screens::list_monitors(os, &display, Some(&ffmpeg_path));
+        let m = mons.iter().find(|m| m.index == *index).ok_or_else(|| anyhow!("monitorul {} nu există", index + 1))?;
+        target = Target::Monitor { index: *index, rect: m.rect };
+    }
+    if os == Os::Linux {
+        if let Target::Window(title) = &target {
+            let r = screens::linux_window_rect(title, &display).ok_or_else(|| anyhow!("nu am găsit fereastra „{title}”"))?;
+            target = Target::Region(r);
+        }
+    }
+    let tmp = std::env::temp_dir().join(format!("pelicula-{}.png", random_hex(6)));
+    let mut cmd = quiet_command(&ffmpeg_path);
+    cmd.args(["-hide_banner", "-loglevel", "error", "-y"]);
+    cmd.args(ffmpeg::screen_input_args(os, &target, 30, cursor, &display)?);
+    cmd.args(["-frames:v", "1", "-update", "1"]).arg(&tmp);
+    let out = cmd.stdin(std::process::Stdio::null()).output()?;
+    if !out.status.success() || !tmp.exists() {
+        let _ = std::fs::remove_file(&tmp);
+        bail!("captura a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
+    }
+    let img = image::open(&tmp).map(|i| i.to_rgba8());
+    let _ = std::fs::remove_file(&tmp);
+    let mut img = img?;
+    if os == Os::MacOs {
+        if let Target::Region(r) = &target {
+            img = crop(&img, *r);
+        }
+    }
+    Ok(img)
+}
+
+/// Decupează o zonă, limitată la marginile imaginii.
+pub fn crop(img: &RgbaImage, r: Rect) -> RgbaImage {
+    let x = (r.x.max(0) as u32).min(img.width().saturating_sub(1));
+    let y = (r.y.max(0) as u32).min(img.height().saturating_sub(1));
+    let w = r.w.min(img.width() - x).max(1);
+    let h = r.h.min(img.height() - y).max(1);
+    image::imageops::crop_imm(img, x, y, w, h).to_image()
+}
+
+/// Salvează ca PNG sau JPEG, după extensie.
+pub fn save(img: &RgbaImage, path: &Path) -> Result<()> {
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+    if ext == "jpg" || ext == "jpeg" {
+        image::DynamicImage::ImageRgba8(img.clone()).to_rgb8().save(path)?;
+    } else {
+        img.save(path)?;
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn crop_is_clamped() {
+        let img = RgbaImage::new(100, 50);
+        let c = crop(&img, Rect { x: 90, y: 40, w: 500, h: 500 });
+        assert_eq!((c.width(), c.height()), (10, 10));
+        let c = crop(&img, Rect { x: -5, y: -5, w: 20, h: 20 });
+        assert_eq!((c.width(), c.height()), (20, 20));
+    }
+}
