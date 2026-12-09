@@ -13,15 +13,69 @@ pub type Color = [u8; 4];
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 #[serde(tag = "kind", rename_all = "lowercase")]
 pub enum Shape {
-    Arrow { a: P, b: P, color: Color, width: f32 },
-    Line { a: P, b: P, color: Color, width: f32 },
-    Rect { a: P, b: P, color: Color, width: f32 },
-    Ellipse { a: P, b: P, color: Color, width: f32 },
-    Highlight { a: P, b: P, color: Color },
-    Pixelate { a: P, b: P, block: u32 },
-    Pen { points: Vec<P>, color: Color, width: f32 },
-    Text { at: P, text: String, size: f32, color: Color },
-    Step { at: P, number: u32, radius: f32, color: Color },
+    Arrow {
+        a: P,
+        b: P,
+        color: Color,
+        width: f32,
+    },
+    Line {
+        a: P,
+        b: P,
+        color: Color,
+        width: f32,
+    },
+    Rect {
+        a: P,
+        b: P,
+        color: Color,
+        width: f32,
+    },
+    Ellipse {
+        a: P,
+        b: P,
+        color: Color,
+        width: f32,
+    },
+    Highlight {
+        a: P,
+        b: P,
+        color: Color,
+    },
+    Pixelate {
+        a: P,
+        b: P,
+        block: u32,
+    },
+    /// Acoperire opacă. Spre deosebire de pixelare, nu lasă nimic de reconstituit:
+    /// este unealta potrivită pentru parole, chei și date personale.
+    Redact {
+        a: P,
+        b: P,
+        color: Color,
+    },
+    /// Reflector: întunecă tot ce este în afara dreptunghiului.
+    Spotlight {
+        a: P,
+        b: P,
+    },
+    Pen {
+        points: Vec<P>,
+        color: Color,
+        width: f32,
+    },
+    Text {
+        at: P,
+        text: String,
+        size: f32,
+        color: Color,
+    },
+    Step {
+        at: P,
+        number: u32,
+        radius: f32,
+        color: Color,
+    },
 }
 
 fn blend(img: &mut RgbaImage, x: i32, y: i32, c: Color, coverage: f32) {
@@ -276,6 +330,24 @@ fn draw_shape(img: &mut RgbaImage, s: &Shape) {
             }
         }
         Shape::Pixelate { a, b, block } => pixelate(img, *a, *b, *block),
+        Shape::Redact { a, b, color } => {
+            let (x0, y0, x1, y1) = norm_rect(*a, *b, img);
+            for y in y0..y1 {
+                for x in x0..x1 {
+                    img.put_pixel(x, y, Rgba([color[0], color[1], color[2], 255]));
+                }
+            }
+        }
+        Shape::Spotlight { a, b } => {
+            let (x0, y0, x1, y1) = norm_rect(*a, *b, img);
+            for y in 0..img.height() {
+                for x in 0..img.width() {
+                    if x < x0 || x >= x1 || y < y0 || y >= y1 {
+                        blend(img, x as i32, y as i32, [0, 0, 0, 150], 1.0);
+                    }
+                }
+            }
+        }
         Shape::Pen { points, color, width } => draw_polyline(img, points, *color, *width),
         Shape::Text { at, text, size, color } => draw_text(img, *at, text, *size, *color),
         Shape::Step { at, number, radius, color } => {
@@ -286,6 +358,47 @@ fn draw_shape(img: &mut RgbaImage, s: &Shape) {
             draw_text(img, [at[0] - w / 2.0, at[1] - size * 0.6], &label, size, contrast(*color));
         }
     }
+}
+
+/// Distanța cu semn până la un dreptunghi rotunjit centrat în origine.
+fn rounded_rect_distance(px: f32, py: f32, half_w: f32, half_h: f32, radius: f32) -> f32 {
+    let (qx, qy) = (px.abs() - (half_w - radius), py.abs() - (half_h - radius));
+    (qx.max(0.0).powi(2) + qy.max(0.0).powi(2)).sqrt() + qx.max(qy).min(0.0) - radius
+}
+
+/// „Înfrumusețare”: imaginea este așezată pe un fundal colorat, cu margine,
+/// colțuri rotunjite și umbră — bună pentru prezentări și documentație.
+pub fn beautify(src: &RgbaImage, padding: u32, radius: u32, background: [u8; 3], shadow: bool) -> RgbaImage {
+    let pad = padding.min(2000);
+    let (w, h) = (src.width(), src.height());
+    let mut out = RgbaImage::from_pixel(w + 2 * pad, h + 2 * pad, Rgba([background[0], background[1], background[2], 255]));
+    let (hw, hh) = (w as f32 / 2.0, h as f32 / 2.0);
+    let r = (radius as f32).min(hw).min(hh);
+    let (cx, cy) = (pad as f32 + hw, pad as f32 + hh);
+    if shadow && pad > 0 {
+        let spread = (pad as f32 * 0.6).max(1.0);
+        let drop = pad as f32 * 0.18;
+        for y in 0..out.height() {
+            for x in 0..out.width() {
+                let d = rounded_rect_distance(x as f32 + 0.5 - cx, y as f32 + 0.5 - cy - drop, hw, hh, r);
+                if d < spread {
+                    let k = (1.0 - d.max(0.0) / spread).powi(2) * 0.45;
+                    blend(&mut out, x as i32, y as i32, [0, 0, 0, 255], k);
+                }
+            }
+        }
+    }
+    for y in 0..h {
+        for x in 0..w {
+            let d = rounded_rect_distance(x as f32 + 0.5 - hw, y as f32 + 0.5 - hh, hw, hh, r);
+            let cover = (0.5 - d).clamp(0.0, 1.0);
+            if cover > 0.0 {
+                let p = src.get_pixel(x, y).0;
+                blend(&mut out, (x + pad) as i32, (y + pad) as i32, p, cover);
+            }
+        }
+    }
+    out
 }
 
 /// Aplică adnotările pe o copie a imaginii.
@@ -336,6 +449,24 @@ mod tests {
         let p = img.get_pixel(3, 3).0;
         assert!(p[0] > 120 && p[0] < 135, "{p:?}");
         assert_eq!(img.get_pixel(39, 39).0, p);
+    }
+
+    #[test]
+    fn redact_is_opaque_spotlight_dims_outside_and_beautify_frames() {
+        let img = render(
+            &white(40, 40),
+            &[Shape::Redact { a: [0.0, 0.0], b: [10.0, 10.0], color: [0, 0, 0, 10] }, Shape::Spotlight { a: [20.0, 20.0], b: [30.0, 30.0] }],
+        );
+        assert_eq!(img.get_pixel(5, 5).0, [0, 0, 0, 255], "acoperirea ignoră transparența cerută");
+        assert_eq!(img.get_pixel(25, 25).0, [255, 255, 255, 255]);
+        assert!(img.get_pixel(35, 35).0[0] < 130);
+
+        let framed = beautify(&white(100, 60), 20, 12, [30, 41, 59], true);
+        assert_eq!((framed.width(), framed.height()), (140, 100));
+        assert_eq!(framed.get_pixel(70, 50).0, [255, 255, 255, 255], "centrul rămâne imaginea");
+        assert_eq!(framed.get_pixel(0, 0).0, [30, 41, 59, 255], "colțul pânzei este fundalul");
+        assert_ne!(framed.get_pixel(20, 20).0, [255, 255, 255, 255], "colțul imaginii este rotunjit");
+        assert!(framed.get_pixel(70, 88).0[0] < 30, "sub imagine cade umbra");
     }
 
     #[test]

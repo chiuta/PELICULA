@@ -13,6 +13,8 @@ pub enum Tool {
     Ellipse,
     Highlight,
     Pixelate,
+    Redact,
+    Spotlight,
     Pen,
     Text,
     Step,
@@ -21,6 +23,7 @@ pub enum Tool {
 pub struct Editor {
     base: image::RgbaImage,
     shapes: Vec<Shape>,
+    undone: Vec<Shape>,
     tex: egui::TextureHandle,
     drag_from: Option<P>,
     pen: Vec<P>,
@@ -29,7 +32,7 @@ pub struct Editor {
 impl Editor {
     pub fn new(ctx: &egui::Context, base: image::RgbaImage) -> Editor {
         let tex = crate::load_texture(ctx, "editor", &base);
-        Editor { base, shapes: Vec::new(), tex, drag_from: None, pen: Vec::new() }
+        Editor { base, shapes: Vec::new(), undone: Vec::new(), tex, drag_from: None, pen: Vec::new() }
     }
 
     pub fn rendered(&self) -> image::RgbaImage {
@@ -41,9 +44,32 @@ impl Editor {
     }
 
     pub fn undo(&mut self, ctx: &egui::Context) {
-        if self.shapes.pop().is_some() {
+        if let Some(s) = self.shapes.pop() {
+            self.undone.push(s);
             self.refresh(ctx);
         }
+    }
+
+    pub fn redo(&mut self, ctx: &egui::Context) {
+        if let Some(s) = self.undone.pop() {
+            self.shapes.push(s);
+            self.refresh(ctx);
+        }
+    }
+
+    /// Așază captura (cu adnotările ei) pe un fundal, cu colțuri rotunjite și umbră.
+    pub fn beautify(&mut self, ctx: &egui::Context, background: [u8; 3]) {
+        let pad = (self.base.width().max(self.base.height()) / 22).clamp(16, 96);
+        self.base = annotate::beautify(&self.rendered(), pad, pad / 3, background, true);
+        self.shapes.clear();
+        self.undone.clear();
+        self.refresh(ctx);
+    }
+
+    fn push(&mut self, ctx: &egui::Context, s: Shape) {
+        self.shapes.push(s);
+        self.undone.clear();
+        self.refresh(ctx);
     }
 
     pub fn clear(&mut self, ctx: &egui::Context) {
@@ -81,8 +107,7 @@ impl Editor {
                         _ => None,
                     };
                     if let Some(s) = shape {
-                        self.shapes.push(s);
-                        self.refresh(ctx);
+                        self.push(ctx, s);
                     }
                 }
             }
@@ -112,7 +137,11 @@ impl Editor {
                 }
                 _ => {
                     let r = egui::Rect::from_two_pos(sa, sb);
-                    let thin = if matches!(tool, Tool::Highlight | Tool::Pixelate) { egui::Stroke::new(1.5_f32, egui::Color32::WHITE) } else { stroke };
+                    let thin = if matches!(tool, Tool::Highlight | Tool::Pixelate | Tool::Redact | Tool::Spotlight) {
+                        egui::Stroke::new(1.5_f32, egui::Color32::WHITE)
+                    } else {
+                        stroke
+                    };
                     if tool == Tool::Ellipse {
                         let n = 64;
                         let pts: Vec<egui::Pos2> = (0..=n)
@@ -143,13 +172,14 @@ impl Editor {
                     Tool::Ellipse => Some(Shape::Ellipse { a, b, color, width }),
                     Tool::Highlight => Some(Shape::Highlight { a, b, color: [rgb[0], rgb[1], rgb[2], 110] }),
                     Tool::Pixelate => Some(Shape::Pixelate { a, b, block: (width * 2.5).max(6.0) as u32 }),
+                    Tool::Redact => Some(Shape::Redact { a, b, color: [0, 0, 0, 255] }),
+                    Tool::Spotlight => Some(Shape::Spotlight { a, b }),
                     Tool::Pen => Some(Shape::Pen { points: std::mem::take(&mut self.pen), color, width }),
                     _ => None,
                 };
                 self.drag_from = None;
                 if let (true, Some(s)) = (moved, shape) {
-                    self.shapes.push(s);
-                    self.refresh(ctx);
+                    self.push(ctx, s);
                 }
             }
         } else if !resp.dragged() {

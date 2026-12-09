@@ -84,6 +84,27 @@ struct RecordArgs {
     /// Camera ca bulă rotundă
     #[arg(long)]
     circle: bool,
+    /// Reduce zgomotul microfonului
+    #[arg(long)]
+    denoise: bool,
+    /// Microfonul și sunetul sistemului pe piste separate
+    #[arg(long)]
+    separate_audio: bool,
+    /// Zona capturată urmărește cursorul (Linux/X11)
+    #[arg(long)]
+    follow_mouse: bool,
+    /// Desenează chenarul zonei capturate (Linux/X11)
+    #[arg(long)]
+    show_region: bool,
+    /// Oprește când fișierul atinge atâția MiB
+    #[arg(long)]
+    max_size: Option<u32>,
+    /// Pornește după atâtea secunde (înregistrare programată)
+    #[arg(long, default_value_t = 0)]
+    start_in: u32,
+    /// Pornește la ora dată, HH:MM (azi, sau mâine dacă ora a trecut)
+    #[arg(long, conflicts_with = "start_in")]
+    start_at: Option<String>,
     /// Creează un link de partajare la final
     #[arg(long)]
     share: bool,
@@ -190,7 +211,7 @@ enum Cmd {
         #[arg(long, default_value_t = 800)]
         width: u32,
     },
-    /// Convertește în mp4, webm sau mkv
+    /// Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)
     Convert { item: String, format: String },
     /// Extrage pista audio
     Audio { item: String },
@@ -220,6 +241,62 @@ enum Cmd {
         password: String,
         #[arg(long, default_value = "")]
         title: String,
+        /// Linkul se închide după atâtea vizionări (0 = nelimitat)
+        #[arg(long, default_value_t = 0)]
+        max_views: u32,
+        /// Pagina nu oferă buton de descărcare
+        #[arg(long)]
+        no_download: bool,
+        /// Arată și un cod QR în terminal
+        #[arg(long)]
+        qr: bool,
+    },
+    /// Arată un cod QR pentru un text sau o adresă
+    Qr {
+        text: String,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Estompează definitiv o zonă X,Y,LxH pe toată durata clipului
+    Blur { item: String, region: String },
+    /// Suprapune o siglă (imagine) în colțul clipului
+    Watermark {
+        item: String,
+        image: PathBuf,
+        #[arg(long, default_value_t = 0.7)]
+        opacity: f32,
+    },
+    /// Arde subtitrările în imagine (implicit fișierul .vtt de lângă clip)
+    Subtitles { item: String, subs: Option<PathBuf> },
+    /// Curăță sunetul: reduce zgomotul și normalizează volumul
+    AudioFix {
+        item: String,
+        #[arg(long)]
+        no_denoise: bool,
+        #[arg(long)]
+        no_normalize: bool,
+    },
+    /// Încadrează clipul pe un fundal colorat
+    Frame {
+        item: String,
+        #[arg(long, default_value_t = 6)]
+        padding: u32,
+        #[arg(long, default_value = "1e293b")]
+        color: String,
+    },
+    /// Lipește mai multe clipuri într-unul
+    Join { items: Vec<String> },
+    /// Încadrează o captură pe fundal, cu colțuri rotunjite și umbră
+    Beautify {
+        image: PathBuf,
+        #[arg(long, default_value_t = 48)]
+        padding: u32,
+        #[arg(long, default_value_t = 14)]
+        radius: u32,
+        #[arg(long, default_value = "1e293b")]
+        color: String,
+        #[arg(long)]
+        out: Option<PathBuf>,
     },
     /// Pornește serverul de partajare (Ctrl+C îl oprește)
     Serve,
@@ -332,6 +409,23 @@ fn copy_text(text: &str) -> bool {
     arboard::Clipboard::new().and_then(|mut c| c.set_text(text.to_string())).is_ok()
 }
 
+/// Secunde până la ora „HH:MM”, pornind de la secunda curentă a zilei.
+fn secs_until(hhmm: &str, now: u32) -> Result<u32> {
+    let err = || anyhow!("ora trebuie scrisă HH:MM, de exemplu 14:30");
+    let (h, m) = hhmm.split_once(':').ok_or_else(err)?;
+    let (h, m): (u32, u32) = (h.trim().parse().map_err(|_| err())?, m.trim().parse().map_err(|_| err())?);
+    if h > 23 || m > 59 {
+        return Err(err());
+    }
+    let target = h * 3600 + m * 60;
+    Ok(if target > now { target - now } else { target + 86_400 - now })
+}
+
+fn now_secs_of_day() -> u32 {
+    use chrono::Timelike;
+    chrono::Local::now().num_seconds_from_midnight()
+}
+
 fn fmt_secs(s: u64) -> String {
     format!("{:02}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60)
 }
@@ -341,10 +435,14 @@ fn share_base(settings: &Settings) -> String {
     format!("http://{host}:{}", settings.share_port)
 }
 
-fn make_link(settings: &Settings, path: &Path, title: &str, hours: u32, pass: &str) -> Result<()> {
-    let link = share::Store::open_default().create(path, title, hours, pass)?;
+fn make_link(settings: &Settings, path: &Path, opts: &share::LinkOptions, qr: bool) -> Result<()> {
+    let link = share::Store::open_default().create(path, opts)?;
     let url = share::link_url(&share_base(settings), &link.token);
     println!("{url}");
+    if qr {
+        // Codul QR merge pe ieșirea de erori, ca adresa să rămână singură pe ieșirea standard.
+        eprint!("{}", pelicula_core::qr::to_terminal(&url)?);
+    }
     if settings.copy_link && copy_text(&url) {
         eprintln!("Link copiat în clipboard.");
     }
@@ -388,10 +486,25 @@ fn record(a: RecordArgs) -> Result<()> {
     if a.circle {
         settings.pip.circle = true;
     }
+    settings.mic_denoise |= a.denoise;
+    settings.separate_audio |= a.separate_audio;
+    settings.follow_mouse |= a.follow_mouse;
+    settings.show_region |= a.show_region;
+    if let Some(m) = a.max_size {
+        settings.max_size_mb = m;
+    }
     let req = Request { mode, target: target_of(&a.target)?, kind: kind.clone() };
     let prepared = recorder::prepare(&settings, &req)?;
     let ffmpeg_path = prepared.ffmpeg.clone();
 
+    let wait = match &a.start_at {
+        Some(hhmm) => secs_until(hhmm, now_secs_of_day())?,
+        None => a.start_in,
+    };
+    if wait > 0 {
+        eprintln!("Pornesc peste {} (Ctrl+C renunță).", fmt_secs(wait as u64));
+        std::thread::sleep(Duration::from_secs(wait as u64));
+    }
     if !a.no_countdown {
         for n in (1..=settings.countdown_secs).rev() {
             eprint!("\rÎncepe în {n}… ");
@@ -406,7 +519,9 @@ fn record(a: RecordArgs) -> Result<()> {
     }
     let mut rec = Recorder::start(prepared)?;
     if let Some(url) = rec.netcam_url() {
-        eprintln!("Cameră de rețea la {url} (flux: {url}flux.mjpg, cadru: {url}cadru.jpg)");
+        // Adresa conține un jeton: doar cine o primește poate vedea imaginea.
+        println!("{url}");
+        eprintln!("Cameră de rețea: pagină {url} · flux {url}flux.mjpg · cadru {url}cadru.jpg");
     }
     control::announce(match kind {
         Kind::File => "file",
@@ -417,12 +532,18 @@ fn record(a: RecordArgs) -> Result<()> {
     })?;
     eprintln!("Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.");
     let mut cancelled = false;
+    let mut ticks = 0u32;
     loop {
         std::thread::sleep(Duration::from_millis(150));
         if interrupted.load(Ordering::SeqCst) {
             break;
         }
         if rec.poll() == State::Finished {
+            break;
+        }
+        ticks += 1;
+        if ticks.is_multiple_of(30) && rec.low_disk() {
+            eprintln!("\nDisc aproape plin: opresc și salvez înregistrarea.");
             break;
         }
         match control::take() {
@@ -459,7 +580,7 @@ fn record(a: RecordArgs) -> Result<()> {
             println!("{}", path.display());
             eprintln!("Adăugat în bibliotecă: {id}");
             if a.share {
-                make_link(&settings, &path, "", 0, "")?;
+                make_link(&settings, &path, &share::LinkOptions::default(), false)?;
             }
         }
         None => eprintln!("Transmisia s-a încheiat."),
@@ -541,13 +662,15 @@ fn run() -> Result<()> {
         }
         Cmd::Effects => {
             for (key, _) in pelicula_core::effects::CATALOG {
-                let name: &'static str = Box::leak(format!("fx_{key}").into_boxed_str());
+                let name = pelicula_core::i18n::TABLE.iter().map(|(k, _)| *k).find(|k| k.strip_prefix("fx_") == Some(key)).unwrap_or("effects");
                 println!("{key:<10} {}", pelicula_core::i18n::t(&settings.language, name));
             }
         }
         Cmd::Recover => {
-            let found = recorder::recover_orphans(&settings)?;
-            if found.is_empty() {
+            let (found, too_fresh) = recorder::recover_orphans(&settings)?;
+            if too_fresh > 0 {
+                eprintln!("{too_fresh} dosar(e) de lucru au fost modificate în ultimele 15 secunde și ar putea aparține unei înregistrări vii; reîncercați peste câteva secunde.");
+            } else if found.is_empty() {
                 eprintln!("Nu am găsit înregistrări întrerupte.");
             }
             for path in found {
@@ -610,6 +733,35 @@ fn run() -> Result<()> {
         Cmd::Trim { item, start, end, fast } => finish(post::trim(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, start, end, fast)?, &settings)?,
         Cmd::Gif { item, fps, width } => finish(post::to_gif(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, fps, width)?, &settings)?,
         Cmd::Convert { item, format } => finish(post::convert(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &format)?, &settings)?,
+        Cmd::Qr { text, out } => match out {
+            Some(path) => {
+                screenshot::save(&pelicula_core::qr::to_image(&text, 8)?, &path)?;
+                println!("{}", path.display());
+            }
+            None => print!("{}", pelicula_core::qr::to_terminal(&text)?),
+        },
+        Cmd::Blur { item, region } => finish(post::blur_region(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, parse_region(&region)?)?, &settings)?,
+        Cmd::Watermark { item, image, opacity } => finish(post::watermark(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &image, opacity)?, &settings)?,
+        Cmd::Subtitles { item, subs } => {
+            let src = resolve_item(&item)?;
+            let subs = subs.unwrap_or_else(|| src.with_extension("vtt"));
+            finish(post::burn_subtitles(&ffmpeg::locate(&settings)?, &src, &subs)?, &settings)?
+        }
+        Cmd::AudioFix { item, no_denoise, no_normalize } => {
+            finish(post::audio_fix(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, !no_denoise, !no_normalize)?, &settings)?
+        }
+        Cmd::Frame { item, padding, color } => finish(post::frame(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, padding, &color)?, &settings)?,
+        Cmd::Join { items } => {
+            let parts = items.iter().map(|i| resolve_item(i)).collect::<Result<Vec<_>>>()?;
+            finish(post::join(&ffmpeg::locate(&settings)?, &parts)?, &settings)?
+        }
+        Cmd::Beautify { image, padding, radius, color, out } => {
+            let img = image::open(&image)?.to_rgba8();
+            let done = annotate::beautify(&img, padding, radius, post::parse_hex_color(&color)?, true);
+            let path = out.unwrap_or_else(|| post::derived(&image, "incadrat", "png"));
+            screenshot::save(&done, &path)?;
+            println!("{}", path.display());
+        }
         Cmd::Audio { item } => finish(post::extract_audio(&ffmpeg::locate(&settings)?, &resolve_item(&item)?)?, &settings)?,
         Cmd::Speed { item, factor } => finish(post::speed(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, factor)?, &settings)?,
         Cmd::Transcribe { item, language } => {
@@ -631,12 +783,7 @@ fn run() -> Result<()> {
                 }
             }
             crypto::encrypt_file(&src, &dst, &pass)?;
-            let mut lib = Library::open_default();
-            if let Some(it) = lib.items.iter_mut().find(|i| i.path == src) {
-                it.path = dst.clone();
-                it.encrypted = true;
-                lib.save()?;
-            }
+            Library::open_default().relocate(&src, &dst, true)?;
             if !keep {
                 std::fs::remove_file(&src)?;
             }
@@ -649,18 +796,15 @@ fn run() -> Result<()> {
                 bail!("{} există deja", dst.display());
             }
             crypto::decrypt_file(&path, &dst, &password("")?)?;
-            let mut lib = Library::open_default();
-            if let Some(it) = lib.items.iter_mut().find(|i| i.path == path) {
-                it.path = dst.clone();
-                it.encrypted = false;
-                lib.save()?;
-            }
+            pelicula_core::config::restrict(&dst);
+            Library::open_default().relocate(&path, &dst, false)?;
             println!("{}", dst.display());
         }
-        Cmd::Share { item, hours, password: pass, title } => {
+        Cmd::Share { item, hours, password: pass, title, max_views, no_download, qr } => {
             // O parolă dată ca argument se vede în lista de procese: se preferă variabila de mediu.
             let pass = if pass == "-" { password("")? } else { pass };
-            make_link(&settings, &resolve_item(&item)?, &title, hours, &pass)?
+            let opts = share::LinkOptions { title, expires_hours: hours, password: pass, max_views, no_download };
+            make_link(&settings, &resolve_item(&item)?, &opts, qr)?
         }
         Cmd::Serve => {
             let server = share::Server::start(share::Store::open_default(), settings.share_port, settings.share_lan)?;
@@ -751,4 +895,18 @@ fn doctor(settings: &Settings) {
         }
     }
     println!("Transcriere: {}", if settings.whisper_bin.is_some() && settings.whisper_model.is_some() { "configurată" } else { "neconfigurată (opțional)" });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn schedule_and_region_parsing() {
+        assert_eq!(secs_until("14:30", 14 * 3600).unwrap(), 1800);
+        assert_eq!(secs_until("00:05", 23 * 3600 + 3540).unwrap(), 360, "trece în ziua următoare");
+        assert!(secs_until("25:00", 0).is_err() && secs_until("acum", 0).is_err());
+        assert_eq!(parse_region("10,20,640x480").unwrap(), Rect { x: 10, y: 20, w: 640, h: 480 });
+        assert!(parse_region("10,20,1x1").is_err() && parse_region("zona").is_err());
+    }
 }

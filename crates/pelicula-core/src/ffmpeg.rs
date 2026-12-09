@@ -60,12 +60,15 @@ pub enum VCodec {
     VideoToolbox,
     OpenH264,
     Mpeg4,
+    /// H.264 RGB fără pierderi reale (fără subeșantionarea culorii).
+    X264Rgb,
 }
 
 impl VCodec {
     pub fn ffmpeg_name(self) -> &'static str {
         match self {
             VCodec::X264 => "libx264",
+            VCodec::X264Rgb => "libx264rgb",
             VCodec::Vp9 => "libvpx-vp9",
             VCodec::Nvenc => "h264_nvenc",
             VCodec::Qsv => "h264_qsv",
@@ -163,6 +166,10 @@ pub struct RecordPlan {
     pub cam_size: String,
     pub cam_fps: u32,
     pub cam_effects: Vec<String>,
+    pub mic_denoise: bool,
+    pub separate_audio: bool,
+    pub grab: GrabOpts,
+    pub max_size_mb: u32,
     pub pip: Pip,
     /// Lățimea imaginii capturate, dacă se cunoaște (pentru dimensiunea PiP).
     pub frame_width: Option<u32>,
@@ -183,7 +190,14 @@ fn even(v: u32) -> u32 {
 }
 
 /// Argumentele de intrare pentru captura ecranului.
-pub fn screen_input_args(os: Os, target: &Target, fps: u32, cursor: bool, display: &str) -> Result<Vec<String>> {
+/// Opțiuni suplimentare de captură a ecranului (doar Linux/X11).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct GrabOpts {
+    pub follow_mouse: bool,
+    pub show_region: bool,
+}
+
+pub fn screen_input_args(os: Os, target: &Target, fps: u32, cursor: bool, display: &str, opts: GrabOpts) -> Result<Vec<String>> {
     let cur = if cursor { "1" } else { "0" };
     let mut a = vec![s("-thread_queue_size"), s("1024")];
     match os {
@@ -198,6 +212,12 @@ pub fn screen_input_args(os: Os, target: &Target, fps: u32, cursor: bool, displa
             };
             match rect {
                 Some(r) => {
+                    if opts.follow_mouse {
+                        a.extend([s("-follow_mouse"), s("centered")]);
+                    }
+                    if opts.show_region {
+                        a.extend([s("-show_region"), s("1")]);
+                    }
                     a.extend([s("-video_size"), format!("{}x{}", even(r.w), even(r.h))]);
                     a.extend([s("-i"), format!("{disp}+{},{}", r.x.max(0), r.y.max(0))]);
                 }
@@ -307,8 +327,22 @@ fn cam_input_args(os: Os, cam: &str, size: &str, fps: u32) -> Result<Vec<String>
     Ok(a)
 }
 
+/// O sursă audio poate fi și un fișier sau un flux (muzică de fundal, o narațiune înregistrată).
+pub fn audio_is_file_or_url(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    if ["rtsp://", "rtmp://", "http://", "https://", "udp://", "srt://"].iter().any(|p| lower.starts_with(p)) {
+        return true;
+    }
+    matches!(lower.rsplit_once('.').map(|(_, e)| e), Some("mp3" | "wav" | "flac" | "ogg" | "opus" | "m4a" | "aac" | "mp4" | "mkv" | "webm"))
+}
+
 fn audio_input_args(os: Os, name: &str) -> Vec<String> {
     let mut a = vec![s("-thread_queue_size"), s("1024")];
+    if audio_is_file_or_url(name) {
+        let src = if name.contains("://") { s(name) } else { crate::config::absolute(Path::new(name)).to_string_lossy().into_owned() };
+        a.extend([s("-re"), s("-stream_loop"), s("-1"), s("-i"), src]);
+        return a;
+    }
     match os {
         Os::Linux => a.extend([s("-f"), s("pulse"), s("-i"), s(name)]),
         Os::Windows => a.extend([s("-f"), s("dshow"), s("-i"), format!("audio={name}")]),
@@ -339,6 +373,7 @@ fn codec_args(codec: VCodec, q: Quality, fps: u32) -> Vec<String> {
     let mut a = vec![s("-c:v"), s(codec.ffmpeg_name())];
     match codec {
         VCodec::X264 => a.extend([s("-preset"), s("veryfast"), s("-crf"), pick("30", "23", "18", "0")]),
+        VCodec::X264Rgb => a.extend([s("-preset"), s("ultrafast"), s("-qp"), s("0")]),
         VCodec::Vp9 => {
             a.extend([s("-deadline"), s("realtime"), s("-cpu-used"), s("8"), s("-row-mt"), s("1")]);
             if q == Quality::Lossless {
@@ -372,7 +407,7 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
     let effects = if has_cam { crate::effects::chain(&p.cam_effects)? } else { Vec::new() };
 
     if has_screen {
-        a.extend(screen_input_args(p.os, &p.target, p.fps, p.cursor, &p.display)?);
+        a.extend(screen_input_args(p.os, &p.target, p.fps, p.cursor, &p.display, p.grab)?);
         video_idx = Some(next);
         next += 1;
     }
@@ -424,7 +459,7 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
                 cam.push(s("crop='min(iw,ih)':'min(iw,ih)'"));
                 cam.push(format!("scale={w}:{w}"));
                 cam.push(s("format=yuva420p"));
-                cam.push(s("geq=lum='p(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='if(lte(hypot(X-W/2,Y-H/2),W/2),255,0)'"));
+                cam.push(s("geq=lum='p(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='if(lte(hypot(X-W/2,Y-H/2),W/2),alpha(X,Y),0)'"));
             } else {
                 cam.push(format!("scale={w}:-2"));
             }
@@ -435,11 +470,24 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
             chain.extend(effects.iter().map(|f| f.to_string()));
         }
         chain.push(s("scale=trunc(iw/2)*2:trunc(ih/2)*2"));
-        chain.push(s(if matches!(p.output, Output::MjpegPipe) { "format=yuvj420p" } else { "format=yuv420p" }));
+        chain.push(s(match (&p.output, p.codec) {
+            (Output::MjpegPipe, _) => "format=yuvj420p",
+            (Output::File(_) | Output::Replay { .. }, VCodec::X264Rgb) => "format=bgr0",
+            _ => "format=yuv420p",
+        }));
         filters.push(format!("{cur}{}[vout]", chain.join(",")));
     }
-    if audio_idx.len() == 2 {
-        filters.push(format!("[{}:a][{}:a]amix=inputs=2:duration=longest:dropout_transition=0[aout]", audio_idx[0], audio_idx[1]));
+    // Etichetele pistelor audio: microfonul poate trece printr-un filtru de zgomot.
+    let mut audio_labels: Vec<String> = audio_idx.iter().map(|i| format!("{i}:a")).collect();
+    if p.mic_denoise && p.mic.is_some() && !audio_idx.is_empty() {
+        filters.push(format!("[{}:a]highpass=f=80,afftdn=nf=-25[mic]", audio_idx[0]));
+        audio_labels[0] = s("[mic]");
+    }
+    let separate = p.separate_audio && audio_idx.len() == 2 && matches!(p.output, Output::File(_));
+    if audio_idx.len() == 2 && !separate {
+        let l = |x: &String| if x.starts_with('[') { x.clone() } else { format!("[{x}]") };
+        filters.push(format!("{}{}amix=inputs=2:duration=longest:dropout_transition=0[aout]", l(&audio_labels[0]), l(&audio_labels[1])));
+        audio_labels = vec![s("[aout]")];
     }
     if !filters.is_empty() {
         a.extend([s("-filter_complex"), filters.join(";")]);
@@ -447,10 +495,8 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
     if video_idx.is_some() {
         a.extend([s("-map"), s("[vout]")]);
     }
-    match audio_idx.len() {
-        0 => {}
-        1 => a.extend([s("-map"), format!("{}:a", audio_idx[0])]),
-        _ => a.extend([s("-map"), s("[aout]")]),
+    for label in &audio_labels {
+        a.extend([s("-map"), label.clone()]);
     }
     if video_idx.is_some() {
         match &p.output {
@@ -472,6 +518,9 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
     }
     match &p.output {
         Output::File(path) => {
+            if p.max_size_mb > 0 {
+                a.extend([s("-fs"), s(p.max_size_mb as u64 * 1024 * 1024)]);
+            }
             // Scriere pe disc după fiecare pachet și grupuri de o secundă: la o oprire
             // forțată se pierde cel mult ultima secundă, nu tot ce era în tampoane.
             a.extend([s("-flush_packets"), s("1"), s("-cluster_time_limit"), s("1000")]);
@@ -490,7 +539,7 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
                     bail!("adresa fluxului conține caractere nepermise ( | [ ] )");
                 }
             }
-            if p.webm || matches!(p.codec, VCodec::Vp9 | VCodec::Mpeg4) {
+            if p.webm || matches!(p.codec, VCodec::Vp9 | VCodec::Mpeg4 | VCodec::X264Rgb) {
                 bail!("fluxul RTMP cere H.264; alegeți containerul MP4/MKV");
             }
             if list.len() == 1 {
@@ -571,6 +620,10 @@ mod tests {
             cam_size: String::new(),
             cam_fps: 0,
             cam_effects: Vec::new(),
+            mic_denoise: false,
+            separate_audio: false,
+            grab: GrabOpts::default(),
+            max_size_mb: 0,
             pip: Pip::default(),
             frame_width: Some(1920),
             codec: VCodec::X264,
@@ -703,6 +756,39 @@ mod tests {
         assert!(build_record_args(&w).is_err());
         let ph = build_photo_args(Os::Linux, "", "", 0, &["gray".into()], Path::new("/t/o.png")).unwrap().join(" ");
         assert!(ph.contains("-f v4l2 -i /dev/video0 -vf hue=s=0 -ss 0.5 -frames:v 1"), "{ph}");
+    }
+
+    #[test]
+    fn audio_denoise_separate_tracks_file_sources_and_limits() {
+        let mut p = plan(Os::Linux);
+        p.mic = Some("default".into());
+        p.system_audio = Some("/tmp/muzica.MP3".into());
+        p.mic_denoise = true;
+        let j = joined(&p);
+        assert!(j.contains("-re -stream_loop -1 -i /tmp/muzica.MP3"), "{j}");
+        assert!(j.contains("[1:a]highpass=f=80,afftdn=nf=-25[mic];[mic][2:a]amix=inputs=2"), "{j}");
+        assert!(j.contains("-map [vout] -map [aout] "), "{j}");
+        p.separate_audio = true;
+        p.max_size_mb = 10;
+        let j = joined(&p);
+        assert!(j.contains("-map [vout] -map [mic] -map 2:a ") && !j.contains("amix"), "{j}");
+        assert!(j.contains("-fs 10485760 "), "{j}");
+        // Pistele separate nu au sens la un flux live: acolo se mixează.
+        p.output = Output::Rtmp("rtmp://a/b".into());
+        assert!(joined(&p).contains("amix"));
+    }
+
+    #[test]
+    fn follow_mouse_region_border_and_true_lossless() {
+        let mut p = plan(Os::Linux);
+        p.target = Target::Region(Rect { x: 0, y: 0, w: 640, h: 480 });
+        p.grab = GrabOpts { follow_mouse: true, show_region: true };
+        p.codec = VCodec::X264Rgb;
+        let j = joined(&p);
+        assert!(j.contains("-follow_mouse centered -show_region 1 -video_size 640x480"), "{j}");
+        assert!(j.contains("format=bgr0[vout]") && j.contains("-c:v libx264rgb -preset ultrafast -qp 0"), "{j}");
+        p.output = Output::Rtmp("rtmp://a/b".into());
+        assert!(build_record_args(&p).is_err(), "RGB fără pierderi nu se transmite prin RTMP");
     }
 
     #[test]

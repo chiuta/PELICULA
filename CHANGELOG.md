@@ -1,5 +1,15 @@
 # Jurnal de modificări
 
+## 0.1.0-alpha.3 — 2026-12-09
+
+A doua rundă de audit (vezi AUDIT.md): 15 corecturi și 19 funcții noi, după funcțiile publice a 17 programe din categorie.
+
+- Corecturi: fișiere produse private (0600), acoperire opacă în locul pixelării pentru date sensibile, „fără pierderi” real (RGB), tranzacții sub zăvor pentru bibliotecă și linkuri, jeton pentru camera de rețea, linkul nu servește un fișier înlocuit, apărare la disc plin, toate pistele audio păstrate la finalizare, `cargo audit` rulat (0 vulnerabilități).
+- Nou la înregistrare: scurtături globale, reducerea zgomotului, piste audio separate, fișier ca sursă audio, zona urmărește cursorul, mărime maximă, pornire programată, ecran verde.
+- Nou la prelucrare: estomparea unei zone, siglă, subtitrări arse, curățarea sunetului, încadrare, lipire, APNG/WebP.
+- Nou la partajare: cod QR, vizionări limitate, fără descărcare, viteză de redare, miniatură, pagină în 8 limbi, partajare automată.
+- Nou în editor: acoperire, reflector, „refă”, încadrare cu umbră.
+
 ## 0.1.0-alpha.2 — 2026-12-09
 
 Audit adversarial (vezi AUDIT.md): 25 de corecturi și 7 funcții noi.

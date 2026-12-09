@@ -22,6 +22,8 @@ pub const CATALOG: &[(&str, &str)] = &[
     ("poster", "format=rgb24,lutrgb=r='trunc(val/64)*64':g='trunc(val/64)*64':b='trunc(val/64)*64'"),
     ("oldfilm", "hue=s=0,noise=alls=18:allf=t,vignette=PI/4"),
     ("glitch", "rgbashift=rh=6:bh=-6"),
+    // Fundal verde făcut transparent: în imaginea-în-imagine rămâne doar persoana.
+    ("greenscreen", "chromakey=0x00d000:0.20:0.08"),
 ];
 
 pub fn filter_of(key: &str) -> Option<&'static str> {

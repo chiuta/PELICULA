@@ -56,6 +56,10 @@ struct Shared {
     live: Option<(State, Duration, bool)>,
     done: Option<Result<Option<PathBuf>, String>>,
     netcam_url: Option<String>,
+    /// Cereri venite de la scurtăturile globale.
+    hot_start: bool,
+    hot_shot: bool,
+    low_disk: bool,
     grab: Option<(Result<image::RgbaImage, String>, Option<Purpose>)>,
 }
 
@@ -101,6 +105,13 @@ struct App {
     trim_fast: bool,
     lib_stamp: Option<std::time::SystemTime>,
     lib_checked: Instant,
+    blur_in: String,
+    share_max_views: u32,
+    share_no_download: bool,
+    settings_dirty: Option<Instant>,
+    stats: (Instant, std::collections::HashMap<String, share::Stats>),
+    qr: Option<(String, egui::TextureHandle)>,
+    _hotkeys: Option<global_hotkey::GlobalHotKeyManager>,
     share_hours: u32,
     share_pass: String,
     store: share::Store,
@@ -148,7 +159,25 @@ impl App {
     fn new(cc: &eframe::CreationContext<'_>) -> App {
         let s = Settings::load();
         let shared = Arc::new(Mutex::new(Shared::default()));
-        spawn_watcher(shared.clone(), cc.egui_ctx.clone());
+        // Scurtături globale: merg și când fereastra este minimizată sau fără focus.
+        let mut hotkeys = None;
+        let mut hot_ids = [0u32; 3];
+        if s.global_hotkeys {
+            use global_hotkey::hotkey::{Code, HotKey, Modifiers};
+            if let Ok(manager) = global_hotkey::GlobalHotKeyManager::new() {
+                for (i, code) in [Code::F8, Code::F9, Code::F10].into_iter().enumerate() {
+                    let hk = HotKey::new(Some(Modifiers::CONTROL | Modifiers::ALT), code);
+                    match manager.register(hk) {
+                        Ok(()) => hot_ids[i] = hk.id(),
+                        Err(e) => eprintln!("PELICULA: scurtătura globală nu a putut fi înregistrată: {e}"),
+                    }
+                }
+                hotkeys = Some(manager);
+            } else {
+                eprintln!("PELICULA: scurtăturile globale nu sunt disponibile în această sesiune");
+            }
+        }
+        spawn_watcher(shared.clone(), cc.egui_ctx.clone(), hot_ids);
         let ff = ffmpeg::locate(&s).ok();
         let monitors = screens::list_monitors(Os::current(), &s.display, ff.as_deref());
         let error = if ff.is_none() { i18n::t(&s.language, "no_ffmpeg").to_string() } else { String::new() };
@@ -186,6 +215,13 @@ impl App {
             trim_fast: false,
             lib_stamp: std::fs::metadata(Library::default_path()).and_then(|m| m.modified()).ok(),
             lib_checked: Instant::now(),
+            blur_in: String::new(),
+            share_max_views: 0,
+            share_no_download: false,
+            settings_dirty: None,
+            stats: (Instant::now() - Duration::from_secs(60), Default::default()),
+            qr: None,
+            _hotkeys: hotkeys,
             share_hours: 0,
             share_pass: String::new(),
             store: share::Store::open_default(),
@@ -300,11 +336,51 @@ impl App {
         Ok(self.server.as_ref().map(|s| s.base_url()).unwrap_or_default())
     }
 
+    fn show_qr(&mut self, ctx: &egui::Context, url: &str) {
+        if let Ok(img) = pelicula_core::qr::to_image(url, 6) {
+            self.qr = Some((url.to_string(), load_texture(ctx, "qr", &img)));
+        }
+    }
+
+    fn share_item(&mut self, ctx: &egui::Context, path: &std::path::Path, opts: &share::LinkOptions) {
+        let res = self.ensure_server().and_then(|base| {
+            let link = self.store.create(path, opts).map_err(|e| e.to_string())?;
+            Ok(share::link_url(&base, &link.token))
+        });
+        match res {
+            Ok(url) => {
+                self.show_qr(ctx, &url);
+                if self.s.copy_link && copy_text(&url) {
+                    self.ok(format!("{}: {url}", self.t("link_copied")));
+                } else {
+                    self.ok(url);
+                }
+            }
+            Err(e) => self.fail(e),
+        }
+    }
+
     fn poll_background(&mut self, ctx: &egui::Context) {
-        let (done, grab) = match self.shared.lock() {
-            Ok(mut g) => (g.done.take(), g.grab.take()),
-            Err(_) => (None, None),
+        let (done, grab, hot_start, hot_shot, low_disk) = match self.shared.lock() {
+            Ok(mut g) => (g.done.take(), g.grab.take(), std::mem::take(&mut g.hot_start), std::mem::take(&mut g.hot_shot), std::mem::take(&mut g.low_disk)),
+            Err(_) => (None, None, false, false, false),
         };
+        if hot_start && !self.is_recording() {
+            self.tab = Tab::Record;
+            self.request_start(Kind::File);
+        }
+        if hot_shot && !self.is_recording() {
+            self.grab(ctx, Target::FullScreen, Duration::ZERO, None);
+        }
+        // Setările se scriu pe disc după o scurtă pauză, nu la fiecare tastă.
+        if self.settings_dirty.map(|t| t.elapsed() > Duration::from_millis(600)).unwrap_or(false) {
+            self.settings_dirty = None;
+            if let Err(e) = self.s.save() {
+                self.fail(e);
+            }
+        } else if self.settings_dirty.is_some() {
+            ctx.request_repaint_after(Duration::from_millis(300));
+        }
         if let Some(done) = done {
             ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
             match done {
@@ -315,6 +391,12 @@ impl App {
                             self.selected = Some(id);
                             self.tab = Tab::Library;
                             self.ok(format!("{}: {}", self.t("saved"), path.display()));
+                            if self.s.auto_share {
+                                self.share_item(ctx, &path, &share::LinkOptions::default());
+                            }
+                            if low_disk {
+                                self.error = self.t("low_disk").to_string();
+                            }
                         }
                         Err(e) => self.fail(e),
                     }
@@ -566,6 +648,19 @@ impl App {
                 self.devs = devices::list(Os::current(), &ff);
             }
         }
+        let before = self.s.clone();
+        ui.horizontal_wrapped(|ui| {
+            ui.checkbox(&mut self.s.mic_denoise, t("mic_denoise"));
+            ui.checkbox(&mut self.s.separate_audio, t("separate_audio"));
+            if Os::current() == Os::Linux && self.target_kind == TargetKind::Region {
+                ui.checkbox(&mut self.s.follow_mouse, t("follow_mouse"));
+                ui.checkbox(&mut self.s.show_region, t("show_region"));
+            }
+            ui.checkbox(&mut self.s.auto_share, t("auto_share"));
+        });
+        if self.s != before {
+            self.settings_dirty = Some(Instant::now());
+        }
         ui.add_space(14.0);
         if ui.add(egui::Button::new(egui::RichText::new(format!("⏺ {}", t("start"))).size(22.0)).min_size(egui::vec2(320.0, 48.0))).clicked() {
             self.request_start(Kind::File);
@@ -654,6 +749,8 @@ impl App {
                 (Tool::Ellipse, "t_ellipse"),
                 (Tool::Highlight, "t_highlight"),
                 (Tool::Pixelate, "t_blur"),
+                (Tool::Redact, "t_redact"),
+                (Tool::Spotlight, "t_spotlight"),
                 (Tool::Pen, "t_pen"),
                 (Tool::Text, "t_text"),
                 (Tool::Step, "t_step"),
@@ -671,7 +768,7 @@ impl App {
                 ui.add(egui::TextEdit::singleline(&mut self.text_input).hint_text(t("t_text")).desired_width(220.0));
             }
             ui.separator();
-            for (key, a) in [("undo", 0), ("clear", 1), ("save", 2), ("copy", 3)] {
+            for (key, a) in [("undo", 0), ("redo", 4), ("clear", 1), ("beautify", 5), ("save", 2), ("copy", 3)] {
                 if ui.button(t(key)).clicked() {
                     action = Some(a);
                 }
@@ -682,6 +779,8 @@ impl App {
             egui::ScrollArea::both().show(ui, |ui| ed.ui(ui, ctx, tool, color, width, &text));
             match action {
                 Some(0) => ed.undo(ctx),
+                Some(4) => ed.redo(ctx),
+                Some(5) => ed.beautify(ctx, [30, 41, 59]),
                 Some(1) => ed.clear(ctx),
                 Some(2) => {
                     let ext = if self.s.screenshot_jpeg { "jpg" } else { "png" };
@@ -737,7 +836,7 @@ impl App {
             if ui.small_button(t("recover")).clicked() {
                 let s = self.s.clone();
                 self.run_job(ctx, move || {
-                    let found = recorder::recover_orphans(&s)?;
+                    let (found, _) = recorder::recover_orphans(&s)?;
                     for p in &found {
                         let dur = ffmpeg::locate(&s).ok().and_then(|f| ffmpeg::probe_duration(&f, p));
                         Library::open_default().add(p, dur)?;
@@ -794,10 +893,7 @@ impl App {
         egui::ScrollArea::vertical().show(ui, |ui| {
             let mut title = item.title.clone();
             if ui.add(egui::TextEdit::singleline(&mut title).font(egui::TextStyle::Heading).desired_width(f32::INFINITY)).changed() {
-                if let Ok(it) = self.lib.find_mut(&id) {
-                    it.title = title;
-                }
-                let _ = self.lib.save();
+                let _ = self.lib.edit(&id, |it| it.title = title);
             }
             ui.weak(path.display().to_string());
             ui.horizontal_wrapped(|ui| {
@@ -854,10 +950,7 @@ impl App {
             });
             let mut notes = item.notes.clone();
             if ui.add(egui::TextEdit::multiline(&mut notes).desired_rows(2).desired_width(f32::INFINITY)).changed() {
-                if let Ok(it) = self.lib.find_mut(&id) {
-                    it.notes = notes;
-                }
-                let _ = self.lib.save();
+                let _ = self.lib.edit(&id, |it| it.notes = notes);
             }
             ui.separator();
             let busy = self.job.is_some();
@@ -892,9 +985,36 @@ impl App {
                                 self.run_job(ctx, move || finish_job(&s, post::convert(&ffmpeg::locate(&s)?, &p, ext)?));
                             }
                         }
+                        if ui.button(t("audio_fix")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || finish_job(&s, post::audio_fix(&ffmpeg::locate(&s)?, &p, true, true)?));
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("frame_video")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || finish_job(&s, post::frame(&ffmpeg::locate(&s)?, &p, 6, "1e293b")?));
+                        }
+                        if item.kind == ItemKind::Video && path.with_extension("vtt").is_file() && ui.button(t("burn_subs")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || finish_job(&s, post::burn_subtitles(&ffmpeg::locate(&s)?, &p, &p.with_extension("vtt"))?));
+                        }
                         if ui.button(t("transcribe")).clicked() {
                             let (s, p, l) = (self.s.clone(), path.clone(), lang.clone());
                             self.run_job(ctx, move || Ok(post::transcribe(&s, &ffmpeg::locate(&s)?, &p, &l)?.display().to_string()));
+                        }
+                    });
+                }
+                if item.kind == ItemKind::Video && !item.encrypted {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.label(t("blur_region"));
+                        ui.add(egui::TextEdit::singleline(&mut self.blur_in).hint_text("100,50,400x120").desired_width(150.0));
+                        if ui.button("OK").clicked() {
+                            match parse_region(&self.blur_in) {
+                                Some(r) => {
+                                    let (s, p) = (self.s.clone(), path.clone());
+                                    self.run_job(ctx, move || finish_job(&s, post::blur_region(&ffmpeg::locate(&s)?, &p, r)?));
+                                }
+                                None => self.fail("X,Y,LxH"),
+                            }
                         }
                     });
                 }
@@ -929,11 +1049,11 @@ impl App {
                                 crypto::encrypt_file(&p, &dst, &pass)?;
                             }
                             std::fs::remove_file(&p)?;
-                            let mut lib = Library::open_default();
-                            let it = lib.find_mut(&id2)?;
-                            it.path = dst.clone();
-                            it.encrypted = !enc;
-                            lib.save()?;
+                            pelicula_core::config::restrict(&dst);
+                            Library::open_default().edit(&id2, |it| {
+                                it.path = dst.clone();
+                                it.encrypted = !enc;
+                            })?;
                             Ok(dst.display().to_string())
                         });
                     }
@@ -945,22 +1065,18 @@ impl App {
                         ui.add(egui::DragValue::new(&mut self.share_hours).range(0..=8760));
                         ui.label(t("password"));
                         ui.add(egui::TextEdit::singleline(&mut self.share_pass).password(true).desired_width(120.0));
+                        ui.label(t("max_views"));
+                        ui.add(egui::DragValue::new(&mut self.share_max_views).range(0..=100000));
+                        ui.checkbox(&mut self.share_no_download, t("no_download"));
                         if ui.button(format!("🔗 {}", t("share"))).clicked() {
-                            let res = self.ensure_server().and_then(|base| {
-                                let link = self.store.create(&path, &item.title, self.share_hours, &self.share_pass).map_err(|e| e.to_string())?;
-                                Ok(share::link_url(&base, &link.token))
-                            });
-                            match res {
-                                Ok(url) => {
-                                    self.share_pass.clear();
-                                    if self.s.copy_link && copy_text(&url) {
-                                        self.ok(format!("{}: {url}", t("link_copied")));
-                                    } else {
-                                        self.ok(url);
-                                    }
-                                }
-                                Err(e) => self.fail(e),
-                            }
+                            let opts = share::LinkOptions {
+                                title: item.title.clone(),
+                                expires_hours: self.share_hours,
+                                password: std::mem::take(&mut self.share_pass),
+                                max_views: self.share_max_views,
+                                no_download: self.share_no_download,
+                            };
+                            self.share_item(ctx, &path, &opts);
                         }
                     });
                     ui.horizontal_wrapped(|ui| {
@@ -1008,14 +1124,19 @@ impl App {
         });
         ui.separator();
         let links = self.store.links();
+        // Jurnalul se citește o dată la două secunde, nu la fiecare cadru și pentru fiecare link.
+        if self.stats.0.elapsed() > Duration::from_secs(2) {
+            self.stats = (Instant::now(), self.store.all_stats());
+        }
         if links.is_empty() {
             ui.label(t("no_links"));
             return;
         }
         let base = self.server.as_ref().map(|s| s.base_url()).unwrap_or_else(|| format!("http://127.0.0.1:{}", self.s.share_port));
+        let mut show_qr_for: Option<String> = None;
         egui::ScrollArea::vertical().show(ui, |ui| {
             for l in links.iter().rev() {
-                let st = self.store.stats(&l.token);
+                let st = self.stats.1.get(&l.token).cloned().unwrap_or_default();
                 let url = share::link_url(&base, &l.token);
                 ui.horizontal_wrapped(|ui| {
                     ui.strong(&l.title);
@@ -1039,6 +1160,9 @@ impl App {
                     if l.is_active() {
                         if ui.small_button(t("copy_link")).clicked() && copy_text(&url) {
                             self.status = t("link_copied").to_string();
+                        }
+                        if ui.small_button(t("qr")).clicked() {
+                            show_qr_for = Some(url.clone());
                         }
                         if ui.small_button(t("copy_embed")).clicked() {
                             copy_text(&share::embed_code(&base, &l.token));
@@ -1066,6 +1190,10 @@ impl App {
                 ui.separator();
             }
         });
+        if let Some(url) = show_qr_for {
+            let ctx = ui.ctx().clone();
+            self.show_qr(&ctx, &url);
+        }
     }
 
     fn settings_ui(&mut self, ui: &mut egui::Ui) {
@@ -1123,6 +1251,9 @@ impl App {
                 ui.end_row();
                 ui.label(t("countdown"));
                 ui.add(egui::DragValue::new(&mut self.s.countdown_secs).range(0..=30));
+                ui.end_row();
+                ui.label(t("max_size"));
+                ui.add(egui::DragValue::new(&mut self.s.max_size_mb).range(0..=1_000_000));
                 ui.end_row();
                 ui.label(t("max_duration"));
                 ui.add(egui::DragValue::new(&mut self.s.max_duration_secs).range(0..=86400));
@@ -1213,15 +1344,25 @@ impl App {
             ui.checkbox(&mut self.s.copy_link, t("auto_copy"));
             ui.checkbox(&mut self.s.share_lan, t("lan"));
             ui.checkbox(&mut self.s.share_log_ips, t("log_ips"));
+            ui.checkbox(&mut self.s.global_hotkeys, t("hotkeys_global"));
             ui.checkbox(&mut self.s.pip.circle, t("pip_circle"));
             ui.checkbox(&mut self.s.screenshot_jpeg, "JPEG");
         });
         if self.s != before {
-            if let Err(e) = self.s.save() {
-                self.fail(e);
-            }
+            self.settings_dirty = Some(Instant::now());
         }
     }
+}
+
+/// „X,Y,LxH” → dreptunghi.
+fn parse_region(s: &str) -> Option<Rect> {
+    let parts: Vec<&str> = s.split(',').collect();
+    if parts.len() != 3 {
+        return None;
+    }
+    let (w, h) = parts[2].split_once(['x', 'X'])?;
+    let r = Rect { x: parts[0].trim().parse().ok()?, y: parts[1].trim().parse().ok()?, w: w.trim().parse().ok()?, h: h.trim().parse().ok()? };
+    (r.w >= 4 && r.h >= 4).then_some(r)
 }
 
 /// Cheia de traducere a unui efect („fx_<cheie>”), ca text static.
@@ -1238,12 +1379,42 @@ fn finish_job(s: &Settings, path: PathBuf) -> anyhow::Result<String> {
 /// Firul care supraveghează înregistrarea: aplică comenzile (din interfață
 /// sau din `pelicula stop|toggle|cancel`) și finalizează fișierul chiar dacă
 /// fereastra este minimizată.
-fn spawn_watcher(shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
+fn spawn_watcher(shared: Arc<Mutex<Shared>>, ctx: egui::Context, hot_ids: [u32; 3]) {
+    let mut ticks = 0u32;
     std::thread::spawn(move || loop {
         std::thread::sleep(Duration::from_millis(150));
+        ticks = ticks.wrapping_add(1);
         let Ok(mut g) = shared.lock() else { return };
+        // Scurtăturile globale: Ctrl+Alt+F8 captură, F9 pornește/oprește, F10 pauză.
+        while let Ok(ev) = global_hotkey::GlobalHotKeyEvent::receiver().try_recv() {
+            if std::env::var_os("PELICULA_DEBUG").is_some() {
+                eprintln!("hotkey {:?} ids {:?}", ev, hot_ids);
+            }
+            if ev.state != global_hotkey::HotKeyState::Pressed || ev.id == 0 {
+                continue;
+            }
+            let live = g.rec.is_some();
+            if ev.id == hot_ids[1] {
+                if live {
+                    let _ = control::send(control::Command::Stop);
+                } else {
+                    g.hot_start = true;
+                }
+            } else if ev.id == hot_ids[2] && live {
+                let _ = control::send(control::Command::Toggle);
+            } else if ev.id == hot_ids[0] && !live {
+                g.hot_shot = true;
+            }
+            ctx.request_repaint();
+        }
         let Some(rec) = g.rec.as_mut() else { continue };
         let mut finish = rec.poll() == State::Finished;
+        if ticks.is_multiple_of(30) && rec.low_disk() {
+            // Disc aproape plin: se oprește acum, cât mai este loc pentru finalizare.
+            finish = true;
+            g.low_disk = true;
+        }
+        let Some(rec) = g.rec.as_mut() else { continue };
         let mut cancel = false;
         let mut err = None;
         match control::take() {
@@ -1341,6 +1512,19 @@ impl eframe::App for App {
                 }
             });
         });
+        if let Some((url, tex)) = self.qr.clone() {
+            let mut open = true;
+            egui::Window::new(t("qr")).open(&mut open).collapsible(false).resizable(false).show(ctx, |ui| {
+                ui.image((tex.id(), egui::vec2(260.0, 260.0)));
+                ui.monospace(&url);
+                if ui.button(t("copy_link")).clicked() {
+                    copy_text(&url);
+                }
+            });
+            if !open {
+                self.qr = None;
+            }
+        }
         egui::CentralPanel::default().show(ctx, |ui| match self.tab {
             Tab::Record => self.record_ui(ui, ctx),
             Tab::Capture => self.capture_ui(ui, ctx),
@@ -1361,6 +1545,9 @@ impl eframe::App for App {
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        if self.settings_dirty.take().is_some() {
+            let _ = self.s.save();
+        }
         if let Ok(mut g) = self.shared.lock() {
             if let Some(rec) = g.rec.take() {
                 control::clear();

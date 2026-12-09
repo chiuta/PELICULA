@@ -16,6 +16,7 @@ pub mod i18n;
 pub mod library;
 pub mod netcam;
 pub mod post;
+pub mod qr;
 pub mod recorder;
 pub mod screens;
 pub mod screenshot;

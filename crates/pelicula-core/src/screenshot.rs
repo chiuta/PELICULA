@@ -28,7 +28,7 @@ pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<Rgb
     let tmp = crate::config::private_tmp()?.join(format!("pelicula-{}.png", random_hex(6)));
     let mut cmd = quiet_command(&ffmpeg_path);
     cmd.args(["-hide_banner", "-loglevel", "error", "-y"]);
-    cmd.args(ffmpeg::screen_input_args(os, &target, 30, cursor, &display)?);
+    cmd.args(ffmpeg::screen_input_args(os, &target, 30, cursor, &display, ffmpeg::GrabOpts::default())?);
     cmd.args(["-frames:v", "1", "-update", "1"]).arg(&tmp);
     let out = cmd.stdin(std::process::Stdio::null()).output()?;
     if !out.status.success() || !tmp.exists() {
@@ -75,6 +75,12 @@ pub fn save(img: &RgbaImage, path: &Path) -> Result<()> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)?;
     }
+    save_inner(img, path)?;
+    crate::config::restrict(path);
+    Ok(())
+}
+
+fn save_inner(img: &RgbaImage, path: &Path) -> Result<()> {
     let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
     if ext == "jpg" || ext == "jpeg" {
         image::DynamicImage::ImageRgba8(img.clone()).to_rgb8().save(path)?;

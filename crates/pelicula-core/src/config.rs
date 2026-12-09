@@ -134,6 +134,20 @@ pub struct Settings {
     /// Portul camerei de rețea (MJPEG prin HTTP).
     pub netcam_port: u16,
     pub copy_link: bool,
+    /// Creează și copiază automat un link după fiecare înregistrare.
+    pub auto_share: bool,
+    /// Reducerea zgomotului pe microfon.
+    pub mic_denoise: bool,
+    /// Microfonul și sunetul sistemului pe piste separate (doar la înregistrarea în fișier).
+    pub separate_audio: bool,
+    /// Zona capturată urmărește cursorul (Linux/X11).
+    pub follow_mouse: bool,
+    /// Desenează pe ecran chenarul zonei capturate (Linux/X11).
+    pub show_region: bool,
+    /// Mărimea maximă a fișierului, în MiB (0 = fără limită).
+    pub max_size_mb: u32,
+    /// Scurtături globale în interfața grafică (F9, F10, F8 cu Ctrl+Alt).
+    pub global_hotkeys: bool,
     pub minimize_on_record: bool,
     pub screenshot_jpeg: bool,
     pub replay_seconds: u32,
@@ -174,6 +188,13 @@ impl Default for Settings {
             virtual_cam_device: "/dev/video10".into(),
             netcam_port: 8090,
             copy_link: true,
+            auto_share: false,
+            mic_denoise: false,
+            separate_audio: false,
+            follow_mouse: false,
+            show_region: false,
+            max_size_mb: 0,
+            global_hotkeys: true,
             minimize_on_record: true,
             screenshot_jpeg: false,
             replay_seconds: 30,
@@ -294,6 +315,69 @@ pub fn private_tmp() -> Result<PathBuf> {
     Ok(dir)
 }
 
+/// Restrânge un fișier sau dosar la proprietar (0600 / 0700 pe Unix).
+/// Înregistrările de ecran conțin adesea parole, mesaje sau date personale;
+/// implicit, alți utilizatori ai calculatorului nu trebuie să le poată citi.
+pub fn restrict(path: &Path) {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = if path.is_dir() { 0o700 } else { 0o600 };
+        let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode));
+    }
+    #[cfg(not(unix))]
+    let _ = path;
+}
+
+/// Șterge resturile mai vechi de o zi din dosarul temporar privat (rămase după o oprire forțată).
+pub fn clean_private_tmp() {
+    let Ok(dir) = private_tmp() else { return };
+    let Ok(entries) = std::fs::read_dir(dir) else { return };
+    for e in entries.filter_map(|e| e.ok()) {
+        let old = e.metadata().and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).map(|d| d.as_secs() > 86_400).unwrap_or(false);
+        if old {
+            let _ = std::fs::remove_file(e.path());
+        }
+    }
+}
+
+struct LockGuard(PathBuf);
+
+impl Drop for LockGuard {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.0);
+    }
+}
+
+/// Rulează `f` ținând un zăvor pe fișierul dat, ca interfața grafică și linia
+/// de comandă să nu-și suprascrie una alteia modificările. Zăvorul este un
+/// fișier `.lock` creat exclusiv; unul mai vechi de 10 secunde este socotit abandonat.
+pub fn with_lock<R>(target: &Path, f: impl FnOnce() -> Result<R>) -> Result<R> {
+    if let Some(dir) = target.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    let lock = target.with_extension("lock");
+    let start = std::time::Instant::now();
+    loop {
+        match std::fs::OpenOptions::new().write(true).create_new(true).open(&lock) {
+            Ok(_) => break,
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+                let stale = std::fs::metadata(&lock).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).map(|d| d.as_secs() >= 10).unwrap_or(true);
+                if stale {
+                    let _ = std::fs::remove_file(&lock);
+                } else if start.elapsed().as_secs() >= 5 {
+                    anyhow::bail!("fișierul {} este ținut ocupat de alt proces", target.display());
+                } else {
+                    std::thread::sleep(std::time::Duration::from_millis(15));
+                }
+            }
+            Err(e) => return Err(e.into()),
+        }
+    }
+    let _guard = LockGuard(lock);
+    f()
+}
+
 /// Face o cale sigură ca argument FFmpeg: absolută, deci niciodată începând cu „-”.
 pub fn absolute(path: &Path) -> PathBuf {
     if path.is_absolute() {
@@ -331,5 +415,33 @@ mod tests {
         assert_eq!(std::fs::metadata(&p).unwrap().permissions().mode() & 0o777, 0o600);
         assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1, "fără resturi temporare");
         assert!(absolute(Path::new("-rău.mp4")).is_absolute());
+        let f = dir.path().join("clip.mp4");
+        std::fs::write(&f, b"x").unwrap();
+        restrict(&f);
+        assert_eq!(std::fs::metadata(&f).unwrap().permissions().mode() & 0o777, 0o600);
+    }
+
+    #[test]
+    fn lock_serialises_writers_and_is_released() {
+        let dir = tempfile::tempdir().unwrap();
+        let target = dir.path().join("index.json");
+        std::fs::write(&target, b"0").unwrap();
+        let mut threads = Vec::new();
+        for _ in 0..8 {
+            let t = target.clone();
+            threads.push(std::thread::spawn(move || {
+                for _ in 0..25 {
+                    with_lock(&t, || {
+                        let n: u32 = std::fs::read_to_string(&t)?.trim().parse()?;
+                        std::fs::write(&t, (n + 1).to_string())?;
+                        Ok(())
+                    })
+                    .unwrap();
+                }
+            }));
+        }
+        threads.into_iter().for_each(|t| t.join().unwrap());
+        assert_eq!(std::fs::read_to_string(&target).unwrap(), "200", "nicio actualizare pierdută");
+        assert!(!target.with_extension("lock").exists());
     }
 }

@@ -11,6 +11,7 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 const MAX_CLIENTS: usize = 16;
+const MAX_CONNECTIONS: usize = 64;
 const MAX_FRAME: usize = 16 * 1024 * 1024;
 
 #[derive(Default)]
@@ -19,6 +20,9 @@ struct Frames {
     fresh: Condvar,
     stop: AtomicBool,
     clients: AtomicUsize,
+    connections: AtomicUsize,
+    /// Jeton aleator din adresă: fără el, nimeni din rețea nu poate vedea imaginea.
+    token: String,
 }
 
 /// Desparte un flux de imagini JPEG concatenate (SOI `FFD8` … EOI `FFD9`).
@@ -61,8 +65,9 @@ pub struct NetCam {
     pub lan: bool,
 }
 
-const PAGE: &str = "<!doctype html><html lang=\"ro\"><meta charset=\"utf-8\"><title>PELICULA — cameră de rețea</title>\
-<body style=\"margin:0;background:#000\"><img src=\"/flux.mjpg\" style=\"width:100vw;height:100vh;object-fit:contain\" alt=\"\"></body></html>";
+const PAGE: &str =
+    "<!doctype html><html lang=\"ro\"><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"no-referrer\"><title>PELICULA — cameră de rețea</title>\
+<body style=\"margin:0;background:#000\"><img src=\"flux.mjpg\" style=\"width:100vw;height:100vh;object-fit:contain\" alt=\"\"></body></html>";
 
 fn respond(sock: &mut TcpStream, status: &str, ctype: &str, body: &[u8]) {
     let head = format!("HTTP/1.0 {status}\r\nContent-Type: {ctype}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n", body.len());
@@ -88,7 +93,12 @@ fn serve_client(mut sock: TcpStream, frames: Arc<Frames>) {
     if method != "GET" {
         return respond(&mut sock, "405 Method Not Allowed", "text/plain", b"");
     }
-    match target.split('?').next().unwrap_or("") {
+    // Calea trebuie să înceapă cu jetonul; orice altceva primește același 404.
+    let path = target.split('?').next().unwrap_or("");
+    let Some(rest) = path.strip_prefix('/').and_then(|p| p.strip_prefix(frames.token.as_str())) else {
+        return respond(&mut sock, "404 Not Found", "text/plain", b"");
+    };
+    match rest {
         "/" => respond(&mut sock, "200 OK", "text/html; charset=utf-8", PAGE.as_bytes()),
         "/cadru.jpg" => {
             let jpeg = frames.latest.lock().map(|g| g.1.clone()).unwrap_or_default();
@@ -142,7 +152,7 @@ impl NetCam {
         let listener = TcpListener::bind((host, port)).map_err(|e| anyhow!("nu pot deschide portul {port}: {e}"))?;
         listener.set_nonblocking(true)?;
         let port = listener.local_addr().map(|a| a.port()).unwrap_or(port);
-        let frames = Arc::new(Frames::default());
+        let frames = Arc::new(Frames { token: crate::random_hex(8), ..Default::default() });
 
         let f1 = frames.clone();
         let reader = std::thread::spawn(move || {
@@ -170,9 +180,16 @@ impl NetCam {
             while !f2.stop.load(Ordering::Relaxed) {
                 match listener.accept() {
                     Ok((sock, _)) => {
+                        if f2.connections.fetch_add(1, Ordering::SeqCst) >= MAX_CONNECTIONS {
+                            f2.connections.fetch_sub(1, Ordering::SeqCst);
+                            continue; // conexiunea se închide
+                        }
                         let _ = sock.set_nonblocking(false);
                         let frames = f2.clone();
-                        std::thread::spawn(move || serve_client(sock, frames));
+                        std::thread::spawn(move || {
+                            serve_client(sock, frames.clone());
+                            frames.connections.fetch_sub(1, Ordering::SeqCst);
+                        });
                     }
                     Err(_) => std::thread::sleep(Duration::from_millis(100)),
                 }
@@ -183,7 +200,7 @@ impl NetCam {
 
     pub fn url(&self) -> String {
         let host = if self.lan { crate::share::local_ip().map(|ip| ip.to_string()).unwrap_or_else(|| "127.0.0.1".into()) } else { "127.0.0.1".into() };
-        format!("http://{host}:{}/", self.port)
+        format!("http://{host}:{}/{}/", self.port, self.frames.token)
     }
 
     pub fn stop(mut self) {
@@ -233,6 +250,11 @@ mod tests {
         let mut snap = Vec::new();
         ureq::get(&format!("{url}cadru.jpg")).call().unwrap().into_reader().read_to_end(&mut snap).unwrap();
         assert_eq!(snap, frame);
+        // Fără jeton (sau cu unul greșit) nu se vede nimic.
+        let bare = format!("http://127.0.0.1:{}/cadru.jpg", cam.port);
+        assert!(matches!(ureq::get(&bare).call(), Err(ureq::Error::Status(404, _))));
+        let wrong = format!("http://127.0.0.1:{}/{}/cadru.jpg", cam.port, "0".repeat(16));
+        assert!(matches!(ureq::get(&wrong).call(), Err(ureq::Error::Status(404, _))));
 
         let resp = ureq::get(&format!("{url}flux.mjpg")).call().unwrap();
         assert!(resp.header("Content-Type").unwrap().contains("multipart/x-mixed-replace"));

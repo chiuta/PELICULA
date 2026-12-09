@@ -85,40 +85,62 @@ impl Library {
         lib
     }
 
-    pub fn save(&self) -> Result<()> {
-        write_atomic(&self.path, serde_json::to_string_pretty(self)?.as_bytes())
+    /// O modificare atomică: sub zăvor se reîncarcă indexul de pe disc, se aplică
+    /// schimbarea și se salvează. Astfel interfața grafică și linia de comandă
+    /// nu își pierd una alteia modificările, chiar dacă lucrează în același timp.
+    fn txn<R>(&mut self, f: impl FnOnce(&mut Vec<Item>) -> Result<R>) -> Result<R> {
+        let path = self.path.clone();
+        let (items, out) = crate::config::with_lock(&path, || {
+            let mut items = match std::fs::read_to_string(&path) {
+                Ok(text) => serde_json::from_str::<Library>(&text).map(|l| l.items).unwrap_or_default(),
+                Err(_) => Vec::new(),
+            };
+            let out = f(&mut items)?;
+            let snapshot = Library { path: PathBuf::new(), items };
+            write_atomic(&path, serde_json::to_string_pretty(&snapshot)?.as_bytes())?;
+            Ok((snapshot.items, out))
+        })?;
+        self.items = items;
+        Ok(out)
+    }
+
+    /// Reîncarcă indexul de pe disc (după ce l-a schimbat alt proces).
+    pub fn reload(&mut self) {
+        let fresh = Library::open(&self.path);
+        self.items = fresh.items;
     }
 
     /// Adaugă un fișier (sau întoarce intrarea existentă pentru aceeași cale).
     pub fn add(&mut self, path: &Path, duration_secs: Option<f64>) -> Result<String> {
-        if let Some(it) = self.items.iter().find(|i| i.path == path) {
-            return Ok(it.id.clone());
-        }
-        let id = random_hex(4);
-        let title = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-        self.items.push(Item {
-            id: id.clone(),
-            path: path.to_path_buf(),
-            kind: Kind::from_path(path),
-            created: Local::now(),
-            title,
-            duration_secs,
-            tags: Vec::new(),
-            collections: Vec::new(),
-            notes: String::new(),
-            encrypted: false,
-        });
-        self.save()?;
-        Ok(id)
+        let path = path.to_path_buf();
+        self.txn(|items| {
+            if let Some(it) = items.iter().find(|i| i.path == path) {
+                return Ok(it.id.clone());
+            }
+            let id = random_hex(4);
+            let title = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+            items.push(Item {
+                id: id.clone(),
+                path: path.clone(),
+                kind: Kind::from_path(&path),
+                created: Local::now(),
+                title,
+                duration_secs,
+                tags: Vec::new(),
+                collections: Vec::new(),
+                notes: String::new(),
+                encrypted: false,
+            });
+            Ok(id)
+        })
     }
 
-    /// Găsește după identificator complet sau după un prefix unic.
-    pub fn find(&self, id: &str) -> Result<&Item> {
+    fn resolve<'a>(items: &'a [Item], id: &str) -> Result<&'a Item> {
         // Un prefix gol sau de o literă ar putea nimeri (și șterge) un element neintenționat.
         if id.len() < 3 || !id.bytes().all(|b| b.is_ascii_hexdigit()) {
             return Err(anyhow!("identificator invalid „{id}” (cel puțin 3 caractere hexazecimale)"));
         }
-        let hits: Vec<&Item> = self.items.iter().filter(|i| i.id.starts_with(id)).collect();
+        let hits: Vec<&Item> = items.iter().filter(|i| i.id.starts_with(id)).collect();
         match hits.len() {
             1 => Ok(hits[0]),
             0 => Err(anyhow!("nu există niciun element cu identificatorul „{id}”")),
@@ -126,44 +148,65 @@ impl Library {
         }
     }
 
-    pub fn find_mut(&mut self, id: &str) -> Result<&mut Item> {
-        let full = self.find(id)?.id.clone();
-        Ok(self.items.iter_mut().find(|i| i.id == full).expect("tocmai găsit"))
+    /// Găsește după identificator complet sau după un prefix unic.
+    pub fn find(&self, id: &str) -> Result<&Item> {
+        Self::resolve(&self.items, id)
+    }
+
+    /// Aplică o schimbare pe un element, atomic.
+    pub fn edit(&mut self, id: &str, f: impl FnOnce(&mut Item)) -> Result<()> {
+        self.txn(|items| {
+            let full = Self::resolve(items, id)?.id.clone();
+            let it = items.iter_mut().find(|i| i.id == full).expect("tocmai găsit");
+            f(it);
+            Ok(())
+        })
     }
 
     pub fn tag(&mut self, id: &str, tag: &str, add: bool) -> Result<()> {
         let t = normalize(tag);
-        let it = self.find_mut(id)?;
-        it.tags.retain(|x| *x != t);
-        if add && !t.is_empty() {
-            it.tags.push(t);
-            it.tags.sort();
-        }
-        self.save()
+        self.edit(id, |it| {
+            it.tags.retain(|x| *x != t);
+            if add && !t.is_empty() {
+                it.tags.push(t);
+                it.tags.sort();
+            }
+        })
     }
 
     pub fn collect(&mut self, id: &str, collection: &str, add: bool) -> Result<()> {
         let c = collection.trim().to_string();
-        let it = self.find_mut(id)?;
-        it.collections.retain(|x| *x != c);
-        if add && !c.is_empty() {
-            it.collections.push(c);
-            it.collections.sort();
-        }
-        self.save()
+        self.edit(id, |it| {
+            it.collections.retain(|x| *x != c);
+            if add && !c.is_empty() {
+                it.collections.push(c);
+                it.collections.sort();
+            }
+        })
+    }
+
+    /// Mută intrarea care arată spre `old` pe calea `new` (după criptare/decriptare).
+    pub fn relocate(&mut self, old: &Path, new: &Path, encrypted: bool) -> Result<bool> {
+        let (old, new) = (old.to_path_buf(), new.to_path_buf());
+        self.txn(|items| {
+            let Some(it) = items.iter_mut().find(|i| i.path == old) else { return Ok(false) };
+            it.path = new;
+            it.encrypted = encrypted;
+            Ok(true)
+        })
     }
 
     /// Scoate din index; opțional șterge și fișierul.
     pub fn remove(&mut self, id: &str, delete_file: bool) -> Result<PathBuf> {
-        let full = self.find(id)?.id.clone();
-        let pos = self.items.iter().position(|i| i.id == full).expect("tocmai găsit");
-        // Întâi fișierul: dacă ștergerea eșuează, indexul rămâne neschimbat.
-        if delete_file && self.items[pos].path.exists() {
-            std::fs::remove_file(&self.items[pos].path)?;
-        }
-        let it = self.items.remove(pos);
-        self.save()?;
-        Ok(it.path)
+        self.txn(|items| {
+            let full = Self::resolve(items, id)?.id.clone();
+            let pos = items.iter().position(|i| i.id == full).expect("tocmai găsit");
+            // Întâi fișierul: dacă ștergerea eșuează, indexul rămâne neschimbat.
+            if delete_file && items[pos].path.exists() {
+                std::fs::remove_file(&items[pos].path)?;
+            }
+            Ok(items.remove(pos).path)
+        })
     }
 
     /// Căutare: toate cuvintele trebuie să apară în titlu, note, etichete,
@@ -206,13 +249,11 @@ impl Library {
 
     /// Elimină din index intrările ale căror fișiere au dispărut.
     pub fn prune_missing(&mut self) -> Result<usize> {
-        let before = self.items.len();
-        self.items.retain(|i| i.path.exists());
-        let n = before - self.items.len();
-        if n > 0 {
-            self.save()?;
-        }
-        Ok(n)
+        self.txn(|items| {
+            let before = items.len();
+            items.retain(|i| i.path.exists());
+            Ok(before - items.len())
+        })
     }
 }
 
@@ -253,6 +294,25 @@ mod tests {
         assert_eq!(lib.prune_missing().unwrap(), 1);
         assert!(lib.find("zz").is_err());
         assert!(lib.find("").is_err() && lib.find("a").is_err(), "prefixele prea scurte sunt respinse");
+    }
+
+    #[test]
+    fn two_handles_do_not_lose_each_others_changes() {
+        let dir = tempfile::tempdir().unwrap();
+        let idx = dir.path().join("library.json");
+        let f = dir.path().join("a.mp4");
+        std::fs::write(&f, b"x").unwrap();
+        let mut gui = Library::open(&idx);
+        let id = gui.add(&f, None).unwrap();
+        // „Linia de comandă” deschide separat și adaugă o etichetă…
+        let mut cli = Library::open(&idx);
+        cli.tag(&id, "din-cli", true).unwrap();
+        // …iar „interfața”, cu o copie veche în memorie, schimbă titlul.
+        gui.edit(&id, |it| it.title = "Titlu nou".into()).unwrap();
+        let fresh = Library::open(&idx);
+        let it = fresh.find(&id).unwrap();
+        assert_eq!((it.title.as_str(), it.tags.clone()), ("Titlu nou", vec!["din-cli".to_string()]));
+        assert_eq!(gui.find(&id).unwrap().tags, vec!["din-cli"], "copia din memorie s-a reîmprospătat");
     }
 
     #[test]

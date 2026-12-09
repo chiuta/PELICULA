@@ -8,7 +8,7 @@ PELICULA este o implementare *clean-room*, scrisă de la zero, a categoriei de
 programe „înregistrez ecranul și trimit imediat un link”. Diferența de fond:
 linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 
-> Stare: `0.1.0-alpha.2`. Verificat cap-coadă pe Linux/X11. Windows și macOS
+> Stare: `0.1.0-alpha.3`. Verificat cap-coadă pe Linux/X11. Windows și macOS
 > sunt scrise și acoperite de teste unitare, dar **nu au fost încă rulate pe
 > mașini reale** — vezi [Limitări cunoscute](#limitări-cunoscute).
 
@@ -45,6 +45,12 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Cameră virtuală** pe Linux (v4l2loopback): ecranul sau camera cu efecte apar ca o cameră în alte programe.
 - **Transmisie către mai multe destinații RTMP** deodată.
 - **Recuperare** după o oprire forțată (`pelicula recover`).
+- **Scurtături globale** în interfața grafică: Ctrl+Alt+F9 pornește/oprește, Ctrl+Alt+F10 pauză, Ctrl+Alt+F8 captură.
+- **Sunet**: reducerea zgomotului pe microfon, microfon și sunet de sistem pe piste separate, fișier sau flux ca sursă audio.
+- **Prelucrări noi**: estomparea unei zone, siglă, subtitrări arse în imagine, curățarea sunetului, încadrare pe fundal, lipirea clipurilor, animații APNG/WebP.
+- **Editor**: acoperire opacă (pentru date sensibile), reflector, „refă”, încadrare cu colțuri rotunjite și umbră.
+- **Partajare**: cod QR, număr limitat de vizionări, pagină fără buton de descărcare, viteză de redare, pagină în limba vizitatorului.
+- **Siguranță**: fișierele produse sunt private (0600), pornirea este refuzată când discul e aproape plin, pornire programată, mărime maximă de fișier, ecran verde pentru cameră.
 - **Încărcare pe infrastructura proprie**: WebDAV (Nextcloud) sau un punct HTTP personalizat.
 - **Control din alt proces**: `pelicula stop|pause|resume|toggle|cancel` — se leagă la scurtăturile globale ale sistemului.
 - **Rezistență la întreruperi**: se înregistrează în Matroska și se mută în MP4 abia la final; dacă finalizarea eșuează, segmentul brut rămâne pe disc.
@@ -74,6 +80,13 @@ pelicula record --stream rtmp://server/live/cheie
 pelicula record --mode screen-cam --effect mirror --effect sepia --circle
 pelicula record --mode cam --cam prezentare.mp4 --netcam    # cameră de rețea la http://…:8090/
 pelicula record --virtual-cam                # Linux, cere modulul v4l2loopback
+pelicula record --mic default --system default --separate-audio --denoise
+pelicula record --start-at 14:30 --duration 3600 --max-size 2000
+pelicula blur a1b2 100,50,400x120            # ascunde definitiv o zonă din clip
+pelicula subtitles a1b2 && pelicula audio-fix a1b2 && pelicula frame a1b2
+pelicula join a1b2 c3d4                      # lipește clipuri
+pelicula beautify captura.png                # captură pe fundal, cu umbră
+pelicula share a1b2 --max-views 3 --no-download --qr
 pelicula photo --effect gray                 # fotografie cu camera
 pelicula effects                             # lista efectelor
 pelicula recover                             # după o pană de curent
@@ -105,7 +118,8 @@ auth”, deci **în afara rețelei locale folosiți numai HTTPS**. Alternativ,
 
 Despre vizitatori se păstrează implicit doar un pseudonim nereversibil, nu
 adresa IP. După cinci parole greșite, adresa respectivă așteaptă un minut.
-**Camera de rețea nu are parolă**: cât timp rulează, o vede oricine din rețea.
+Adresa camerei de rețea conține un jeton aleator: o vede doar cine primește adresa.
+Pentru date sensibile din capturi folosiți unealta **Acoperire**, nu pixelarea, care poate fi inversată.
 
 ## Arhitectură
 
@@ -128,7 +142,7 @@ criptarea — este cod Rust propriu.
 - **Sunetul calculatorului**: pe Linux merge direct (monitorul PulseAudio/PipeWire). Pe Windows cere „Stereo Mix” sau un cablu audio virtual, iar pe macOS un dispozitiv de buclă precum BlackHole.
 - **Camerele reale, microfonul, sunetul de sistem, camera virtuală și transcrierea** nu au putut fi verificate în mediul de construcție (fără dispozitive); căile lor sunt acoperite doar de teste pe comenzile generate. Efectele și imaginea-în-imagine au fost verificate cu un fișier folosit drept cameră, iar RTMP cu un server local.
 - Lista completă a problemelor cunoscute este în [AUDIT.md](AUDIT.md).
-- **Scurtăturile globale** se fac deocamdată prin legarea comenzilor CLI în sistem.
+- **Scurtăturile globale** din interfață sunt înregistrate la sistem, dar declanșarea lor nu a putut fi verificată în mediul de construcție; ca rezervă, legați `pelicula toggle` și `pelicula stop` în setările sistemului.
 - Minimizarea ferestrei la înregistrare depinde de administratorul de ferestre.
 - Traducerile în fr, it, es, pt, de, hu au nevoie de revizuirea unor vorbitori nativi.
 

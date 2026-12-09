@@ -61,6 +61,19 @@ pub enum State {
 }
 
 const REPLAY_SEG_SECS: u32 = 5;
+/// Sub acest prag nu se pornește o înregistrare.
+const MIN_FREE_START: u64 = 300 * 1024 * 1024;
+/// Sub acest prag o înregistrare în curs trebuie oprită, cât încă se mai poate finaliza.
+const MIN_FREE_RUNNING: u64 = 120 * 1024 * 1024;
+
+/// Spațiul liber (octeți) pe discul unui dosar, dacă poate fi aflat.
+pub fn free_space(dir: &Path) -> Option<u64> {
+    let mut probe = dir;
+    while !probe.exists() {
+        probe = probe.parent()?;
+    }
+    fs4::available_space(probe).ok()
+}
 
 /// Rezolvă setările și cererea într-un plan concret pentru platforma curentă.
 pub fn prepare(settings: &Settings, req: &Request) -> Result<Prepared> {
@@ -104,7 +117,19 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<Prepared> {
     let system_audio = devices::resolve_system_audio(os, &settings.system_audio, &devs)?;
 
     let webm = settings.container == Container::Webm;
-    let codec = ffmpeg::resolve_codec(settings.encoder, settings.container, &encoders);
+    let mut codec = ffmpeg::resolve_codec(settings.encoder, settings.container, &encoders);
+    // „Fără pierderi” înseamnă fără pierderi: RGB, fără subeșantionarea culorii.
+    let to_disk = matches!(req.kind, Kind::File | Kind::Replay);
+    if settings.quality == crate::config::Quality::Lossless && codec == ffmpeg::VCodec::X264 && to_disk && encoders.contains("libx264rgb") {
+        codec = ffmpeg::VCodec::X264Rgb;
+    }
+    if to_disk {
+        if let Some(free) = free_space(&settings.output_dir) {
+            if free < MIN_FREE_START {
+                bail!("spațiu insuficient pe disc ({} MiB liberi); eliberați spațiu sau alegeți alt dosar de ieșire", free / 1024 / 1024);
+            }
+        }
+    }
     let (prefix, ext) = match req.mode {
         Mode::AudioOnly => ("audio", if webm { "opus" } else { "m4a" }),
         Mode::CamOnly => ("camera", settings.container.ext()),
@@ -136,6 +161,10 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<Prepared> {
         cam_size: settings.cam_size.clone(),
         cam_fps: settings.cam_fps,
         cam_effects: settings.cam_effects.clone(),
+        mic_denoise: settings.mic_denoise,
+        separate_audio: settings.separate_audio,
+        grab: ffmpeg::GrabOpts { follow_mouse: settings.follow_mouse, show_region: settings.show_region },
+        max_size_mb: settings.max_size_mb,
         pip: settings.pip.clone(),
         frame_width,
         codec,
@@ -172,6 +201,8 @@ impl Recorder {
         let base = final_path.as_ref().and_then(|p| p.parent().map(|d| d.to_path_buf())).unwrap_or_else(std::env::temp_dir);
         let work = base.join(format!(".pelicula-{}", random_hex(4)));
         std::fs::create_dir_all(&work).with_context(|| format!("nu pot crea {}", work.display()))?;
+        crate::config::restrict(&work);
+        crate::config::clean_private_tmp();
         let log = work.join("ffmpeg.log");
         let mut r = Recorder {
             ffmpeg,
@@ -295,6 +326,12 @@ impl Recorder {
         }
     }
 
+    /// Adevărat când discul este aproape plin: apelantul trebuie să oprească acum,
+    /// cât mai este loc pentru finalizarea fișierului.
+    pub fn low_disk(&self) -> bool {
+        matches!(self.plan.output, Output::File(_) | Output::Replay { .. }) && free_space(&self.work).map(|f| f < MIN_FREE_RUNNING).unwrap_or(false)
+    }
+
     /// Adresa camerei de rețea, dacă sesiunea este una.
     pub fn netcam_url(&self) -> Option<String> {
         self.netcam.as_ref().map(|c| c.url())
@@ -370,11 +407,13 @@ impl Recorder {
         match concat(&self.ffmpeg, &parts, &final_path, &self.work) {
             Ok(()) => {
                 let _ = std::fs::remove_dir_all(&self.work);
+                crate::config::restrict(&final_path);
                 if matches!(self.plan.output, Output::Replay { .. }) {
                     // Segmentele acoperă ceva mai mult decât s-a cerut: se păstrează doar coada.
                     let long = ffmpeg::probe_duration(&self.ffmpeg, &final_path).map(|d| d > self.replay_seconds as f64 + 1.0).unwrap_or(false);
                     if long {
                         let _ = crate::post::keep_tail(&self.ffmpeg, &final_path, self.replay_seconds);
+                        crate::config::restrict(&final_path);
                     }
                 }
                 Ok(Some(final_path))
@@ -418,7 +457,8 @@ pub fn concat(ffmpeg: &Path, parts: &[PathBuf], dest: &Path, work: &Path) -> Res
         std::fs::write(&list, text)?;
         cmd.args(["-f", "concat", "-safe", "0", "-i"]).arg(&list);
     }
-    cmd.args(["-c", "copy"]);
+    // „-map 0”: se păstrează toate pistele (altfel FFmpeg ar alege o singură pistă audio).
+    cmd.args(["-map", "0", "-c", "copy"]);
     if matches!(dest.extension().and_then(|e| e.to_str()), Some("mp4") | Some("m4a")) {
         cmd.args(["-movflags", "+faststart"]);
     }
@@ -433,17 +473,27 @@ pub fn concat(ffmpeg: &Path, parts: &[PathBuf], dest: &Path, work: &Path) -> Res
 /// Recuperează înregistrările rămase neterminate după o oprire forțată
 /// (pană de curent, proces omorât): lipește segmentele din fiecare dosar
 /// temporar `.pelicula-*` din directorul de ieșire într-un fișier `.mkv`.
-pub fn recover_orphans(settings: &Settings) -> Result<Vec<PathBuf>> {
+pub fn recover_orphans(settings: &Settings) -> Result<(Vec<PathBuf>, usize)> {
     crate::control::ensure_free()?;
     if crate::control::current().is_some() {
         bail!("o înregistrare este în curs în acest proces");
     }
     let ffmpeg_path = ffmpeg::locate(settings)?;
     let mut recovered = Vec::new();
-    let Ok(entries) = std::fs::read_dir(&settings.output_dir) else { return Ok(recovered) };
+    let mut too_fresh = 0usize;
+    let Ok(entries) = std::fs::read_dir(&settings.output_dir) else { return Ok((recovered, 0)) };
     for dir in entries.filter_map(|e| e.ok()).map(|e| e.path()) {
         let is_work = dir.is_dir() && dir.file_name().map(|n| n.to_string_lossy().starts_with(".pelicula-")).unwrap_or(false);
         if !is_work {
+            continue;
+        }
+        // Un dosar în care s-a scris în ultimele 15 secunde poate aparține unei
+        // înregistrări vii (de pildă a altui profil cu același dosar de ieșire): nu se atinge.
+        let fresh = std::fs::read_dir(&dir)
+            .map(|rd| rd.filter_map(|e| e.ok()).filter_map(|e| e.metadata().ok()?.modified().ok()?.elapsed().ok()).any(|age| age.as_secs() < 15))
+            .unwrap_or(true);
+        if fresh {
+            too_fresh += 1;
             continue;
         }
         let mut parts: Vec<(std::time::SystemTime, PathBuf)> = std::fs::read_dir(&dir)?
@@ -461,11 +511,12 @@ pub fn recover_orphans(settings: &Settings) -> Result<Vec<PathBuf>> {
         let dest = settings.new_output_path("recuperat", "mkv")?;
         // Un segment întrerupt brusc poate avea indexul lipsă; copierea de fluxuri îl reface.
         if concat(&ffmpeg_path, &parts, &dest, &dir).is_ok() {
+            crate::config::restrict(&dest);
             let _ = std::fs::remove_dir_all(&dir);
             recovered.push(dest);
         }
     }
-    Ok(recovered)
+    Ok((recovered, too_fresh))
 }
 
 #[cfg(test)]

@@ -14,6 +14,12 @@ fiecare idee din cod.
    enumerarea funcțiilor: efecte pentru cameră, fișiere și fluxuri ca surse,
    cameră virtuală, cameră de rețea, transmisie către mai multe destinații,
    fotografii). Codul sursă al Webcamoid, deși public, **nu a fost deschis**.
+   În runda a treia s-au consultat, tot numai pentru enumerarea funcțiilor,
+   rezumate și pagini publice despre: ShareX, OBS Studio, Cap, Screen Studio,
+   Loom, Zight, Snagit, vokoscreenNG, SimpleScreenRecorder, Kooha, Screenity,
+   Bandicam, Flameshot, Greenshot, ksnip, CleanShot X și Monosnap. Niciunul
+   dintre aceste programe nu a fost instalat sau rulat, iar codul celor cu
+   sursă publică nu a fost deschis.
    Din aceste pagini s-a reținut exclusiv *ce* face un astfel de program, la nivel de
    enumerare: înregistrare ecran/cameră/sunet, capturi adnotate, link de
    partajare, acces privat, statistici de vizionare, etichete și colecții,
@@ -24,6 +30,8 @@ fiecare idee din cod.
    - RFC 9110 (HTTP, cereri pe intervale de octeți), RFC 7617 (autentificare Basic), RFC 4918 (WebDAV), RFC 7578 (multipart/form-data);
    - RFC 9106 (Argon2), RFC 8439 și construcția STREAM pentru criptare autentificată pe blocuri;
    - specificația WebVTT;
+   - standardul codului QR (ISO/IEC 18004), prin biblioteca `qrcode`;
+   - documentația filtrelor FFmpeg folosite la prelucrări (chromakey, afftdn, loudnorm, subtitles, pad, concat, overlay);
    - formatul JPEG (marcajele SOI/EOI) și convenția `multipart/x-mixed-replace` pentru MJPEG prin HTTP;
    - interfața Video4Linux2 de ieșire, așa cum o expune FFmpeg (`-f v4l2`), pentru camera virtuală;
    - convențiile PortableApps pentru dosarul `Data/`.

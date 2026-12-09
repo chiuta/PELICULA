@@ -33,6 +33,27 @@ pub struct Link {
     pub password_hash: Option<String>,
     #[serde(default)]
     pub revoked: bool,
+    /// Linkul se închide după atâtea vizionări (0 = nelimitat).
+    #[serde(default)]
+    pub max_views: u32,
+    /// Pagina nu oferă descărcarea (nu poate împiedica salvarea de către un vizitator hotărât).
+    #[serde(default)]
+    pub no_download: bool,
+    /// Mărimea fișierului la crearea linkului; dacă fișierul se schimbă, linkul nu mai servește nimic.
+    #[serde(default)]
+    pub size: u64,
+}
+
+/// Opțiunile unui link nou.
+#[derive(Debug, Clone, Default)]
+pub struct LinkOptions {
+    pub title: String,
+    /// 0 = fără termen.
+    pub expires_hours: u32,
+    /// Gol = fără parolă.
+    pub password: String,
+    pub max_views: u32,
+    pub no_download: bool,
 }
 
 impl Link {
@@ -75,7 +96,12 @@ pub struct Stats {
 pub struct Store {
     dir: PathBuf,
     log_ips: bool,
+    /// Pentru miniatura („afișul”) clipurilor video.
+    ffmpeg: Option<PathBuf>,
 }
+
+/// Peste această mărime jurnalul de vizionări este compactat la pornirea serverului.
+const COMPACT_ABOVE: u64 = 4 * 1024 * 1024;
 
 /// Limite de protecție ale serverului.
 const MAX_CONCURRENT: usize = 48;
@@ -88,6 +114,10 @@ const MAX_BEACONS_PER_VIEW: u32 = 3_000;
 struct Guard {
     /// Antete de autentificare deja verificate (Argon2 este scump intenționat).
     auth_ok: Mutex<HashSet<(String, String)>>,
+    /// Linkurile, recitite de pe disc doar când fișierul s-a schimbat (o redare face sute de cereri).
+    links: Mutex<(Option<std::time::SystemTime>, Vec<Link>)>,
+    /// Câte vizionări a avut fiecare link cu limită (inițializat din jurnal).
+    view_counts: Mutex<HashMap<String, u32>>,
     /// Sesiunile de vizionare emise de server: (jetonul linkului, câte semnale au sosit).
     issued: Mutex<HashMap<String, (String, u32)>>,
     /// Încercări greșite de parolă pe adresă: (număr, blocat până la).
@@ -103,11 +133,17 @@ enum Auth {
 
 impl Store {
     pub fn open_default() -> Store {
-        Store { dir: data_dir().join("share"), log_ips: crate::config::Settings::load().share_log_ips }
+        let settings = crate::config::Settings::load();
+        Store { dir: data_dir().join("share"), log_ips: settings.share_log_ips, ffmpeg: crate::ffmpeg::locate(&settings).ok() }
     }
 
     pub fn open(dir: &Path) -> Store {
-        Store { dir: dir.to_path_buf(), log_ips: false }
+        Store { dir: dir.to_path_buf(), log_ips: false, ffmpeg: None }
+    }
+
+    pub fn with_ffmpeg(mut self, ffmpeg: Option<PathBuf>) -> Store {
+        self.ffmpeg = ffmpeg;
+        self
     }
 
     /// Păstrează adresele IP reale în jurnal (altfel se păstrează doar un pseudonim).
@@ -151,8 +187,9 @@ impl Store {
         write_atomic(&self.links_path(), serde_json::to_string_pretty(links)?.as_bytes())
     }
 
-    /// Creează un link. `expires_hours` = 0 înseamnă fără termen; parola goală = fără parolă.
-    pub fn create(&self, path: &Path, title: &str, expires_hours: u32, password: &str) -> Result<Link> {
+    /// Creează un link pentru un fișier.
+    pub fn create(&self, path: &Path, opts: &LinkOptions) -> Result<Link> {
+        let (title, expires_hours, password) = (opts.title.as_str(), opts.expires_hours, opts.password.as_str());
         if !path.is_file() {
             bail!("fișierul nu există: {}", path.display());
         }
@@ -175,24 +212,95 @@ impl Store {
             expires: (expires_hours > 0).then(|| Local::now() + chrono::Duration::hours(expires_hours as i64)),
             password_hash,
             revoked: false,
+            max_views: opts.max_views,
+            no_download: opts.no_download,
+            size: path.metadata()?.len(),
         };
-        let mut links = self.links();
-        links.push(link.clone());
-        self.save_links(&links)?;
+        crate::config::with_lock(&self.links_path(), || {
+            let mut links = self.links();
+            links.push(link.clone());
+            self.save_links(&links)
+        })?;
         Ok(link)
     }
 
     pub fn revoke(&self, token_prefix: &str) -> Result<()> {
-        let mut links = self.links();
-        let mut hit = false;
-        for l in links.iter_mut().filter(|l| l.token.starts_with(token_prefix)) {
-            l.revoked = true;
-            hit = true;
+        if token_prefix.len() < 6 {
+            bail!("dați cel puțin primele 6 caractere ale jetonului");
         }
-        if !hit {
-            bail!("nu există niciun link care începe cu „{token_prefix}”");
+        crate::config::with_lock(&self.links_path(), || {
+            let mut links = self.links();
+            let mut hit = false;
+            for l in links.iter_mut().filter(|l| l.token.starts_with(token_prefix)) {
+                l.revoked = true;
+                hit = true;
+            }
+            if !hit {
+                bail!("nu există niciun link care începe cu „{token_prefix}”");
+            }
+            self.save_links(&links)
+        })?;
+        let _ = std::fs::remove_file(self.dir.join(format!("afis-{token_prefix}.png")));
+        Ok(())
+    }
+
+    /// Statisticile tuturor linkurilor dintr-o singură trecere prin jurnal.
+    pub fn all_stats(&self) -> HashMap<String, Stats> {
+        let text = std::fs::read_to_string(self.views_path()).unwrap_or_default();
+        let mut views: HashMap<(String, String), (DateTime<Local>, String, u32)> = HashMap::new();
+        for ev in text.lines().filter_map(|l| serde_json::from_str::<ViewEvent>(l).ok()) {
+            let e = views.entry((ev.token, ev.view)).or_insert((ev.at, ev.ip, 0));
+            e.2 = e.2.max(ev.seconds);
+            e.0 = e.0.min(ev.at);
         }
-        self.save_links(&links)
+        let mut visitors: HashMap<String, HashSet<String>> = HashMap::new();
+        let mut out: HashMap<String, Stats> = HashMap::new();
+        for ((token, _), (at, ip, seconds)) in views {
+            let st = out.entry(token.clone()).or_default();
+            st.views += 1;
+            st.total_seconds += seconds as u64;
+            st.last = Some(st.last.map_or(at, |l| l.max(at)));
+            visitors.entry(token).or_default().insert(ip);
+        }
+        for (token, set) in visitors {
+            if let Some(st) = out.get_mut(&token) {
+                st.visitors = set.len();
+            }
+        }
+        out
+    }
+
+    /// Compactează jurnalul: câte o linie pe vizionare (cu durata maximă), în loc de un șir de semnale.
+    pub fn compact_log(&self, only_above: u64) -> Result<bool> {
+        let path = self.views_path();
+        if std::fs::metadata(&path).map(|m| m.len() <= only_above).unwrap_or(true) {
+            return Ok(false);
+        }
+        crate::config::with_lock(&path, || {
+            let text = std::fs::read_to_string(&path)?;
+            let mut order: Vec<(String, String)> = Vec::new();
+            let mut map: HashMap<(String, String), ViewEvent> = HashMap::new();
+            for ev in text.lines().filter_map(|l| serde_json::from_str::<ViewEvent>(l).ok()) {
+                let key = (ev.token.clone(), ev.view.clone());
+                match map.get_mut(&key) {
+                    Some(old) => {
+                        old.seconds = old.seconds.max(ev.seconds);
+                        old.at = old.at.min(ev.at);
+                    }
+                    None => {
+                        order.push(key.clone());
+                        map.insert(key, ev);
+                    }
+                }
+            }
+            let mut out = String::new();
+            for key in order {
+                out.push_str(&serde_json::to_string(&map[&key])?);
+                out.push('\n');
+            }
+            write_atomic(&path, out.as_bytes())?;
+            Ok(true)
+        })
     }
 
     pub fn get(&self, token: &str) -> Option<Link> {
@@ -251,6 +359,7 @@ impl Server {
         let stop = Arc::new(AtomicBool::new(false));
         let stop2 = stop.clone();
         let guard = Arc::new(Guard::default());
+        let _ = store.compact_log(COMPACT_ABOVE);
         let handle = std::thread::spawn(move || {
             while !stop2.load(Ordering::Relaxed) {
                 match server.recv_timeout(Duration::from_millis(200)) {
@@ -424,20 +533,46 @@ video,img,audio{max-width:100%;max-height:80vh;display:block;margin:0 auto;backg
 audio{width:100%;background:none}a{color:#8ab4f8}footer{margin-top:14px;font-size:.85rem;color:#9aa0a6}\
 .embed{padding:0}.embed video,.embed img{max-height:100vh;border-radius:0}";
 
-fn page(link: &Link, view: &str, embed: bool) -> String {
+/// Limba paginii, după preferința vizitatorului (`Accept-Language`).
+fn page_lang(accept: &str) -> &'static str {
+    for part in accept.split(',') {
+        let code = part.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+        if let Some((c, _)) = crate::i18n::LANGS.iter().find(|(c, _)| code == *c || code.starts_with(&format!("{c}-"))) {
+            return c;
+        }
+    }
+    "ro"
+}
+
+fn page(link: &Link, view: &str, embed: bool, lang: &'static str) -> String {
     let t = &link.token;
     let title = esc(&link.title);
+    let tr = |k: &'static str| crate::i18n::t(lang, k);
+    // La linkurile cu număr limitat de vizionări, fișierul se servește doar sesiunilor emise.
+    let q = if link.max_views > 0 { format!("?v={view}") } else { String::new() };
     let has_vtt = link.path.with_extension("vtt").is_file();
-    let media = match Kind::from_path(&link.path) {
-        Kind::Image | Kind::Gif => format!("<img id=\"m\" src=\"/f/{t}\" alt=\"{title}\">"),
-        Kind::Audio => format!("<audio id=\"m\" controls preload=\"metadata\" src=\"/f/{t}\"></audio>"),
+    let kind = Kind::from_path(&link.path);
+    let media = match kind {
+        Kind::Image | Kind::Gif => format!("<img id=\"m\" src=\"/f/{t}{q}\" alt=\"{title}\">"),
+        Kind::Audio => format!("<audio id=\"m\" controls preload=\"metadata\" src=\"/f/{t}{q}\"></audio>"),
         _ => format!(
-            "<video id=\"m\" controls playsinline preload=\"metadata\" src=\"/f/{t}\">{}</video>",
-            if has_vtt { format!("<track kind=\"subtitles\" src=\"/s/{t}\" default>") } else { String::new() }
+            "<video id=\"m\" controls playsinline preload=\"metadata\" poster=\"/p/{t}{q}\" src=\"/f/{t}{q}\">{}</video>",
+            if has_vtt { format!("<track kind=\"subtitles\" src=\"/s/{t}{q}\" default>") } else { String::new() }
         ),
     };
+    let playable = !matches!(kind, Kind::Image | Kind::Gif);
+    let speed = if playable && !embed {
+        format!(
+            "<label>{} <select id=\"sp\"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label> · ",
+            tr("speed")
+        )
+    } else {
+        String::new()
+    };
+    let download = if link.no_download { String::new() } else { format!("<a href=\"/f/{t}?dl=1{}\">{}</a> · ", q.replace('?', "&"), tr("download")) };
     let script = format!(
-        "var m=document.getElementById('m'),s=0,last=0;\
+        "var m=document.getElementById('m'),s=0,last=0,sp=document.getElementById('sp');\
+if(sp)sp.onchange=function(){{m.playbackRate=parseFloat(sp.value);}};\
 function tick(){{var playing=m.tagName==='IMG'?!document.hidden:(!m.paused&&!m.ended);if(playing)s+=1;}}\
 function send(){{if(s!==last){{last=s;var u='/b/{t}?v={view}&s='+s;\
 if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{{method:'POST',keepalive:true}});}}}}\
@@ -445,15 +580,16 @@ setInterval(tick,1000);setInterval(send,10000);addEventListener('pagehide',send)
     );
     if embed {
         format!(
-            "<!doctype html><html lang=\"ro\"><head><meta charset=\"utf-8\"><title>{title}</title><style>{STYLE}</style></head>\
+            "<!doctype html><html lang=\"{lang}\"><head><meta charset=\"utf-8\"><title>{title}</title><style>{STYLE}</style></head>\
 <body class=\"embed\">{media}<script>{script}</script></body></html>"
         )
     } else {
         format!(
-            "<!doctype html><html lang=\"ro\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\
+            "<!doctype html><html lang=\"{lang}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\
 <meta name=\"robots\" content=\"noindex\"><title>{title}</title><style>{STYLE}</style></head>\
-<body><main><h1>{title}</h1>{media}<footer><a href=\"/f/{t}?dl=1\">Descarcă</a> · partajat cu PELICULA</footer></main>\
-<script>{script}</script></body></html>"
+<body><main><h1>{title}</h1>{media}<footer>{speed}{download}{} PELICULA</footer></main>\
+<script>{script}</script></body></html>",
+            tr("shared_with")
         )
     }
 }
@@ -498,6 +634,15 @@ fn serve_file(req: Request, path: &Path, download: bool) {
     }
 }
 
+fn cached_link(store: &Store, guard: &Guard, token: &str) -> Option<Link> {
+    let stamp = std::fs::metadata(store.links_path()).and_then(|m| m.modified()).ok();
+    let mut cache = guard.links.lock().ok()?;
+    if cache.0 != stamp || stamp.is_none() {
+        *cache = (stamp, store.links());
+    }
+    cache.1.iter().find(|l| l.token == token).cloned()
+}
+
 fn handle(req: Request, store: &Store, guard: &Guard) {
     let url = req.url().to_string();
     let (path, query) = url.split_once('?').unwrap_or((&url, ""));
@@ -508,16 +653,21 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
         return;
     }
     let valid_token = token.len() == 32 && token.bytes().all(|b| b.is_ascii_hexdigit());
-    if !valid_token || !matches!(route, "v" | "e" | "f" | "s" | "b") {
+    if !valid_token || !matches!(route, "v" | "e" | "f" | "s" | "b" | "p") {
         let _ = req.respond(text(404, "Pagină inexistentă."));
         return;
     }
-    let Some(link) = store.get(token) else {
+    let Some(link) = cached_link(store, guard, token) else {
         let _ = req.respond(text(404, "Link inexistent."));
         return;
     };
     if !link.is_active() {
         let _ = req.respond(text(410, "Acest link a expirat sau a fost retras."));
+        return;
+    }
+    // Dacă fișierul a fost înlocuit de când s-a creat linkul, nu se servește altceva sub același link.
+    if link.size > 0 && link.path.metadata().map(|m| m.len() != link.size).unwrap_or(true) {
+        let _ = req.respond(text(410, "Fișierul partajat nu mai este disponibil."));
         return;
     }
     let real_ip = req.remote_addr().map(|a| a.ip().to_string()).unwrap_or_default();
@@ -536,6 +686,19 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
     let agent: String = find_header(&req, "User-Agent").unwrap_or_default().chars().take(200).collect();
     match (route, req.method()) {
         ("v" | "e", Method::Get) => {
+            if link.max_views > 0 {
+                let mut counts = match guard.view_counts.lock() {
+                    Ok(c) => c,
+                    Err(_) => return,
+                };
+                let n = counts.entry(link.token.clone()).or_insert_with(|| store.views(&link.token).len() as u32);
+                if *n >= link.max_views {
+                    drop(counts);
+                    let _ = req.respond(text(410, "Acest link a atins numărul maxim de vizionări."));
+                    return;
+                }
+                *n += 1;
+            }
             let view = random_hex(8);
             if let Ok(mut issued) = guard.issued.lock() {
                 if issued.len() >= MAX_ISSUED_VIEWS {
@@ -544,10 +707,37 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
                 issued.insert(view.clone(), (link.token.clone(), 0));
             }
             let _ = store.record(&ViewEvent { token: link.token.clone(), view: view.clone(), at: Local::now(), ip, agent, seconds: 0 });
-            let _ = req.respond(html(page(&link, &view, route == "e")));
+            let lang = page_lang(&find_header(&req, "Accept-Language").unwrap_or_default());
+            let _ = req.respond(html(page(&link, &view, route == "e", lang)));
         }
-        ("f", Method::Get | Method::Head) => serve_file(req, &link.path, query.split('&').any(|q| q == "dl=1")),
-        ("s", Method::Get) => serve_file(req, &link.path.with_extension("vtt"), false),
+        ("f" | "s" | "p", Method::Get | Method::Head) => {
+            if link.max_views > 0 {
+                // Fișierul unui link cu vizionări limitate se dă doar unei sesiuni emise pentru el.
+                let v = query.split('&').find_map(|kv| kv.strip_prefix("v=")).unwrap_or("");
+                let ok = guard.issued.lock().map(|i| i.get(v).map(|(tok, _)| *tok == link.token).unwrap_or(false)).unwrap_or(false);
+                if !ok {
+                    let _ = req.respond(text(403, "Deschideți linkul de vizionare."));
+                    return;
+                }
+            }
+            match route {
+                "f" => serve_file(req, &link.path, !link.no_download && query.split('&').any(|q| q == "dl=1")),
+                "s" => serve_file(req, &link.path.with_extension("vtt"), false),
+                _ => {
+                    let poster = store.dir.join(format!("afis-{}.png", link.token));
+                    if !poster.is_file() && Kind::from_path(&link.path) == Kind::Video {
+                        if let Some(ff) = &store.ffmpeg {
+                            let _ = crate::post::thumbnail(ff, &link.path, &poster, 960);
+                        }
+                    }
+                    if poster.is_file() {
+                        serve_file(req, &poster, false);
+                    } else {
+                        let _ = req.respond(text(404, "Fără miniatură."));
+                    }
+                }
+            }
+        }
         ("b", Method::Post) => {
             let mut view = "";
             let mut seconds = 0u32;
@@ -603,8 +793,9 @@ mod tests {
         let data: Vec<u8> = (0..5000u32).map(|i| (i % 251) as u8).collect();
         std::fs::write(&file, &data).unwrap();
         let store = Store::open(&dir.path().join("share"));
-        let open = store.create(&file, "Titlu <b>îndrăzneț</b>", 0, "").unwrap();
-        let locked = store.create(&file, "", 1, "taină").unwrap();
+        let open = store.create(&file, &LinkOptions { title: "Titlu <b>îndrăzneț</b>".into(), ..Default::default() }).unwrap();
+        let locked = store.create(&file, &LinkOptions { expires_hours: 1, password: "taină".into(), ..Default::default() }).unwrap();
+        let limited = store.create(&file, &LinkOptions { max_views: 1, no_download: true, ..Default::default() }).unwrap();
         let server = Server::start(store.clone(), 0, false).unwrap();
         let base = server.base_url();
 
@@ -650,7 +841,28 @@ mod tests {
         let b = base64::engine::general_purpose::STANDARD.encode("x:inca-una");
         assert_eq!(code(ureq::get(&f).set("Authorization", &format!("Basic {b}")).call()), 429);
 
+        // Vizionări limitate: fișierul nu se dă fără sesiune, a doua deschidere este refuzată,
+        // pagina nu oferă descărcarea și respectă limba vizitatorului.
+        assert_eq!(code(ureq::get(&format!("{base}/f/{}", limited.token)).call()), 403);
+        let lp = ureq::get(&link_url(&base, &limited.token)).set("Accept-Language", "hu-HU,hu;q=0.9").call().unwrap().into_string().unwrap();
+        assert!(lp.contains("lang=\"hu\"") && lp.contains("Sebesség") && !lp.contains("dl=1"), "{lp}");
+        let lv = lp.split("?v=").nth(1).unwrap()[..16].to_string();
+        assert_eq!(code(ureq::get(&format!("{base}/f/{}?v={lv}", limited.token)).call()), 200);
+        assert_eq!(code(ureq::get(&format!("{base}/f/{}?v={view}", limited.token)).call()), 403, "sesiunea altui link nu este acceptată");
+        assert_eq!(code(ureq::get(&link_url(&base, &limited.token)).call()), 410);
+
+        let all = store.all_stats();
+        assert_eq!(all[&open.token], store.stats(&open.token));
+        assert!(store.compact_log(0).unwrap());
+        assert_eq!(store.all_stats()[&open.token], all[&open.token], "compactarea păstrează statisticile");
+
+        // Dacă fișierul se schimbă după partajare, linkul nu servește noul conținut.
+        std::fs::write(&file, b"alt continut").unwrap();
+        assert_eq!(code(ureq::get(&format!("{base}/f/{}", open.token)).call()), 410);
+        std::fs::write(&file, &data).unwrap();
+
         store.revoke(&open.token[..8]).unwrap();
+        assert!(store.revoke("ab").is_err());
         assert_eq!(code(ureq::get(&link_url(&base, &open.token)).call()), 410);
         assert_eq!(code(ureq::get(&format!("{base}/v/{}", "0".repeat(32))).call()), 404);
         assert_eq!(code(ureq::get(&format!("{base}/f/../../etc/passwd")).call()), 404);

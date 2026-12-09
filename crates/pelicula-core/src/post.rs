@@ -13,6 +13,10 @@ fn run(ffmpeg: &Path, args: &[String]) -> Result<()> {
     if !out.status.success() {
         bail!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim());
     }
+    // Ultimul argument este fișierul rezultat: rămâne privat, ca și originalul.
+    if let Some(dst) = args.last() {
+        crate::config::restrict(Path::new(dst));
+    }
     Ok(())
 }
 
@@ -84,6 +88,9 @@ pub fn convert(ffmpeg: &Path, src: &Path, ext: &str) -> Result<PathBuf> {
             a.extend(["-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart"].map(String::from))
         }
         "mkv" => a.extend(["-c", "copy"].map(String::from)),
+        // Animații fără sunet, redate direct de browsere și de programele de mesagerie.
+        "apng" => a.extend(["-vf", "fps=12", "-an", "-plays", "0", "-f", "apng"].map(String::from)),
+        "webp" => a.extend(["-vf", "fps=15", "-an", "-c:v", "libwebp", "-q:v", "70", "-loop", "0"].map(String::from)),
         _ => bail!("format necunoscut: {ext}"),
     }
     a.push(p(&dst));
@@ -161,6 +168,194 @@ pub fn transcribe(settings: &Settings, ffmpeg: &Path, src: &Path, language: &str
     Ok(vtt)
 }
 
+/// Dimensiunea primului flux video și dacă există sunet, din diagnosticul `ffmpeg -i`.
+pub fn parse_streams(stderr: &str) -> (Option<(u32, u32)>, bool) {
+    let mut size = None;
+    let mut audio = false;
+    for line in stderr.lines().filter(|l| l.contains("Stream #")) {
+        if line.contains("Audio:") {
+            audio = true;
+        }
+        if line.contains("Video:") && size.is_none() {
+            size = line.split([' ', ',']).find_map(|tok| {
+                let (w, h) = tok.split_once('x')?;
+                let (w, h) = (w.parse::<u32>().ok()?, h.parse::<u32>().ok()?);
+                (w >= 16 && h >= 16).then_some((w, h))
+            });
+        }
+    }
+    (size, audio)
+}
+
+pub fn probe_streams(ffmpeg: &Path, file: &Path) -> (Option<(u32, u32)>, bool) {
+    quiet_command(ffmpeg)
+        .arg("-hide_banner")
+        .arg("-i")
+        .arg(crate::config::absolute(file))
+        .output()
+        .map(|o| parse_streams(&String::from_utf8_lossy(&o.stderr)))
+        .unwrap_or((None, false))
+}
+
+fn video_codec_for(ext: &str) -> Vec<String> {
+    match ext {
+        "webm" => ["-c:v", "libvpx-vp9", "-crf", "28", "-b:v", "0", "-row-mt", "1"].map(String::from).to_vec(),
+        _ => ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"].map(String::from).to_vec(),
+    }
+}
+
+fn ext_of(src: &Path) -> &str {
+    src.extension().and_then(|e| e.to_str()).unwrap_or("mp4")
+}
+
+/// Estompează definitiv o zonă pe toată durata clipului (o parolă, un e-mail, o față).
+pub fn blur_region(ffmpeg: &Path, src: &Path, r: crate::ffmpeg::Rect) -> Result<PathBuf> {
+    let (Some((vw, vh)), _) = probe_streams(ffmpeg, src) else { bail!("nu pot afla dimensiunea clipului") };
+    let x = (r.x.max(0) as u32).min(vw.saturating_sub(4));
+    let y = (r.y.max(0) as u32).min(vh.saturating_sub(4));
+    let w = r.w.min(vw - x).max(4) & !1;
+    let h = r.h.min(vh - y).max(4) & !1;
+    let dst = derived(src, "estompat", ext_of(src));
+    // Culoarea medie a zonei, mărită la loc: nu rămâne niciun detaliu de reconstituit.
+    let fc = format!("[0:v]crop={w}:{h}:{x}:{y},scale=8:8:flags=area,scale={w}:{h}:flags=bilinear,boxblur=4:1[b];[0:v][b]overlay={x}:{y}[v]");
+    let mut a: Vec<String> = vec!["-i".into(), p(src), "-filter_complex".into(), fc, "-map".into(), "[v]".into(), "-map".into(), "0:a?".into()];
+    a.extend(video_codec_for(ext_of(src)));
+    a.extend(["-c:a".to_string(), "copy".to_string(), p(&dst)]);
+    run(ffmpeg, &a)?;
+    Ok(dst)
+}
+
+/// Suprapune o siglă (imagine) într-un colț, la 15 % din lățimea clipului.
+pub fn watermark(ffmpeg: &Path, src: &Path, image: &Path, opacity: f32) -> Result<PathBuf> {
+    if !image.is_file() {
+        bail!("imaginea nu există: {}", image.display());
+    }
+    let (Some((vw, _)), _) = probe_streams(ffmpeg, src) else { bail!("nu pot afla dimensiunea clipului") };
+    let ww = ((vw * 15 / 100).max(32)) & !1;
+    let dst = derived(src, "sigla", ext_of(src));
+    let fc = format!("[1:v]scale={ww}:-1,format=rgba,colorchannelmixer=aa={:.2}[w];[0:v][w]overlay=W-w-16:16[v]", opacity.clamp(0.05, 1.0));
+    let mut a: Vec<String> =
+        vec!["-i".into(), p(src), "-i".into(), p(image), "-filter_complex".into(), fc, "-map".into(), "[v]".into(), "-map".into(), "0:a?".into()];
+    a.extend(video_codec_for(ext_of(src)));
+    a.extend(["-c:a".to_string(), "copy".to_string(), p(&dst)]);
+    run(ffmpeg, &a)?;
+    Ok(dst)
+}
+
+/// Arde subtitrările (.vtt sau .srt) în imagine. Fișierul este copiat cu un
+/// nume simplu într-un dosar privat și FFmpeg rulează acolo: astfel calea nu
+/// trebuie „scăpată” în sintaxa filtrelor.
+pub fn burn_subtitles(ffmpeg: &Path, src: &Path, subs: &Path) -> Result<PathBuf> {
+    let ext = subs.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+    if !subs.is_file() || !matches!(ext.as_str(), "vtt" | "srt") {
+        bail!("am nevoie de un fișier de subtitrări .vtt sau .srt existent");
+    }
+    let work = crate::config::private_tmp()?.join(format!("sub-{}", crate::random_hex(4)));
+    std::fs::create_dir_all(&work)?;
+    let local = format!("s.{ext}");
+    std::fs::copy(subs, work.join(&local))?;
+    let dst = derived(src, "subtitrat", ext_of(src));
+    let mut a: Vec<String> =
+        vec!["-hide_banner".into(), "-loglevel".into(), "error".into(), "-y".into(), "-i".into(), p(src), "-vf".into(), format!("subtitles={local}")];
+    a.extend(video_codec_for(ext_of(src)));
+    a.extend(["-c:a".to_string(), "copy".to_string(), p(&dst)]);
+    let out = quiet_command(ffmpeg).args(&a).current_dir(&work).stdin(Stdio::null()).output();
+    let _ = std::fs::remove_dir_all(&work);
+    let out = out?;
+    if !out.status.success() {
+        bail!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim());
+    }
+    crate::config::restrict(&dst);
+    Ok(dst)
+}
+
+/// Curăță sunetul: reduce zgomotul de fond și/sau aduce volumul la un nivel standard.
+pub fn audio_fix(ffmpeg: &Path, src: &Path, denoise: bool, normalize: bool) -> Result<PathBuf> {
+    let mut af: Vec<&str> = Vec::new();
+    if denoise {
+        af.extend(["highpass=f=80", "afftdn=nf=-25"]);
+    }
+    if normalize {
+        af.push("loudnorm=I=-16:TP=-1.5:LRA=11");
+    }
+    if af.is_empty() {
+        bail!("alegeți cel puțin una dintre reducerea zgomotului și normalizare");
+    }
+    if !probe_streams(ffmpeg, src).1 {
+        bail!("clipul nu are sunet");
+    }
+    let ext = ext_of(src);
+    let dst = derived(src, "sunet", ext);
+    let codec = if matches!(ext, "webm" | "opus" | "ogg") { "libopus" } else { "aac" };
+    run(
+        ffmpeg,
+        &["-i".into(), p(src), "-c:v".into(), "copy".into(), "-af".into(), af.join(","), "-c:a".into(), codec.into(), "-b:a".into(), "160k".into(), p(&dst)],
+    )?;
+    Ok(dst)
+}
+
+/// Culoare „RRGGBB” validată (nu ajunge text liber în graficul de filtre).
+pub fn parse_hex_color(hex: &str) -> Result<[u8; 3]> {
+    let h = hex.trim().trim_start_matches('#');
+    if h.len() != 6 || !h.bytes().all(|b| b.is_ascii_hexdigit()) {
+        bail!("culoarea trebuie scrisă ca RRGGBB, de exemplu 1e293b");
+    }
+    let v = u32::from_str_radix(h, 16).map_err(|_| anyhow!("culoare invalidă"))?;
+    Ok([(v >> 16) as u8, (v >> 8) as u8, v as u8])
+}
+
+/// Încadrează clipul pe un fundal colorat, cu margine (ca la „studio”).
+pub fn frame(ffmpeg: &Path, src: &Path, padding_percent: u32, color: &str) -> Result<PathBuf> {
+    let c = parse_hex_color(color)?;
+    let k = 1.0 + 2.0 * padding_percent.clamp(1, 40) as f32 / 100.0;
+    let dst = derived(src, "incadrat", ext_of(src));
+    let vf = format!("pad=ceil(iw*{k:.2}/2)*2:ceil(ih*{k:.2}/2)*2:(ow-iw)/2:(oh-ih)/2:color=0x{:02x}{:02x}{:02x}", c[0], c[1], c[2]);
+    let mut a: Vec<String> = vec!["-i".into(), p(src), "-vf".into(), vf];
+    a.extend(video_codec_for(ext_of(src)));
+    a.extend(["-c:a".to_string(), "copy".to_string(), p(&dst)]);
+    run(ffmpeg, &a)?;
+    Ok(dst)
+}
+
+/// Lipește mai multe clipuri într-unul singur (MP4). Clipurile sunt aduse la
+/// dimensiunea primului; sunetul se păstrează doar dacă îl au toate.
+pub fn join(ffmpeg: &Path, parts: &[PathBuf]) -> Result<PathBuf> {
+    if parts.len() < 2 {
+        bail!("pentru lipire este nevoie de cel puțin două clipuri");
+    }
+    let probes: Vec<(Option<(u32, u32)>, bool)> = parts.iter().map(|f| probe_streams(ffmpeg, f)).collect();
+    let Some((w, h)) = probes[0].0 else { bail!("primul fișier nu are imagine") };
+    if probes.iter().any(|(size, _)| size.is_none()) {
+        bail!("toate fișierele trebuie să aibă imagine");
+    }
+    let (w, h) = (w & !1, h & !1);
+    let with_audio = probes.iter().all(|(_, a)| *a);
+    let mut a: Vec<String> = Vec::new();
+    let mut fc = String::new();
+    let mut inputs = String::new();
+    for (i, f) in parts.iter().enumerate() {
+        a.extend(["-i".to_string(), p(f)]);
+        fc.push_str(&format!(
+            "[{i}:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p[v{i}];"
+        ));
+        inputs.push_str(&format!("[v{i}]"));
+        if with_audio {
+            fc.push_str(&format!("[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo[a{i}];"));
+            inputs.push_str(&format!("[a{i}]"));
+        }
+    }
+    fc.push_str(&format!("{inputs}concat=n={}:v=1:a={}[v]{}", parts.len(), u8::from(with_audio), if with_audio { "[a]" } else { "" }));
+    let dst = derived(&parts[0], "lipit", "mp4");
+    a.extend(["-filter_complex".to_string(), fc, "-map".to_string(), "[v]".to_string()]);
+    if with_audio {
+        a.extend(["-map", "[a]", "-c:a", "aac", "-b:a", "160k"].map(String::from));
+    }
+    a.extend(video_codec_for("mp4"));
+    a.extend(["-movflags".to_string(), "+faststart".to_string(), p(&dst)]);
+    run(ffmpeg, &a)?;
+    Ok(dst)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -173,6 +368,18 @@ mod tests {
         assert_eq!(a.file_name().unwrap(), "clip.anim.gif");
         std::fs::write(&a, b"").unwrap();
         assert_eq!(derived(&src, "anim", "gif").file_name().unwrap(), "clip.anim2.gif");
+    }
+
+    #[test]
+    fn stream_probing_and_color_validation() {
+        let t = "  Stream #0:0: Video: h264 (High), yuv420p(progressive), 1280x720 [SAR 1:1 DAR 16:9], 30 fps\n  Stream #0:1: Audio: aac, 48000 Hz, stereo";
+        assert_eq!(parse_streams(t), (Some((1280, 720)), true));
+        assert_eq!(parse_streams("  Stream #0:0: Audio: opus"), (None, true));
+        assert_eq!(parse_hex_color("#1E293b").unwrap(), [0x1e, 0x29, 0x3b]);
+        assert!(parse_hex_color("red:x=1").is_err());
+        let none = Path::new("/inexistent/ffmpeg");
+        assert!(join(none, &[PathBuf::from("a.mp4")]).is_err());
+        assert!(audio_fix(none, Path::new("a.mp4"), false, false).is_err());
     }
 
     #[test]

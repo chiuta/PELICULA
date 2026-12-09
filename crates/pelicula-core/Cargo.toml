@@ -22,6 +22,8 @@ tiny_http = "0.12"
 ureq = "2"
 base64 = "0.22"
 sha2 = "0.10"
+fs4 = "0.13"
+qrcode = { version = "0.14", default-features = false }
 ab_glyph = "0.2"
 fontdb = "0.23"
 

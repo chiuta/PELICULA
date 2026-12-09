@@ -1,12 +1,98 @@
-# Audit adversarial — PELICULA 0.1.0-alpha.1 → alpha.2
+# Audit adversarial — PELICULA
 
-Data: 9 decembrie 2026. Metodă: recitirea întregului cod cu intenția de a-l
-strica (pierdere de date, scurgeri, falsificare, blocare), urmată de
-reproducerea practică a problemelor acolo unde mediul a permis. „Măsurat”
-înseamnă că defectul și corectura au fost observate rulând programul.
+Două runde, ambele din 9 decembrie 2026. Metodă: recitirea întregului cod cu
+intenția de a-l strica (pierdere de date, scurgeri, falsificare, blocare),
+urmată de reproducerea practică a problemelor acolo unde mediul a permis.
+„Măsurat” înseamnă că defectul și corectura au fost observate rulând programul.
 
-Rezumat: **25 de probleme corectate**, **13 rămase deschise** (spuse pe față
-mai jos), **7 funcții noi** preluate ca idee din categoria Webcamoid.
+| | Runda 1 (alpha.1 → alpha.2) | Runda 2 (alpha.2 → alpha.3) |
+|---|---|---|
+| Probleme corectate | 25 | 15 |
+| Funcții noi | 7 | 19 |
+
+Rămân **15 probleme deschise**, enumerate la sfârșitul rundei 2.
+
+# Runda 2 (alpha.2 → alpha.3)
+
+## R2.1 Corectate
+
+| # | Gravitate | Problemă | Corectură |
+|---|---|---|---|
+| 26 | Mare | Înregistrările, capturile, fișierele derivate și cele decriptate erau citibile de orice utilizator al calculatorului (0644), deși conțin adesea parole și mesaje. | Tot ce produce PELICULA este 0600, iar dosarul de lucru 0700. **Măsurat.** |
+| 27 | Mare | Pixelarea unui text poate fi inversată; era singura unealtă de ascundere. | Unealtă nouă de acoperire opacă; estomparea unei zone video folosește culoarea medie, nu pixeli măriți. |
+| 28 | Mare | Calitatea „fără pierderi” pierdea culoare (subeșantionare 4:2:0). | H.264 RGB cu cuantizare zero. **Măsurat:** format `gbrp`. |
+| 29 | Mare | Interfața și linia de comandă își suprascriau una alteia biblioteca și linkurile (fosta D5). | Tranzacții sub zăvor: reîncărcare, modificare, salvare. Test: 200 de actualizări concurente, niciuna pierdută. |
+| 30 | Medie | Camera de rețea nu avea nicio protecție (fosta D3). | Jeton aleator în adresă și plafon de conexiuni. **Măsurat:** 404 fără jeton. |
+| 31 | Medie | Serverul recitea fișierul de linkuri la fiecare cerere, iar interfața recitea tot jurnalul pentru fiecare link, la fiecare cadru. | Memorie-tampon cu verificarea datei, statistici dintr-o singură trecere, compactarea jurnalului peste 4 MiB. |
+| 32 | Medie | Dacă fișierul era înlocuit după partajare, linkul servea noul conținut. | Linkul reține mărimea fișierului și răspunde 410 dacă s-a schimbat. |
+| 33 | Medie | Corectura din runda 1 sincroniza setările pe disc la fiecare tastă. | Salvare amânată cu 0,6 s. |
+| 34 | Medie | `recover` putea lua dosarul de lucru al unei înregistrări vii a altui profil. | Dosarele scrise în ultimele 15 s sunt lăsate în pace și semnalate. |
+| 35 | Medie | Nicio apărare la disc plin. | Pornirea este refuzată sub 300 MiB liberi; sub 120 MiB înregistrarea se oprește și se salvează. **Neverificat practic** (nu am umplut discul). |
+| 36 | Medie | La finalizare se păstra o singură pistă audio (găsit testând pistele separate). | Se păstrează toate pistele. **Măsurat:** 2 piste. |
+| 37 | Mică | `revoke` cu un prefix scurt putea retrage mai multe linkuri. | Cel puțin 6 caractere. |
+| 38 | Mică | Resturi în dosarul temporar după o oprire forțată. | Curățate după o zi. |
+| 39 | Mică | Pagina de vizionare era doar în română. | 8 limbi, după preferința vizitatorului. |
+| 40 | Mică | Nu fusese rulat `cargo audit` (fosta D7). | Rulat: **0 vulnerabilități**, 3 avertismente de biblioteci neîntreținute (`chrono`, `paste`, `ttf-parser`). |
+
+## R2.2 Funcții noi și de la cine vine ideea
+
+| Funcție | Categorie de referință | Stare |
+|---|---|---|
+| Scurtături globale Ctrl+Alt+F8/F9/F10 | OBS, ShareX, vokoscreenNG | Înregistrate (verificat că tastele sunt rezervate); **declanșarea nu a putut fi verificată** aici |
+| Cod QR pentru link (fereastră și terminal) | ShareX | Verificat |
+| Partajare automată după înregistrare | ShareX („după captură”) | Compilat, neîncercat |
+| Reducerea zgomotului pe microfon | OBS | Verificat cu sunet din fișier |
+| Microfon și sunet pe piste separate | OBS, Cap | Verificat |
+| Fișier sau flux ca sursă audio | OBS | Verificat |
+| Zona urmărește cursorul; chenarul zonei | SimpleScreenRecorder, vokoscreenNG | Rulează; efectul vizual nu a fost inspectat |
+| Mărime maximă de fișier; pornire programată (`--start-in`, `--start-at`) | Bandicam | Calculul orei verificat prin teste |
+| Ecran verde pentru cameră | Bandicam | Verificat |
+| Estomparea unei zone în tot clipul | Cap, Screenity | Verificat |
+| Siglă peste clip | Bandicam, ShareX | Verificat |
+| Subtitrări arse în imagine | Loom, Screen Studio | Verificat, cu diacritice |
+| Curățarea sunetului (zgomot, volum) | OBS, Tella | Verificat |
+| Încadrare pe fundal (clip și captură, cu colțuri rotunjite și umbră) | Cap, Screen Studio, CleanShot X | Verificat |
+| Lipirea mai multor clipuri | Camtasia | Verificat |
+| Animații APNG și WebP | ScreenToGif | Verificat |
+| Acoperire opacă, reflector, „refă” în editor | Flameshot, ksnip, Cap | Acoperite de teste; neîncercate cu clicuri |
+| Linkuri cu număr limitat de vizionări; fără buton de descărcare | Zight, Loom | Verificat |
+| Miniatură și viteză de redare pe pagina de vizionare | Loom | Viteza verificată în pagină; miniatura neverificată |
+
+## R2.3 Rămase deschise
+
+| # | Gravitate | Problemă |
+|---|---|---|
+| D1 | Mare | **Windows și macOS nu au fost compilate sau rulate.** |
+| D2 | Mare | Parola linkului circulă prin HTTP simplu; în afara rețelei locale este nevoie de un proxy invers cu HTTPS. |
+| D14 | Medie | Scurtăturile globale: în afișajul virtual nici un test de control nu a primit tastele sintetice, deci declanșarea rămâne de verificat pe un calculator real. |
+| D15 | Medie | 48 de conexiuni lente pot ține ocupat serverul de partajare (biblioteca HTTP nu are limită de timp la scriere). |
+| D4 | Medie | Blocarea la ghicirea parolei este pe adresă (NAT comun, IPv6). |
+| D6 | Medie | Ștergerea originalului după criptare nu îl suprascrie. |
+| D8 | Medie | Wayland nesuportat; sunetul de sistem pe Windows/macOS cere un dispozitiv de buclă. |
+| D16 | Medie | Parola WebDAV stă în setări ca text (0600), nu în portcheiul sistemului. |
+| D17 | Medie | Biblioteci neîntreținute: `chrono`, `ttf-parser`, `paste`; `tiny_http` rar întreținut. |
+| D9 | Mică | Camere reale, microfon, sunet de sistem, cameră virtuală, transcriere: neverificate (fără dispozitive). |
+| D18 | Mică | Tăierea și conversia păstrează o singură pistă audio dintr-un fișier cu piste separate. |
+| D19 | Mică | Tamponul de reluare scrie continuu pe disc (uzură pe SSD); ar trebui ținut în memorie. |
+| D10 | Mică | Din interfață au fost încercate cu clicuri: înregistrarea, captura, selectorul de zonă, ștergerea cu confirmare, camera de rețea, partajarea cu fereastra QR. Restul controalelor noi sunt doar compilate. |
+| D11 | Mică | Linia de comandă este doar în română; traducerile nu sunt revizuite de vorbitori nativi. |
+| D12 | Mică | Acțiunile CI sunt fixate pe etichetă; eticheta `ubuntu-26.04` nu a putut fi confirmată. |
+
+## R2.4 Propuneri neimplementate, în ordinea valorii
+
+1. Rulare pe Windows și macOS (D1) și verificarea scurtăturilor globale (D14).
+2. TLS integrat pentru partajare (D2); limite de timp pe conexiuni (D15).
+3. Evidențierea clicurilor și a tastelor apăsate; desen pe ecran în timpul înregistrării (Bandicam, vokoscreenNG, Screenity). Cer urmărirea cursorului, pe care FFmpeg nu o oferă.
+4. Mărire automată pe clicuri și netezirea cursorului (Screen Studio, Cap) — aceeași dependență.
+5. Captură Wayland prin PipeWire; sunet de sistem nativ pe Windows.
+6. Comentarii și reacții pe pagina de vizionare (Loom, Zight). Lăsate deoparte deliberat: ar deschide o suprafață de scriere neautentificată; merită făcute abia împreună cu TLS și moderare.
+7. Captură cu derulare și recunoaștere de text (ShareX, CleanShot X); legătură cu LegatorOCR.
+8. Scene și compoziție liberă (OBS, Webcamoid); text și marcaj de timp peste imagine.
+9. Programare zilnică/săptămânală; încărcare S3/SFTP; codificare VAAPI și AV1; portcheiul sistemului pentru parole.
+
+# Runda 1 (alpha.1 → alpha.2)
+
+Numerotarea „D” de mai jos este cea de la data rundei 1; starea la zi este în tabelul R2.3.
 
 ## 1. Corectate
 

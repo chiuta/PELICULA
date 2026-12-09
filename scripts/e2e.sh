@@ -71,10 +71,13 @@ test -s "$PIP"
 if "$P" record --mode screen-cam --cam "$WORK/cam.mp4" --effect 'hflip;movie=/etc/passwd' --duration 1 2>/dev/null; then echo "efectul necunoscut ar fi trebuit respins"; exit 1; fi
 "$P" photo --cam "$WORK/cam.mp4" --effect edges --out "$WORK/out/foto.png" >/dev/null
 test -s "$WORK/out/foto.png"
-"$P" record --netcam --mode cam --cam "$WORK/cam.mp4" >/dev/null 2>&1 &
+"$P" record --netcam --mode cam --cam "$WORK/cam.mp4" >"$WORK/nc.out" 2>/dev/null &
 NC=$!
 sleep 3
-test "$(curl -s --noproxy '*' -o "$WORK/cadru.jpg" -w '%{http_code}' http://127.0.0.1:8090/cadru.jpg)" = 200
+NCURL="$(head -1 "$WORK/nc.out")"; NCURL="http://127.0.0.1:8090/${NCURL##*8090/}"
+test "$(curl -s --noproxy '*' -o "$WORK/cadru.jpg" -w '%{http_code}' "${NCURL}cadru.jpg")" = 200
+# Fără jetonul din adresă, camera de rețea nu arată nimic.
+test "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/cadru.jpg)" = 404
 test "$(head -c 2 "$WORK/cadru.jpg" | od -An -tx1 | tr -d ' ')" = ffd8
 "$P" stop; wait $NC
 
@@ -85,7 +88,40 @@ awk -v d="$D" 'BEGIN { exit !(d > 1.9 && d < 2.2) }'
 setsid "$P" record >/dev/null 2>&1 &
 sleep 4
 pkill -9 -x ffmpeg || true; pkill -9 -x pelicula || true
-sleep 1
+# Dosarele scrise în ultimele 15 secunde sunt lăsate în pace (ar putea fi o înregistrare vie).
+test -z "$("$P" recover 2>/dev/null)"
+sleep 16
 REC="$("$P" recover)"
 test -s "$REC"
+echo "9. sunet din fișiere pe piste separate, fișiere private, prelucrări, cod QR, vizionări limitate"
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=frequency=440:duration=5" "$WORK/voce.wav"
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "anoisesrc=d=5:c=pink:a=0.2" "$WORK/fond.mp3"
+SEP="$("$P" record --mic "$WORK/voce.wav" --system "$WORK/fond.mp3" --separate-audio --denoise --duration 2 2>/dev/null)"
+test "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$SEP" | wc -l)" = 2
+test "$(stat -c %a "$SEP")" = 600
+MIX="$("$P" record --mic "$WORK/voce.wav" --system "$WORK/fond.mp3" --duration 2 2>/dev/null)"
+test "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$MIX" | wc -l)" = 1
+test -s "$("$P" blur "$MIX" 100,100,300x200)"
+test -s "$("$P" audio-fix "$MIX")"
+test -s "$("$P" frame "$MIX" --padding 8 --color 0f766e)"
+JOINED="$("$P" join "$MIX" "$SEP")"
+awk -v d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$JOINED")" 'BEGIN { exit !(d > 3.5 && d < 4.8) }'
+printf 'WEBVTT\n\n00:00.000 --> 00:01.500\nTest ăîâșț\n' > "${MIX%.mp4}.vtt"
+test -s "$("$P" subtitles "$MIX")"
+test -s "$("$P" convert "$MIX" webp)"
+"$P" beautify "$WORK/out/captura.png" --out "$WORK/out/incadrat.png" >/dev/null
+test -s "$WORK/out/incadrat.png"
+"$P" qr "http://exemplu.ro/v/abc" | grep -q "█"
+GREEN="$("$P" record --mode screen-cam --cam "$WORK/cam.mp4" --effect greenscreen --duration 1 2>/dev/null)"
+test -s "$GREEN"
+ONCE="$("$P" share "$MIX" --max-views 1 --no-download 2>/dev/null)"; OT="${ONCE##*/}"
+"$P" serve 2>/dev/null &
+SRV=$!
+sleep 1
+test "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' "$BASE/f/$OT")" = 403
+PAGE="$(curl -s --noproxy '*' -H 'Accept-Language: de-DE' "$BASE/v/$OT")"
+echo "$PAGE" | grep -q 'lang="de"'
+if echo "$PAGE" | grep -q 'dl=1'; then echo "pagina nu trebuia să ofere descărcarea"; exit 1; fi
+test "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' "$BASE/v/$OT")" = 410
+kill -INT $SRV; wait $SRV 2>/dev/null || true
 echo "TOATE VERIFICĂRILE AU TRECUT"
