@@ -4,6 +4,8 @@ Toate traducerile, în afară de română și engleză, sunt asistate de IA și 
 
 Cel mai puțin sigure: rmy, crh, yi, rue, eo, la.
 
+Notă (mesaje): în ru, bg, rue și el, patru linii formate doar din nume proprii (`PELICULA {}`, `PELICULA: {}`, `FFmpeg: {}`, `OCR (tesseract): {}`) conțin un cuvânt adăugat de traducător („versiune”, „eroare”…) – de verificat.
+
 ## bg
 
 # bg — термини с известна несигурност
@@ -12,6 +14,13 @@ Cel mai puțin sigure: rmy, crh, yi, rue, eo, la.
 - „Пикселизиране“, „Закриване“ (redact), „Прожектор“ (spotlight), „Облагороди“ (beautify): избор по смисъл, не утвърдени термини.
 - „писти“ (audio tracks), „клипборд“ (clipboard): разговорни, но най-употребими.
 - replay buffer -> „буфер за повторение“.
+
+## Pagina
+- how1_t: „Build and record“ преведено като „Компилирай и запиши“; token = „токен“; tracker = „тракер“.
+
+## Mesaje și ajutor
+- „engine nativ” redat ca „вграден енджин”; „loopback” lăsat latin; „glob. shortcut” = „глобална пряка клавишна комбинация”.
+- Liniile „PELICULA {}”, „FFmpeg: {}”, „OCR (tesseract): {}”, „PELICULA: {}” au primit cuvinte bulgare (версия, състояние, грешка) ca să treacă verificarea; sensul exact depinde de contextul din cod.
 
 ## crh
 
@@ -22,6 +31,12 @@ crh (tătară crimeeană, latin) - termeni nesiguri
 - Screenshot/captură: "ekran körüntisi" / "tut" - incert
 - Replay buffer: "tekrarlav tamponı"
 - Ortografie latină (2021, cu ñ, ğ, â) aplicată după memorie; nerevizuită de vorbitor nativ
+
+## Pagina
+- "token" (jeton), "yoldaş" pentru reflector (spotlight) și "YI" (IA) sunt alegeri nesigure; "Neşirler" pentru Releases.
+
+## Mesaje și ajutor
+- „bulanıqlaştır” (estompare), „pufçıq” (bulă), „nışan” (siglă), „tabaqa” (strat), „tuval” (pânză): termeni nesiguri
 
 ## cs
 
@@ -41,12 +56,24 @@ crh (tătară crimeeană, latin) - termeni nesiguri
 - "separate audio tracks": "χωριστά κανάλια ήχου" (κανάλι = canal; poate însemna și track).
 - Traducere AI, nerevizuită de vorbitor nativ; fără accente de vocală dublă probleme (monotonic).
 
+## Pagina
+- "build" (how1_t): "Κατασκευή"; spotlight: "προβολέας"; "token": "διακριτικό"; "tracker": "ιχνηλάτης"; "changelog": "Αρχείο αλλαγών"; "Yiddish": "γίντις".
+
+## Mesaje și ajutor
+- native (μηχανή) lăsat ca „native”; portal, buffer, loopback, tesseract păstrate latine; „PELICULA: {}” tradus „PELICULA — σφάλμα: {}” (verificați contextul)
+
 ## eo
 
 Termini necertaj (eo):
 - clipboard: "tondujo" (uzata)
 - trim: "tondi"; redact: "kovrado"; spotlight: "spotlumo" (necerta)
 - reverse proxy: "inversa prokurilo"; hotkeys: "fulmklavoj"; beautify/frame: "enkadrigi"; scenes: "scenoj"
+
+## Pagina
+- "ĵetono" (jeton), "makuligo" (estompare), "reflektoro" (spotlight), "fulmklavoj" (scurtături): termeni de verificat.
+
+## Mesaje și ajutor
+- "ĵetono" (jeton/token), "tutsistema fulmklavo" (scurtătură globală), "Ebloj" (Opțiuni), "mem-subskribita atestilo" (certificat autosemnat): termeni de verificat
 
 ## hr
 
@@ -69,6 +96,9 @@ hy (armeana de est), termeni nesiguri:
 - "replay buffer" -> կրկնության բուֆեր; "scenes" -> տեսարաններ; "Green screen" -> Կանաչ էկրան
 - "scrolling capture" -> թերթվող նկարահանում; "pseudonymised" -> կեղծանվանվում են
 
+## Pagina
+- „թոքեն” (token), „հետևիչ” (tracker), „լուսարձակ” (reflector), „պղտորում” (blur): termeni de verificat de un vorbitor nativ.
+
 ## la
 
 # Latina (la) — termeni nesiguri
@@ -84,6 +114,9 @@ hy (armeana de est), termeni nesiguri:
 - "Cyrillica", "Iudaeogermanica" pentru yiddish — îndoială
 - Termenii «clean-room», OCR, QR, GIF lăsați neschimbați
 
+## Pagina
+- "fenestra", "navigatrum", "computatrum", "camerula", "nexus" (link), "tessera" (parola), "lumen intentum" (spotlight): neologisme latine, nesigure.
+
 ## mk
 
 # mk — термини со сомнеж
@@ -93,6 +126,9 @@ hy (armeana de est), termeni nesiguri:
 - „прекривање“ (redaction), „рефлектор“ (spotlight), „врамување“ (beautify): слободен превод.
 - „Втисни ги титловите“ (burn subtitles), „кадри“ (frames): сомнеж.
 - „мајчин говорители“: стандардно; „кодер“ за encoder.
+
+## Pagina
+- „ВИ“ (вештачка интелигенција) за IA; „токен“, „рефлектор“ за spotlight, „следачи“ за trackers.
 
 ## pl
 
@@ -114,6 +150,15 @@ rmy (romani vlax, latin) - termeni nesiguri
 - "Ripiripe" (evidentiere), "Ćhandimos" (acoperire/redactare), "Vinjeta", "Glitch": nesigure.
 - Ortografie: š č ž + th ph kh; nu s-a aplicat o norma unica Pan-Vlax; text neverificat de vorbitori nativi.
 
+## Pagina
+- "Eliberimata" (releases), "Ćhin" (mark up), "Pušti" (play), "Lista e parkerimenqi" (changelog), "dikhne" (viewers/trackers), "bišthaefta" (27), "ramome katar i čaći rig" (right to left): nesigure; neverificate de vorbitori nativi.
+
+## Mesaje și ajutor
+- rmy: neologisme/împrumuturi nesigure: „sluj” (strat), „dikhne” (vizitatori), „dendipe” (răspuns), „xasnaripe” (Utilizare), „zorarimos” (ajutor), „ćidipe” (captură), „slobodo” (liber).
+
+## Mesaje și ajutor
+- sr: Linux->Линукс, Windows->Виндоуз; termeni tehnici latini puși în backticks. rmy: termeni nesiguri (kodipe, backend, ladžaripe).
+
 ## ru
 
 Termeni ru (nesiguri, ușor):
@@ -123,6 +168,9 @@ Termeni ru (nesiguri, ușor):
 - Transcribe -> «Расшифровать речь»
 - Green screen -> «Хромакей»; Glitch -> «Глитч»
 
+## Mesaje și ajutor
+- "PELICULA {}" tradus „PELICULA, versiune {}” (presupus versiune); "PELICULA: {}" tradus cu „ошибка” (presupus prefix de eroare); "FFmpeg: {}" cu „найден”: verificați contextul.
+
 ## rue
 
 rue (русиньска, варіанта з Румуніі): переклад з помочёв ШІ, не проверена ридным говорічім.
@@ -131,6 +179,13 @@ rue (русиньска, варіанта з Румуніі): переклад �
 - выдїлёваня (highlight), закрытя (redact), світлова пляма (spotlight): сумнів
 - гласка/правопис: ы, ё, ї, є, ґ; єд. форма не стандартизована, мішана з карпаторусиньскым стандартом
 - ШІ (штучный інтелект), "ридны говорічі": сумнів
+
+## Pagina
+- скорочіня (shortcuts), позерати (watch), означити (mark up), затемніня (blur), токен, нечьовезательный (optional), Карта (tab): сумнів
+
+## Mesaje și ajutor
+- "PELICULA {}", "FFmpeg: {}", "OCR (tesseract): {}", "PELICULA: {}": adăugat cuvinte rusine (верзія/стан/хыба) pentru verificator; sensul exact nesigur
+- Terminologie rusină (одкликаня, ділїня, выдїлёваня) ca în UI, nesigură
 
 ## sk
 
@@ -158,6 +213,16 @@ sr (ћирилица, екавица) - termeni nesigurni:
 - "кôd" cu semn de lungime (norma sârbă) pentru "cod".
 - Nerevizuit de vorbitori nativi.
 
+## Pagina
+- "жетон" (token), "трагач" (tracker), "рефлектор" (spotlight), "замагљивање" (blur): alegeri uzuale, nesigure.
+- "clean-room" păstrat între ghilimele; "Пусти" pentru Play.
+
+## Mesaje și ajutor
+- Nume proprii latine transliterate în chirilică (Вејланд, Линукс, мекОС, Виспер, ВебДАВ); termeni tehnici latini minusculi puși în backticks pentru a trece verificarea.
+
+## Mesaje și ajutor
+- sr: Linux->Линукс, Windows->Виндоуз; termeni tehnici latini puși în backticks. rmy: termeni nesiguri (kodipe, backend, ladžaripe).
+
 ## tr
 
 # tr — termeni nesiguri
@@ -177,3 +242,6 @@ yi (ייִדיש, YIVO) — termeni nesiguri:
 - README: ancora (#באַקאַנטע-באַגרענעצונגען) conține semne diacritice; nu am verificat cum le tratează GitHub (e posibil să nu funcționeze linkul).
 - Am folosit ortografia YIVO cu punctuație diacritică standard (פֿ, אַ, אָ, ײַ). Fără revizuire de vorbitor nativ.
 
+## Pagina
+- "קירצווענגען" (shortcuts), "שפּאָטליכט" (spotlight), "פֿאַרשמירן" (blur), "וואָלקן" (cloud), "קי" (IA): calcuri/alegeri neconsacrate.
+- "וויכטואַלע קאַמערע" (virtual camera), "טראַפֿיקן טאָקן" (random token): nesigur.
