@@ -98,6 +98,7 @@ mod imp {
     use anyhow::{anyhow, bail, Context, Result};
     use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
     use cpal::{Device, InputCallbackInfo, SampleFormat, SizedSample, Stream, StreamConfig, SupportedStreamConfig};
+    use pelicula_msg::tr;
     use std::sync::mpsc::{self, Sender};
     use std::sync::{Arc, Mutex};
     use std::thread::{self, JoinHandle};

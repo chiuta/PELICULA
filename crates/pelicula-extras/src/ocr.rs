@@ -373,7 +373,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let log = dir.path().join("log");
         let exe = dir.path().join("fals.sh");
-        std::fs::write(&exe, format!("#!/bin/sh\nif [ \"$1\" = --list-langs ]; then echo eng; exit 0; fi\necho \"$1\" > '{0}'\nstat -c %a \"$1\" >> '{0}'\necho \"$@\" >> '{0}'\necho '  text citit  '\n", log.display())).unwrap();
+        std::fs::write(&exe, format!("#!/bin/sh\nif [ \"$1\" = --list-langs ]; then echo eng; exit 0; fi\necho \"$1\" > '{0}'\n{{ stat -c %a \"$1\" 2>/dev/null || stat -f %Lp \"$1\"; }} >> '{0}'\necho \"$@\" >> '{0}'\necho '  text citit  '\n", log.display())).unwrap();
         std::fs::set_permissions(&exe, std::fs::Permissions::from_mode(0o755)).unwrap();
         let img = RgbaImage::from_pixel(8, 8, Rgba([255, 255, 255, 255]));
         let text = Tesseract::with_exe(&exe).ocr_image(&img, &["eng".to_string()]).unwrap();
