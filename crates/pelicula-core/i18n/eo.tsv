@@ -192,3 +192,4 @@ srv_ratelimit	Tro multaj provoj. Reprovu post unu minuto.
 srv_password	Pasvorto necesas.
 srv_open_link	Malfermu la spektan ligilon.
 srv_method	Metodo ne permesata.
+compact	Densigi (pli malgranda dosiero)

@@ -417,10 +417,10 @@ nu s-a putut porni `{}`	`{}` האָט נישט געקענט ווערן אָנג�
 starea procesului de înregistrare nu a putut fi citită	דער צושטאַנד פֿון דעם אויפֿנעם־פּראָצעס האָט נישט געקענט ווערן געלייענט
 identificator de proces nevalid	אומגילטיקער פּראָצעס־אידענטיפֿיקאַטאָר
 așteptarea procesului de înregistrare a eșuat	דאָס װאַרטן אויפֿן אויפֿנעם־פּראָצעס האָט דורכגעפֿאַלן
-FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)	FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)
-codificatorul cerut nu este disponibil în FFmpeg	codificatorul cerut nu este disponibil în FFmpeg
-nu pot determina durata clipului	nu pot determina durata clipului
-dimensiunea țintă este prea mică pentru durata clipului	dimensiunea țintă este prea mică pentru durata clipului
-fișierul nu conține imagine video	fișierul nu conține imagine video
-codec necunoscut: {}	codec necunoscut: {}
-profil: {}; {} → {} octeți (−{}%)	profil: {}; {} → {} octeți (−{}%)
+FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)	FFmpeg האָט נישט קיין פּאַסיקן קאָדירער פֿאַר קאָמפּרעסיע (libx265, libx264 אָדער libsvtav1)
+codificatorul cerut nu este disponibil în FFmpeg	דער געבעטענער קאָדירער איז נישט בנימצא אין FFmpeg
+nu pot determina durata clipului	מען קען נישט באַשטימען די לענג פֿון דעם קליפּ
+dimensiunea țintă este prea mică pentru durata clipului	די ציל־גרייס איז צו קליין פֿאַר דער לענג פֿון דעם קליפּ
+fișierul nu conține imagine video	די טעקע האָט נישט קיין ווידעא
+codec necunoscut: {}	אומבאַקאַנטער קאָדעק: {}
+profil: {}; {} → {} octeți (−{}%)	פּראָפֿיל: {}; {} ← {} ביטעס (−{}%)

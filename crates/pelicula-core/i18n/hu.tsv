@@ -192,3 +192,4 @@ srv_ratelimit	Túl sok próbálkozás. Próbálja újra egy perc múlva.
 srv_password	Jelszó szükséges.
 srv_open_link	Nyissa meg a megtekintési hivatkozást.
 srv_method	A módszer nem engedélyezett.
+compact	Tömörítés (kisebb fájl)

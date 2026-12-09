@@ -192,3 +192,4 @@ srv_ratelimit	Prea multe încercări. Reveniți peste un minut.
 srv_password	Este nevoie de parolă.
 srv_open_link	Deschideți linkul de vizionare.
 srv_method	Metodă nepermisă.
+compact	Comprimă (fișier mai mic)

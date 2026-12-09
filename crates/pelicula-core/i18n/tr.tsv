@@ -192,3 +192,4 @@ srv_ratelimit	Çok fazla deneme. Bir dakika sonra tekrar deneyin.
 srv_password	Parola gerekli.
 srv_open_link	Görüntüleme bağlantısını açın.
 srv_method	Yönteme izin verilmiyor.
+compact	Sıkıştır (daha küçük dosya)

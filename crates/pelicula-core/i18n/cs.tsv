@@ -192,3 +192,4 @@ srv_ratelimit	Příliš mnoho pokusů. Zkuste to znovu za minutu.
 srv_password	Je vyžadováno heslo.
 srv_open_link	Otevřete odkaz pro přehrání.
 srv_method	Metoda není povolena.
+compact	Komprimovat (menší soubor)

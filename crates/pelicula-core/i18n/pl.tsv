@@ -192,3 +192,4 @@ srv_ratelimit	Zbyt wiele prób. Spróbuj ponownie za minutę.
 srv_password	Wymagane jest hasło.
 srv_open_link	Otwórz link do oglądania.
 srv_method	Metoda niedozwolona.
+compact	Kompresuj (mniejszy plik)

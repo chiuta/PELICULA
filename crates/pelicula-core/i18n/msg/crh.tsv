@@ -417,10 +417,10 @@ nu s-a putut porni `{}`	`{}` başlanmadı
 starea procesului de înregistrare nu a putut fi citită	kayd cereyanınıñ alı oqulmadı
 identificator de proces nevalid	yaramaz cereyan işaretleyici
 așteptarea procesului de înregistrare a eșuat	kayd cereyanını bekleüv muvafaqiyetsiz
-FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)	FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)
-codificatorul cerut nu este disponibil în FFmpeg	codificatorul cerut nu este disponibil în FFmpeg
-nu pot determina durata clipului	nu pot determina durata clipului
-dimensiunea țintă este prea mică pentru durata clipului	dimensiunea țintă este prea mică pentru durata clipului
-fișierul nu conține imagine video	fișierul nu conține imagine video
-codec necunoscut: {}	codec necunoscut: {}
-profil: {}; {} → {} octeți (−{}%)	profil: {}; {} → {} octeți (−{}%)
+FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)	FFmpeg'de sıqıştırma içün yaraşqan kodlayıcı yoq (libx265, libx264 yaki libsvtav1)
+codificatorul cerut nu este disponibil în FFmpeg	istelgen kodlayıcı FFmpeg'de yoq
+nu pot determina durata clipului	klipniñ devamlığı añıqlanamay
+dimensiunea țintă este prea mică pentru durata clipului	maqsat büyüklik klipniñ devamlığı içün pek kiçik
+fișierul nu conține imagine video	dosyede video yoq
+codec necunoscut: {}	belgisiz kodek: {}
+profil: {}; {} → {} octeți (−{}%)	profil: {}; {} → {} bayt (−%{})

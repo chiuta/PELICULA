@@ -192,3 +192,4 @@ srv_ratelimit	Too many attempts. Try again in a minute.
 srv_password	A password is required.
 srv_open_link	Open the viewing link.
 srv_method	Method not allowed.
+compact	Compress (smaller file)

@@ -192,3 +192,4 @@ srv_ratelimit	Demasiadas tentativas. Tente novamente dentro de um minuto.
 srv_password	É necessária uma palavra-passe.
 srv_open_link	Abra a ligação de visualização.
 srv_method	Método não permitido.
+compact	Comprimir (ficheiro mais pequeno)

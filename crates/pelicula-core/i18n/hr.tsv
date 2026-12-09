@@ -192,3 +192,4 @@ srv_ratelimit	Previše pokušaja. Pokušajte ponovno za minutu.
 srv_password	Potrebna je lozinka.
 srv_open_link	Otvorite poveznicu za gledanje.
 srv_method	Metoda nije dopuštena.
+compact	Komprimiraj (manja datoteka)

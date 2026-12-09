@@ -1079,6 +1079,13 @@ impl App {
                             let (s, p) = (self.s.clone(), path.clone());
                             self.run_job(ctx, move || finish_job(&s, post::to_gif(&ffmpeg::locate(&s)?, &p, 12, 800)?));
                         }
+                        if item.kind == ItemKind::Video && ui.button(t("compact")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                let r = pelicula_core::compact::compact(&ffmpeg::locate(&s)?, &p, &pelicula_core::compact::Options::default())?;
+                                finish_job(&s, r.dst)
+                            });
+                        }
                         for ext in ["mp4", "webm"] {
                             if item.kind == ItemKind::Video && ui.button(ext.to_uppercase()).clicked() {
                                 let (s, p) = (self.s.clone(), path.clone());
