@@ -4,6 +4,7 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod editor;
+mod theme;
 mod trim;
 
 use editor::{Editor, Tool};
@@ -174,6 +175,7 @@ fn install_fallback_font(ctx: &egui::Context) {
 impl App {
     fn new(cc: &eframe::CreationContext<'_>) -> App {
         install_fallback_font(&cc.egui_ctx);
+        theme::apply(&cc.egui_ctx);
         let s = Settings::load();
         let shared = Arc::new(Mutex::new(Shared::default()));
         // Scurtături globale: merg și când fereastra este minimizată sau fără focus.
@@ -629,8 +631,7 @@ impl App {
                 } else {
                     (t("recording"), egui::Color32::from_rgb(229, 57, 53))
                 };
-                ui.label(egui::RichText::new(format!("⏺ {label}")).size(26.0).color(color));
-                ui.label(egui::RichText::new(fmt_secs(elapsed.as_secs())).size(72.0).monospace());
+                theme::big_timer(ui, &fmt_secs(elapsed.as_secs()), label, color, state == State::Recording);
                 if let Some(url) = self.shared.lock().ok().and_then(|g| g.netcam_url.clone()) {
                     ui.horizontal(|ui| {
                         ui.add_space((ui.available_width() - 360.0).max(0.0) / 2.0);
@@ -641,12 +642,12 @@ impl App {
                     });
                 }
                 ui.add_space(12.0);
+                let stop_label = if self.rec_kind == Kind::Replay { t("replay_save") } else { t("stop") };
+                if theme::record_button(ui, true, stop_label).clicked() {
+                    let _ = control::send(control::Command::Stop);
+                }
                 ui.horizontal(|ui| {
-                    ui.add_space((ui.available_width() - 420.0).max(0.0) / 2.0);
-                    let stop_label = if self.rec_kind == Kind::Replay { t("replay_save") } else { t("stop") };
-                    if ui.add(egui::Button::new(egui::RichText::new(format!("■ {stop_label}")).size(18.0))).clicked() {
-                        let _ = control::send(control::Command::Stop);
-                    }
+                    ui.add_space((ui.available_width() - 260.0).max(0.0) / 2.0);
                     if can_pause {
                         let pl = if state == State::Paused { t("resume") } else { t("pause") };
                         if ui.add(egui::Button::new(egui::RichText::new(pl).size(18.0))).clicked() {
@@ -662,81 +663,86 @@ impl App {
             return;
         }
 
-        ui.heading(t("mode"));
-        ui.horizontal(|ui| {
-            ui.selectable_value(&mut self.mode, Mode::Screen, t("mode_screen"));
-            ui.selectable_value(&mut self.mode, Mode::ScreenAndCam, t("mode_screen_cam"));
-            ui.selectable_value(&mut self.mode, Mode::CamOnly, t("mode_cam"));
-            ui.selectable_value(&mut self.mode, Mode::AudioOnly, t("mode_audio"));
-        });
-        if matches!(self.mode, Mode::Screen | Mode::ScreenAndCam) {
-            ui.add_space(8.0);
-            ui.heading(t("target"));
+        theme::card(ui, |ui| {
+            ui.heading(t("mode"));
             ui.horizontal(|ui| {
-                ui.selectable_value(&mut self.target_kind, TargetKind::Full, t("full_screen"));
-                if !self.monitors.is_empty() {
-                    ui.selectable_value(&mut self.target_kind, TargetKind::Monitor, t("monitor"));
+                ui.selectable_value(&mut self.mode, Mode::Screen, t("mode_screen"));
+                ui.selectable_value(&mut self.mode, Mode::ScreenAndCam, t("mode_screen_cam"));
+                ui.selectable_value(&mut self.mode, Mode::CamOnly, t("mode_cam"));
+                ui.selectable_value(&mut self.mode, Mode::AudioOnly, t("mode_audio"));
+            });
+            if matches!(self.mode, Mode::Screen | Mode::ScreenAndCam) {
+                ui.add_space(8.0);
+                ui.heading(t("target"));
+                ui.horizontal(|ui| {
+                    ui.selectable_value(&mut self.target_kind, TargetKind::Full, t("full_screen"));
+                    if !self.monitors.is_empty() {
+                        ui.selectable_value(&mut self.target_kind, TargetKind::Monitor, t("monitor"));
+                    }
+                    ui.selectable_value(&mut self.target_kind, TargetKind::Region, t("region"));
+                    if Os::current() != Os::MacOs {
+                        ui.selectable_value(&mut self.target_kind, TargetKind::Window, t("window"));
+                    }
+                });
+                match self.target_kind {
+                    TargetKind::Monitor => {
+                        ui.horizontal(|ui| {
+                            for m in &self.monitors {
+                                let geo = m.rect.map(|r| format!(" {}×{}", r.w, r.h)).unwrap_or_default();
+                                ui.selectable_value(&mut self.monitor_idx, m.index, format!("{} · {}{}", m.index + 1, m.name, geo));
+                            }
+                        });
+                    }
+                    TargetKind::Region => {
+                        ui.horizontal(|ui| {
+                            if ui.button(t("pick_region")).clicked() {
+                                self.grab(ctx, Target::FullScreen, Duration::ZERO, Some(Purpose::RecordRegion));
+                            }
+                            if let Some(r) = self.region {
+                                ui.monospace(format!("{}×{} @ {},{}", r.w, r.h, r.x, r.y));
+                            }
+                        });
+                    }
+                    TargetKind::Window => {
+                        ui.horizontal(|ui| {
+                            ui.label(t("window_title"));
+                            ui.text_edit_singleline(&mut self.window_title);
+                        });
+                    }
+                    TargetKind::Full => {}
                 }
-                ui.selectable_value(&mut self.target_kind, TargetKind::Region, t("region"));
-                if Os::current() != Os::MacOs {
-                    ui.selectable_value(&mut self.target_kind, TargetKind::Window, t("window"));
+            }
+        });
+        ui.add_space(8.0);
+        theme::card(ui, |ui| {
+            Self::audio_row(ui, "mic", t("mic"), &lang, &mut self.s.mic, &self.devs.audio);
+            Self::audio_row(ui, "sys", t("system_audio"), &lang, &mut self.s.system_audio, &self.devs.audio);
+            if ui.small_button("↻").on_hover_text(t("device")).clicked() {
+                if let Ok(ff) = ffmpeg::locate(&self.s) {
+                    self.devs = devices::list(Os::current(), &ff);
+                }
+            }
+            let before = self.s.clone();
+            ui.horizontal_wrapped(|ui| {
+                ui.checkbox(&mut self.s.mic_denoise, t("mic_denoise"));
+                ui.checkbox(&mut self.s.separate_audio, t("separate_audio"));
+                if Os::current() == Os::Linux && self.target_kind == TargetKind::Region {
+                    ui.checkbox(&mut self.s.follow_mouse, t("follow_mouse"));
+                    ui.checkbox(&mut self.s.show_region, t("show_region"));
+                }
+                ui.checkbox(&mut self.s.auto_share, t("auto_share"));
+                if Os::current() == Os::Linux {
+                    ui.checkbox(&mut self.s.highlight_clicks, t("highlight_clicks"));
+                    ui.checkbox(&mut self.s.highlight_keys, t("highlight_keys"));
                 }
             });
-            match self.target_kind {
-                TargetKind::Monitor => {
-                    ui.horizontal(|ui| {
-                        for m in &self.monitors {
-                            let geo = m.rect.map(|r| format!(" {}×{}", r.w, r.h)).unwrap_or_default();
-                            ui.selectable_value(&mut self.monitor_idx, m.index, format!("{} · {}{}", m.index + 1, m.name, geo));
-                        }
-                    });
-                }
-                TargetKind::Region => {
-                    ui.horizontal(|ui| {
-                        if ui.button(t("pick_region")).clicked() {
-                            self.grab(ctx, Target::FullScreen, Duration::ZERO, Some(Purpose::RecordRegion));
-                        }
-                        if let Some(r) = self.region {
-                            ui.monospace(format!("{}×{} @ {},{}", r.w, r.h, r.x, r.y));
-                        }
-                    });
-                }
-                TargetKind::Window => {
-                    ui.horizontal(|ui| {
-                        ui.label(t("window_title"));
-                        ui.text_edit_singleline(&mut self.window_title);
-                    });
-                }
-                TargetKind::Full => {}
-            }
-        }
-        ui.add_space(8.0);
-        Self::audio_row(ui, "mic", t("mic"), &lang, &mut self.s.mic, &self.devs.audio);
-        Self::audio_row(ui, "sys", t("system_audio"), &lang, &mut self.s.system_audio, &self.devs.audio);
-        if ui.small_button("↻").on_hover_text(t("device")).clicked() {
-            if let Ok(ff) = ffmpeg::locate(&self.s) {
-                self.devs = devices::list(Os::current(), &ff);
-            }
-        }
-        let before = self.s.clone();
-        ui.horizontal_wrapped(|ui| {
-            ui.checkbox(&mut self.s.mic_denoise, t("mic_denoise"));
-            ui.checkbox(&mut self.s.separate_audio, t("separate_audio"));
-            if Os::current() == Os::Linux && self.target_kind == TargetKind::Region {
-                ui.checkbox(&mut self.s.follow_mouse, t("follow_mouse"));
-                ui.checkbox(&mut self.s.show_region, t("show_region"));
-            }
-            ui.checkbox(&mut self.s.auto_share, t("auto_share"));
-            if Os::current() == Os::Linux {
-                ui.checkbox(&mut self.s.highlight_clicks, t("highlight_clicks"));
-                ui.checkbox(&mut self.s.highlight_keys, t("highlight_keys"));
+            if self.s != before {
+                self.settings_dirty = Some(Instant::now());
             }
         });
-        if self.s != before {
-            self.settings_dirty = Some(Instant::now());
-        }
         ui.add_space(14.0);
-        if ui.add(egui::Button::new(egui::RichText::new(format!("⏺ {}", t("start"))).size(22.0)).min_size(egui::vec2(320.0, 48.0))).clicked() {
+        let start_clicked = ui.vertical_centered(|ui| theme::record_button(ui, false, t("start")).clicked()).inner;
+        if start_clicked {
             self.request_start(Kind::File);
         }
         ui.add_space(6.0);
@@ -1580,23 +1586,26 @@ impl eframe::App for App {
         }
         let lang = self.s.language.clone();
         let t = |k: &'static str| i18n::t_ui(&lang, k);
-        egui::TopBottomPanel::top("tabs").show(ctx, |ui| {
-            ui.add_space(4.0);
+        let recording_now = self.shared.lock().map(|g| g.rec.is_some()).unwrap_or(false);
+        egui::TopBottomPanel::top("tabs").frame(egui::Frame::new().fill(theme::PANEL)).show(ctx, |ui| {
+            theme::header(ui, recording_now);
+            ui.add_space(6.0);
+            let items: Vec<(Tab, String)> = [
+                (Tab::Record, "tab_record"),
+                (Tab::Capture, "tab_capture"),
+                (Tab::Library, "tab_library"),
+                (Tab::Share, "tab_share"),
+                (Tab::Settings, "tab_settings"),
+                (Tab::About, "tab_about"),
+            ]
+            .into_iter()
+            .map(|(tab, key)| (tab, t(key).to_string()))
+            .collect();
             ui.horizontal(|ui| {
-                ui.heading("PELICULA");
-                ui.separator();
-                for (tab, key) in [
-                    (Tab::Record, "tab_record"),
-                    (Tab::Capture, "tab_capture"),
-                    (Tab::Library, "tab_library"),
-                    (Tab::Share, "tab_share"),
-                    (Tab::Settings, "tab_settings"),
-                    (Tab::About, "tab_about"),
-                ] {
-                    ui.selectable_value(&mut self.tab, tab, t(key));
-                }
+                ui.add_space(10.0);
+                theme::tabs(ui, &mut self.tab, &items);
             });
-            ui.add_space(4.0);
+            ui.add_space(8.0);
         });
         egui::TopBottomPanel::bottom("status").show(ctx, |ui| {
             ui.horizontal_wrapped(|ui| {
@@ -1638,7 +1647,7 @@ impl eframe::App for App {
             }
         }
         egui::CentralPanel::default().show(ctx, |ui| match self.tab {
-            Tab::Record => self.record_ui(ui, ctx),
+            Tab::Record => egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.record_ui(ui, ctx)).inner,
             Tab::Capture => self.capture_ui(ui, ctx),
             Tab::Library => self.library_ui(ui, ctx),
             Tab::Share => self.share_ui(ui),
