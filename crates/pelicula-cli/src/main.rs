@@ -233,6 +233,19 @@ enum Cmd {
         #[arg(long, default_value_t = 800)]
         width: u32,
     },
+    /// Recodare compactă: același clip, mult mai mic (analiză automată; codec x265/x264/av1)
+    Compact {
+        item: String,
+        /// Codec: auto, x265, x264 sau av1
+        #[arg(long, default_value = "auto")]
+        codec: String,
+        /// Dimensiune țintă în MiB (două treceri)
+        #[arg(long)]
+        target_mib: Option<u32>,
+        /// Reduce zgomotul (pentru cameră; degradează textul fin)
+        #[arg(long)]
+        denoise: bool,
+    },
     /// Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)
     Convert { item: String, format: String },
     /// Extrage pista audio
@@ -1015,6 +1028,14 @@ fn run() -> Result<()> {
             }
         }
         Cmd::Trim { item, start, end, fast } => finish(post::trim(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, start, end, fast)?, &settings)?,
+        Cmd::Compact { item, codec, target_mib, denoise } => {
+            let Some(codec) = pelicula_core::compact::Codec::parse(&codec) else { bail!("{}", tr!("codec necunoscut: {}", codec)) };
+            let o = pelicula_core::compact::Options { codec, target_mib, denoise };
+            let r = pelicula_core::compact::compact(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &o)?;
+            let pct = if r.before > 0 { 100.0 - r.after as f64 * 100.0 / r.before as f64 } else { 0.0 };
+            eprintln!("{}", tr!("profil: {}; {} → {} octeți (−{}%)", r.profile, r.before, r.after, format!("{pct:.0}")));
+            finish(r.dst, &settings)?
+        }
         Cmd::Gif { item, fps, width } => finish(post::to_gif(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, fps, width)?, &settings)?,
         Cmd::Convert { item, format } => finish(post::convert(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &format)?, &settings)?,
         Cmd::Qr { text, out } => match out {

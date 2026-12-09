@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- **Comprimare compactă** (`pelicula compact <clip> [--codec auto|x265|x264|av1] [--target-mib N] [--denoise]`): analizează clipul (cât din imagine se schimbă, cu `mpdecimate`) și alege singur codecul, CRF-ul, presetul și filtrele; ecranele statice primesc cadre variabile fără dubluri. Cu `--target-mib` se face codare în două treceri spre dimensiunea cerută. Optimizarea este euristică (analiză de conținut), nu o rețea neuronală. Mesajele noi sunt traduse doar în română și engleză deocamdată (restul folosesc textul român ca rezervă).
+
 - Variante mobile: aplicație Android (telefon și tabletă; înregistrare, captură, bibliotecă, interfață adaptivă) și aplicație iOS (iPhone și iPad; extensie ReplayKit, bibliotecă), în 27 de limbi, cu CI propriu (`mobile/`). Netestate pe dispozitive reale.
 
 - Mesajele din nucleu, linia de comandă, ajutorul și bibliotecile mici (≈420 de șabloane) sunt traduse în toate cele 27 de limbi (crate nou `pelicula-msg`, macro `tr!`); erorile proprii ale clap rămân în engleză. Traduceri asistate de IA, nerevizuite de vorbitori nativi.

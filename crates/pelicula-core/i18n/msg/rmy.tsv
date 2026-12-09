@@ -417,3 +417,10 @@ nu s-a putut porni `{}`	našti startuisardilo `{}`
 starea procesului de înregistrare nu a putut fi citită	o stare e procesosko vaš o zapisaripe našti ćindilo
 identificator de proces nevalid	na si lačho identifikatori e procesosko
 așteptarea procesului de înregistrare a eșuat	o užaripe e procesoskoro vaš o zapisaripe na kerda
+FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)	FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)
+codificatorul cerut nu este disponibil în FFmpeg	codificatorul cerut nu este disponibil în FFmpeg
+nu pot determina durata clipului	nu pot determina durata clipului
+dimensiunea țintă este prea mică pentru durata clipului	dimensiunea țintă este prea mică pentru durata clipului
+fișierul nu conține imagine video	fișierul nu conține imagine video
+codec necunoscut: {}	codec necunoscut: {}
+profil: {}; {} → {} octeți (−{}%)	profil: {}; {} → {} octeți (−{}%)

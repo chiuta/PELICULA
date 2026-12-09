@@ -6,6 +6,7 @@
 //! Implementare clean-room: vezi `CLEANROOM.md` în rădăcina depozitului.
 
 pub mod annotate;
+pub mod compact;
 pub mod config;
 pub mod control;
 pub mod crypto;

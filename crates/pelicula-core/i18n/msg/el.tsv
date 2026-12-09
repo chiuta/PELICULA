@@ -417,3 +417,10 @@ nu s-a putut porni `{}`	δεν ήταν δυνατή η εκκίνηση του 
 starea procesului de înregistrare nu a putut fi citită	δεν ήταν δυνατή η ανάγνωση της κατάστασης της διεργασίας εγγραφής
 identificator de proces nevalid	μη έγκυρο αναγνωριστικό διεργασίας
 așteptarea procesului de înregistrare a eșuat	η αναμονή της διεργασίας εγγραφής απέτυχε
+FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)	FFmpeg nu are niciun codificator potrivit pentru comprimare (libx265, libx264 sau libsvtav1)
+codificatorul cerut nu este disponibil în FFmpeg	codificatorul cerut nu este disponibil în FFmpeg
+nu pot determina durata clipului	nu pot determina durata clipului
+dimensiunea țintă este prea mică pentru durata clipului	dimensiunea țintă este prea mică pentru durata clipului
+fișierul nu conține imagine video	fișierul nu conține imagine video
+codec necunoscut: {}	codec necunoscut: {}
+profil: {}; {} → {} octeți (−{}%)	profil: {}; {} → {} octeți (−{}%)
