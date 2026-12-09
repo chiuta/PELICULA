@@ -1,0 +1,181 @@
+tab_record	Regjistrim
+tab_capture	Pamje ekrani
+tab_library	Biblioteka
+tab_share	Ndarje
+tab_settings	Cilësime
+tab_about	Rreth
+mode	Çfarë të regjistrohet
+mode_screen	Ekrani
+mode_screen_cam	Ekrani + kamera
+mode_cam	Vetëm kamera
+mode_audio	Vetëm zëri
+target	Zona e kapur
+full_screen	Ekrani i plotë
+monitor	Monitori
+region	Zona e zgjedhur
+window	Dritarja
+window_title	Titulli i dritares
+pick_region	Zgjidh zonën…
+drag_hint	Zvarritni me miun për të zgjedhur zonën. Esc anulon.
+mic	Mikrofoni
+system_audio	Zëri i kompjuterit
+off	Joaktiv
+default_dev	Parazgjedhur
+device	Pajisja…
+start	Nis regjistrimin
+stop	Ndalo
+pause	Pauzë
+resume	Vazhdo
+cancel	Anulo
+replay_start	Nis buferin e riluajtjes
+replay_save	Ruaj sekondat e fundit
+stream	Transmeto drejtpërdrejt (RTMP)
+stream_url	Adresa e transmetimit
+recording	Duke regjistruar
+paused	Në pauzë
+ready	Gati për regjistrim
+saved	U ruajt
+shot_now	Kap tani
+shot_delay	Kap pas 3 s
+shot_region	Kap një zonë…
+t_arrow	Shigjetë
+t_line	Vijë
+t_rect	Drejtkëndësh
+t_ellipse	Elipsë
+t_highlight	Theksim
+t_blur	Pikselim
+t_pen	Laps
+t_text	Tekst
+t_step	Hap i numëruar
+undo	Zhbëj
+clear	Pastro gjithçka
+save	Ruaj
+copy	Kopjo
+thickness	Trashësia
+color	Ngjyra
+no_image	Ende asnjë pamje ekrani. Bëni një me butonat më sipër.
+search	Kërko (fjalë ose #etiketë)
+tags	Etiketa
+collections	Koleksione
+add	Shto
+open	Hap
+folder	Shfaq në dosje
+share	Ndaj
+trim	Prit
+gif	Krijo GIF
+encrypt	Enkripto
+decrypt	Dekripto
+delete	Fshi
+transcribe	Transkripto
+password	Fjalëkalimi
+from_s	Nga (s)
+to_s	Deri (s)
+empty_library	Biblioteka është bosh.
+server_start	Nis serverin e ndarjes
+server_stop	Ndalo serverin
+server_running	Serveri po funksionon te
+server_off	Serveri është i ndalur; lidhjet nuk janë të arritshme.
+link_copied	Lidhja u kopjua në clipboard
+copy_link	Kopjo lidhjen
+copy_embed	Kopjo kodin e ngulitjes
+views	Shikime
+visitors	Vizitorë
+watch_time	Koha e shikimit
+revoke	Shfuqizo lidhjen
+revoked	e shfuqizuar/skaduar
+expires_hours	Skadon pas (orësh, 0 = kurrë)
+upload_webdav	Ngarko në WebDAV
+upload_custom	Ngarko në adresën tuaj
+no_links	Ende asnjë lidhje. Ndani një element nga Biblioteka.
+language	Gjuha
+output_dir	Dosja e daljes
+fps	Kuadro për sekondë
+quality	Cilësia
+q_low	E ulët
+q_medium	Mesatare
+q_high	E lartë
+q_lossless	Pa humbje
+container	Formati
+encoder	Koduesi
+cursor	Shfaq kursorin
+countdown	Numërim mbrapsht (s)
+max_duration	Kohëzgjatja maksimale (s, 0 = pa kufi)
+webcam	Kamera web
+pip_size	Madhësia e kamerës (%)
+pip_corner	Cepi i kamerës
+minimize	Minimizo dritaren gjatë regjistrimit
+auto_copy	Kopjo automatikisht lidhjen pas ndarjes
+port	Porta
+lan	E arritshme nga rrjeti lokal
+ffmpeg_path	Rruga drejt FFmpeg (bosh = automatike)
+replay_secs	Buferi i riluajtjes (s)
+save_settings	Ruaj cilësimet
+no_ffmpeg	FFmpeg nuk u gjet. Instalojeni ose tregoni rrugën te Cilësimet.
+about_text	Regjistrim ekrani, pamje ekrani me shënime dhe ndarje e vetëstrehuar. Falas, pa llogari, pa re kompjuterike, pa gjurmim.
+fx_mirror	Pasqyrë
+fx_flip	Përmbysur
+fx_gray	Bardhezi
+fx_sepia	Sepia
+fx_negative	Negativ
+fx_blur	Turbullim
+fx_pixel	Pikselizuar
+fx_edges	Skajet
+fx_vignette	Vinjetë
+fx_sharpen	Mprehje
+fx_warm	E ngrohtë
+fx_cool	E ftohtë
+fx_vivid	E gjallë
+fx_poster	Poster
+fx_oldfilm	Film i vjetër
+fx_glitch	Defekt dixhital
+fx_greenscreen	Ekran i gjelbër
+effects	Efekte për kamerën
+cam_photo	Foto me kamerë
+cam_source_hint	pajisje, skedar video/imazh ose adresë transmetimi
+cam_size	Rezolucioni i kamerës (p.sh. 1280x720)
+pip_circle	Kamerë e rrumbullakët
+virtual_cam	Kamerë virtuale
+net_cam	Kamerë rrjeti
+live	Drejtpërdrejt
+log_ips	Ruaj adresat IP të vizitorëve (përndryshe vetëm një pseudonim)
+confirm_delete	E fshini vërtet skedarin? Shtypni sërish.
+password_again	Fjalëkalimi, përsëri
+password_mismatch	Fjalëkalimet nuk përputhen.
+precise	i saktë (rikodon)
+recover	Rikupero regjistrimet e ndërprera
+download	Shkarko
+speed	Shpejtësia
+shared_with	ndarë me
+t_redact	Fshehje
+t_spotlight	Reflektor
+redo	Ribëj
+beautify	Vendos në kornizë
+qr	Kod QR
+auto_share	Ndaj automatikisht pas regjistrimit
+mic_denoise	Redukto zhurmën e mikrofonit
+separate_audio	Mikrofoni dhe zëri në pista të ndara
+follow_mouse	Zona ndjek kursorin
+show_region	Shfaq kornizën e zonës
+max_size	Madhësia maksimale (MiB, 0 = pa kufi)
+hotkeys_global	Shkurtore globale (Ctrl+Alt+F8/F9/F10)
+blur_region	Turbullo zonën (X,Y,GxL)
+audio_fix	Pastro zërin
+burn_subs	Ngulit titrat
+frame_video	Vendos në sfond
+max_views	Shikime maksimale (0 = pa kufi)
+no_download	Pa buton shkarkimi
+low_disk	Disku është pothuajse plot: regjistrimi u ndal dhe u ruajt.
+https	HTTPS me certifikatë të vetë (shfletuesi kërkon konfirmim)
+fingerprint	Gjurma e certifikatës
+ocr	Lexo tekstin (OCR)
+ocr_copied	Teksti u kopjua në clipboard
+highlight_clicks	Thekso klikimet
+highlight_keys	Shfaq shkurtoret e shtypura
+shortcuts	Shkurtore: F9 nis/ndal · F10 pauzë · F8 pamje ekrani
+trim_visual	Prerje vizuale
+trim_selected	Kohëzgjatja e zgjedhur
+trim_exact	Pri saktësisht (rikodon)
+trim_quick	Pri shpejt (pa rikodim)
+trim_close	Mbyll
+trim_loading	duke ngarkuar kuadrot…
+trim_no_duration	Nuk mund ta përcaktoj kohëzgjatjen e klipit.

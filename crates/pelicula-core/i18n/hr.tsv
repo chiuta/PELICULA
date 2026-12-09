@@ -1,0 +1,181 @@
+tab_record	Snimanje
+tab_capture	Snimka zaslona
+tab_library	Knjižnica
+tab_share	Dijeljenje
+tab_settings	Postavke
+tab_about	O programu
+mode	Što snimati
+mode_screen	Zaslon
+mode_screen_cam	Zaslon + kamera
+mode_cam	Samo kamera
+mode_audio	Samo zvuk
+target	Područje snimanja
+full_screen	Cijeli zaslon
+monitor	Monitor
+region	Odabrano područje
+window	Prozor
+window_title	Naslov prozora
+pick_region	Odaberi područje…
+drag_hint	Povucite mišem za odabir područja. Esc otkazuje.
+mic	Mikrofon
+system_audio	Zvuk računala
+off	Isključeno
+default_dev	Zadano
+device	Uređaj…
+start	Pokreni snimanje
+stop	Zaustavi
+pause	Pauziraj
+resume	Nastavi
+cancel	Odustani
+replay_start	Pokreni međuspremnik ponovnog prikaza
+replay_save	Spremi zadnjih nekoliko sekundi
+stream	Emitiraj uživo (RTMP)
+stream_url	Adresa streama
+recording	Snimanje
+paused	Pauzirano
+ready	Spremno za snimanje
+saved	Spremljeno
+shot_now	Snimi sada
+shot_delay	Snimi za 3 s
+shot_region	Snimi područje…
+t_arrow	Strelica
+t_line	Crta
+t_rect	Pravokutnik
+t_ellipse	Elipsa
+t_highlight	Isticanje
+t_blur	Pikselizacija
+t_pen	Olovka
+t_text	Tekst
+t_step	Numerirani korak
+undo	Poništi
+clear	Obriši sve
+save	Spremi
+copy	Kopiraj
+thickness	Debljina
+color	Boja
+no_image	Još nema snimke zaslona. Napravite je gumbima iznad.
+search	Traži (riječi ili #oznaka)
+tags	Oznake
+collections	Zbirke
+add	Dodaj
+open	Otvori
+folder	Prikaži u mapi
+share	Podijeli
+trim	Obreži
+gif	Napravi GIF
+encrypt	Šifriraj
+decrypt	Dešifriraj
+delete	Izbriši
+transcribe	Transkribiraj
+password	Lozinka
+from_s	Od (s)
+to_s	Do (s)
+empty_library	Knjižnica je prazna.
+server_start	Pokreni poslužitelj za dijeljenje
+server_stop	Zaustavi poslužitelj
+server_running	Poslužitelj radi na adresi
+server_off	Poslužitelj je zaustavljen; poveznice nisu dostupne.
+link_copied	Poveznica je kopirana u međuspremnik
+copy_link	Kopiraj poveznicu
+copy_embed	Kopiraj kôd za ugradnju
+views	Pregledi
+visitors	Posjetitelji
+watch_time	Vrijeme gledanja
+revoke	Opozovi poveznicu
+revoked	opozvano/isteklo
+expires_hours	Istječe nakon (sati, 0 = nikad)
+upload_webdav	Učitaj na WebDAV
+upload_custom	Učitaj na vlastitu adresu
+no_links	Još nema poveznica. Podijelite stavku iz knjižnice.
+language	Jezik
+output_dir	Izlazna mapa
+fps	Okvira u sekundi
+quality	Kvaliteta
+q_low	Niska
+q_medium	Srednja
+q_high	Visoka
+q_lossless	Bez gubitaka
+container	Format
+encoder	Koder
+cursor	Prikaži pokazivač
+countdown	Odbrojavanje (s)
+max_duration	Najdulje trajanje (s, 0 = neograničeno)
+webcam	Web-kamera
+pip_size	Veličina kamere (%)
+pip_corner	Kut kamere
+minimize	Smanji prozor tijekom snimanja
+auto_copy	Automatski kopiraj poveznicu nakon dijeljenja
+port	Port
+lan	Dostupno iz lokalne mreže
+ffmpeg_path	Putanja do FFmpega (prazno = automatski)
+replay_secs	Međuspremnik ponovnog prikaza (s)
+save_settings	Spremi postavke
+no_ffmpeg	FFmpeg nije pronađen. Instalirajte ga ili navedite putanju u Postavkama.
+about_text	Snimanje zaslona, snimke zaslona s bilješkama i dijeljenje s vlastitog računala. Slobodno, bez računa, bez oblaka, bez praćenja.
+fx_mirror	Zrcalo
+fx_flip	Preokrenuto
+fx_gray	Crno-bijelo
+fx_sepia	Sepija
+fx_negative	Negativ
+fx_blur	Zamućenje
+fx_pixel	Pikselirano
+fx_edges	Rubovi
+fx_vignette	Vinjeta
+fx_sharpen	Izoštreno
+fx_warm	Toplo
+fx_cool	Hladno
+fx_vivid	Živo
+fx_poster	Plakat
+fx_oldfilm	Stari film
+fx_glitch	Smetnje
+fx_greenscreen	Zeleni zaslon
+effects	Efekti kamere
+cam_photo	Fotografija kamerom
+cam_source_hint	uređaj, videodatoteka/slika ili adresa streama
+cam_size	Razlučivost kamere (npr. 1280x720)
+pip_circle	Okrugla kamera
+virtual_cam	Virtualna kamera
+net_cam	Mrežna kamera
+live	Uživo
+log_ips	Zadrži IP adrese posjetitelja (inače samo pseudonim)
+confirm_delete	Zaista izbrisati datoteku? Pritisnite ponovno.
+password_again	Ponovite lozinku
+password_mismatch	Lozinke se ne podudaraju.
+precise	točno (ponovno kodira)
+recover	Oporavi prekinuta snimanja
+download	Preuzmi
+speed	Brzina
+shared_with	podijeljeno s
+t_redact	Zacrni
+t_spotlight	Reflektor
+redo	Ponovi
+beautify	Uokviri
+qr	QR kôd
+auto_share	Automatski podijeli nakon snimanja
+mic_denoise	Smanji šum mikrofona
+separate_audio	Mikrofon i zvuk na odvojenim zapisima
+follow_mouse	Područje prati pokazivač
+show_region	Prikaži rub područja
+max_size	Najveća veličina (MiB, 0 = neograničeno)
+hotkeys_global	Globalni prečaci (Ctrl+Alt+F8/F9/F10)
+blur_region	Zamuti područje (X,Y,ŠxV)
+audio_fix	Očisti zvuk
+burn_subs	Ugradi titlove u sliku
+frame_video	Uokviri na pozadinu
+max_views	Najviše pregleda (0 = neograničeno)
+no_download	Bez gumba za preuzimanje
+low_disk	Disk je gotovo pun: snimanje je zaustavljeno i spremljeno.
+https	HTTPS sa samopotpisanom potvrdom (preglednik traži potvrdu)
+fingerprint	Otisak potvrde
+ocr	Pročitaj tekst (OCR)
+ocr_copied	Tekst je kopiran u međuspremnik
+highlight_clicks	Istakni klikove
+highlight_keys	Prikaži pritisnute prečace
+shortcuts	Prečaci: F9 pokretanje/zaustavljanje · F10 pauza · F8 snimka zaslona
+trim_visual	Vizualno obrezivanje
+trim_selected	Odabrano trajanje
+trim_exact	Obreži točno (ponovno kodira)
+trim_quick	Obreži brzo (bez ponovnog kodiranja)
+trim_close	Zatvori
+trim_loading	učitavanje okvira…
+trim_no_duration	Nije moguće utvrditi trajanje isječka.

@@ -9,3 +9,7 @@ licență (LGPL/GPL, după cum a fost compilat).
 
 Dependențele Rust și licențele lor sunt listate în Cargo.lock; se pot
 inventaria cu `cargo license` sau `cargo deny`.
+
+Interfața grafică încorporează fontul DejaVu Sans (crates/pelicula-gui/assets),
+sub licența fonturilor DejaVu/Bitstream Vera (vezi DejaVu-LICENSE.txt), pentru
+a afișa armeana și idișul pe orice sistem.

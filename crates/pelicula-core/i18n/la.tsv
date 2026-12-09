@@ -1,0 +1,181 @@
+tab_record	Recordatio
+tab_capture	Captura
+tab_library	Bibliotheca
+tab_share	Communicatio
+tab_settings	Optiones
+tab_about	De programmate
+mode	Quid recordetur
+mode_screen	Tabula
+mode_screen_cam	Tabula + camera
+mode_cam	Camera sola
+mode_audio	Sonus solus
+target	Pars capienda
+full_screen	Tota tabula
+monitor	Monitorium
+region	Regio electa
+window	Fenestra
+window_title	Titulus fenestrae
+pick_region	Regionem elige…
+drag_hint	Mure trahe ut regionem eligas. Esc abrogat.
+mic	Microphonum
+system_audio	Sonus computatri
+off	Exstinctum
+default_dev	Praeceptum
+device	Instrumentum…
+start	Recordationem incipe
+stop	Siste
+pause	Intermitte
+resume	Perge
+cancel	Omitte
+replay_start	Memoriam iterationis incipe
+replay_save	Ultimas secundas serva
+stream	Live transmitte (RTMP)
+stream_url	Locus fluxus
+recording	Recordatur
+paused	Intermissum
+ready	Ad recordandum paratum
+saved	Servatum
+shot_now	Nunc cape
+shot_delay	Post 3 s cape
+shot_region	Regionem cape…
+t_arrow	Sagitta
+t_line	Linea
+t_rect	Rectangulum
+t_ellipse	Ellipsis
+t_highlight	Illustratio
+t_blur	Pixelatio
+t_pen	Stilus
+t_text	Textus
+t_step	Gradus numeratus
+undo	Ultimum revoca
+clear	Omnia dele
+save	Serva
+copy	Exscribe
+thickness	Crassitudo
+color	Color
+no_image	Nulla captura adhuc. Unam fac per puncta superiora.
+search	Quaere (verba vel #titulus)
+tags	Tituli
+collections	Collectiones
+add	Adde
+open	Aperi
+folder	Ostende in directorio
+share	Communica
+trim	Seca
+gif	GIF fac
+encrypt	Cryptographa
+decrypt	Decryptographa
+delete	Dele
+transcribe	Transcribe
+password	Tessera
+from_s	Ab (s)
+to_s	Usque ad (s)
+empty_library	Bibliotheca vacua est.
+server_start	Servitorem communicationis incipe
+server_stop	Servitorem siste
+server_running	Servitor operatur apud
+server_off	Servitor exstinctus est; nexus adiri non possunt.
+link_copied	Nexus in tabulam exscriptorum copiatus est
+copy_link	Nexum exscribe
+copy_embed	Codicem inserendi exscribe
+views	Visiones
+visitors	Visitatores
+watch_time	Tempus spectatum
+revoke	Nexum revoca
+revoked	revocatum/exspiratum
+expires_hours	Exspirat post (horas, 0 = numquam)
+upload_webdav	In WebDAV imponere
+upload_custom	Ad locum proprium imponere
+no_links	Nullus nexus adhuc. Communica elementum ex Bibliotheca.
+language	Lingua
+output_dir	Directorium exitus
+fps	Tabulae per secundam
+quality	Qualitas
+q_low	Humilis
+q_medium	Mediocris
+q_high	Alta
+q_lossless	Sine damno
+container	Forma
+encoder	Codificator
+cursor	Cursorem ostende
+countdown	Numeratio retrograda (s)
+max_duration	Duratio maxima (s, 0 = infinita)
+webcam	Camera interretialis
+pip_size	Magnitudo camerae (%)
+pip_corner	Angulus camerae
+minimize	Fenestram in recordatione minue
+auto_copy	Nexum post communicationem sponte exscribe
+port	Porta
+lan	Adiri potest e rete locali
+ffmpeg_path	Via ad FFmpeg (vacuum = automatice)
+replay_secs	Memoria iterationis (s)
+save_settings	Optiones serva
+no_ffmpeg	FFmpeg non inventum est. Installa illud vel viam in Optionibus indica.
+about_text	Recordatio tabulae, captae adnotatae et communicatio a te ipso hospitata. Liberum, sine ratione, sine nube, sine vestigatione.
+fx_mirror	Speculum
+fx_flip	Inversum
+fx_gray	Album et nigrum
+fx_sepia	Sepia
+fx_negative	Negativum
+fx_blur	Obscuratum
+fx_pixel	Pixelatum
+fx_edges	Ambitus
+fx_vignette	Vignetta
+fx_sharpen	Acutatum
+fx_warm	Calidum
+fx_cool	Frigidum
+fx_vivid	Vividum
+fx_poster	Tabula picta
+fx_oldfilm	Pellicula vetus
+fx_glitch	Vitium digitale
+fx_greenscreen	Tabula viridis
+effects	Effectus camerae
+cam_photo	Photographia camerae
+cam_source_hint	instrumentum, fasciculus video/imago vel locus fluxus
+cam_size	Resolutio camerae (ex. 1280x720)
+pip_circle	Camera rotunda
+virtual_cam	Camera virtualis
+net_cam	Camera retialis
+live	Live
+log_ips	Locos IP visitatorum serva (alioquin solum pseudonymum)
+confirm_delete	Certene fasciculum delere vis? Iterum preme.
+password_again	Tessera iterum
+password_mismatch	Tesserae non congruunt.
+precise	exactum (recodificat)
+recover	Recordationes interruptas recupera
+download	Deporta
+speed	Celeritas
+shared_with	communicatum cum
+t_redact	Obtectio
+t_spotlight	Lumen collectum
+redo	Itera
+beautify	Orna
+qr	Codex QR
+auto_share	Post recordationem sponte communica
+mic_denoise	Strepitum microphoni minue
+separate_audio	Microphonum et sonus in orbitis separatis
+follow_mouse	Regio cursorem sequitur
+show_region	Limbum regionis ostende
+max_size	Magnitudo maxima (MiB, 0 = infinita)
+hotkeys_global	Compendia globalia (Ctrl+Alt+F8/F9/F10)
+blur_region	Regionem obscura (X,Y,LxH)
+audio_fix	Sonum purga
+burn_subs	Subtitulos inure
+frame_video	In campo pone
+max_views	Visiones maximae (0 = infinitae)
+no_download	Sine bulla deportandi
+low_disk	Discus fere plenus: recordatio sistita et servata est.
+https	HTTPS cum testimonio proprio (navigatrum confirmationem postulat)
+fingerprint	Vestigium testimonii
+ocr	Textum lege (OCR)
+ocr_copied	Textus in tabulam exscriptorum copiatus est
+highlight_clicks	Clicos illustra
+highlight_keys	Compendia pressa ostende
+shortcuts	Compendia: F9 incipit/sistit · F10 intermittit · F8 capit
+trim_visual	Sectio visualis
+trim_selected	Duratio electa
+trim_exact	Exacte seca (recodificat)
+trim_quick	Celeriter seca (sine recodificatione)
+trim_close	Claude
+trim_loading	tabulae onerantur…
+trim_no_duration	Durationem clipei invenire non possum.

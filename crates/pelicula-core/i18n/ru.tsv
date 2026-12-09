@@ -1,0 +1,181 @@
+tab_record	Запись
+tab_capture	Снимок экрана
+tab_library	Библиотека
+tab_share	Публикация
+tab_settings	Настройки
+tab_about	О программе
+mode	Что записывать
+mode_screen	Экран
+mode_screen_cam	Экран + камера
+mode_cam	Только камера
+mode_audio	Только звук
+target	Область захвата
+full_screen	Весь экран
+monitor	Монитор
+region	Выбранная область
+window	Окно
+window_title	Заголовок окна
+pick_region	Выбрать область…
+drag_hint	Выделите область мышью. Esc — отмена.
+mic	Микрофон
+system_audio	Звук компьютера
+off	Выкл.
+default_dev	По умолчанию
+device	Устройство…
+start	Начать запись
+stop	Остановить
+pause	Пауза
+resume	Продолжить
+cancel	Отмена
+replay_start	Запустить буфер повтора
+replay_save	Сохранить последние секунды
+stream	В эфир (RTMP)
+stream_url	URL трансляции
+recording	Идёт запись
+paused	Пауза
+ready	Готово к записи
+saved	Сохранено
+shot_now	Снять сейчас
+shot_delay	Снять через 3 с
+shot_region	Снять область…
+t_arrow	Стрелка
+t_line	Линия
+t_rect	Прямоугольник
+t_ellipse	Эллипс
+t_highlight	Выделение
+t_blur	Пикселизация
+t_pen	Перо
+t_text	Текст
+t_step	Нумерованный шаг
+undo	Отменить
+clear	Очистить всё
+save	Сохранить
+copy	Копировать
+thickness	Толщина
+color	Цвет
+no_image	Снимка пока нет. Сделайте его кнопками выше.
+search	Поиск (слова или #тег)
+tags	Теги
+collections	Коллекции
+add	Добавить
+open	Открыть
+folder	Показать в папке
+share	Поделиться
+trim	Обрезать
+gif	Создать GIF
+encrypt	Зашифровать
+decrypt	Расшифровать
+delete	Удалить
+transcribe	Расшифровать речь
+password	Пароль
+from_s	С (с)
+to_s	До (с)
+empty_library	Библиотека пуста.
+server_start	Запустить сервер публикации
+server_stop	Остановить сервер
+server_running	Сервер работает по адресу
+server_off	Сервер остановлен; ссылки недоступны.
+link_copied	Ссылка скопирована в буфер обмена
+copy_link	Копировать ссылку
+copy_embed	Копировать код вставки
+views	Просмотры
+visitors	Зрители
+watch_time	Время просмотра
+revoke	Отозвать ссылку
+revoked	отозвана/истекла
+expires_hours	Срок действия (часы, 0 = бессрочно)
+upload_webdav	Загрузить по WebDAV
+upload_custom	Загрузить на свой адрес
+no_links	Ссылок пока нет. Поделитесь элементом из библиотеки.
+language	Язык
+output_dir	Папка для записей
+fps	Кадров в секунду
+quality	Качество
+q_low	Низкое
+q_medium	Среднее
+q_high	Высокое
+q_lossless	Без потерь
+container	Формат
+encoder	Кодировщик
+cursor	Показывать курсор
+countdown	Обратный отсчёт (с)
+max_duration	Максимальная длительность (с, 0 = без ограничения)
+webcam	Веб-камера
+pip_size	Размер камеры (%)
+pip_corner	Угол камеры
+minimize	Сворачивать окно во время записи
+auto_copy	Автоматически копировать ссылку после публикации
+port	Порт
+lan	Доступно из локальной сети
+ffmpeg_path	Путь к FFmpeg (пусто = автоматически)
+replay_secs	Буфер повтора (с)
+save_settings	Сохранить настройки
+no_ffmpeg	FFmpeg не найден. Установите его или укажите путь в настройках.
+about_text	Запись экрана, снимки с пометками и публикация на собственном сервере. Бесплатно, без учётной записи, без облака, без слежки.
+fx_mirror	Зеркало
+fx_flip	Переворот
+fx_gray	Оттенки серого
+fx_sepia	Сепия
+fx_negative	Негатив
+fx_blur	Размытие
+fx_pixel	Пикселизация
+fx_edges	Контуры
+fx_vignette	Виньетка
+fx_sharpen	Резкость
+fx_warm	Тёплый
+fx_cool	Холодный
+fx_vivid	Яркий
+fx_poster	Постер
+fx_oldfilm	Старая плёнка
+fx_glitch	Глитч
+fx_greenscreen	Хромакей
+effects	Эффекты камеры
+cam_photo	Фото с камеры
+cam_source_hint	устройство, видео- или графический файл либо URL потока
+cam_size	Разрешение камеры (например, 1280x720)
+pip_circle	Круглая камера
+virtual_cam	Виртуальная камера
+net_cam	Сетевая камера
+live	В эфире
+log_ips	Хранить IP-адреса посетителей (иначе только псевдоним)
+confirm_delete	Действительно удалить файл? Нажмите ещё раз.
+password_again	Пароль ещё раз
+password_mismatch	Пароли не совпадают.
+precise	точно (с перекодированием)
+recover	Восстановить прерванные записи
+download	Скачать
+speed	Скорость
+shared_with	доступно для
+t_redact	Скрыть
+t_spotlight	Подсветка
+redo	Повторить
+beautify	Рамка
+qr	QR-код
+auto_share	Автоматически публиковать после записи
+mic_denoise	Подавлять шум микрофона
+separate_audio	Микрофон и звук на отдельных дорожках
+follow_mouse	Область следует за курсором
+show_region	Показывать границу области
+max_size	Максимальный размер (МиБ, 0 = без ограничения)
+hotkeys_global	Глобальные сочетания клавиш (Ctrl+Alt+F8/F9/F10)
+blur_region	Размыть область (X,Y,ШxВ)
+audio_fix	Очистить звук
+burn_subs	Вшить субтитры
+frame_video	Поместить на фон
+max_views	Максимум просмотров (0 = без ограничения)
+no_download	Без кнопки скачивания
+low_disk	Диск почти заполнен: запись остановлена и сохранена.
+https	HTTPS с самоподписанным сертификатом (браузер запросит подтверждение)
+fingerprint	Отпечаток сертификата
+ocr	Распознать текст (OCR)
+ocr_copied	Текст скопирован в буфер обмена
+highlight_clicks	Подсвечивать щелчки
+highlight_keys	Показывать нажатые сочетания клавиш
+shortcuts	Сочетания клавиш: F9 старт/стоп · F10 пауза · F8 снимок экрана
+trim_visual	Визуальная обрезка
+trim_selected	Выбранная длительность
+trim_exact	Обрезать точно (с перекодированием)
+trim_quick	Обрезать быстро (без перекодирования)
+trim_close	Закрыть
+trim_loading	загрузка кадров…
+trim_no_duration	Не удаётся определить длительность клипа.

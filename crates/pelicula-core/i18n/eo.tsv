@@ -1,0 +1,181 @@
+tab_record	Registrado
+tab_capture	Ekrankopio
+tab_library	Biblioteko
+tab_share	Kunhavigo
+tab_settings	Agordoj
+tab_about	Pri
+mode	Kion registri
+mode_screen	Ekrano
+mode_screen_cam	Ekrano + kamerao
+mode_cam	Nur kamerao
+mode_audio	Nur sono
+target	Kaptota areo
+full_screen	Tuta ekrano
+monitor	Ekrano (monitoro)
+region	Elektita areo
+window	Fenestro
+window_title	Titolo de la fenestro
+pick_region	Elekti areon…
+drag_hint	Trenu per la muso por elekti la areon. Esc nuligas.
+mic	Mikrofono
+system_audio	Sono de la komputilo
+off	Malŝaltita
+default_dev	Defaŭlta
+device	Aparato…
+start	Komenci registradon
+stop	Halti
+pause	Paŭzo
+resume	Daŭrigi
+cancel	Rezigni
+replay_start	Startigi la reludan bufron
+replay_save	Konservi la lastajn sekundojn
+stream	Elsendi viva (RTMP)
+stream_url	Adreso de la fluo
+recording	Registrado okazas
+paused	Paŭzita
+ready	Preta por registri
+saved	Konservita
+shot_now	Kapti nun
+shot_delay	Kapti post 3 s
+shot_region	Kapti areon…
+t_arrow	Sago
+t_line	Linio
+t_rect	Rektangulo
+t_ellipse	Elipso
+t_highlight	Emfazo
+t_blur	Pikselado
+t_pen	Skribilo
+t_text	Teksto
+t_step	Numerita paŝo
+undo	Malfari la lastan
+clear	Forigi ĉion
+save	Konservi
+copy	Kopii
+thickness	Dikeco
+color	Koloro
+no_image	Ankoraŭ neniu ekrankopio. Faru unu per la supraj butonoj.
+search	Serĉi (vortoj aŭ #etikedo)
+tags	Etikedoj
+collections	Kolektoj
+add	Aldoni
+open	Malfermi
+folder	Montri en dosierujo
+share	Kunhavigi
+trim	Tondi
+gif	Fari GIF
+encrypt	Ĉifri
+decrypt	Malĉifri
+delete	Forigi
+transcribe	Transskribi
+password	Pasvorto
+from_s	De (s)
+to_s	Ĝis (s)
+empty_library	La biblioteko estas malplena.
+server_start	Startigi la kunhavigan servilon
+server_stop	Haltigi la servilon
+server_running	La servilo funkcias ĉe
+server_off	La servilo estas haltigita; la ligiloj ne estas atingeblaj.
+link_copied	Ligilo kopiita al la tondujo
+copy_link	Kopii la ligilon
+copy_embed	Kopii la enkorpigan kodon
+views	Spektoj
+visitors	Vizitantoj
+watch_time	Spektita tempo
+revoke	Revoki la ligilon
+revoked	revokita/eksvalidiĝinta
+expires_hours	Eksvalidiĝas post (horoj, 0 = neniam)
+upload_webdav	Alŝuti per WebDAV
+upload_custom	Alŝuti al propra adreso
+no_links	Ankoraŭ neniu ligilo. Kunhavigu elementon el la Biblioteko.
+language	Lingvo
+output_dir	Eliga dosierujo
+fps	Kadroj sekunde
+quality	Kvalito
+q_low	Malalta
+q_medium	Meza
+q_high	Alta
+q_lossless	Senperda
+container	Formato
+encoder	Kodilo
+cursor	Montri la kursoron
+countdown	Retronombrado (s)
+max_duration	Maksimuma daŭro (s, 0 = senlima)
+webcam	Retkamerao
+pip_size	Grandeco de la kamerao (%)
+pip_corner	Angulo de la kamerao
+minimize	Malgrandigi la fenestron dum registrado
+auto_copy	Aŭtomate kopii la ligilon post kunhavigo
+port	Pordo
+lan	Atingebla el la loka reto
+ffmpeg_path	Vojo al FFmpeg (malplena = aŭtomate)
+replay_secs	Reluda bufro (s)
+save_settings	Konservi la agordojn
+no_ffmpeg	FFmpeg ne troviĝis. Instalu ĝin aŭ indiku la vojon en la Agordoj.
+about_text	Ekranregistrado, komentariitaj ekrankopioj kaj memgastigata kunhavigo. Libera, sen konto, sen nubo, sen spurado.
+fx_mirror	Spegulo
+fx_flip	Renversita
+fx_gray	Nigrablanka
+fx_sepia	Sepio
+fx_negative	Negativo
+fx_blur	Malklarigita
+fx_pixel	Pikselita
+fx_edges	Konturoj
+fx_vignette	Vinjeto
+fx_sharpen	Akrigita
+fx_warm	Varma
+fx_cool	Malvarma
+fx_vivid	Vigla
+fx_poster	Afiŝo
+fx_oldfilm	Malnova filmo
+fx_glitch	Cifereca difekto
+fx_greenscreen	Verda ekrano
+effects	Efektoj por la kamerao
+cam_photo	Foto per la kamerao
+cam_source_hint	aparato, vidbendo/bildo aŭ adreso de fluo
+cam_size	Distingivo de la kamerao (ekz. 1280x720)
+pip_circle	Ronda kamerao
+virtual_cam	Virtuala kamerao
+net_cam	Reta kamerao
+live	Rekte
+log_ips	Konservi la IP-adresojn de vizitantoj (alie nur kaŝnomon)
+confirm_delete	Ĉu vere forigi la dosieron? Premu denove.
+password_again	Pasvorto, denove
+password_mismatch	La pasvortoj ne kongruas.
+precise	preciza (rekodigas)
+recover	Rekuperi interrompitajn registraĵojn
+download	Elŝuti
+speed	Rapideco
+shared_with	kunhavigita kun
+t_redact	Kovrado
+t_spotlight	Spotlumo
+redo	Refari
+beautify	Enkadrigi
+qr	QR-kodo
+auto_share	Aŭtomate kunhavigi post registrado
+mic_denoise	Redukti la bruon de la mikrofono
+separate_audio	Mikrofono kaj sono sur apartaj sonspuroj
+follow_mouse	La areo sekvas la kursoron
+show_region	Montri la kadron de la areo
+max_size	Maksimuma grandeco (MiB, 0 = senlima)
+hotkeys_global	Ĝeneralaj fulmklavoj (Ctrl+Alt+F8/F9/F10)
+blur_region	Malklarigi la areon (X,Y,LxH)
+audio_fix	Purigi la sonon
+burn_subs	Brandi la subtitolojn
+frame_video	Enkadrigi sur fono
+max_views	Maksimumaj spektoj (0 = senlima)
+no_download	Sen elŝuta butono
+low_disk	Disko preskaŭ plena: la registrado estis haltigita kaj konservita.
+https	HTTPS kun propra atestilo (la retumilo petas konfirmon)
+fingerprint	Fingrospuro de la atestilo
+ocr	Legi la tekston (OCR)
+ocr_copied	Teksto kopiita al la tondujo
+highlight_clicks	Emfazi la klakojn
+highlight_keys	Montri la premitajn fulmklavojn
+shortcuts	Fulmklavoj: F9 startigas/haltigas · F10 paŭzas · F8 ekrankopio
+trim_visual	Vida tondado
+trim_selected	Elektita daŭro
+trim_exact	Tondi precize (rekodigas)
+trim_quick	Tondi rapide (sen rekodigo)
+trim_close	Fermi
+trim_loading	kadroj ŝargiĝas…
+trim_no_duration	Mi ne povas ekscii la daŭron de la klipo.

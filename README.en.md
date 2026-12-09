@@ -2,13 +2,15 @@
 
 **Screen recording, annotated screenshots and self-hosted sharing — in Rust, with no account, no cloud and no tracking.**
 
-[🇷🇴 Română](README.md) · 🇬🇧 English
+<!-- langbar -->
+[Română](README.md) · English · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
+<!-- /langbar -->
 
 PELICULA is a clean-room, from-scratch implementation of the "record my screen
 and send a link straight away" category of tools. The key difference: the link
 points to **your own computer or server**, not to someone else's cloud.
 
-> Status: `0.1.0-alpha.4`. Verified end to end on Linux/X11. Windows and macOS
+> Status: `0.1.0-alpha.5`. Verified end to end on Linux/X11. Windows and macOS
 > code paths are written and unit-tested but **have not yet been run on real
 > machines** — see [Known limitations](#known-limitations).
 
@@ -28,7 +30,7 @@ points to **your own computer or server**, not to someone else's cloud.
 | Tags and collections | local searchable library |
 | Encryption | chunked XChaCha20-Poly1305 with a passphrase for library files |
 | Dictation / transcription | local `.vtt` subtitles through a whisper.cpp executable (optional) |
-| Windows, macOS, Linux; 8 languages | ro, en, fr, it, es, pt, de, hu |
+| Windows, macOS, Linux; 27 languages | ro, en, fr, it, es, pt, de, hu + 19 languages added in alpha.5 (see below) |
 
 ### Beyond the basics
 
@@ -62,6 +64,15 @@ only) · AppImage / PortableApps-format / DMG packaging scripts · an untested
 Wayland portal path and Windows WASAPI system-audio capture. The whole
 workspace now type-checks for Windows and macOS, but has still never run there.
 
+### Languages (alpha.5)
+
+The interface, this README and the presentation page exist in 27 languages:
+ro, en, fr, it, es, pt, de, hu and, added in alpha.5, the languages of
+Romania's national minorities — uk, rmy, tr, crh, ru, sr (Cyrillic), sk, bg,
+hr, el, yi (right to left), cs, pl, hy, rue, sq, mk — plus Esperanto (eo) and
+Latin (la). The GUI embeds the DejaVu Sans font so that Armenian and Yiddish
+display on every system.
+
 ## Install
 
 [FFmpeg](https://ffmpeg.org) must be on `PATH`, next to the executable, or set in Settings.
@@ -92,13 +103,12 @@ front; link passwords travel as Basic auth, so **use HTTPS outside your LAN**.
 ## Known limitations
 
 - **Windows and macOS are untested on real hardware.** Their capture commands are generated and unit-tested, and CI builds all three systems, but the first real run is yours; reports are welcome.
-- **Wayland**: capture uses X11; native Wayland windows are not visible. Use an Xorg session. PipeWire portal capture is on the roadmap.
+- **Wayland**: normal capture uses X11. A path through the system portal exists (`pelicula record --wayland`, only in builds with `--features wayland`, needs GStreamer) but has **never been run**; until confirmed, use an Xorg session.
 - **Computer audio** works out of the box on Linux; Windows needs "Stereo Mix" or a virtual audio cable, macOS a loopback device such as BlackHole.
 - **Real webcams, microphone, system audio, the virtual camera and transcription** could not be exercised in the build environment (no devices). Effects and picture-in-picture were verified with a file used as the camera, RTMP with a local server.
-- Global shortcuts are registered with the system, but their firing could not be verified in the build environment.
+- The GUI's global shortcuts are registered with the system, but their firing could not be verified in the build environment; as a fallback, bind `pelicula toggle` and `pelicula stop` in your desktop settings.
 - The full list of known problems is in [AUDIT.md](AUDIT.md) (Romanian).
-- **Global shortcuts** are done by binding the CLI commands in your desktop settings for now.
-- The fr, it, es, pt, de and hu translations need review by native speakers.
+- Translations (interface, README, presentation page) into every language other than Romanian and English are AI-assisted and **not reviewed by native speakers**; least certain: rmy, crh, yi, rue, eo, la. Corrections are welcome.
 
 ## Licence and provenance
 

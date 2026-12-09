@@ -1,5 +1,13 @@
 # Jurnal de modificări
 
+## 0.1.0-alpha.5 — 2026-12-09
+
+- Interfața în 27 de limbi (ro, en, fr, it, es, pt, de, hu + uk, rmy, tr, crh, ru, sr, sk, bg, hr, el, yi, cs, pl, hy, rue, sq, mk, eo, la): textele sunt acum fișiere `crates/pelicula-core/i18n/<cod>.tsv`, cu teste de completitudine, de scriere și de marcatori.
+- Idiș (de la dreapta la stânga) în interfața grafică și în pagina de vizionare (`dir="rtl"`); font DejaVu Sans încorporat pentru armeană și idiș.
+- README în 27 de limbi (`README.<cod>.md`, bară de limbi generată de `scripts/langbar.py`).
+- Pagină de prezentare în 27 de limbi (`site/`, construită cu `site/build.py`; fără scripturi externe, cu CSP prin hash).
+- Traducerile noi sunt asistate de IA și nerevizuite de vorbitori nativi.
+
 ## 0.1.0-alpha.4 — 2026-12-09
 
 Cele nouă puncte din propuneri, lucrate cu agenți în pachete separate (vezi AUDIT.md, runda 3).

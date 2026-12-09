@@ -1,0 +1,181 @@
+tab_record	Nagrywanie
+tab_capture	Zrzut ekranu
+tab_library	Biblioteka
+tab_share	Udostępnianie
+tab_settings	Ustawienia
+tab_about	O programie
+mode	Co nagrywać
+mode_screen	Ekran
+mode_screen_cam	Ekran + kamera
+mode_cam	Tylko kamera
+mode_audio	Tylko dźwięk
+target	Obszar nagrywania
+full_screen	Cały ekran
+monitor	Monitor
+region	Wybrany obszar
+window	Okno
+window_title	Tytuł okna
+pick_region	Wybierz obszar…
+drag_hint	Przeciągnij myszą, aby wybrać obszar. Esc anuluje.
+mic	Mikrofon
+system_audio	Dźwięk komputera
+off	Wyłączony
+default_dev	Domyślne
+device	Urządzenie…
+start	Rozpocznij nagrywanie
+stop	Zatrzymaj
+pause	Pauza
+resume	Wznów
+cancel	Anuluj
+replay_start	Włącz bufor powtórek
+replay_save	Zapisz ostatnie sekundy
+stream	Transmisja na żywo (RTMP)
+stream_url	Adres strumienia
+recording	Trwa nagrywanie
+paused	Wstrzymano
+ready	Gotowe do nagrywania
+saved	Zapisano
+shot_now	Zrób zrzut teraz
+shot_delay	Zrób zrzut za 3 s
+shot_region	Zrób zrzut obszaru…
+t_arrow	Strzałka
+t_line	Linia
+t_rect	Prostokąt
+t_ellipse	Elipsa
+t_highlight	Zakreślacz
+t_blur	Pikselizacja
+t_pen	Pióro
+t_text	Tekst
+t_step	Krok numerowany
+undo	Cofnij ostatnie
+clear	Wyczyść wszystko
+save	Zapisz
+copy	Kopiuj
+thickness	Grubość
+color	Kolor
+no_image	Brak zrzutów. Zrób jeden za pomocą przycisków powyżej.
+search	Szukaj (słowa lub #tag)
+tags	Tagi
+collections	Kolekcje
+add	Dodaj
+open	Otwórz
+folder	Pokaż w folderze
+share	Udostępnij
+trim	Przytnij
+gif	Utwórz GIF
+encrypt	Zaszyfruj
+decrypt	Odszyfruj
+delete	Usuń
+transcribe	Transkrybuj
+password	Hasło
+from_s	Od (s)
+to_s	Do (s)
+empty_library	Biblioteka jest pusta.
+server_start	Uruchom serwer udostępniania
+server_stop	Zatrzymaj serwer
+server_running	Serwer działa pod adresem
+server_off	Serwer jest zatrzymany; linki są niedostępne.
+link_copied	Link skopiowany do schowka
+copy_link	Kopiuj link
+copy_embed	Kopiuj kod osadzania
+views	Wyświetlenia
+visitors	Odwiedzający
+watch_time	Czas oglądania
+revoke	Unieważnij link
+revoked	unieważniony/wygasły
+expires_hours	Wygasa po (godz., 0 = nigdy)
+upload_webdav	Wyślij na WebDAV
+upload_custom	Wyślij pod własny adres
+no_links	Brak linków. Udostępnij element z Biblioteki.
+language	Język
+output_dir	Folder docelowy
+fps	Klatki na sekundę
+quality	Jakość
+q_low	Niska
+q_medium	Średnia
+q_high	Wysoka
+q_lossless	Bezstratna
+container	Format
+encoder	Koder
+cursor	Pokaż kursor
+countdown	Odliczanie (s)
+max_duration	Maksymalny czas (s, 0 = bez limitu)
+webcam	Kamera internetowa
+pip_size	Rozmiar kamery (%)
+pip_corner	Róg kamery
+minimize	Minimalizuj okno na czas nagrywania
+auto_copy	Automatycznie kopiuj link po udostępnieniu
+port	Port
+lan	Dostępny w sieci lokalnej
+ffmpeg_path	Ścieżka do FFmpeg (puste = automatycznie)
+replay_secs	Bufor powtórek (s)
+save_settings	Zapisz ustawienia
+no_ffmpeg	Nie znaleziono FFmpeg. Zainstaluj go lub wskaż ścieżkę w Ustawieniach.
+about_text	Nagrywanie ekranu, zrzuty z adnotacjami i samodzielnie hostowane udostępnianie. Wolne, bez konta, bez chmury, bez śledzenia.
+fx_mirror	Lustro
+fx_flip	Odwrócenie
+fx_gray	Czarno-biały
+fx_sepia	Sepia
+fx_negative	Negatyw
+fx_blur	Rozmycie
+fx_pixel	Pikselizacja
+fx_edges	Krawędzie
+fx_vignette	Winieta
+fx_sharpen	Wyostrzenie
+fx_warm	Ciepły
+fx_cool	Zimny
+fx_vivid	Intensywny
+fx_poster	Posteryzacja
+fx_oldfilm	Stary film
+fx_glitch	Zakłócenia cyfrowe
+fx_greenscreen	Zielone tło
+effects	Efekty kamery
+cam_photo	Zdjęcie z kamery
+cam_source_hint	urządzenie, plik wideo/obraz lub adres strumienia
+cam_size	Rozdzielczość kamery (np. 1280x720)
+pip_circle	Okrągła kamera
+virtual_cam	Kamera wirtualna
+net_cam	Kamera sieciowa
+live	Na żywo
+log_ips	Zachowuj adresy IP odwiedzających (w przeciwnym razie tylko pseudonim)
+confirm_delete	Na pewno usunąć plik? Naciśnij ponownie.
+password_again	Powtórz hasło
+password_mismatch	Hasła nie są zgodne.
+precise	dokładnie (z ponownym kodowaniem)
+recover	Odzyskaj przerwane nagrania
+download	Pobierz
+speed	Prędkość
+shared_with	udostępniono dla
+t_redact	Zasłonięcie
+t_spotlight	Reflektor
+redo	Ponów
+beautify	Dodaj ramkę
+qr	Kod QR
+auto_share	Udostępnij automatycznie po nagraniu
+mic_denoise	Redukuj szum mikrofonu
+separate_audio	Mikrofon i dźwięk na osobnych ścieżkach
+follow_mouse	Obszar podąża za kursorem
+show_region	Pokaż ramkę obszaru
+max_size	Maksymalny rozmiar (MiB, 0 = bez limitu)
+hotkeys_global	Skróty globalne (Ctrl+Alt+F8/F9/F10)
+blur_region	Rozmyj obszar (X,Y,SxW)
+audio_fix	Oczyść dźwięk
+burn_subs	Wypal napisy
+frame_video	Umieść na tle
+max_views	Maksymalna liczba wyświetleń (0 = bez limitu)
+no_download	Bez przycisku pobierania
+low_disk	Dysk prawie pełny: nagrywanie zatrzymano i zapisano.
+https	HTTPS z własnym certyfikatem (przeglądarka poprosi o potwierdzenie)
+fingerprint	Odcisk certyfikatu
+ocr	Odczytaj tekst (OCR)
+ocr_copied	Tekst skopiowany do schowka
+highlight_clicks	Wyróżniaj kliknięcia
+highlight_keys	Pokazuj naciskane skróty
+shortcuts	Skróty: F9 start/stop · F10 pauza · F8 zrzut
+trim_visual	Przycinanie wizualne
+trim_selected	Wybrany czas
+trim_exact	Przytnij dokładnie (z ponownym kodowaniem)
+trim_quick	Przytnij szybko (bez ponownego kodowania)
+trim_close	Zamknij
+trim_loading	wczytywanie klatek…
+trim_no_duration	Nie można ustalić długości klipu.

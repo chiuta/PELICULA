@@ -1,0 +1,181 @@
+tab_record	Kayıt
+tab_capture	Ekran görüntüsü
+tab_library	Kitaplık
+tab_share	Paylaşım
+tab_settings	Ayarlar
+tab_about	Hakkında
+mode	Ne kaydedilecek
+mode_screen	Ekran
+mode_screen_cam	Ekran + kamera
+mode_cam	Yalnızca kamera
+mode_audio	Yalnızca ses
+target	Yakalama alanı
+full_screen	Tam ekran
+monitor	Monitör
+region	Seçilen bölge
+window	Pencere
+window_title	Pencere başlığı
+pick_region	Bölge seç…
+drag_hint	Bölgeyi seçmek için fareyle sürükleyin. Esc iptal eder.
+mic	Mikrofon
+system_audio	Bilgisayar sesi
+off	Kapalı
+default_dev	Varsayılan
+device	Aygıt…
+start	Kaydı başlat
+stop	Durdur
+pause	Duraklat
+resume	Sürdür
+cancel	İptal
+replay_start	Yeniden oynatma arabelleğini başlat
+replay_save	Son saniyeleri kaydet
+stream	Canlı yayına geç (RTMP)
+stream_url	Yayın adresi
+recording	Kayıt yapılıyor
+paused	Duraklatıldı
+ready	Kayda hazır
+saved	Kaydedildi
+shot_now	Şimdi yakala
+shot_delay	3 sn sonra yakala
+shot_region	Bir bölge yakala…
+t_arrow	Ok
+t_line	Çizgi
+t_rect	Dikdörtgen
+t_ellipse	Elips
+t_highlight	Vurgula
+t_blur	Pikselle
+t_pen	Kalem
+t_text	Metin
+t_step	Numaralı adım
+undo	Geri al
+clear	Tümünü temizle
+save	Kaydet
+copy	Kopyala
+thickness	Kalınlık
+color	Renk
+no_image	Henüz ekran görüntüsü yok. Yukarıdaki düğmelerle bir tane alın.
+search	Ara (sözcük veya #etiket)
+tags	Etiketler
+collections	Koleksiyonlar
+add	Ekle
+open	Aç
+folder	Klasörde göster
+share	Paylaş
+trim	Kırp
+gif	GIF oluştur
+encrypt	Şifrele
+decrypt	Şifreyi çöz
+delete	Sil
+transcribe	Yazıya dök
+password	Parola
+from_s	Başlangıç (sn)
+to_s	Bitiş (sn)
+empty_library	Kitaplık boş.
+server_start	Paylaşım sunucusunu başlat
+server_stop	Sunucuyu durdur
+server_running	Sunucu şu adreste çalışıyor
+server_off	Sunucu durduruldu; bağlantılara erişilemiyor.
+link_copied	Bağlantı panoya kopyalandı
+copy_link	Bağlantıyı kopyala
+copy_embed	Gömme kodunu kopyala
+views	Görüntülenme
+visitors	Ziyaretçi
+watch_time	İzlenme süresi
+revoke	Bağlantıyı iptal et
+revoked	iptal edildi/süresi doldu
+expires_hours	Geçerlilik süresi (saat, 0 = süresiz)
+upload_webdav	WebDAV'a yükle
+upload_custom	Özel uç noktaya yükle
+no_links	Henüz bağlantı yok. Kitaplıktan bir öğeyi paylaşın.
+language	Dil
+output_dir	Çıktı klasörü
+fps	Saniyedeki kare sayısı
+quality	Kalite
+q_low	Düşük
+q_medium	Orta
+q_high	Yüksek
+q_lossless	Kayıpsız
+container	Biçim
+encoder	Kodlayıcı
+cursor	İmleci göster
+countdown	Geri sayım (sn)
+max_duration	En uzun süre (sn, 0 = sınırsız)
+webcam	Web kamerası
+pip_size	Kamera boyutu (%)
+pip_corner	Kamera köşesi
+minimize	Kayıt sırasında pencereyi küçült
+auto_copy	Paylaşımdan sonra bağlantıyı otomatik kopyala
+port	Bağlantı noktası
+lan	Yerel ağdan erişilebilir
+ffmpeg_path	FFmpeg yolu (boş = otomatik)
+replay_secs	Yeniden oynatma arabelleği (sn)
+save_settings	Ayarları kaydet
+no_ffmpeg	FFmpeg bulunamadı. Kurun veya yolunu Ayarlar'da belirtin.
+about_text	Ekran kaydı, açıklamalı ekran görüntüleri ve kendi sunucunuzdan paylaşım. Ücretsiz; hesap, bulut ve izleme yok.
+fx_mirror	Ayna
+fx_flip	Ters çevir
+fx_gray	Gri tonlama
+fx_sepia	Sepya
+fx_negative	Negatif
+fx_blur	Bulanıklaştır
+fx_pixel	Piksel
+fx_edges	Kenarlar
+fx_vignette	Vinyet
+fx_sharpen	Keskinleştir
+fx_warm	Sıcak
+fx_cool	Soğuk
+fx_vivid	Canlı
+fx_poster	Poster
+fx_oldfilm	Eski film
+fx_glitch	Parazit
+fx_greenscreen	Yeşil perde
+effects	Kamera efektleri
+cam_photo	Kamera fotoğrafı
+cam_source_hint	aygıt, video/resim dosyası veya yayın adresi
+cam_size	Kamera çözünürlüğü (ör. 1280x720)
+pip_circle	Yuvarlak kamera
+virtual_cam	Sanal kamera
+net_cam	Ağ kamerası
+live	Canlı
+log_ips	Ziyaretçilerin IP adreslerini sakla (aksi halde yalnızca takma ad)
+confirm_delete	Dosya gerçekten silinsin mi? Tekrar basın.
+password_again	Parola (tekrar)
+password_mismatch	Parolalar eşleşmiyor.
+precise	tam (yeniden kodlar)
+recover	Kesintiye uğrayan kayıtları kurtar
+download	İndir
+speed	Hız
+shared_with	şunla paylaşıldı
+t_redact	Karart
+t_spotlight	Spot ışığı
+redo	Yinele
+beautify	Çerçeve
+qr	QR kodu
+auto_share	Kayıttan sonra otomatik paylaş
+mic_denoise	Mikrofon gürültüsünü azalt
+separate_audio	Mikrofon ve sesi ayrı kanallara kaydet
+follow_mouse	Bölge imleci izlesin
+show_region	Bölge kenarlığını göster
+max_size	En büyük boyut (MiB, 0 = sınırsız)
+hotkeys_global	Genel kısayollar (Ctrl+Alt+F8/F9/F10)
+blur_region	Bölgeyi bulanıklaştır (X,Y,GxY)
+audio_fix	Sesi temizle
+burn_subs	Altyazıları videoya göm
+frame_video	Arka plana çerçevele
+max_views	En çok görüntülenme (0 = sınırsız)
+no_download	İndirme düğmesi olmasın
+low_disk	Disk neredeyse dolu: kayıt durduruldu ve kaydedildi.
+https	Kendi imzalı sertifikayla HTTPS (tarayıcı onay ister)
+fingerprint	Sertifika parmak izi
+ocr	Metni oku (OCR)
+ocr_copied	Metin panoya kopyalandı
+highlight_clicks	Tıklamaları vurgula
+highlight_keys	Basılan kısayolları göster
+shortcuts	Kısayollar: F9 başlat/durdur · F10 duraklat · F8 ekran görüntüsü
+trim_visual	Görsel kırpma
+trim_selected	Seçilen süre
+trim_exact	Tam kes (yeniden kodlar)
+trim_quick	Hızlı kes (yeniden kodlamadan)
+trim_close	Kapat
+trim_loading	kareler yükleniyor…
+trim_no_duration	Klip süresi belirlenemiyor.

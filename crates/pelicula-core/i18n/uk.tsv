@@ -1,0 +1,181 @@
+tab_record	Запис
+tab_capture	Знімок екрана
+tab_library	Бібліотека
+tab_share	Поширення
+tab_settings	Налаштування
+tab_about	Про програму
+mode	Що записувати
+mode_screen	Екран
+mode_screen_cam	Екран + камера
+mode_cam	Лише камера
+mode_audio	Лише звук
+target	Ділянка захоплення
+full_screen	Весь екран
+monitor	Монітор
+region	Вибрана ділянка
+window	Вікно
+window_title	Заголовок вікна
+pick_region	Вибрати ділянку…
+drag_hint	Проведіть мишею, щоб вибрати ділянку. Esc — скасувати.
+mic	Мікрофон
+system_audio	Звук комп’ютера
+off	Вимкнено
+default_dev	Типовий
+device	Пристрій…
+start	Почати запис
+stop	Зупинити
+pause	Пауза
+resume	Продовжити
+cancel	Скасувати
+replay_start	Запустити буфер повтору
+replay_save	Зберегти останні секунди
+stream	Вийти в ефір (RTMP)
+stream_url	URL трансляції
+recording	Триває запис
+paused	Призупинено
+ready	Готово до запису
+saved	Збережено
+shot_now	Зняти зараз
+shot_delay	Зняти через 3 с
+shot_region	Зняти ділянку…
+t_arrow	Стрілка
+t_line	Лінія
+t_rect	Прямокутник
+t_ellipse	Еліпс
+t_highlight	Виділення
+t_blur	Пікселізація
+t_pen	Перо
+t_text	Текст
+t_step	Нумерований крок
+undo	Скасувати дію
+clear	Очистити все
+save	Зберегти
+copy	Копіювати
+thickness	Товщина
+color	Колір
+no_image	Знімка ще немає. Зробіть його кнопками вище.
+search	Пошук (слова або #тег)
+tags	Теги
+collections	Колекції
+add	Додати
+open	Відкрити
+folder	Показати в теці
+share	Поділитися
+trim	Обрізати
+gif	Створити GIF
+encrypt	Зашифрувати
+decrypt	Розшифрувати
+delete	Видалити
+transcribe	Транскрибувати
+password	Пароль
+from_s	Від (с)
+to_s	До (с)
+empty_library	Бібліотека порожня.
+server_start	Запустити сервер поширення
+server_stop	Зупинити сервер
+server_running	Сервер працює за адресою
+server_off	Сервер зупинено; посилання недоступні.
+link_copied	Посилання скопійовано до буфера обміну
+copy_link	Копіювати посилання
+copy_embed	Копіювати код вбудовування
+views	Перегляди
+visitors	Відвідувачі
+watch_time	Час перегляду
+revoke	Відкликати посилання
+revoked	відкликано/термін дії минув
+expires_hours	Спливає через (годин, 0 = ніколи)
+upload_webdav	Завантажити на WebDAV
+upload_custom	Завантажити на власну кінцеву точку
+no_links	Посилань ще немає. Поділіться елементом із бібліотеки.
+language	Мова
+output_dir	Тека виводу
+fps	Кадрів за секунду
+quality	Якість
+q_low	Низька
+q_medium	Середня
+q_high	Висока
+q_lossless	Без втрат
+container	Формат
+encoder	Кодувальник
+cursor	Показувати курсор
+countdown	Зворотний відлік (с)
+max_duration	Максимальна тривалість (с, 0 = без обмежень)
+webcam	Вебкамера
+pip_size	Розмір камери (%)
+pip_corner	Кут камери
+minimize	Згортати вікно під час запису
+auto_copy	Автоматично копіювати посилання після поширення
+port	Порт
+lan	Доступний у локальній мережі
+ffmpeg_path	Шлях до FFmpeg (порожньо = автоматично)
+replay_secs	Буфер повтору (с)
+save_settings	Зберегти налаштування
+no_ffmpeg	FFmpeg не знайдено. Установіть його або вкажіть шлях у налаштуваннях.
+about_text	Запис екрана, анотовані знімки та самостійно розміщене поширення. Вільна програма: без облікового запису, без хмари, без стеження.
+fx_mirror	Дзеркало
+fx_flip	Переворот
+fx_gray	Відтінки сірого
+fx_sepia	Сепія
+fx_negative	Негатив
+fx_blur	Розмиття
+fx_pixel	Пікселізація
+fx_edges	Контури
+fx_vignette	Віньєтка
+fx_sharpen	Різкість
+fx_warm	Теплі тони
+fx_cool	Холодні тони
+fx_vivid	Насиченість
+fx_poster	Постеризація
+fx_oldfilm	Стара плівка
+fx_glitch	Глітч
+fx_greenscreen	Зелений екран
+effects	Ефекти камери
+cam_photo	Фото з камери
+cam_source_hint	пристрій, відео- чи графічний файл або URL потоку
+cam_size	Роздільна здатність камери (напр., 1280x720)
+pip_circle	Кругла камера
+virtual_cam	Віртуальна камера
+net_cam	Мережева камера
+live	Наживо
+log_ips	Зберігати IP-адреси відвідувачів (інакше лише псевдонім)
+confirm_delete	Справді видалити файл? Натисніть ще раз.
+password_again	Пароль ще раз
+password_mismatch	Паролі не збігаються.
+precise	точно (перекодовує)
+recover	Відновити перервані записи
+download	Завантажити
+speed	Швидкість
+shared_with	поширено з
+t_redact	Закреслення
+t_spotlight	Прожектор
+redo	Повторити дію
+beautify	Рамка
+qr	QR-код
+auto_share	Автоматично ділитися після запису
+mic_denoise	Зменшувати шум мікрофона
+separate_audio	Мікрофон і звук на окремих доріжках
+follow_mouse	Ділянка слідує за курсором
+show_region	Показувати межу ділянки
+max_size	Максимальний розмір (МіБ, 0 = без обмежень)
+hotkeys_global	Глобальні комбінації клавіш (Ctrl+Alt+F8/F9/F10)
+blur_region	Розмити ділянку (X,Y,ШxВ)
+audio_fix	Покращити звук
+burn_subs	Вшити субтитри
+frame_video	Розмістити на тлі
+max_views	Максимум переглядів (0 = без обмежень)
+no_download	Без кнопки завантаження
+low_disk	Диск майже заповнений: запис зупинено й збережено.
+https	HTTPS із самопідписаним сертифікатом (браузер попросить підтвердження)
+fingerprint	Відбиток сертифіката
+ocr	Розпізнати текст (OCR)
+ocr_copied	Текст скопійовано до буфера обміну
+highlight_clicks	Виділяти клацання
+highlight_keys	Показувати натиснуті комбінації
+shortcuts	Комбінації клавіш: F9 початок/зупинка · F10 пауза · F8 знімок
+trim_visual	Візуальне обрізання
+trim_selected	Вибрана тривалість
+trim_exact	Обрізати точно (перекодовує)
+trim_quick	Обрізати швидко (без перекодування)
+trim_close	Закрити
+trim_loading	завантаження кадрів…
+trim_no_duration	Не вдалося визначити тривалість кліпу.

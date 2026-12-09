@@ -364,7 +364,7 @@ impl TrimEditor {
 
     /// Desenează fereastra editorului; `busy` dezactivează tăierea cât rulează altă prelucrare.
     pub fn ui(&mut self, ctx: &egui::Context, lang: &str, busy: bool) -> Action {
-        let t = |k: &'static str| i18n::t(lang, k);
+        let t = |k: &'static str| i18n::t_ui(lang, k);
         self.poll(ctx);
         let mut action = Action::None;
         let mut open = true;

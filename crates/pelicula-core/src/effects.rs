@@ -53,7 +53,7 @@ mod tests {
         assert!(chain(&["hflip[x];movie=/etc/passwd".into()]).is_err());
         for (key, _) in CATALOG {
             let name = format!("fx_{key}");
-            assert!(crate::i18n::TABLE.iter().any(|(k, _)| *k == name), "lipsește traducerea pentru {name}");
+            assert!(crate::i18n::keys().contains(&name.as_str()), "lipsește traducerea pentru {name}");
         }
     }
 }

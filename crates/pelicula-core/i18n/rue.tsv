@@ -1,0 +1,181 @@
+tab_record	Записати
+tab_capture	Знимка екрана
+tab_library	Бібліотека
+tab_share	Ділїня
+tab_settings	Наставлїня
+tab_about	О проґрамі
+mode	Што записовати
+mode_screen	Екран
+mode_screen_cam	Екран + камера
+mode_cam	Лем камера
+mode_audio	Лем звук
+target	Область записованя
+full_screen	Цілый екран
+monitor	Монітор
+region	Выбрана область
+window	Окно
+window_title	Назва окна
+pick_region	Выбрати область…
+drag_hint	Потягніт мышов, жебы выбрати область. Esc скасує.
+mic	Мікрофон
+system_audio	Звук компютера
+off	Выпнуте
+default_dev	Стандартне
+device	Пристрій…
+start	Почати записованя
+stop	Стоп
+pause	Пауза
+resume	Продовжыти
+cancel	Скасовати
+replay_start	Запустити буфер повтору
+replay_save	Зберегти остатнї секунды
+stream	Выповідати наживо (RTMP)
+stream_url	Адреса выповіданя
+recording	Записованя
+paused	Пауза
+ready	Ґотове до записованя
+saved	Збережене
+shot_now	Знимкувати теперь
+shot_delay	Знимкувати за 3 с
+shot_region	Знимкувати область…
+t_arrow	Стрілка
+t_line	Лінія
+t_rect	Чотырикутник
+t_ellipse	Еліпс
+t_highlight	Выдїлёваня
+t_blur	Пікселізація
+t_pen	Перо
+t_text	Текст
+t_step	Нумерованый крок
+undo	Скасовати дію
+clear	Вычістити все
+save	Зберегти
+copy	Копіровати
+thickness	Товщина
+color	Колір
+no_image	Ёще нїт знимкы. Зробте єдну кнопками выше.
+search	Гледати (слова або #теґ)
+tags	Теґы
+collections	Збіркы
+add	Додати
+open	Отворити
+folder	Указати в папцї
+share	Поділити ся
+trim	Обтяти
+gif	Створити GIF
+encrypt	Зашіфровати
+decrypt	Розшіфровати
+delete	Выдалити
+transcribe	Транскрібовати
+password	Пароль
+from_s	Од (с)
+to_s	До (с)
+empty_library	Бібліотека є порожня.
+server_start	Запустити сервер ділїня
+server_stop	Зупинити сервер
+server_running	Сервер ходит на
+server_off	Сервер зупинений; одкликаня не суть досяжны.
+link_copied	Одкликаня скопіроване до буфера
+copy_link	Копіровати одкликаня
+copy_embed	Копіровати код вбудованя
+views	Переглядїня
+visitors	Ґосьці
+watch_time	Час переглядаваня
+revoke	Одкликати одкликаня
+revoked	одкликане/выгекло
+expires_hours	Выгекне по (годин, 0 = ніґда)
+upload_webdav	Загрузити на WebDAV
+upload_custom	Загрузити на властну адресу
+no_links	Ёще нїт одкликань. Поділте ся елементом з бібліотекы.
+language	Язык
+output_dir	Папка выводу
+fps	Кадры на секунду
+quality	Якость
+q_low	Низка
+q_medium	Середня
+q_high	Высока
+q_lossless	Без страты
+container	Формат
+encoder	Кодер
+cursor	Показовати курсор
+countdown	Одлік (с)
+max_duration	Максімална тривалость (с, 0 = без обмеженя)
+webcam	Вебкамера
+pip_size	Розмір камеры (%)
+pip_corner	Куток камеры
+minimize	Зменшыти окно під час записованя
+auto_copy	Автоматічно копіровати одкликаня по подїлїню
+port	Порт
+lan	Досяжне з локалной сітї
+ffmpeg_path	Дорога до FFmpeg (порожньо = автоматічно)
+replay_secs	Буфер повтору (с)
+save_settings	Зберегти наставлїня
+no_ffmpeg	FFmpeg не найдено. Встановте го або задайте дорогу в наставлїнях.
+about_text	Про проґраму: записованя екрана, знимкы з поясненями і ділїня зо властного компютера. Вільне, без конта, без хмары, без слїдованя.
+fx_mirror	Дзеркало
+fx_flip	Одвернути
+fx_gray	Чорно-біле
+fx_sepia	Сепія
+fx_negative	Негатів
+fx_blur	Розмытя
+fx_pixel	Пікселї
+fx_edges	Краї
+fx_vignette	Віньєтка
+fx_sharpen	Выостренё
+fx_warm	Теплый
+fx_cool	Холодный
+fx_vivid	Яскравый
+fx_poster	Постер
+fx_oldfilm	Старый фільм
+fx_glitch	Ґліч
+fx_greenscreen	Зелене тло
+effects	Ефекты камеры
+cam_photo	Знимка з камеры
+cam_source_hint	пристрій, відео-/образовый файл або адреса потоку
+cam_size	Розрішеня камеры (напр. 1280x720)
+pip_circle	Кругла камера
+virtual_cam	Віртуална камера
+net_cam	Сітёва камера
+live	Наживо
+log_ips	Затримати IP-адресы ґостей (інакше лем псевдонім)
+confirm_delete	Наістно выдалити файл? Натисніт ёще раз.
+password_again	Пароль ёще раз
+password_mismatch	Пароли не сходят ся.
+precise	точно (перекодує)
+recover	Поновити перерваны записованя
+download	Звантажити
+speed	Скорость
+shared_with	поділене з
+t_redact	Затемнити
+t_spotlight	Світлова пляма
+redo	Повторити дію
+beautify	Рамка
+qr	QR-код
+auto_share	Автоматічно поділити ся по записованю
+mic_denoise	Зменшыти шум мікрофона
+separate_audio	Мікрофон і звук на окремых доріжках
+follow_mouse	Область іде за курсором
+show_region	Показовати границю области
+max_size	Максімалный розмір (МіБ, 0 = без обмеженя)
+hotkeys_global	Ґлобалны скорочіня (Ctrl+Alt+F8/F9/F10)
+blur_region	Розмыти область (X,Y,ШхВ)
+audio_fix	Выліпшыти звук
+burn_subs	Вшыти титры
+frame_video	Рамка на тлї
+max_views	Максімум переглядїнь (0 = без обмеженя)
+no_download	Без кнопкы звантаженя
+low_disk	Диск майже повный: записованя зупинене і збережене.
+https	HTTPS зо самоподписаным сертіфікатом (переглядач проситиме потвердженя)
+fingerprint	Одтиск сертіфіката
+ocr	Прочітати текст (OCR)
+ocr_copied	Текст скопірованый до буфера
+highlight_clicks	Выдїляти кликы
+highlight_keys	Показовати натисненї скорочіня
+shortcuts	Скорочіня: F9 старт/стоп · F10 пауза · F8 знимка екрана
+trim_visual	Візуалне обтятя
+trim_selected	Выбрана тривалость
+trim_exact	Обтяти точно (перекодує)
+trim_quick	Обтяти швыдко (без перекодованя)
+trim_close	Закрыти
+trim_loading	загрузжують ся кадры…
+trim_no_duration	Не мож зістити тривалость кліпу.

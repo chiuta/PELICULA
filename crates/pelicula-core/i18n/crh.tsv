@@ -1,0 +1,181 @@
+tab_record	Kayd
+tab_capture	Ekran körüntisi
+tab_library	Kitaphane
+tab_share	Paylaşuv
+tab_settings	Ayarlar
+tab_about	Program aqqında
+mode	Neni kayd etmeli
+mode_screen	Ekran
+mode_screen_cam	Ekran + kamera
+mode_cam	Yalñız kamera
+mode_audio	Yalñız ses
+target	Tutulğan saha
+full_screen	Bütün ekran
+monitor	Monitor
+region	Saylanğan saha
+window	Pencere
+window_title	Pencere adı
+pick_region	Saha sayla…
+drag_hint	Sahanı saylamaq içün sıçqan ile sürüñiz. Esc ilgeri ala.
+mic	Mikrofon
+system_audio	Kompyuter sesi
+off	Ketik
+default_dev	Standart
+device	Cihaz…
+start	Kaydnı başla
+stop	Toqtat
+pause	Fasıla
+resume	Devam et
+cancel	Vazgeç
+replay_start	Tekrarlav tamponını başla
+replay_save	Soñki saniyelerni saqla
+stream	Canlı yayımla (RTMP)
+stream_url	Aqım adresi
+recording	Kayd ketmekte
+paused	Fasılada
+ready	Kayd içün azır
+saved	Saqlandı
+shot_now	Şimdi tut
+shot_delay	3 s soñra tut
+shot_region	Sahanı tut…
+t_arrow	Oq
+t_line	Çizgi
+t_rect	Tüz törtkün
+t_ellipse	Elips
+t_highlight	Ayırıp köster
+t_blur	Pikselleştir
+t_pen	Kalem
+t_text	Metin
+t_step	Nomeralı adım
+undo	Soñkisini ilgeri al
+clear	Episini sil
+save	Saqla
+copy	Kopiyala
+thickness	Qalınlıq
+color	Renk
+no_image	Daa körünti yoq. Yuqarıdaki tuğmeler ile bir körünti alıñız.
+search	Qıdır (sözler yaki #etiket)
+tags	Etiketler
+collections	Kolleksiyalar
+add	Ekle
+open	Aç
+folder	Papkada köster
+share	Paylaş
+trim	Kes
+gif	GIF yap
+encrypt	Şifrele
+decrypt	Şifrenı çöz
+delete	Sil
+transcribe	Metinge çevir
+password	Parol
+from_s	Başlanğıç (s)
+to_s	Soñ (s)
+empty_library	Kitaphane boş.
+server_start	Paylaşuv serverini başla
+server_stop	Serverni toqtat
+server_running	Server çalışa:
+server_off	Server toqtatılğan; linklerge kirmek mümkün degil.
+link_copied	Link panoğa kopiyalandı
+copy_link	Linkni kopiyala
+copy_embed	Kömüv kodunı kopiyala
+views	Baqışlar
+visitors	Ziyaretçiler
+watch_time	Baqış vaqtı
+revoke	Linkni keri al
+revoked	keri alınğan/vaqtı keçken
+expires_hours	Muddeti (saat, 0 = hiç bir vaqıt)
+upload_webdav	WebDAV'ğa yükle
+upload_custom	Öz adresine yükle
+no_links	Daa link yoq. Kitaphaneden bir ögeni paylaşıñız.
+language	Til
+output_dir	Çıqış papkası
+fps	Saniyede kadr
+quality	Kalite
+q_low	Aşağı
+q_medium	Orta
+q_high	Yuqarı
+q_lossless	Zayiatsız
+container	Format
+encoder	Kodlayıcı
+cursor	İmleçni köster
+countdown	Keri sayuv (s)
+max_duration	Eñ uzun müddet (s, 0 = çekleme yoq)
+webcam	Veb-kamera
+pip_size	Kamera ölçüsi (%)
+pip_corner	Kamera köşesi
+minimize	Kayd vaqtında pencereni kiçilt
+auto_copy	Paylaşqandan soñ linkni özü kopiyala
+port	Port
+lan	Yerli şebekeden kirmek mümkün
+ffmpeg_path	FFmpeg yolu (boş = özü)
+replay_secs	Tekrarlav tamponı (s)
+save_settings	Ayarlarnı saqla
+no_ffmpeg	FFmpeg tapılmadı. Onı quruñız yaki yolunı Ayarlarda kösteriñiz.
+about_text	Ekran kaydı, işaretlengen ekran körüntileri ve öz kompyuterden paylaşuv. Serbest, hesapsız, bulutsız, közetüvsiz.
+fx_mirror	Ayna
+fx_flip	Aksine çevir
+fx_gray	Ak-qara
+fx_sepia	Sepiya
+fx_negative	Negativ
+fx_blur	Bulanıq
+fx_pixel	Pikselli
+fx_edges	Konturlar
+fx_vignette	Vinyetka
+fx_sharpen	Keskinleştirilgen
+fx_warm	İssi
+fx_cool	Soğuq
+fx_vivid	Parlaq
+fx_poster	Afişa
+fx_oldfilm	Eski film
+fx_glitch	Aqsaqlıq
+fx_greenscreen	Yeşil ekran
+effects	Kamera effektleri
+cam_photo	Kamera fotosı
+cam_source_hint	cihaz, video/resim dosyası yaki aqım adresi
+cam_size	Kamera çezimi (meselâ 1280x720)
+pip_circle	Yuvarlaq kamera
+virtual_cam	Sanal kamera
+net_cam	Şebeke kamerası
+live	Canlı
+log_ips	Ziyaretçilerniñ IP adreslerini saqla (aksi halda ancaq lakap)
+confirm_delete	Dosyanı aqiqaten silesiñizmi? Yañıdan basıñız.
+password_again	Parol yañıdan
+password_mismatch	Paroller kelişmey.
+precise	aniq (yañıdan kodlay)
+recover	Toqtatılğan kaydlarnı kerilet
+download	Yükle
+speed	Tezlik
+shared_with	kimnen paylaşıldı:
+t_redact	Qapla
+t_spotlight	Projektor
+redo	Yañıdan yap
+beautify	Çerçevele
+qr	QR kodu
+auto_share	Kayddan soñ özü paylaş
+mic_denoise	Mikrofon gürültisini azalt
+separate_audio	Mikrofon ve ses ayrı yollarda
+follow_mouse	Saha imleçni ketten
+show_region	Saha çerçevesini köster
+max_size	Eñ büyük ölçü (MiB, 0 = çekleme yoq)
+hotkeys_global	Umumiy qısqa yollar (Ctrl+Alt+F8/F9/F10)
+blur_region	Sahanı bulanıqlaştır (X,Y,EñxBoy)
+audio_fix	Sesni temizle
+burn_subs	Altyazılarnı yaz
+frame_video	Arqa zeminge çerçevele
+max_views	Eñ çoq baqış (0 = çekleme yoq)
+no_download	Yükleme tuğmesi yoq
+low_disk	Disk tolmağa yaqın: kayd toqtatıldı ve saqlandı.
+https	Öz sertifikatlı HTTPS (brauzer tasdıq soray)
+fingerprint	Sertifikat parmaq izi
+ocr	Metinni oqu (OCR)
+ocr_copied	Metin panoğa kopiyalandı
+highlight_clicks	Basılmalarnı ayırıp köster
+highlight_keys	Basılğan qısqa yollarnı köster
+shortcuts	Qısqa yollar: F9 başla/toqtat · F10 fasıla · F8 ekran körüntisi
+trim_visual	Körünür kesüv
+trim_selected	Saylanğan müddet
+trim_exact	Aniq kes (yañıdan kodlay)
+trim_quick	Tez kes (yañıdan kodlamadan)
+trim_close	Qapat
+trim_loading	kadrlar yüklene…
+trim_no_duration	Klipniñ müddetini añlap olmadım.

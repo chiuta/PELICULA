@@ -1,0 +1,181 @@
+tab_record	Aufnahme
+tab_capture	Screenshot
+tab_library	Bibliothek
+tab_share	Teilen
+tab_settings	Einstellungen
+tab_about	Über
+mode	Was aufnehmen
+mode_screen	Bildschirm
+mode_screen_cam	Bildschirm + Kamera
+mode_cam	Nur Kamera
+mode_audio	Nur Ton
+target	Aufnahmebereich
+full_screen	Ganzer Bildschirm
+monitor	Monitor
+region	Gewählter Bereich
+window	Fenster
+window_title	Fenstertitel
+pick_region	Bereich wählen…
+drag_hint	Ziehen Sie mit der Maus, um den Bereich zu wählen. Esc bricht ab.
+mic	Mikrofon
+system_audio	Computerton
+off	Aus
+default_dev	Standard
+device	Gerät…
+start	Aufnahme starten
+stop	Stopp
+pause	Pause
+resume	Fortsetzen
+cancel	Abbrechen
+replay_start	Wiederholungspuffer starten
+replay_save	Letzte Sekunden speichern
+stream	Live senden (RTMP)
+stream_url	Stream-Adresse
+recording	Aufnahme läuft
+paused	Pausiert
+ready	Aufnahmebereit
+saved	Gespeichert
+shot_now	Jetzt aufnehmen
+shot_delay	In 3 s aufnehmen
+shot_region	Bereich aufnehmen…
+t_arrow	Pfeil
+t_line	Linie
+t_rect	Rechteck
+t_ellipse	Ellipse
+t_highlight	Markieren
+t_blur	Verpixeln
+t_pen	Stift
+t_text	Text
+t_step	Nummerierter Schritt
+undo	Rückgängig
+clear	Alles löschen
+save	Speichern
+copy	Kopieren
+thickness	Stärke
+color	Farbe
+no_image	Noch kein Screenshot. Nutzen Sie die Schaltflächen oben.
+search	Suchen (Wörter oder #Tag)
+tags	Tags
+collections	Sammlungen
+add	Hinzufügen
+open	Öffnen
+folder	Im Ordner zeigen
+share	Teilen
+trim	Schneiden
+gif	GIF erstellen
+encrypt	Verschlüsseln
+decrypt	Entschlüsseln
+delete	Löschen
+transcribe	Transkribieren
+password	Passwort
+from_s	Von (s)
+to_s	Bis (s)
+empty_library	Die Bibliothek ist leer.
+server_start	Freigabeserver starten
+server_stop	Server stoppen
+server_running	Server läuft unter
+server_off	Der Server ist gestoppt; Links sind nicht erreichbar.
+link_copied	Link in die Zwischenablage kopiert
+copy_link	Link kopieren
+copy_embed	Einbettungscode kopieren
+views	Aufrufe
+visitors	Besucher
+watch_time	Wiedergabezeit
+revoke	Link widerrufen
+revoked	widerrufen/abgelaufen
+expires_hours	Läuft ab nach (Stunden, 0 = nie)
+upload_webdav	Auf WebDAV hochladen
+upload_custom	Auf eigenen Endpunkt hochladen
+no_links	Noch keine Links. Teilen Sie ein Element aus der Bibliothek.
+language	Sprache
+output_dir	Ausgabeordner
+fps	Bilder pro Sekunde
+quality	Qualität
+q_low	Niedrig
+q_medium	Mittel
+q_high	Hoch
+q_lossless	Verlustfrei
+container	Format
+encoder	Encoder
+cursor	Mauszeiger anzeigen
+countdown	Countdown (s)
+max_duration	Maximale Dauer (s, 0 = unbegrenzt)
+webcam	Webcam
+pip_size	Kameragröße (%)
+pip_corner	Kameraecke
+minimize	Fenster bei Aufnahme minimieren
+auto_copy	Link nach dem Teilen automatisch kopieren
+port	Port
+lan	Im lokalen Netz erreichbar
+ffmpeg_path	Pfad zu FFmpeg (leer = automatisch)
+replay_secs	Wiederholungspuffer (s)
+save_settings	Einstellungen speichern
+no_ffmpeg	FFmpeg wurde nicht gefunden. Installieren Sie es oder geben Sie den Pfad in den Einstellungen an.
+about_text	Bildschirmaufnahme, kommentierte Screenshots und selbst gehostetes Teilen. Frei, ohne Konto, ohne Cloud, ohne Tracking.
+fx_mirror	Spiegeln
+fx_flip	Kopfüber
+fx_gray	Schwarzweiß
+fx_sepia	Sepia
+fx_negative	Negativ
+fx_blur	Weichzeichnen
+fx_pixel	Verpixelt
+fx_edges	Kanten
+fx_vignette	Vignette
+fx_sharpen	Schärfen
+fx_warm	Warm
+fx_cool	Kühl
+fx_vivid	Kräftig
+fx_poster	Poster
+fx_oldfilm	Alter Film
+fx_glitch	Glitch
+fx_greenscreen	Greenscreen
+effects	Kameraeffekte
+cam_photo	Kamerafoto
+cam_source_hint	Gerät, Video-/Bilddatei oder Stream-Adresse
+cam_size	Kameraauflösung (z. B. 1280x720)
+pip_circle	Runde Kamera
+virtual_cam	Virtuelle Kamera
+net_cam	Netzwerkkamera
+live	Live
+log_ips	IP-Adressen der Besucher speichern (sonst nur ein Pseudonym)
+confirm_delete	Datei wirklich löschen? Erneut drücken.
+password_again	Passwort wiederholen
+password_mismatch	Die Passwörter stimmen nicht überein.
+precise	genau (kodiert neu)
+recover	Unterbrochene Aufnahmen wiederherstellen
+download	Herunterladen
+speed	Tempo
+shared_with	geteilt mit
+t_redact	Schwärzen
+t_spotlight	Spotlight
+redo	Wiederholen
+beautify	Rahmen
+qr	QR-Code
+auto_share	Nach der Aufnahme automatisch teilen
+mic_denoise	Mikrofonrauschen mindern
+separate_audio	Mikrofon und Ton auf getrennten Spuren
+follow_mouse	Bereich folgt dem Mauszeiger
+show_region	Bereichsrahmen anzeigen
+max_size	Maximale Größe (MiB, 0 = unbegrenzt)
+hotkeys_global	Globale Tastenkürzel (Strg+Alt+F8/F9/F10)
+blur_region	Bereich weichzeichnen (X,Y,BxH)
+audio_fix	Ton bereinigen
+burn_subs	Untertitel einbrennen
+frame_video	Auf Hintergrund rahmen
+max_views	Maximale Aufrufe (0 = unbegrenzt)
+no_download	Ohne Download-Schaltfläche
+low_disk	Datenträger fast voll: Aufnahme gestoppt und gespeichert.
+https	HTTPS mit selbstsigniertem Zertifikat (der Browser fragt nach)
+fingerprint	Zertifikat-Fingerabdruck
+ocr	Text lesen (OCR)
+ocr_copied	Text in die Zwischenablage kopiert
+highlight_clicks	Klicks hervorheben
+highlight_keys	Gedrückte Tastenkürzel anzeigen
+shortcuts	Tastenkürzel: F9 Start/Stopp · F10 Pause · F8 Screenshot
+trim_visual	Visueller Schnitt
+trim_selected	Gewählte Dauer
+trim_exact	Genau schneiden (kodiert neu)
+trim_quick	Schnell schneiden (ohne Neukodierung)
+trim_close	Schließen
+trim_loading	Bilder werden geladen…
+trim_no_duration	Die Dauer des Clips lässt sich nicht ermitteln.

@@ -2792,7 +2792,7 @@ checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
 name = "pelicula-audio"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "anyhow",
  "cpal",
@@ -2801,7 +2801,7 @@ dependencies = [
 
 [[package]]
 name = "pelicula-cli"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "anyhow",
  "arboard",
@@ -2820,7 +2820,7 @@ dependencies = [
 
 [[package]]
 name = "pelicula-core"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "ab_glyph",
  "anyhow",
@@ -2848,7 +2848,7 @@ dependencies = [
 
 [[package]]
 name = "pelicula-extras"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "ab_glyph",
  "anyhow",
@@ -2860,7 +2860,7 @@ dependencies = [
 
 [[package]]
 name = "pelicula-gui"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "anyhow",
  "arboard",
@@ -2876,7 +2876,7 @@ dependencies = [
 
 [[package]]
 name = "pelicula-input"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "anyhow",
  "serde",
@@ -2887,7 +2887,7 @@ dependencies = [
 
 [[package]]
 name = "pelicula-native"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "anyhow",
  "image",
@@ -2898,7 +2898,7 @@ dependencies = [
 
 [[package]]
 name = "pelicula-tls"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "anyhow",
  "rcgen",
@@ -2909,7 +2909,7 @@ dependencies = [
 
 [[package]]
 name = "pelicula-wayland"
-version = "0.1.0-alpha.4"
+version = "0.1.0-alpha.5"
 dependencies = [
  "anyhow",
  "ashpd",

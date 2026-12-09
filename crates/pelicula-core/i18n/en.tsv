@@ -1,0 +1,181 @@
+tab_record	Record
+tab_capture	Screenshot
+tab_library	Library
+tab_share	Sharing
+tab_settings	Settings
+tab_about	About
+mode	What to record
+mode_screen	Screen
+mode_screen_cam	Screen + camera
+mode_cam	Camera only
+mode_audio	Audio only
+target	Capture area
+full_screen	Full screen
+monitor	Monitor
+region	Selected region
+window	Window
+window_title	Window title
+pick_region	Pick region…
+drag_hint	Drag with the mouse to select the region. Esc cancels.
+mic	Microphone
+system_audio	Computer audio
+off	Off
+default_dev	Default
+device	Device…
+start	Start recording
+stop	Stop
+pause	Pause
+resume	Resume
+cancel	Cancel
+replay_start	Start replay buffer
+replay_save	Save the last seconds
+stream	Go live (RTMP)
+stream_url	Stream URL
+recording	Recording
+paused	Paused
+ready	Ready to record
+saved	Saved
+shot_now	Capture now
+shot_delay	Capture in 3 s
+shot_region	Capture a region…
+t_arrow	Arrow
+t_line	Line
+t_rect	Rectangle
+t_ellipse	Ellipse
+t_highlight	Highlight
+t_blur	Pixelate
+t_pen	Pen
+t_text	Text
+t_step	Numbered step
+undo	Undo
+clear	Clear all
+save	Save
+copy	Copy
+thickness	Thickness
+color	Colour
+no_image	No screenshot yet. Take one with the buttons above.
+search	Search (words or #tag)
+tags	Tags
+collections	Collections
+add	Add
+open	Open
+folder	Show in folder
+share	Share
+trim	Trim
+gif	Make GIF
+encrypt	Encrypt
+decrypt	Decrypt
+delete	Delete
+transcribe	Transcribe
+password	Password
+from_s	From (s)
+to_s	To (s)
+empty_library	The library is empty.
+server_start	Start the sharing server
+server_stop	Stop the server
+server_running	Server running at
+server_off	The server is stopped; links are not reachable.
+link_copied	Link copied to clipboard
+copy_link	Copy link
+copy_embed	Copy embed code
+views	Views
+visitors	Visitors
+watch_time	Watch time
+revoke	Revoke link
+revoked	revoked/expired
+expires_hours	Expires after (hours, 0 = never)
+upload_webdav	Upload to WebDAV
+upload_custom	Upload to custom endpoint
+no_links	No links yet. Share an item from the Library.
+language	Language
+output_dir	Output folder
+fps	Frames per second
+quality	Quality
+q_low	Low
+q_medium	Medium
+q_high	High
+q_lossless	Lossless
+container	Format
+encoder	Encoder
+cursor	Show cursor
+countdown	Countdown (s)
+max_duration	Maximum duration (s, 0 = unlimited)
+webcam	Webcam
+pip_size	Camera size (%)
+pip_corner	Camera corner
+minimize	Minimise the window while recording
+auto_copy	Copy the link automatically after sharing
+port	Port
+lan	Reachable from the local network
+ffmpeg_path	Path to FFmpeg (empty = automatic)
+replay_secs	Replay buffer (s)
+save_settings	Save settings
+no_ffmpeg	FFmpeg was not found. Install it or set its path in Settings.
+about_text	Screen recording, annotated screenshots and self-hosted sharing. Free, no account, no cloud, no tracking.
+fx_mirror	Mirror
+fx_flip	Flip
+fx_gray	Greyscale
+fx_sepia	Sepia
+fx_negative	Negative
+fx_blur	Blur
+fx_pixel	Pixelated
+fx_edges	Edges
+fx_vignette	Vignette
+fx_sharpen	Sharpen
+fx_warm	Warm
+fx_cool	Cool
+fx_vivid	Vivid
+fx_poster	Poster
+fx_oldfilm	Old film
+fx_glitch	Glitch
+fx_greenscreen	Green screen
+effects	Camera effects
+cam_photo	Camera photo
+cam_source_hint	device, video/image file or stream URL
+cam_size	Camera resolution (e.g. 1280x720)
+pip_circle	Round camera
+virtual_cam	Virtual camera
+net_cam	Network camera
+live	Live
+log_ips	Keep visitors' IP addresses (otherwise only a pseudonym)
+confirm_delete	Really delete the file? Press again.
+password_again	Password again
+password_mismatch	The passwords do not match.
+precise	exact (re-encodes)
+recover	Recover interrupted recordings
+download	Download
+speed	Speed
+shared_with	shared with
+t_redact	Redact
+t_spotlight	Spotlight
+redo	Redo
+beautify	Frame
+qr	QR code
+auto_share	Share automatically after recording
+mic_denoise	Reduce microphone noise
+separate_audio	Microphone and audio on separate tracks
+follow_mouse	Region follows the cursor
+show_region	Show the region border
+max_size	Maximum size (MiB, 0 = unlimited)
+hotkeys_global	Global shortcuts (Ctrl+Alt+F8/F9/F10)
+blur_region	Blur region (X,Y,WxH)
+audio_fix	Clean up audio
+burn_subs	Burn in subtitles
+frame_video	Frame on a background
+max_views	Maximum views (0 = unlimited)
+no_download	No download button
+low_disk	Disk almost full: the recording was stopped and saved.
+https	HTTPS with a self-signed certificate (the browser asks for confirmation)
+fingerprint	Certificate fingerprint
+ocr	Read text (OCR)
+ocr_copied	Text copied to the clipboard
+highlight_clicks	Highlight clicks
+highlight_keys	Show pressed shortcuts
+shortcuts	Shortcuts: F9 start/stop · F10 pause · F8 screenshot
+trim_visual	Visual trim
+trim_selected	Selected duration
+trim_exact	Cut exactly (re-encodes)
+trim_quick	Cut fast (no re-encoding)
+trim_close	Close
+trim_loading	loading frames…
+trim_no_duration	Cannot determine the clip duration.

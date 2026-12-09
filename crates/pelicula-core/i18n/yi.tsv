@@ -1,0 +1,181 @@
+tab_record	אויפֿנעם
+tab_capture	סקרינשאָט
+tab_library	ביבליאָטעק
+tab_share	טיילן
+tab_settings	אײַנשטעלונגען
+tab_about	וועגן
+mode	װאָס צו אויפֿנעמען
+mode_screen	עקראַן
+mode_screen_cam	עקראַן + קאַמערע
+mode_cam	נאָר די קאַמערע
+mode_audio	נאָר קלאַנג
+target	געגנט פֿון אויפֿנעם
+full_screen	גאַנצער עקראַן
+monitor	מאָניטאָר
+region	אויסגעקליבענע געגנט
+window	פֿענצטער
+window_title	טיטל פֿונעם פֿענצטער
+pick_region	קלײַב אויס אַ געגנט…
+drag_hint	שלעפּט מיטן מויז כּדי אויסצוקלײַבן די געגנט. Esc ברעכט אָפּ.
+mic	מיקראָפֿאָן
+system_audio	קלאַנג פֿונעם קאָמפּיוטער
+off	אויס
+default_dev	סטאַנדאַרט
+device	מכשיר…
+start	הייב אָן דעם אויפֿנעם
+stop	האַלט אײַן
+pause	פּויזע
+resume	פֿאָרזעץ
+cancel	ברעך אָפּ
+replay_start	הייב אָן דעם איבערשפּיל־באַפֿער
+replay_save	היט אָפּ די לעצטע סעקונדעס
+stream	שיק אין לעבן (RTMP)
+stream_url	סטרים־אַדרעס
+recording	מע נעמט אויף
+paused	אין פּויזע
+ready	גרייט צום אויפֿנעמען
+saved	אָפּגעהיט
+shot_now	כאַפּ יעצט
+shot_delay	כאַפּ אין 3 ס
+shot_region	כאַפּ אַ געגנט…
+t_arrow	פֿײַל
+t_line	ליניע
+t_rect	רעכטעק
+t_ellipse	עליפּס
+t_highlight	אויסהייבן
+t_blur	פּיקסעלירן
+t_pen	פֿעדער
+t_text	טעקסט
+t_step	נומערירטער שריט
+undo	מאַך צוריק
+clear	מעק אַלץ אויס
+save	היט אָפּ
+copy	קאָפּיר
+thickness	דיקייט
+color	קאָליר
+no_image	נאָך קײן סקרינשאָט. מאַכט איינעם מיט די קנעפּלעך אויבן.
+search	זוך (ווערטער אָדער #טאַג)
+tags	טאַגן
+collections	זאַמלונגען
+add	לייג צו
+open	עפֿן
+folder	ווײַז אין טעקע
+share	טײל
+trim	שנײַד
+gif	מאַך GIF
+encrypt	פֿאַרשליסל
+decrypt	אָפּשליסל
+delete	מעק אויס
+transcribe	טראַנסקריביר
+password	פּאַראָל
+from_s	פֿון (ס)
+to_s	ביז (ס)
+empty_library	די ביבליאָטעק איז ליידיק.
+server_start	הייב אָן דעם טיילונג־סערווער
+server_stop	האַלט אײַן דעם סערווער
+server_running	דער סערווער לויפֿט ביי
+server_off	דער סערווער איז אָפּגעשטעלט; די לינקס זענען נישט דערגרייכבאַר.
+link_copied	לינק אָפּגעקאָפּירט אין קליפּבאָרד
+copy_link	קאָפּיר די לינק
+copy_embed	קאָפּיר דעם איינבאַוו־קאָד
+views	אָנקוקן
+visitors	באַזוכער
+watch_time	צײַט פֿון אָנקוקן
+revoke	רופֿ צוריק די לינק
+revoked	צוריקגערופֿן/אָפּגעלאָפֿן
+expires_hours	לויפֿט אָפּ נאָך (שעה, 0 = קײנמאָל)
+upload_webdav	לאָד אַרויף אויף WebDAV
+upload_custom	לאָד אַרויף צו אַן אייגענער אַדרעס
+no_links	נאָך קײן לינקס. טיילט אַ זאַך פֿון דער ביבליאָטעק.
+language	שפּראַך
+output_dir	טעקע פֿאַר רעזולטאַטן
+fps	פֿריימען אין סעקונדע
+quality	קוואַליטעט
+q_low	נידעריק
+q_medium	מיטל
+q_high	הויך
+q_lossless	אָן אָנווער
+container	פֿאָרמאַט
+encoder	קאָדירער
+cursor	ווײַז דעם קורסאָר
+countdown	צוריקציילונג (ס)
+max_duration	מאַקסימאַלע לענג (ס, 0 = אומבאַגרענעצט)
+webcam	װעבקאַמערע
+pip_size	גרײס פֿון דער קאַמערע (%)
+pip_corner	ווינקל פֿון דער קאַמערע
+minimize	מינימיזיר דאָס פֿענצטער בעת אויפֿנעמען
+auto_copy	קאָפּיר אויטאָמאַטיש די לינק נאָך דעם טיילן
+port	פּאָרט
+lan	דערגרייכבאַר פֿון דער לאָקאַלער נעץ
+ffmpeg_path	וועג צו FFmpeg (ליידיק = אויטאָמאַטיש)
+replay_secs	איבערשפּיל־באַפֿער (ס)
+save_settings	היט אָפּ די אײַנשטעלונגען
+no_ffmpeg	FFmpeg איז נישט געפֿונען געוואָרן. אינסטאַלירט אים אָדער באַצייכנט זײַן וועג אין אײַנשטעלונגען.
+about_text	אויפֿנעם פֿון עקראַן, אָנגעשריבענע סקרינשאָטן און אײגענע טיילונג. פֿרײַ, אָן קאָנטאָ, אָן וואָלקן, אָן נאָכשפּירן.
+fx_mirror	שפּיגל
+fx_flip	אויפֿן קאָפּ
+fx_gray	גרויטשאַטירונג
+fx_sepia	סעפּיע
+fx_negative	נעגאַטיוו
+fx_blur	פֿאַרוואַשן
+fx_pixel	פּיקסעליש
+fx_edges	ראַנדן
+fx_vignette	ווינעטע
+fx_sharpen	שאַרפֿן
+fx_warm	וואַרעם
+fx_cool	קילערלעך
+fx_vivid	לעבעדיק
+fx_poster	פּלאַקאַט
+fx_oldfilm	אַלטער פֿילם
+fx_glitch	גליטש
+fx_greenscreen	גרינער עקראַן
+effects	קאַמערע־עפֿעקטן
+cam_photo	פֿאָטאָ פֿון דער קאַמערע
+cam_source_hint	מכשיר, ווידעאָ־/בילד־טעקע אָדער סטרים־אַדרעס
+cam_size	רעזאָלוציע פֿון דער קאַמערע (צום בײַשפּיל 1280x720)
+pip_circle	קײַלעכיקע קאַמערע
+virtual_cam	ווירטועלע קאַמערע
+net_cam	נעץ־קאַמערע
+live	לעבעדיק
+log_ips	היט אָפּ די IP־אַדרעסן פֿון די באַזוכער (אַנדערש נאָר אַ פּסעוודאָנים)
+confirm_delete	טאַקע מעקן די טעקע? דריקט נאָך אַ מאָל.
+password_again	פּאַראָל נאָך אַ מאָל
+password_mismatch	די פּאַראָלן שטימען נישט.
+precise	גענוי (קאָדירט איבער)
+recover	שטעל צוריק אָפּגעבראָכענע אויפֿנעמען
+download	אַראָפּלאָדן
+speed	גיכקייט
+shared_with	געטיילט מיט
+t_redact	פֿאַרדעקן
+t_spotlight	שפּאָטליכט
+redo	מאַך נאָך אַ מאָל
+beautify	אײַנרעמען
+qr	QR־קאָד
+auto_share	טייל אויטאָמאַטיש נאָך דעם אויפֿנעם
+mic_denoise	רעדוצירט דעם גערויש פֿון מיקראָפֿאָן
+separate_audio	מיקראָפֿאָן און קלאַנג אויף באַזונדערע שפּורן
+follow_mouse	די געגנט גייט נאָך דעם קורסאָר
+show_region	ווײַז דעם ראַם פֿון דער געגנט
+max_size	מאַקסימאַלע גרײס (MiB, 0 = אומבאַגרענעצט)
+hotkeys_global	גלאבאַלע קירצונגען (Ctrl+Alt+F8/F9/F10)
+blur_region	פֿאַרוואַש די געגנט (X,Y,ברײט×הייך)
+audio_fix	רייניק דעם קלאַנג
+burn_subs	ברענט אײַן די אונטערטיטלען
+frame_video	אײַנרעמען אויף אַ הינטערגרונט
+max_views	מאַקסימאַלע אָנקוקונגען (0 = אומבאַגרענעצט)
+no_download	קײן אַראָפּלאָד־קנעפּל
+low_disk	דיסק כּמעט פֿול: דער אויפֿנעם איז אָפּגעשטעלט און אָפּגעהיט געוואָרן.
+https	HTTPS מיט אייגענעם סערטיפֿיקאַט (דער בראַוזער פֿרעגט אַ באַשטעטיקונג)
+fingerprint	פֿינגערדרוק פֿונעם סערטיפֿיקאַט
+ocr	לייען דעם טעקסט (OCR)
+ocr_copied	דער טעקסט איז אָפּגעקאָפּירט אין קליפּבאָרד
+highlight_clicks	הייב אויס קליקן
+highlight_keys	ווײַז געדריקטע קירצונגען
+shortcuts	קירצונגען: F9 הייבט אָן/שטעלט אָפּ · F10 פּויזע · F8 סקרינשאָט
+trim_visual	וויזועלער שנײַד
+trim_selected	אויסגעקליבענע לענג
+trim_exact	שנײַד גענוי (קאָדירט איבער)
+trim_quick	שנײַד שנעל (אָן איבערקאָדירן)
+trim_close	פֿאַרמאַך
+trim_loading	לאָדט פֿריימען…
+trim_no_duration	מען קען נישט באַשטימען די לענג פֿון דעם קליפּ.

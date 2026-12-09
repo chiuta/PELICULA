@@ -1,0 +1,181 @@
+tab_record	Снимање
+tab_capture	Снимак екрана
+tab_library	Библиотека
+tab_share	Дељење
+tab_settings	Подешавања
+tab_about	О програму
+mode	Шта се снима
+mode_screen	Екран
+mode_screen_cam	Екран + камера
+mode_cam	Само камера
+mode_audio	Само звук
+target	Снимана површина
+full_screen	Цео екран
+monitor	Монитор
+region	Изабрана област
+window	Прозор
+window_title	Наслов прозора
+pick_region	Изабери област…
+drag_hint	Превуците мишем да изаберете област. Esc отказује.
+mic	Микрофон
+system_audio	Звук рачунара
+off	Искључено
+default_dev	Подразумевано
+device	Уређај…
+start	Покрени снимање
+stop	Заустави
+pause	Паузирај
+resume	Настави
+cancel	Откажи
+replay_start	Покрени бафер за поновни приказ
+replay_save	Сачувај последњих неколико секунди
+stream	Емитуј уживо (RTMP)
+stream_url	Адреса тока
+recording	Снимање у току
+paused	Паузирано
+ready	Спремно за снимање
+saved	Сачувано
+shot_now	Сними сада
+shot_delay	Сними за 3 с
+shot_region	Сними област…
+t_arrow	Стрелица
+t_line	Линија
+t_rect	Правоугаоник
+t_ellipse	Елипса
+t_highlight	Истицање
+t_blur	Пикселизација
+t_pen	Оловка
+t_text	Текст
+t_step	Нумерисан корак
+undo	Опозови последње
+clear	Обриши све
+save	Сачувај
+copy	Копирај
+thickness	Дебљина
+color	Боја
+no_image	Још нема снимака. Направите један помоћу дугмади изнад.
+search	Претрага (речи или #ознака)
+tags	Ознаке
+collections	Збирке
+add	Додај
+open	Отвори
+folder	Прикажи у фасцикли
+share	Подели
+trim	Скрати
+gif	Направи GIF
+encrypt	Шифруј
+decrypt	Дешифруј
+delete	Обриши
+transcribe	Транскрибуј
+password	Лозинка
+from_s	Од (с)
+to_s	До (с)
+empty_library	Библиотека је празна.
+server_start	Покрени сервер за дељење
+server_stop	Заустави сервер
+server_running	Сервер ради на
+server_off	Сервер је заустављен; линкови нису доступни.
+link_copied	Линк је копиран у клипборд
+copy_link	Копирај линк
+copy_embed	Копирај кôд за уграђивање
+views	Прегледи
+visitors	Посетиоци
+watch_time	Време гледања
+revoke	Опозови линк
+revoked	опозван/истекао
+expires_hours	Истиче после (сати, 0 = никада)
+upload_webdav	Отпреми на WebDAV
+upload_custom	Отпреми на сопствену адресу
+no_links	Још нема линкова. Поделите ставку из Библиотеке.
+language	Језик
+output_dir	Излазна фасцикла
+fps	Слика у секунди
+quality	Квалитет
+q_low	Низак
+q_medium	Средњи
+q_high	Висок
+q_lossless	Без губитака
+container	Формат
+encoder	Кодер
+cursor	Прикажи курсор
+countdown	Одбројавање (с)
+max_duration	Највеће трајање (с, 0 = неограничено)
+webcam	Веб-камера
+pip_size	Величина камере (%)
+pip_corner	Угао камере
+minimize	Умањи прозор при снимању
+auto_copy	Аутоматски копирај линк после дељења
+port	Порт
+lan	Доступно у локалној мрежи
+ffmpeg_path	Путања до FFmpeg-а (празно = аутоматски)
+replay_secs	Бафер за поновни приказ (с)
+save_settings	Сачувај подешавања
+no_ffmpeg	FFmpeg није пронађен. Инсталирајте га или наведите путању у Подешавањима.
+about_text	Снимање екрана, снимци екрана са напоменама и дељење на сопственом серверу. Слободно, без налога, без облака, без праћења.
+fx_mirror	Огледало
+fx_flip	Окренуто
+fx_gray	Црно-бело
+fx_sepia	Сепија
+fx_negative	Негатив
+fx_blur	Замагљено
+fx_pixel	Пикселизовано
+fx_edges	Контуре
+fx_vignette	Вињета
+fx_sharpen	Изоштрено
+fx_warm	Топло
+fx_cool	Хладно
+fx_vivid	Живо
+fx_poster	Постер
+fx_oldfilm	Стари филм
+fx_glitch	Дигитална грешка
+fx_greenscreen	Зелени екран
+effects	Ефекти за камеру
+cam_photo	Фотографија камером
+cam_source_hint	уређај, видео-датотека/слика или адреса тока
+cam_size	Резолуција камере (нпр. 1280x720)
+pip_circle	Округла камера
+virtual_cam	Виртуелна камера
+net_cam	Мрежна камера
+live	Уживо
+log_ips	Чувај IP адресе посетилаца (иначе само псеудоним)
+confirm_delete	Да ли заиста бришете датотеку? Притисните поново.
+password_again	Лозинка, поново
+password_mismatch	Лозинке се не поклапају.
+precise	тачно (поновно кодирање)
+recover	Опорави прекинута снимања
+download	Преузми
+speed	Брзина
+shared_with	подељено са
+t_redact	Прекривање
+t_spotlight	Рефлектор
+redo	Понови
+beautify	Уоквири
+qr	QR кôд
+auto_share	Аутоматски подели после снимања
+mic_denoise	Смањи шум микрофона
+separate_audio	Микрофон и звук на одвојеним траскама
+follow_mouse	Област прати курсор
+show_region	Прикажи оквир области
+max_size	Највећа величина (MiB, 0 = неограничено)
+hotkeys_global	Глобалне пречице (Ctrl+Alt+F8/F9/F10)
+blur_region	Замагли област (X,Y,ШxВ)
+audio_fix	Очисти звук
+burn_subs	Угради титлове у слику
+frame_video	Уоквири на позадини
+max_views	Највише прегледа (0 = неограничено)
+no_download	Без дугмета за преузимање
+low_disk	Диск је скоро пун: снимање је заустављено и сачувано.
+https	HTTPS са сопственим сертификатом (прегледач тражи потврду)
+fingerprint	Отисак сертификата
+ocr	Прочитај текст (OCR)
+ocr_copied	Текст је копиран у клипборд
+highlight_clicks	Истичи кликове
+highlight_keys	Прикажи притиснуте пречице
+shortcuts	Пречице: F9 покреће/зауставља · F10 пауза · F8 снимак екрана
+trim_visual	Визуелно скраћивање
+trim_selected	Изабрано трајање
+trim_exact	Скрати тачно (поновно кодирање)
+trim_quick	Скрати брзо (без поновног кодирања)
+trim_close	Затвори
+trim_loading	учитавају се кадрови…
+trim_no_duration	Не могу да утврдим трајање клипа.

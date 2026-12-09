@@ -581,6 +581,7 @@ fn page(link: &Link, view: &str, embed: bool, lang: &'static str) -> String {
     let t = &link.token;
     let title = esc(&link.title);
     let tr = |k: &'static str| crate::i18n::t(lang, k);
+    let dir = if crate::i18n::is_rtl(lang) { "rtl" } else { "ltr" };
     // La linkurile cu număr limitat de vizionări, fișierul se servește doar sesiunilor emise.
     let q = if link.max_views > 0 { format!("?v={view}") } else { String::new() };
     let has_vtt = link.path.with_extension("vtt").is_file();
@@ -613,12 +614,12 @@ setInterval(tick,1000);setInterval(send,10000);addEventListener('pagehide',send)
     );
     if embed {
         format!(
-            "<!doctype html><html lang=\"{lang}\"><head><meta charset=\"utf-8\"><title>{title}</title><style>{STYLE}</style></head>\
+            "<!doctype html><html lang=\"{lang}\" dir=\"{dir}\"><head><meta charset=\"utf-8\"><title>{title}</title><style>{STYLE}</style></head>\
 <body class=\"embed\">{media}<script>{script}</script></body></html>"
         )
     } else {
         format!(
-            "<!doctype html><html lang=\"{lang}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\
+            "<!doctype html><html lang=\"{lang}\" dir=\"{dir}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\
 <meta name=\"robots\" content=\"noindex\"><title>{title}</title><style>{STYLE}</style></head>\
 <body><main><h1>{title}</h1>{media}<footer>{speed}{download}{} PELICULA</footer></main>\
 <script>{script}</script></body></html>",

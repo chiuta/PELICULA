@@ -1,0 +1,181 @@
+tab_record	Gravar
+tab_capture	Captura
+tab_library	Biblioteca
+tab_share	Partilha
+tab_settings	Definições
+tab_about	Acerca
+mode	O que gravar
+mode_screen	Ecrã
+mode_screen_cam	Ecrã + câmara
+mode_cam	Só câmara
+mode_audio	Só áudio
+target	Área de captura
+full_screen	Ecrã inteiro
+monitor	Monitor
+region	Região escolhida
+window	Janela
+window_title	Título da janela
+pick_region	Escolher região…
+drag_hint	Arraste para escolher a região. Esc cancela.
+mic	Microfone
+system_audio	Áudio do computador
+off	Desligado
+default_dev	Predefinido
+device	Dispositivo…
+start	Iniciar gravação
+stop	Parar
+pause	Pausa
+resume	Retomar
+cancel	Cancelar
+replay_start	Iniciar buffer de repetição
+replay_save	Guardar os últimos segundos
+stream	Transmitir em direto (RTMP)
+stream_url	Endereço do fluxo
+recording	A gravar
+paused	Em pausa
+ready	Pronto para gravar
+saved	Guardado
+shot_now	Capturar agora
+shot_delay	Capturar em 3 s
+shot_region	Capturar uma região…
+t_arrow	Seta
+t_line	Linha
+t_rect	Retângulo
+t_ellipse	Elipse
+t_highlight	Realce
+t_blur	Pixelizar
+t_pen	Lápis
+t_text	Texto
+t_step	Passo numerado
+undo	Desfazer
+clear	Limpar tudo
+save	Guardar
+copy	Copiar
+thickness	Espessura
+color	Cor
+no_image	Ainda sem capturas. Use os botões acima.
+search	Procurar (palavras ou #etiqueta)
+tags	Etiquetas
+collections	Coleções
+add	Adicionar
+open	Abrir
+folder	Mostrar na pasta
+share	Partilhar
+trim	Cortar
+gif	Criar GIF
+encrypt	Cifrar
+decrypt	Decifrar
+delete	Eliminar
+transcribe	Transcrever
+password	Palavra-passe
+from_s	De (s)
+to_s	Até (s)
+empty_library	A biblioteca está vazia.
+server_start	Iniciar o servidor de partilha
+server_stop	Parar o servidor
+server_running	Servidor ativo em
+server_off	O servidor está parado; as ligações não estão acessíveis.
+link_copied	Ligação copiada
+copy_link	Copiar ligação
+copy_embed	Copiar código de incorporação
+views	Visualizações
+visitors	Visitantes
+watch_time	Tempo visto
+revoke	Revogar ligação
+revoked	revogado/expirado
+expires_hours	Expira após (horas, 0 = nunca)
+upload_webdav	Enviar para WebDAV
+upload_custom	Enviar para destino próprio
+no_links	Sem ligações. Partilhe um elemento da biblioteca.
+language	Idioma
+output_dir	Pasta de saída
+fps	Fotogramas por segundo
+quality	Qualidade
+q_low	Baixa
+q_medium	Média
+q_high	Alta
+q_lossless	Sem perdas
+container	Formato
+encoder	Codificador
+cursor	Mostrar o cursor
+countdown	Contagem decrescente (s)
+max_duration	Duração máxima (s, 0 = ilimitada)
+webcam	Câmara web
+pip_size	Tamanho da câmara (%)
+pip_corner	Canto da câmara
+minimize	Minimizar a janela ao gravar
+auto_copy	Copiar a ligação automaticamente ao partilhar
+port	Porta
+lan	Acessível a partir da rede local
+ffmpeg_path	Caminho do FFmpeg (vazio = automático)
+replay_secs	Buffer de repetição (s)
+save_settings	Guardar definições
+no_ffmpeg	FFmpeg não encontrado. Instale-o ou indique o caminho nas Definições.
+about_text	Gravação de ecrã, capturas anotadas e partilha auto-alojada. Livre, sem conta, sem nuvem, sem rastreio.
+fx_mirror	Espelho
+fx_flip	Invertido
+fx_gray	Preto e branco
+fx_sepia	Sépia
+fx_negative	Negativo
+fx_blur	Desfoque
+fx_pixel	Pixelizado
+fx_edges	Contornos
+fx_vignette	Vinheta
+fx_sharpen	Nitidez
+fx_warm	Quente
+fx_cool	Frio
+fx_vivid	Vivo
+fx_poster	Póster
+fx_oldfilm	Filme antigo
+fx_glitch	Glitch
+fx_greenscreen	Ecrã verde
+effects	Efeitos da câmara
+cam_photo	Foto com a câmara
+cam_source_hint	dispositivo, ficheiro de vídeo/imagem ou endereço de fluxo
+cam_size	Resolução da câmara (ex. 1280x720)
+pip_circle	Câmara redonda
+virtual_cam	Câmara virtual
+net_cam	Câmara de rede
+live	Em direto
+log_ips	Guardar os endereços IP dos visitantes (senão, só um pseudónimo)
+confirm_delete	Eliminar mesmo o ficheiro? Prima novamente.
+password_again	Palavra-passe novamente
+password_mismatch	As palavras-passe não coincidem.
+precise	exato (recodifica)
+recover	Recuperar gravações interrompidas
+download	Descarregar
+speed	Velocidade
+shared_with	partilhado com
+t_redact	Ocultar
+t_spotlight	Foco
+redo	Refazer
+beautify	Emoldurar
+qr	Código QR
+auto_share	Partilhar automaticamente após gravar
+mic_denoise	Reduzir o ruído do microfone
+separate_audio	Microfone e áudio em faixas separadas
+follow_mouse	A região segue o cursor
+show_region	Mostrar a moldura da região
+max_size	Tamanho máximo (MiB, 0 = ilimitado)
+hotkeys_global	Atalhos globais (Ctrl+Alt+F8/F9/F10)
+blur_region	Desfocar região (X,Y,LxA)
+audio_fix	Limpar o áudio
+burn_subs	Embutir legendas
+frame_video	Emoldurar sobre fundo
+max_views	Visualizações máximas (0 = ilimitadas)
+no_download	Sem botão de descarga
+low_disk	Disco quase cheio: a gravação foi parada e guardada.
+https	HTTPS com certificado autoassinado (o navegador pede confirmação)
+fingerprint	Impressão digital do certificado
+ocr	Ler o texto (OCR)
+ocr_copied	Texto copiado
+highlight_clicks	Realçar os cliques
+highlight_keys	Mostrar os atalhos premidos
+shortcuts	Atalhos: F9 iniciar/parar · F10 pausa · F8 captura
+trim_visual	Corte visual
+trim_selected	Duração selecionada
+trim_exact	Cortar com exatidão (recodifica)
+trim_quick	Cortar rápido (sem recodificar)
+trim_close	Fechar
+trim_loading	a carregar fotogramas…
+trim_no_duration	Não é possível determinar a duração do clipe.

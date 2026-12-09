@@ -1,0 +1,181 @@
+tab_record	Înregistrare
+tab_capture	Captură
+tab_library	Bibliotecă
+tab_share	Partajare
+tab_settings	Setări
+tab_about	Despre
+mode	Ce se înregistrează
+mode_screen	Ecran
+mode_screen_cam	Ecran + cameră
+mode_cam	Doar camera
+mode_audio	Doar sunet
+target	Zona capturată
+full_screen	Tot ecranul
+monitor	Monitor
+region	Zonă aleasă
+window	Fereastră
+window_title	Titlul ferestrei
+pick_region	Alege zona…
+drag_hint	Trageți cu mouse-ul pentru a alege zona. Esc anulează.
+mic	Microfon
+system_audio	Sunetul calculatorului
+off	Oprit
+default_dev	Implicit
+device	Dispozitiv…
+start	Pornește înregistrarea
+stop	Oprește
+pause	Pauză
+resume	Continuă
+cancel	Renunță
+replay_start	Pornește tamponul de reluare
+replay_save	Salvează ultimele secunde
+stream	Transmite live (RTMP)
+stream_url	Adresa fluxului
+recording	Se înregistrează
+paused	În pauză
+ready	Gata de înregistrare
+saved	Salvat
+shot_now	Capturează acum
+shot_delay	Capturează peste 3 s
+shot_region	Capturează o zonă…
+t_arrow	Săgeată
+t_line	Linie
+t_rect	Dreptunghi
+t_ellipse	Elipsă
+t_highlight	Evidențiere
+t_blur	Pixelare
+t_pen	Creion
+t_text	Text
+t_step	Pas numerotat
+undo	Anulează ultima
+clear	Șterge tot
+save	Salvează
+copy	Copiază
+thickness	Grosime
+color	Culoare
+no_image	Nicio captură încă. Faceți una cu butoanele de mai sus.
+search	Caută (cuvinte sau #etichetă)
+tags	Etichete
+collections	Colecții
+add	Adaugă
+open	Deschide
+folder	Arată în dosar
+share	Partajează
+trim	Taie
+gif	Fă GIF
+encrypt	Criptează
+decrypt	Decriptează
+delete	Șterge
+transcribe	Transcrie
+password	Parolă
+from_s	De la (s)
+to_s	Până la (s)
+empty_library	Biblioteca este goală.
+server_start	Pornește serverul de partajare
+server_stop	Oprește serverul
+server_running	Serverul rulează la
+server_off	Serverul este oprit; linkurile nu sunt accesibile.
+link_copied	Link copiat în clipboard
+copy_link	Copiază linkul
+copy_embed	Copiază codul de încorporare
+views	Vizionări
+visitors	Vizitatori
+watch_time	Timp vizionat
+revoke	Retrage linkul
+revoked	retras/expirat
+expires_hours	Expiră după (ore, 0 = niciodată)
+upload_webdav	Încarcă pe WebDAV
+upload_custom	Încarcă la adresa proprie
+no_links	Niciun link încă. Partajați un element din Bibliotecă.
+language	Limbă
+output_dir	Dosar de ieșire
+fps	Cadre pe secundă
+quality	Calitate
+q_low	Mică
+q_medium	Medie
+q_high	Mare
+q_lossless	Fără pierderi
+container	Format
+encoder	Codificator
+cursor	Arată cursorul
+countdown	Numărătoare inversă (s)
+max_duration	Durată maximă (s, 0 = nelimitat)
+webcam	Cameră web
+pip_size	Mărimea camerei (%)
+pip_corner	Colțul camerei
+minimize	Minimizează fereastra la înregistrare
+auto_copy	Copiază automat linkul după partajare
+port	Port
+lan	Accesibil din rețeaua locală
+ffmpeg_path	Calea către FFmpeg (gol = automat)
+replay_secs	Tampon de reluare (s)
+save_settings	Salvează setările
+no_ffmpeg	FFmpeg nu a fost găsit. Instalați-l sau indicați calea în Setări.
+about_text	Înregistrare de ecran, capturi adnotate și partajare auto-găzduită. Liber, fără cont, fără nor, fără urmărire.
+fx_mirror	Oglindă
+fx_flip	Răsturnat
+fx_gray	Alb-negru
+fx_sepia	Sepia
+fx_negative	Negativ
+fx_blur	Estompat
+fx_pixel	Pixelat
+fx_edges	Contururi
+fx_vignette	Vinietă
+fx_sharpen	Accentuat
+fx_warm	Cald
+fx_cool	Rece
+fx_vivid	Viu
+fx_poster	Afiș
+fx_oldfilm	Film vechi
+fx_glitch	Defect digital
+fx_greenscreen	Ecran verde
+effects	Efecte pentru cameră
+cam_photo	Fotografie cu camera
+cam_source_hint	dispozitiv, fișier video/imagine sau adresă de flux
+cam_size	Rezoluția camerei (ex. 1280x720)
+pip_circle	Cameră rotundă
+virtual_cam	Cameră virtuală
+net_cam	Cameră de rețea
+live	În direct
+log_ips	Păstrează adresele IP ale vizitatorilor (altfel doar un pseudonim)
+confirm_delete	Sigur ștergeți fișierul? Apăsați din nou.
+password_again	Parola, din nou
+password_mismatch	Parolele nu coincid.
+precise	exact (recodifică)
+recover	Recuperează înregistrări întrerupte
+download	Descarcă
+speed	Viteză
+shared_with	partajat cu
+t_redact	Acoperire
+t_spotlight	Reflector
+redo	Refă
+beautify	Încadrează
+qr	Cod QR
+auto_share	Partajează automat după înregistrare
+mic_denoise	Reduce zgomotul microfonului
+separate_audio	Microfon și sunet pe piste separate
+follow_mouse	Zona urmărește cursorul
+show_region	Arată chenarul zonei
+max_size	Mărime maximă (MiB, 0 = nelimitat)
+hotkeys_global	Scurtături globale (Ctrl+Alt+F8/F9/F10)
+blur_region	Estompează zona (X,Y,LxH)
+audio_fix	Curăță sunetul
+burn_subs	Arde subtitrările
+frame_video	Încadrează pe fundal
+max_views	Vizionări maxime (0 = nelimitat)
+no_download	Fără buton de descărcare
+low_disk	Disc aproape plin: înregistrarea a fost oprită și salvată.
+https	HTTPS cu certificat propriu (browserul cere o confirmare)
+fingerprint	Amprenta certificatului
+ocr	Citește textul (OCR)
+ocr_copied	Text copiat în clipboard
+highlight_clicks	Evidențiază clicurile
+highlight_keys	Arată scurtăturile apăsate
+shortcuts	Scurtături: F9 pornește/oprește · F10 pauză · F8 captură
+trim_visual	Tăiere vizuală
+trim_selected	Durată selectată
+trim_exact	Taie exact (recodifică)
+trim_quick	Taie rapid (fără recodificare)
+trim_close	Închide
+trim_loading	se încarcă cadrele…
+trim_no_duration	Nu pot afla durata clipului.

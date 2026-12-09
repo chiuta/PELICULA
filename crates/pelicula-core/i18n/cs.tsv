@@ -1,0 +1,181 @@
+tab_record	Nahrávání
+tab_capture	Snímek
+tab_library	Knihovna
+tab_share	Sdílení
+tab_settings	Nastavení
+tab_about	O aplikaci
+mode	Co nahrávat
+mode_screen	Obrazovka
+mode_screen_cam	Obrazovka + kamera
+mode_cam	Pouze kamera
+mode_audio	Pouze zvuk
+target	Nahrávaná oblast
+full_screen	Celá obrazovka
+monitor	Monitor
+region	Vybraná oblast
+window	Okno
+window_title	Název okna
+pick_region	Vybrat oblast…
+drag_hint	Tažením myši vyberte oblast. Esc zruší výběr.
+mic	Mikrofon
+system_audio	Zvuk počítače
+off	Vypnuto
+default_dev	Výchozí
+device	Zařízení…
+start	Spustit nahrávání
+stop	Zastavit
+pause	Pozastavit
+resume	Pokračovat
+cancel	Zrušit
+replay_start	Spustit vyrovnávací paměť pro zpětné přehrání
+replay_save	Uložit posledních několik sekund
+stream	Vysílat živě (RTMP)
+stream_url	Adresa streamu
+recording	Nahrává se
+paused	Pozastaveno
+ready	Připraveno k nahrávání
+saved	Uloženo
+shot_now	Pořídit snímek hned
+shot_delay	Pořídit snímek za 3 s
+shot_region	Pořídit snímek oblasti…
+t_arrow	Šipka
+t_line	Čára
+t_rect	Obdélník
+t_ellipse	Elipsa
+t_highlight	Zvýraznění
+t_blur	Pixelace
+t_pen	Tužka
+t_text	Text
+t_step	Číslovaný krok
+undo	Vrátit zpět
+clear	Smazat vše
+save	Uložit
+copy	Kopírovat
+thickness	Tloušťka
+color	Barva
+no_image	Zatím žádný snímek. Pořiďte jej tlačítky výše.
+search	Hledat (slova nebo #štítek)
+tags	Štítky
+collections	Kolekce
+add	Přidat
+open	Otevřít
+folder	Zobrazit ve složce
+share	Sdílet
+trim	Oříznout
+gif	Vytvořit GIF
+encrypt	Zašifrovat
+decrypt	Dešifrovat
+delete	Smazat
+transcribe	Přepsat do textu
+password	Heslo
+from_s	Od (s)
+to_s	Do (s)
+empty_library	Knihovna je prázdná.
+server_start	Spustit sdílecí server
+server_stop	Zastavit server
+server_running	Server běží na adrese
+server_off	Server je vypnutý; odkazy nejsou dostupné.
+link_copied	Odkaz byl zkopírován do schránky
+copy_link	Kopírovat odkaz
+copy_embed	Kopírovat vkládací kód
+views	Zhlédnutí
+visitors	Návštěvníci
+watch_time	Doba sledování
+revoke	Zrušit platnost odkazu
+revoked	zrušeno/vypršelo
+expires_hours	Vyprší za (hodin, 0 = nikdy)
+upload_webdav	Nahrát přes WebDAV
+upload_custom	Nahrát na vlastní adresu
+no_links	Zatím žádné odkazy. Nasdílejte položku z Knihovny.
+language	Jazyk
+output_dir	Výstupní složka
+fps	Snímků za sekundu
+quality	Kvalita
+q_low	Nízká
+q_medium	Střední
+q_high	Vysoká
+q_lossless	Bezztrátová
+container	Formát
+encoder	Kodér
+cursor	Zobrazit kurzor
+countdown	Odpočítávání (s)
+max_duration	Maximální délka (s, 0 = neomezeno)
+webcam	Webkamera
+pip_size	Velikost kamery (%)
+pip_corner	Roh kamery
+minimize	Při nahrávání minimalizovat okno
+auto_copy	Po sdílení automaticky zkopírovat odkaz
+port	Port
+lan	Dostupné v místní síti
+ffmpeg_path	Cesta k FFmpeg (prázdné = automaticky)
+replay_secs	Vyrovnávací paměť zpětného přehrání (s)
+save_settings	Uložit nastavení
+no_ffmpeg	FFmpeg nebyl nalezen. Nainstalujte jej nebo zadejte cestu v Nastavení.
+about_text	Nahrávání obrazovky, anotované snímky a sdílení na vlastním serveru. Svobodné, bez účtu, bez cloudu, bez sledování.
+fx_mirror	Zrcadlení
+fx_flip	Převrácení
+fx_gray	Černobílá
+fx_sepia	Sépie
+fx_negative	Negativ
+fx_blur	Rozostření
+fx_pixel	Pixelizace
+fx_edges	Hrany
+fx_vignette	Vinětace
+fx_sharpen	Zostření
+fx_warm	Teplé barvy
+fx_cool	Studené barvy
+fx_vivid	Sytá
+fx_poster	Plakát
+fx_oldfilm	Starý film
+fx_glitch	Digitální závada
+fx_greenscreen	Zelené plátno
+effects	Efekty kamery
+cam_photo	Fotografie z kamery
+cam_source_hint	zařízení, videosoubor/obrázek nebo adresa streamu
+cam_size	Rozlišení kamery (např. 1280x720)
+pip_circle	Kulatá kamera
+virtual_cam	Virtuální kamera
+net_cam	Síťová kamera
+live	Živě
+log_ips	Uchovávat IP adresy návštěvníků (jinak jen pseudonym)
+confirm_delete	Opravdu chcete soubor smazat? Klikněte znovu.
+password_again	Heslo znovu
+password_mismatch	Hesla se neshodují.
+precise	přesně (překóduje)
+recover	Obnovit přerušená nahrávání
+download	Stáhnout
+speed	Rychlost
+shared_with	sdíleno s
+t_redact	Zakrytí
+t_spotlight	Reflektor
+redo	Znovu
+beautify	Zarámovat
+qr	QR kód
+auto_share	Po nahrávání automaticky sdílet
+mic_denoise	Potlačit šum mikrofonu
+separate_audio	Mikrofon a zvuk na samostatných stopách
+follow_mouse	Oblast sleduje kurzor
+show_region	Zobrazit rámeček oblasti
+max_size	Maximální velikost (MiB, 0 = neomezeno)
+hotkeys_global	Globální zkratky (Ctrl+Alt+F8/F9/F10)
+blur_region	Rozostřit oblast (X,Y,ŠxV)
+audio_fix	Vyčistit zvuk
+burn_subs	Vypálit titulky
+frame_video	Umístit na pozadí
+max_views	Maximum zhlédnutí (0 = neomezeno)
+no_download	Bez tlačítka pro stažení
+low_disk	Disk je téměř plný: nahrávání bylo zastaveno a uloženo.
+https	HTTPS s vlastním certifikátem (prohlížeč si vyžádá potvrzení)
+fingerprint	Otisk certifikátu
+ocr	Rozpoznat text (OCR)
+ocr_copied	Text byl zkopírován do schránky
+highlight_clicks	Zvýraznit kliknutí
+highlight_keys	Zobrazit stisknuté zkratky
+shortcuts	Zkratky: F9 spustí/zastaví · F10 pozastaví · F8 pořídí snímek
+trim_visual	Vizuální oříznutí
+trim_selected	Vybraná délka
+trim_exact	Oříznout přesně (překóduje)
+trim_quick	Oříznout rychle (bez překódování)
+trim_close	Zavřít
+trim_loading	načítají se snímky…
+trim_no_duration	Nepodařilo se zjistit délku klipu.

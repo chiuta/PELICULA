@@ -2,13 +2,15 @@
 
 **Înregistrare de ecran, capturi adnotate și partajare auto-găzduită — în Rust, fără cont, fără nor, fără urmărire.**
 
-🇷🇴 Română · [🇬🇧 English](README.en.md)
+<!-- langbar -->
+Română · [English](README.en.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русинська](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
+<!-- /langbar -->
 
 PELICULA este o implementare *clean-room*, scrisă de la zero, a categoriei de
 programe „înregistrez ecranul și trimit imediat un link”. Diferența de fond:
 linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 
-> Stare: `0.1.0-alpha.4`. Verificat cap-coadă pe Linux/X11. Windows și macOS
+> Stare: `0.1.0-alpha.5`. Verificat cap-coadă pe Linux/X11. Windows și macOS
 > sunt scrise și acoperite de teste unitare, dar **nu au fost încă rulate pe
 > mașini reale** — vezi [Limitări cunoscute](#limitări-cunoscute).
 
@@ -28,7 +30,7 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 | Etichete și colecții | bibliotecă locală cu căutare |
 | Criptare | XChaCha20-Poly1305 pe blocuri, cu parolă, pentru fișierele din bibliotecă |
 | Dictare / transcriere | subtitrări `.vtt` generate local printr-un executabil whisper.cpp (opțional) |
-| Windows, macOS, Linux; 8 limbi | ro, en, fr, it, es, pt, de, hu |
+| Windows, macOS, Linux; 27 de limbi | ro, en, fr, it, es, pt, de, hu + 19 limbi adăugate în alpha.5 (vezi mai jos) |
 
 ### În plus față de categoria de bază
 
@@ -61,6 +63,15 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Control din alt proces**: `pelicula stop|pause|resume|toggle|cancel` — se leagă la scurtăturile globale ale sistemului.
 - **Rezistență la întreruperi**: se înregistrează în Matroska și se mută în MP4 abia la final; dacă finalizarea eșuează, segmentul brut rămâne pe disc.
 - **Mod portabil**: un dosar `Data/` lângă executabil ține setările și biblioteca.
+
+### Limbi (alpha.5)
+
+Interfața, acest README și pagina de prezentare există în 27 de limbi: ro, en,
+fr, it, es, pt, de, hu și, adăugate în alpha.5, limbile minorităților naționale
+din România — uk, rmy, tr, crh, ru, sr (chirilică), sk, bg, hr, el, yi (de la
+dreapta la stânga), cs, pl, hy, rue, sq, mk — plus esperanto (eo) și latină
+(la). Interfața grafică încorporează fontul DejaVu Sans, ca armeana și idișul
+să se afișeze pe orice sistem.
 
 ## Instalare
 
@@ -156,7 +167,7 @@ criptarea — este cod Rust propriu.
 - Lista completă a problemelor cunoscute este în [AUDIT.md](AUDIT.md).
 - **Scurtăturile globale** din interfață sunt înregistrate la sistem, dar declanșarea lor nu a putut fi verificată în mediul de construcție; ca rezervă, legați `pelicula toggle` și `pelicula stop` în setările sistemului.
 - Minimizarea ferestrei la înregistrare depinde de administratorul de ferestre.
-- Traducerile în fr, it, es, pt, de, hu au nevoie de revizuirea unor vorbitori nativi.
+- Traducerile (interfață, README, pagină de prezentare) în toate limbile în afară de română și engleză sunt asistate de IA și **nerevizuite de vorbitori nativi**; cel mai puțin sigure: rmy, crh, yi, rue, eo, la. Corecturile sunt binevenite.
 
 ## Foaie de parcurs
 

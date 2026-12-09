@@ -1,0 +1,181 @@
+tab_record	Zapisaripe
+tab_capture	Fotografia e ekranosqi
+tab_library	Biblioteka
+tab_share	Del avri
+tab_settings	Alosaripe
+tab_about	Vaš o program
+mode	So zapisarel
+mode_screen	Ekrano
+mode_screen_cam	Ekrano + kamera
+mode_cam	Numaj kamera
+mode_audio	Numaj glaso
+target	Zona so lel
+full_screen	Sa o ekrano
+monitor	Monitoro
+region	Alosardi zona
+window	Kheroro
+window_title	Anav e kheroresqo
+pick_region	Alos i zona…
+drag_hint	Ćid e mausosa te alosares i zona. Esc ščhivel avri.
+mic	Mikrofono
+system_audio	Glaso e kompjuterosqo
+off	Phandlo
+default_dev	Sar si
+device	Mašina…
+start	Startuin o zapisaripe
+stop	Ačhar
+pause	Pauza
+resume	Kerdžan
+cancel	Čhin
+replay_start	Startuin e buferi pale dikhipesqo
+replay_save	Zapisar o paluno sekundi
+stream	Del dromeste (RTMP)
+stream_url	Adresa e fluxosqi
+recording	Zapisarel
+paused	Ačhilo
+ready	Gata vaš zapisaripe
+saved	Zapisardo
+shot_now	Fotografiin akana
+shot_delay	Fotografiin pala 3 s
+shot_region	Fotografiin jekh zona…
+t_arrow	Strela
+t_line	Linija
+t_rect	Dreptunghi
+t_ellipse	Elipsa
+t_highlight	Ripirdo
+t_blur	Pikselizin
+t_pen	Penkalo
+t_text	Teksto
+t_step	Numerisardo pašo
+undo	Čhin pale
+clear	Našav sa
+save	Zapisar
+copy	Kopiin
+thickness	Gustimos
+color	Ranga
+no_image	Ni jekh fotografia ake. Keren jekh e butonenca opral.
+search	Rod (lava vaj #etiketa)
+tags	Etiketi
+collections	Kolekcie
+add	Thov
+open	Phag
+folder	Sikav ando fascikulo
+share	Del avri
+trim	Čhin
+gif	Kër GIF
+encrypt	Šifrin
+decrypt	Dešifrin
+delete	Našav
+transcribe	Transkribin
+password	Parola
+from_s	Katar (s)
+to_s	Dži kaj (s)
+empty_library	I biblioteka si zuri.
+server_start	Startuin o servero vaš del avri
+server_stop	Ačhar o servero
+server_running	O servero kerel buti pe
+server_off	O servero si ačhardo; e linkuri nai ašunde.
+link_copied	O link si kopiimo ando clipboard
+copy_link	Kopiin o link
+copy_embed	Kopiin o kodo vaš te thos
+views	Dikhimata
+visitors	Dikhne
+watch_time	Vakti dikhlo
+revoke	Lel palpale o link
+revoked	lelo palpale/nasardo
+expires_hours	Našel pala (ori, 0 = kana-ni)
+upload_webdav	Del opre ando WebDAV
+upload_custom	Del opre ko peskri adresa
+no_links	Ni jekh link ake. Del avri jekh šiklovipe andar i Biblioteka.
+language	Čhib
+output_dir	Fascikulo vaš avri
+fps	Kadri pe sekundi
+quality	Kvaliteta
+q_low	Tikni
+q_medium	Maškarutni
+q_high	Bari
+q_lossless	Bi te našavel
+container	Format
+encoder	Kodeko
+cursor	Sikav o kursoro
+countdown	Xinavipe palpale (s)
+max_duration	Maksimalno vaxt (s, 0 = bi angluno)
+webcam	Webkamera
+pip_size	Baripe e kameraqo (%)
+pip_corner	Čoxa e kameraqi
+minimize	Tikner o kheroro kana zapisarel
+auto_copy	Kopiin korkoro o link pala o del avri
+port	Porto
+lan	Dikhlo andar i lokalo rrjeta
+ffmpeg_path	Drom ke FFmpeg (zuri = korkoro)
+replay_secs	Buferi pale dikhipesqo (s)
+save_settings	Zapisar o alosaripe
+no_ffmpeg	FFmpeg na arakhlo. Instalin les vaj sikav o drom ande Alosaripe.
+about_text	Zapisaripe e ekranosqo, fotografie ranglardi thaj del avri anda peski mašina. Mukhlo, bi kontosko, bi nor, bi dikhipe.
+fx_mirror	Ogledalo
+fx_flip	Pale
+fx_gray	Parno-kalo
+fx_sepia	Sepia
+fx_negative	Negativo
+fx_blur	Zamuto
+fx_pixel	Pikselizimo
+fx_edges	Konturi
+fx_vignette	Vinjeta
+fx_sharpen	Zuralo
+fx_warm	Tato
+fx_cool	Šilalo
+fx_vivid	Zhivo
+fx_poster	Plakato
+fx_oldfilm	Phuro film
+fx_glitch	Glitch
+fx_greenscreen	Zeleno ekrano
+effects	Efekturi vaš e kamera
+cam_photo	Fotografia e kamerasa
+cam_source_hint	mašina, video vaj fotografia file vaj adresa e fluxosqi
+cam_size	Rezolucia e kameraqi (sar 1280x720)
+pip_circle	Kruglo kamera
+virtual_cam	Virtualno kamera
+net_cam	Kamera ando rrjeta
+live	Dromeste
+log_ips	Mukh e IP adresi e dikhnengere (naj, numaj pseudonimo)
+confirm_delete	Čačes našaves o file? Mek jekh drom ćid.
+password_again	Parola mek jekh drom
+password_mismatch	E parolja na si jekhe.
+precise	exakto (kerel pale kodo)
+recover	Lel palpale e zapisaripena ačhade
+download	Ladin
+speed	Zuripen
+shared_with	del avri e
+t_redact	Čhin avri
+t_spotlight	Reflektoro
+redo	Kër pale
+beautify	Ramin
+qr	Kodo QR
+auto_share	Del avri korkoro pala o zapisaripe
+mic_denoise	Tikner o zgomoto e mikrofonosqo
+separate_audio	Mikrofono thaj glaso pe alag pistes
+follow_mouse	E zona džal palal o kursoro
+show_region	Sikav o ćhinipe e zonaqo
+max_size	Maksimalno baripe (MiB, 0 = bi angluno)
+hotkeys_global	Globalo skurtaturi (Ctrl+Alt+F8/F9/F10)
+blur_region	Zamut i zona (X,Y,LxH)
+audio_fix	Čistin o glaso
+burn_subs	Phab e subtitle ando video
+frame_video	Ramin pe fono
+max_views	Maksimalno dikhimata (0 = bi angluno)
+no_download	Bi butoni vaš ladin
+low_disk	O disko sa pherdo: o zapisaripe ačhilo thaj zapisardo.
+https	HTTPS peskre sertifikatosa (o browseri phuchel te ginel)
+fingerprint	Pindžaripe e sertifikatosqo
+ocr	Genel o teksto (OCR)
+ocr_copied	O teksto kopiimo ando clipboard
+highlight_clicks	Sikav e klikuri
+highlight_keys	Sikav e skurtaturi so ćidne
+shortcuts	Skurtaturi: F9 starto/ačhar · F10 pauza · F8 fotografia
+trim_visual	Dikhlo čhinipe
+trim_selected	Alosardo vaxt
+trim_exact	Čhin exakto (kerel pale kodo)
+trim_quick	Čhin sig (bi pale kodo)
+trim_close	Phand
+trim_loading	ladinel e kadri…
+trim_no_duration	Našti džanav o vaxt e cliposki.

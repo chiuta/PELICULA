@@ -160,8 +160,19 @@ fn copy_text(text: &str) -> bool {
     guard.as_mut().map(|c| c.set_text(text.to_string()).is_ok()).unwrap_or(false)
 }
 
+/// Adaugă DejaVu Sans ca font de rezervă: acoperă armeana și ebraica (idiș), pe care fontul implicit nu le are.
+fn install_fallback_font(ctx: &egui::Context) {
+    let mut fonts = egui::FontDefinitions::default();
+    fonts.font_data.insert("dejavu".into(), std::sync::Arc::new(egui::FontData::from_static(include_bytes!("../assets/DejaVuSans.ttf"))));
+    for fam in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+        fonts.families.entry(fam).or_default().push("dejavu".into());
+    }
+    ctx.set_fonts(fonts);
+}
+
 impl App {
     fn new(cc: &eframe::CreationContext<'_>) -> App {
+        install_fallback_font(&cc.egui_ctx);
         let s = Settings::load();
         let shared = Arc::new(Mutex::new(Shared::default()));
         // Scurtături globale: merg și când fereastra este minimizată sau fără focus.
@@ -185,7 +196,7 @@ impl App {
         spawn_watcher(shared.clone(), cc.egui_ctx.clone(), hot_ids);
         let ff = ffmpeg::locate(&s).ok();
         let monitors = screens::list_monitors(Os::current(), &s.display, ff.as_deref());
-        let error = if ff.is_none() { i18n::t(&s.language, "no_ffmpeg").to_string() } else { String::new() };
+        let error = if ff.is_none() { i18n::t_ui(&s.language, "no_ffmpeg").to_string() } else { String::new() };
         App {
             tab: Tab::Record,
             mode: Mode::Screen,
@@ -240,7 +251,7 @@ impl App {
     }
 
     fn t(&self, key: &'static str) -> &'static str {
-        i18n::t(&self.s.language, key)
+        i18n::t_ui(&self.s.language, key)
     }
 
     fn fail(&mut self, e: impl std::fmt::Display) {
@@ -571,13 +582,13 @@ impl App {
         ui.horizontal(|ui| {
             ui.label(label);
             let shown = match src {
-                AudioSource::Off => i18n::t(lang, "off").to_string(),
-                AudioSource::Default => i18n::t(lang, "default_dev").to_string(),
+                AudioSource::Off => i18n::t_ui(lang, "off").to_string(),
+                AudioSource::Default => i18n::t_ui(lang, "default_dev").to_string(),
                 AudioSource::Device(n) => n.clone(),
             };
             egui::ComboBox::from_id_salt(id).selected_text(shown).width(260.0).show_ui(ui, |ui| {
-                ui.selectable_value(src, AudioSource::Off, i18n::t(lang, "off"));
-                ui.selectable_value(src, AudioSource::Default, i18n::t(lang, "default_dev"));
+                ui.selectable_value(src, AudioSource::Off, i18n::t_ui(lang, "off"));
+                ui.selectable_value(src, AudioSource::Default, i18n::t_ui(lang, "default_dev"));
                 for n in names {
                     ui.selectable_value(src, AudioSource::Device(n.clone()), n);
                 }
@@ -587,7 +598,7 @@ impl App {
 
     fn record_ui(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let lang = self.s.language.clone();
-        let t = |k: &'static str| i18n::t(&lang, k);
+        let t = |k: &'static str| i18n::t_ui(&lang, k);
         let live = self.shared.lock().ok().and_then(|g| g.live);
         if let Some((at, _)) = &self.countdown {
             let left = at.saturating_duration_since(Instant::now()).as_secs() + 1;
@@ -770,7 +781,7 @@ impl App {
 
     fn capture_ui(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let lang = self.s.language.clone();
-        let t = |k: &'static str| i18n::t(&lang, k);
+        let t = |k: &'static str| i18n::t_ui(&lang, k);
         ui.horizontal_wrapped(|ui| {
             if ui.button(format!("📷 {}", t("shot_now"))).clicked() {
                 self.grab(ctx, Target::FullScreen, Duration::ZERO, None);
@@ -891,7 +902,7 @@ impl App {
 
     fn library_ui(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let lang = self.s.language.clone();
-        let t = |k: &'static str| i18n::t(&lang, k);
+        let t = |k: &'static str| i18n::t_ui(&lang, k);
         // Indexul poate fi schimbat de linia de comandă: se reîncarcă atunci când fișierul s-a modificat.
         if self.lib_checked.elapsed() > Duration::from_secs(1) {
             self.lib_checked = Instant::now();
@@ -1180,7 +1191,7 @@ impl App {
 
     fn share_ui(&mut self, ui: &mut egui::Ui) {
         let lang = self.s.language.clone();
-        let t = |k: &'static str| i18n::t(&lang, k);
+        let t = |k: &'static str| i18n::t_ui(&lang, k);
         ui.horizontal(|ui| {
             if let Some(base) = self.server.as_ref().map(|s| s.base_url()) {
                 ui.colored_label(egui::Color32::from_rgb(67, 160, 71), format!("⏺ {} {base}", t("server_running")));
@@ -1277,7 +1288,7 @@ impl App {
 
     fn settings_ui(&mut self, ui: &mut egui::Ui) {
         let lang = self.s.language.clone();
-        let t = |k: &'static str| i18n::t(&lang, k);
+        let t = |k: &'static str| i18n::t_ui(&lang, k);
         let before = self.s.clone();
         egui::ScrollArea::vertical().show(ui, |ui| {
             egui::Grid::new("settings").num_columns(2).spacing([16.0, 8.0]).show(ui, |ui| {
@@ -1447,7 +1458,7 @@ fn parse_region(s: &str) -> Option<Rect> {
 
 /// Cheia de traducere a unui efect („fx_<cheie>”), ca text static.
 fn fx_key(key: &str) -> &'static str {
-    i18n::TABLE.iter().map(|(k, _)| *k).find(|k| k.strip_prefix("fx_") == Some(key)).unwrap_or("effects")
+    i18n::keys().iter().copied().find(|k| k.strip_prefix("fx_") == Some(key)).unwrap_or("effects")
 }
 
 fn finish_job(s: &Settings, path: PathBuf) -> anyhow::Result<String> {
@@ -1560,7 +1571,7 @@ impl eframe::App for App {
             }
         }
         let lang = self.s.language.clone();
-        let t = |k: &'static str| i18n::t(&lang, k);
+        let t = |k: &'static str| i18n::t_ui(&lang, k);
         egui::TopBottomPanel::top("tabs").show(ctx, |ui| {
             ui.add_space(4.0);
             ui.horizontal(|ui| {

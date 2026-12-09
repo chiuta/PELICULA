@@ -1,0 +1,181 @@
+tab_record	Տեսագրում
+tab_capture	Էկրանանկար
+tab_library	Գրադարան
+tab_share	Տարածում
+tab_settings	Կարգավորումներ
+tab_about	Ծրագրի մասին
+mode	Ինչ տեսագրել
+mode_screen	Էկրան
+mode_screen_cam	Էկրան + տեսախցիկ
+mode_cam	Միայն տեսախցիկ
+mode_audio	Միայն ձայն
+target	Նկարահանման տարածք
+full_screen	Ամբողջ էկրանը
+monitor	Մոնիտոր
+region	Ընտրված հատված
+window	Պատուհան
+window_title	Պատուհանի վերնագիր
+pick_region	Ընտրել հատվածը…
+drag_hint	Մկնիկով ընտրեք հատվածը։ Esc՝ չեղարկելու համար։
+mic	Խոսափող
+system_audio	Համակարգչի ձայն
+off	Անջատված
+default_dev	Լռելյայն
+device	Սարք…
+start	Սկսել տեսագրումը
+stop	Կանգնեցնել
+pause	Դադար
+resume	Շարունակել
+cancel	Չեղարկել
+replay_start	Գործարկել կրկնության բուֆերը
+replay_save	Պահել վերջին վայրկյանները
+stream	Ուղիղ եթեր (RTMP)
+stream_url	Հոսքի URL
+recording	Տեսագրվում է
+paused	Դադարի մեջ է
+ready	Պատրաստ է տեսագրման
+saved	Պահված է
+shot_now	Նկարել հիմա
+shot_delay	Նկարել 3 վ հետո
+shot_region	Նկարել հատված…
+t_arrow	Սլաք
+t_line	Գիծ
+t_rect	Ուղղանկյուն
+t_ellipse	Էլիպս
+t_highlight	Ընդգծում
+t_blur	Պիքսելացում
+t_pen	Գրիչ
+t_text	Տեքստ
+t_step	Համարակալված քայլ
+undo	Հետարկել
+clear	Մաքրել ամբողջը
+save	Պահել
+copy	Պատճենել
+thickness	Հաստություն
+color	Գույն
+no_image	Էկրանանկար դեռ չկա։ Արեք այն վերևի կոճակներով։
+search	Որոնում (բառեր կամ #պիտակ)
+tags	Պիտակներ
+collections	Հավաքածուներ
+add	Ավելացնել
+open	Բացել
+folder	Ցույց տալ պանակում
+share	Կիսվել
+trim	Կտրել
+gif	Ստեղծել GIF
+encrypt	Գաղտնագրել
+decrypt	Վերծանել
+delete	Ջնջել
+transcribe	Վերածել տեքստի
+password	Գաղտնաբառ
+from_s	Սկսած (վ)
+to_s	Մինչև (վ)
+empty_library	Գրադարանը դատարկ է։
+server_start	Գործարկել տարածման սերվերը
+server_stop	Կանգնեցնել սերվերը
+server_running	Սերվերն աշխատում է հետևյալ հասցեով
+server_off	Սերվերը կանգնեցված է, հղումները հասանելի չեն։
+link_copied	Հղումը պատճենվեց փոխանակման բուֆերում
+copy_link	Պատճենել հղումը
+copy_embed	Պատճենել ներդրման կոդը
+views	Դիտումներ
+visitors	Այցելուներ
+watch_time	Դիտման ժամանակ
+revoke	Չեղարկել հղումը
+revoked	չեղարկված/ժամկետանց
+expires_hours	Ժամկետը լրանում է (ժամ, 0 = երբեք)
+upload_webdav	Վերբեռնել WebDAV
+upload_custom	Վերբեռնել սեփական վերջնակետ
+no_links	Հղումներ դեռ չկան։ Կիսվեք որևէ նյութով Գրադարանից։
+language	Լեզու
+output_dir	Պահպանման պանակ
+fps	Կադրեր վայրկյանում
+quality	Որակ
+q_low	Ցածր
+q_medium	Միջին
+q_high	Բարձր
+q_lossless	Առանց կորստի
+container	Ձևաչափ
+encoder	Կոդավորիչ
+cursor	Ցույց տալ ցուցիչը
+countdown	Հետհաշվարկ (վ)
+max_duration	Առավելագույն տևողություն (վ, 0 = անսահմանափակ)
+webcam	Վեբ-տեսախցիկ
+pip_size	Տեսախցիկի չափը (%)
+pip_corner	Տեսախցիկի անկյունը
+minimize	Տեսագրման ժամանակ ծալել պատուհանը
+auto_copy	Կիսվելուց հետո ինքնաբերաբար պատճենել հղումը
+port	Պորտ
+lan	Հասանելի է տեղական ցանցից
+ffmpeg_path	FFmpeg-ի ուղին (դատարկ = ինքնաբերաբար)
+replay_secs	Կրկնության բուֆեր (վ)
+save_settings	Պահել կարգավորումները
+no_ffmpeg	FFmpeg-ը չի գտնվել։ Տեղադրեք այն կամ նշեք ուղին Կարգավորումներում։
+about_text	Էկրանի տեսագրում, մեկնաբանված էկրանանկարներ և սեփական սերվերից տարածում։ Ազատ է, առանց հաշվի, առանց ամպի, առանց հետևման։
+fx_mirror	Հայելի
+fx_flip	Շրջել
+fx_gray	Մոխրագույն երանգներ
+fx_sepia	Սեպիա
+fx_negative	Նեգատիվ
+fx_blur	Լղոզում
+fx_pixel	Պիքսելային
+fx_edges	Եզրեր
+fx_vignette	Վինյետ
+fx_sharpen	Սրացում
+fx_warm	Տաք
+fx_cool	Սառը
+fx_vivid	Վառ
+fx_poster	Պոստեր
+fx_oldfilm	Հին կինոժապավեն
+fx_glitch	Գլիտչ
+fx_greenscreen	Կանաչ էկրան
+effects	Տեսախցիկի էֆեկտներ
+cam_photo	Տեսախցիկի լուսանկար
+cam_source_hint	սարք, տեսա- կամ պատկերաֆայլ, կամ հոսքի URL
+cam_size	Տեսախցիկի լուծաչափ (օր.՝ 1280x720)
+pip_circle	Կլոր տեսախցիկ
+virtual_cam	Վիրտուալ տեսախցիկ
+net_cam	Ցանցային տեսախցիկ
+live	Ուղիղ
+log_ips	Պահել այցելուների IP հասցեները (հակառակ դեպքում՝ միայն կեղծանուն)
+confirm_delete	Իսկապե՞ս ջնջել ֆայլը։ Սեղմեք նորից։
+password_again	Գաղտնաբառը կրկին
+password_mismatch	Գաղտնաբառերը չեն համընկնում։
+precise	ճշգրիտ (վերակոդավորում է)
+recover	Վերականգնել ընդհատված տեսագրությունները
+download	Ներբեռնել
+speed	Արագություն
+shared_with	կիսվել է
+t_redact	Թաքցնել
+t_spotlight	Լուսաբիծ
+redo	Կրկնել
+beautify	Շրջանակ
+qr	QR կոդ
+auto_share	Տեսագրությունից հետո ինքնաբերաբար կիսվել
+mic_denoise	Նվազեցնել խոսափողի աղմուկը
+separate_audio	Խոսափողը և ձայնը՝ առանձին ձայնագծերով
+follow_mouse	Հատվածը հետևում է ցուցիչին
+show_region	Ցույց տալ հատվածի եզրագիծը
+max_size	Առավելագույն չափ (ՄիԲ, 0 = անսահմանափակ)
+hotkeys_global	Գլոբալ դյուրանցումներ (Ctrl+Alt+F8/F9/F10)
+blur_region	Լղոզել հատվածը (X,Y,WxH)
+audio_fix	Մաքրել ձայնը
+burn_subs	Ներդնել ենթագրերը պատկերի մեջ
+frame_video	Տեղադրել ֆոնի վրա
+max_views	Առավելագույն դիտումներ (0 = անսահմանափակ)
+no_download	Առանց ներբեռնման կոճակի
+low_disk	Սկավառակը գրեթե լի է. տեսագրությունը կանգնեցվեց և պահվեց։
+https	HTTPS՝ ինքնաստորագրված վկայականով (դիտարկիչը հաստատում կխնդրի)
+fingerprint	Վկայականի մատնահետք
+ocr	Կարդալ տեքստը (OCR)
+ocr_copied	Տեքստը պատճենվեց փոխանակման բուֆերում
+highlight_clicks	Ընդգծել սեղմումները
+highlight_keys	Ցույց տալ սեղմված դյուրանցումները
+shortcuts	Դյուրանցումներ՝ F9 սկսել/կանգնեցնել · F10 դադար · F8 էկրանանկար
+trim_visual	Տեսողական կտրում
+trim_selected	Ընտրված տևողություն
+trim_exact	Կտրել ճշգրիտ (վերակոդավորում է)
+trim_quick	Կտրել արագ (առանց վերակոդավորման)
+trim_close	Փակել
+trim_loading	կադրերը բեռնվում են…
+trim_no_duration	Հնարավոր չէ որոշել տեսանյութի տևողությունը։

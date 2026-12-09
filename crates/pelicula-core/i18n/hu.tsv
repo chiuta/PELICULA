@@ -1,0 +1,181 @@
+tab_record	Felvétel
+tab_capture	Képernyőkép
+tab_library	Könyvtár
+tab_share	Megosztás
+tab_settings	Beállítások
+tab_about	Névjegy
+mode	Mit rögzítsen
+mode_screen	Képernyő
+mode_screen_cam	Képernyő + kamera
+mode_cam	Csak kamera
+mode_audio	Csak hang
+target	Rögzített terület
+full_screen	Teljes képernyő
+monitor	Monitor
+region	Kijelölt terület
+window	Ablak
+window_title	Ablak címe
+pick_region	Terület kijelölése…
+drag_hint	Húzza az egeret a terület kijelöléséhez. Esc: mégse.
+mic	Mikrofon
+system_audio	A számítógép hangja
+off	Ki
+default_dev	Alapértelmezett
+device	Eszköz…
+start	Felvétel indítása
+stop	Leállítás
+pause	Szünet
+resume	Folytatás
+cancel	Mégse
+replay_start	Visszajátszási puffer indítása
+replay_save	Utolsó másodpercek mentése
+stream	Élő adás (RTMP)
+stream_url	Adatfolyam címe
+recording	Felvétel folyamatban
+paused	Szüneteltetve
+ready	Felvételre kész
+saved	Mentve
+shot_now	Rögzítés most
+shot_delay	Rögzítés 3 mp múlva
+shot_region	Terület rögzítése…
+t_arrow	Nyíl
+t_line	Vonal
+t_rect	Téglalap
+t_ellipse	Ellipszis
+t_highlight	Kiemelés
+t_blur	Pixelesítés
+t_pen	Toll
+t_text	Szöveg
+t_step	Számozott lépés
+undo	Visszavonás
+clear	Összes törlése
+save	Mentés
+copy	Másolás
+thickness	Vastagság
+color	Szín
+no_image	Még nincs képernyőkép. Használja a fenti gombokat.
+search	Keresés (szavak vagy #címke)
+tags	Címkék
+collections	Gyűjtemények
+add	Hozzáadás
+open	Megnyitás
+folder	Megjelenítés mappában
+share	Megosztás
+trim	Vágás
+gif	GIF készítése
+encrypt	Titkosítás
+decrypt	Visszafejtés
+delete	Törlés
+transcribe	Átírás
+password	Jelszó
+from_s	Ettől (mp)
+to_s	Eddig (mp)
+empty_library	A könyvtár üres.
+server_start	Megosztószerver indítása
+server_stop	Szerver leállítása
+server_running	A szerver itt fut:
+server_off	A szerver leállt; a hivatkozások nem érhetők el.
+link_copied	Hivatkozás a vágólapra másolva
+copy_link	Hivatkozás másolása
+copy_embed	Beágyazókód másolása
+views	Megtekintések
+visitors	Látogatók
+watch_time	Megtekintési idő
+revoke	Hivatkozás visszavonása
+revoked	visszavonva/lejárt
+expires_hours	Lejár (óra, 0 = soha)
+upload_webdav	Feltöltés WebDAV-ra
+upload_custom	Feltöltés saját végpontra
+no_links	Még nincs hivatkozás. Osszon meg egy elemet a könyvtárból.
+language	Nyelv
+output_dir	Kimeneti mappa
+fps	Képkocka/mp
+quality	Minőség
+q_low	Alacsony
+q_medium	Közepes
+q_high	Magas
+q_lossless	Veszteségmentes
+container	Formátum
+encoder	Kódoló
+cursor	Kurzor megjelenítése
+countdown	Visszaszámlálás (mp)
+max_duration	Maximális időtartam (mp, 0 = korlátlan)
+webcam	Webkamera
+pip_size	Kamera mérete (%)
+pip_corner	Kamera sarka
+minimize	Ablak kis méretre felvétel közben
+auto_copy	Hivatkozás automatikus másolása megosztás után
+port	Port
+lan	Elérhető a helyi hálózatról
+ffmpeg_path	FFmpeg elérési útja (üres = automatikus)
+replay_secs	Visszajátszási puffer (mp)
+save_settings	Beállítások mentése
+no_ffmpeg	Az FFmpeg nem található. Telepítse, vagy adja meg az útvonalát a Beállításokban.
+about_text	Képernyőfelvétel, jegyzetelt képernyőképek és saját üzemeltetésű megosztás. Szabad, fiók, felhő és követés nélkül.
+fx_mirror	Tükör
+fx_flip	Fejjel lefelé
+fx_gray	Fekete-fehér
+fx_sepia	Szépia
+fx_negative	Negatív
+fx_blur	Elmosás
+fx_pixel	Pixeles
+fx_edges	Élek
+fx_vignette	Vignetta
+fx_sharpen	Élesítés
+fx_warm	Meleg
+fx_cool	Hideg
+fx_vivid	Élénk
+fx_poster	Plakát
+fx_oldfilm	Régi film
+fx_glitch	Képhiba
+fx_greenscreen	Zöld háttér
+effects	Kameraeffektek
+cam_photo	Fénykép a kamerával
+cam_source_hint	eszköz, videó-/képfájl vagy adatfolyam címe
+cam_size	Kamera felbontása (pl. 1280x720)
+pip_circle	Kerek kamera
+virtual_cam	Virtuális kamera
+net_cam	Hálózati kamera
+live	Élő
+log_ips	A látogatók IP-címének megőrzése (különben csak álnév)
+confirm_delete	Biztosan törli a fájlt? Nyomja meg újra.
+password_again	Jelszó újra
+password_mismatch	A jelszavak nem egyeznek.
+precise	pontos (újrakódol)
+recover	Megszakadt felvételek helyreállítása
+download	Letöltés
+speed	Sebesség
+shared_with	megosztva ezzel:
+t_redact	Kitakarás
+t_spotlight	Reflektor
+redo	Újra
+beautify	Keretezés
+qr	QR-kód
+auto_share	Automatikus megosztás felvétel után
+mic_denoise	Mikrofonzaj csökkentése
+separate_audio	Mikrofon és hang külön sávon
+follow_mouse	A terület követi a kurzort
+show_region	Terület keretének megjelenítése
+max_size	Maximális méret (MiB, 0 = korlátlan)
+hotkeys_global	Globális gyorsbillentyűk (Ctrl+Alt+F8/F9/F10)
+blur_region	Terület elmosása (X,Y,SzxM)
+audio_fix	Hang tisztítása
+burn_subs	Felirat beégetése
+frame_video	Keretezés háttérre
+max_views	Maximális megtekintés (0 = korlátlan)
+no_download	Letöltés gomb nélkül
+low_disk	A lemez majdnem megtelt: a felvétel leállt és mentésre került.
+https	HTTPS saját aláírású tanúsítvánnyal (a böngésző megerősítést kér)
+fingerprint	Tanúsítvány ujjlenyomata
+ocr	Szöveg felismerése (OCR)
+ocr_copied	Szöveg a vágólapra másolva
+highlight_clicks	Kattintások kiemelése
+highlight_keys	Lenyomott gyorsbillentyűk megjelenítése
+shortcuts	Gyorsbillentyűk: F9 indítás/leállítás · F10 szünet · F8 képernyőkép
+trim_visual	Vizuális vágás
+trim_selected	Kijelölt időtartam
+trim_exact	Pontos vágás (újrakódol)
+trim_quick	Gyors vágás (újrakódolás nélkül)
+trim_close	Bezárás
+trim_loading	képkockák betöltése…
+trim_no_duration	A klip hossza nem állapítható meg.

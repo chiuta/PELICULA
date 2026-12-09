@@ -1,0 +1,181 @@
+tab_record	Запис
+tab_capture	Снимка
+tab_library	Библиотека
+tab_share	Споделяне
+tab_settings	Настройки
+tab_about	Относно
+mode	Какво да се записва
+mode_screen	Екран
+mode_screen_cam	Екран + камера
+mode_cam	Само камера
+mode_audio	Само звук
+target	Заснета област
+full_screen	Целият екран
+monitor	Монитор
+region	Избрана област
+window	Прозорец
+window_title	Заглавие на прозореца
+pick_region	Избор на област…
+drag_hint	Плъзнете с мишката, за да изберете област. Esc отказва.
+mic	Микрофон
+system_audio	Звук на компютъра
+off	Изключено
+default_dev	По подразбиране
+device	Устройство…
+start	Започни записа
+stop	Спри
+pause	Пауза
+resume	Продължи
+cancel	Отказ
+replay_start	Включи буфера за повторение
+replay_save	Запази последните секунди
+stream	Предавай на живо (RTMP)
+stream_url	Адрес на потока
+recording	Записва се
+paused	На пауза
+ready	Готово за запис
+saved	Запазено
+shot_now	Снимай сега
+shot_delay	Снимай след 3 s
+shot_region	Снимай област…
+t_arrow	Стрелка
+t_line	Линия
+t_rect	Правоъгълник
+t_ellipse	Елипса
+t_highlight	Открояване
+t_blur	Пикселизиране
+t_pen	Молив
+t_text	Текст
+t_step	Номерирана стъпка
+undo	Отмени последното
+clear	Изчисти всичко
+save	Запази
+copy	Копирай
+thickness	Дебелина
+color	Цвят
+no_image	Още няма снимка. Направете една с бутоните по-горе.
+search	Търсене (думи или #етикет)
+tags	Етикети
+collections	Колекции
+add	Добави
+open	Отвори
+folder	Покажи в папката
+share	Сподели
+trim	Отрежи
+gif	Направи GIF
+encrypt	Криптирай
+decrypt	Декриптирай
+delete	Изтрий
+transcribe	Транскрибирай
+password	Парола
+from_s	От (s)
+to_s	До (s)
+empty_library	Библиотеката е празна.
+server_start	Стартирай сървъра за споделяне
+server_stop	Спри сървъра
+server_running	Сървърът работи на
+server_off	Сървърът е спрян; връзките не са достъпни.
+link_copied	Връзката е копирана в клипборда
+copy_link	Копирай връзката
+copy_embed	Копирай кода за вграждане
+views	Гледания
+visitors	Посетители
+watch_time	Време на гледане
+revoke	Оттегли връзката
+revoked	оттеглена/изтекла
+expires_hours	Изтича след (часове, 0 = никога)
+upload_webdav	Качи в WebDAV
+upload_custom	Качи на собствен адрес
+no_links	Още няма връзки. Споделете елемент от Библиотеката.
+language	Език
+output_dir	Папка за изходните файлове
+fps	Кадри в секунда
+quality	Качество
+q_low	Ниско
+q_medium	Средно
+q_high	Високо
+q_lossless	Без загуби
+container	Формат
+encoder	Кодек
+cursor	Показвай курсора
+countdown	Обратно броене (s)
+max_duration	Максимална продължителност (s, 0 = неограничена)
+webcam	Уеб камера
+pip_size	Размер на камерата (%)
+pip_corner	Ъгъл на камерата
+minimize	Минимизирай прозореца при запис
+auto_copy	Копирай връзката автоматично след споделяне
+port	Порт
+lan	Достъпно от локалната мрежа
+ffmpeg_path	Път до FFmpeg (празно = автоматично)
+replay_secs	Буфер за повторение (s)
+save_settings	Запази настройките
+no_ffmpeg	FFmpeg не е намерен. Инсталирайте го или посочете пътя в Настройки.
+about_text	Запис на екрана, снимки с бележки и самостоятелно хоствано споделяне. Свободно, без акаунт, без облак, без проследяване.
+fx_mirror	Огледало
+fx_flip	Обърнато
+fx_gray	Черно-бяло
+fx_sepia	Сепия
+fx_negative	Негатив
+fx_blur	Размазване
+fx_pixel	Пикселизирано
+fx_edges	Контури
+fx_vignette	Виньетка
+fx_sharpen	Изостряне
+fx_warm	Топло
+fx_cool	Студено
+fx_vivid	Наситено
+fx_poster	Постер
+fx_oldfilm	Старо филмче
+fx_glitch	Дигитален дефект
+fx_greenscreen	Зелен екран
+effects	Ефекти за камерата
+cam_photo	Снимка с камерата
+cam_source_hint	устройство, видео/графичен файл или адрес на поток
+cam_size	Разделителна способност на камерата (напр. 1280x720)
+pip_circle	Кръгла камера
+virtual_cam	Виртуална камера
+net_cam	Мрежова камера
+live	На живо
+log_ips	Запазвай IP адресите на посетителите (иначе само псевдоним)
+confirm_delete	Наистина ли искате да изтриете файла? Натиснете отново.
+password_again	Паролата, отново
+password_mismatch	Паролите не съвпадат.
+precise	точно (прекодира)
+recover	Възстанови прекъснатите записи
+download	Изтегли
+speed	Скорост
+shared_with	споделено с
+t_redact	Закриване
+t_spotlight	Прожектор
+redo	Повтори
+beautify	Облагороди
+qr	QR код
+auto_share	Споделяй автоматично след записа
+mic_denoise	Намалявай шума на микрофона
+separate_audio	Микрофон и звук на отделни писти
+follow_mouse	Областта следва курсора
+show_region	Показвай рамката на областта
+max_size	Максимален размер (MiB, 0 = неограничен)
+hotkeys_global	Глобални клавишни комбинации (Ctrl+Alt+F8/F9/F10)
+blur_region	Размий областта (X,Y,ШxВ)
+audio_fix	Почисти звука
+burn_subs	Вгради субтитрите във видеото
+frame_video	Постави върху фон
+max_views	Максимален брой гледания (0 = неограничен)
+no_download	Без бутон за изтегляне
+low_disk	Дискът е почти пълен: записът е спрян и запазен.
+https	HTTPS със собствен сертификат (браузърът иска потвърждение)
+fingerprint	Отпечатък на сертификата
+ocr	Разпознай текста (OCR)
+ocr_copied	Текстът е копиран в клипборда
+highlight_clicks	Открой кликванията
+highlight_keys	Показвай натиснатите комбинации
+shortcuts	Клавишни комбинации: F9 старт/стоп · F10 пауза · F8 снимка
+trim_visual	Визуално рязане
+trim_selected	Избрана продължителност
+trim_exact	Режи точно (прекодира)
+trim_quick	Режи бързо (без прекодиране)
+trim_close	Затвори
+trim_loading	кадрите се зареждат…
+trim_no_duration	Не мога да определя продължителността на клипа.

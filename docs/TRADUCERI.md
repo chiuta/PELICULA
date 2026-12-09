@@ -1,0 +1,179 @@
+# Note de traducere (alpha.5)
+
+Toate traducerile, în afară de română și engleză, sunt asistate de IA și nerevizuite de vorbitori nativi. Mai jos, termenii de care traducătorii s-au îndoit. Corecturile sunt binevenite (deschideți o problemă sau o cerere de îmbinare).
+
+Cel mai puțin sigure: rmy, crh, yi, rue, eo, la.
+
+## bg
+
+# bg — термини с известна несигурност
+- „чиста стая“ (clean-room): добавен английският термин в скоби в README; в сайта само „Чиста стая“ (рядко използван калк).
+- encoder -> „Кодек“ (технически точно „кодиращ модул“; „кодек“ е най-употребимо в настройки).
+- „Пикселизиране“, „Закриване“ (redact), „Прожектор“ (spotlight), „Облагороди“ (beautify): избор по смисъл, не утвърдени термини.
+- „писти“ (audio tracks), „клипборд“ (clipboard): разговорни, но най-употребими.
+- replay buffer -> „буфер за повторение“.
+
+## crh
+
+crh (tătară crimeeană, latin) - termeni nesiguri
+- Redact (t_redact): "Qapla"; Spotlight: "Projektor" - incert
+- fx_glitch: "Aqsaqlıq" - calc, incert
+- Default: "Standart"; Off: "Ketik" - incert
+- Screenshot/captură: "ekran körüntisi" / "tut" - incert
+- Replay buffer: "tekrarlav tamponı"
+- Ortografie latină (2021, cu ñ, ğ, â) aplicată după memorie; nerevizuită de vorbitor nativ
+
+## cs
+
+# Nejisté termíny (cs)
+- clean-room: ponecháno v uvozovkách jako anglický termín, bez zavedeného českého ekvivalentu.
+- „vyrovnávací paměť pro zpětné přehrání“ (replay buffer): doslovnější popis, není ustálený termín.
+- „Přepsat do textu“ (transcribe) a „Vytvořit GIF“: zvolena nejběžnější varianta; „Zakrytí“ (redact), „Reflektor“ (spotlight), „Zarámovat“ (beautify) jsou volné.
+- „Umístit na pozadí“ (frame on background): volný překlad.
+
+## el
+
+# el — termeni nesiguri
+- pixelate: "εικονοστοιχειοποίηση" (alternativă uzuală: "πικσελοποίηση"); formal, dar clar.
+- redact: "Απόκρυψη" (alternativ: "Μαύρισμα"); spotlight: "Φωτισμός περιοχής".
+- tracking: "καταγραφή συμπεριφοράς" (fără echivalent consacrat scurt).
+- cloud lăsat "cloud"; webcam: "κάμερα web"; "Redo" tradus "Επανάληψη" (poate fi confundat cu repeat).
+- "separate audio tracks": "χωριστά κανάλια ήχου" (κανάλι = canal; poate însemna și track).
+- Traducere AI, nerevizuită de vorbitor nativ; fără accente de vocală dublă probleme (monotonic).
+
+## eo
+
+Termini necertaj (eo):
+- clipboard: "tondujo" (uzata)
+- trim: "tondi"; redact: "kovrado"; spotlight: "spotlumo" (necerta)
+- reverse proxy: "inversa prokurilo"; hotkeys: "fulmklavoj"; beautify/frame: "enkadrigi"; scenes: "scenoj"
+
+## hr
+
+# hr — termeni nesigurni
+- clipboard -> „međuspremnik” (uobičajeno; „clipboard” je razgovorni)
+- stream -> „stream” (razgovorno uobičajeno; alternativa „tok”)
+- player -> „player” (alternativa „reproduktor”)
+- „burn in subtitles” -> „Ugradi titlove u sliku”
+- „Redact” -> „Zacrni”; „Glitch” -> „Smetnje”; „Frame” -> „Uokviri”
+- „clean-room” ostavljeno u navodnicima
+- Sidro (#poznata-ograničenja) zadržava č (GitHub čuva Unicode slova)
+
+## hy
+
+hy (armeana de est), termeni nesiguri:
+- "screenshot" -> Էկրանանկար (uzual); "clipboard" -> փոխանակման բուֆեր (oficial, dar adesea se zice «clipboard»)
+- "transcribe" (buton) -> Վերածել տեքստի (descriptiv); în README «տառադարձում» (poate fi înțeles ca transliterare; alternativă: «տեքստավորում»)
+- "redact" -> Թաքցնել; "spotlight" -> Լուսաբիծ (calc, neconsacrat)
+- "endpoint" -> վերջնակետ; "pixelate" -> Պիքսելացում; "glitch" -> Գլիտչ (transliterat)
+- "replay buffer" -> կրկնության բուֆեր; "scenes" -> տեսարաններ; "Green screen" -> Կանաչ էկրան
+- "scrolling capture" -> թերթվող նկարահանում; "pseudonymised" -> կեղծանվանվում են
+
+## la
+
+# Latina (la) — termeni nesiguri
+- tabula = ecran/screen (alternativ: velum); captum/capta = screenshot/captură
+- interfacies = interfață; nexus = link; tessera = parolă; titulus = etichetă/tag
+- bibliotheca, collectiones; communicare = a partaja/share
+- clipeus = clip video; recordatio/recordator = recording (neoclasic, din recordari; alternativ: registratio)
+- obtectio = redaction; lumen collectum = spotlight; pixelatio (împrumut)
+- camera interretialis = webcam; camera retialis = cameră de rețea
+- procurator inversus = reverse proxy; cuniculum = tunel
+- memoria iterationis = replay buffer; inurere = a "arde" subtitrările
+- compendium = scurtătură de tastatură; clicus (împrumut)
+- "Cyrillica", "Iudaeogermanica" pentru yiddish — îndoială
+- Termenii «clean-room», OCR, QR, GIF lăsați neschimbați
+
+## mk
+
+# mk — термини со сомнеж
+- „пикселизирање“ (blur/pixelate): избрано, сомнеж помеѓу „пикселизирање“ и „мозаик“.
+- „привремена меморија“ (clipboard): избрано; во говор често „клипборд“.
+- „жетон“ (token), „обратен прокси“, „бафер за повторување“, „слика во слика“: калкови/прифатено, не потполно воспоставени.
+- „прекривање“ (redaction), „рефлектор“ (spotlight), „врамување“ (beautify): слободен превод.
+- „Втисни ги титловите“ (burn subtitles), „кадри“ (frames): сомнеж.
+- „мајчин говорители“: стандардно; „кодер“ за encoder.
+
+## pl
+
+# pl — termeni nesiguri
+- "clean-room" lăsat netradus (în ghilimele) în README și site; nu există echivalent consacrat.
+- "redaction" -> "Zasłonięcie / zasłanianie" (alternativă: "redakcja"); "spotlight" -> "Reflektor".
+- "Beautify" -> "Dodaj ramkę" (în ro: "Încadrează"); "frame_video" -> "Umieść na tle".
+- "replay buffer" -> "bufor powtórek"; "Poster" -> "Posteryzacja"; "glitch" -> "Zakłócenia cyfrowe".
+- "blur_region" format "X,Y,SxW" (szerokość x wysokość), ca ro "LxH"; atenție dacă codul parsează literele.
+- Formă adresare: "Ty" (README/site), imperativ în UI.
+
+## rmy
+
+rmy (romani vlax, latin) - termeni nesiguri
+- Interfata: multe imprumuturi (ekrano, kamera, mikrofono, biblioteka, servero); romani nu are terminologie IT standardizata.
+- "Del avri" (a partaja) - calc din "a da afara"; alternativa neconfirmata.
+- "Alosaripe" (setari), "Vaš o program" (despre), "Zapisaripe" (inregistrare): neologisme/imprumuturi, nesigure.
+- "Čhin" (a taia), "Phab e subtitle" (a arde subtitrarile), "Rod" (cauta), "Ćid" (a trage/a captura), "Kër pale" (a reface): nesigure.
+- "Ripiripe" (evidentiere), "Ćhandimos" (acoperire/redactare), "Vinjeta", "Glitch": nesigure.
+- Ortografie: š č ž + th ph kh; nu s-a aplicat o norma unica Pan-Vlax; text neverificat de vorbitori nativi.
+
+## ru
+
+Termeni ru (nesiguri, ușor):
+- Sharing (tab) -> «Публикация» (alternativă: «Общий доступ»)
+- Redact -> «Скрыть»; Spotlight -> «Подсветка»; Frame -> «Рамка»
+- Replay buffer -> «буфер повтора»; Pixelate -> «Пикселизация»
+- Transcribe -> «Расшифровать речь»
+- Green screen -> «Хромакей»; Glitch -> «Глитч»
+
+## rue
+
+rue (русиньска, варіанта з Румуніі): переклад з помочёв ШІ, не проверена ридным говорічім.
+- одкликаня (= link/ссылка): выбрано, є сумнів (альтернатива: ссылка/лінк)
+- ділїня/поділити ся (share): выбрано, є сумнів
+- выдїлёваня (highlight), закрытя (redact), світлова пляма (spotlight): сумнів
+- гласка/правопис: ы, ё, ї, є, ґ; єд. форма не стандартизована, мішана з карпаторусиньскым стандартом
+- ШІ (штучный інтелект), "ридны говорічі": сумнів
+
+## sk
+
+- Replay buffer: „vyrovnávacia pamäť opakovania" (neisté, ustálený termín chýba)
+- burn subtitles: „pevne vložiť titulky" (alternatíva: „votkať/vpáliť")
+- redact: „Zakryť"; spotlight: „Reflektor"; glitch ponechané
+- Pixelate: „Pixelizácia"; transcribe: „Prepísať do textu"
+
+## sq
+
+- clipboard: lënë si huazim i përdorur gjerësisht (alternativë: "kujtesa e ndërmjetme")
+- "Bufer riluajtjeje", "Pikselim", "Fshehje" (redact), "Reflektor" (spotlight), "Vendos në kornizë/sfond" (beautify/frame): të pakonsoliduara, shumë të përafërta
+- "Ngulit titrat" (burn subtitles), "token", "proxy të kundërt", "Defekt dixhital" (glitch): terma jo plotësisht të qëndrueshëm
+- Në README lënë të pandryshuara komentet brenda blloqeve të kodit (në anglisht)
+
+## sr
+
+sr (ћирилица, екавица) - termeni nesigurni:
+- "clean-room": lăsat în engleză între ghilimele (nu are echivalent consacrat).
+- "reverse proxy", "Basic auth", "CI", "tesseract", "whisper.cpp": lăsate în engleză.
+- "бафер за поновни приказ" (replay buffer): alegere uzuală, nu există termen stabil.
+- "траска" (pistă audio): alternativă "звучни запис".
+- "Уоквири" (beautify/frame): aproximativ; "Прекривање" (redact), "Рефлектор" (spotlight).
+- "Слика у секунди" (fps): alternativă "кадрова у секунди".
+- "кôd" cu semn de lungime (norma sârbă) pentru "cod".
+- Nerevizuit de vorbitori nativi.
+
+## tr
+
+# tr — termeni nesiguri
+- Redact (t_redact) -> "Karart" (alternativă: "Gizle"); mic dubiu.
+- Spotlight -> "Spot ışığı"; Pixelate -> "Pikselle"; Glitch -> "Parazit" (alternativă: "Glitch").
+- Replay buffer -> "yeniden oynatma arabelleği" (calc parțial; nu există termen consacrat).
+- Clean-room -> "temiz oda (clean-room) yöntemi" (termen rar în turcă).
+- Beautify/Frame -> "Çerçeve"; "Dikte" lăsat ca "dikte".
+- README: statusul alpha.4 păstrat ca în sursa en (site-ul spune alpha.5).
+
+## yi
+
+yi (ייִדיש, YIVO) — termeni nesiguri:
+- resp. escul: "פֿאַרדעקן" (redact), "שפּאָטליכט" (spotlight), "אויסהייבן" (highlight): calc/ales uzual, neconsacrat în softul idiș.
+- "טראַנסקריביר" (transcribe), "קאָדירער" (encoder), "באַפֿער" (buffer), "סערטיפֿיקאַט": împrumuturi internaționale, fără echivalent idiș consacrat.
+- "פּסעוודאָנים" pentru „pseudonim”; "אַפּאַראַט־קאָדירער" pentru hardware encoders.
+- README: ancora (#באַקאַנטע-באַגרענעצונגען) conține semne diacritice; nu am verificat cum le tratează GitHub (e posibil să nu funcționeze linkul).
+- Am folosit ortografia YIVO cu punctuație diacritică standard (פֿ, אַ, אָ, ײַ). Fără revizuire de vorbitor nativ.
+

@@ -1,0 +1,181 @@
+tab_record	Registra
+tab_capture	Cattura
+tab_library	Libreria
+tab_share	Condivisione
+tab_settings	Impostazioni
+tab_about	Informazioni
+mode	Cosa registrare
+mode_screen	Schermo
+mode_screen_cam	Schermo + webcam
+mode_cam	Solo webcam
+mode_audio	Solo audio
+target	Area di cattura
+full_screen	Schermo intero
+monitor	Monitor
+region	Area scelta
+window	Finestra
+window_title	Titolo della finestra
+pick_region	Scegli l'area…
+drag_hint	Trascina per scegliere l'area. Esc annulla.
+mic	Microfono
+system_audio	Audio del computer
+off	Spento
+default_dev	Predefinito
+device	Dispositivo…
+start	Avvia registrazione
+stop	Ferma
+pause	Pausa
+resume	Riprendi
+cancel	Annulla
+replay_start	Avvia buffer di replay
+replay_save	Salva gli ultimi secondi
+stream	Trasmetti in diretta (RTMP)
+stream_url	Indirizzo del flusso
+recording	Registrazione in corso
+paused	In pausa
+ready	Pronto a registrare
+saved	Salvato
+shot_now	Cattura ora
+shot_delay	Cattura tra 3 s
+shot_region	Cattura un'area…
+t_arrow	Freccia
+t_line	Linea
+t_rect	Rettangolo
+t_ellipse	Ellisse
+t_highlight	Evidenzia
+t_blur	Pixela
+t_pen	Matita
+t_text	Testo
+t_step	Passo numerato
+undo	Annulla ultima
+clear	Cancella tutto
+save	Salva
+copy	Copia
+thickness	Spessore
+color	Colore
+no_image	Ancora nessuna cattura. Usa i pulsanti qui sopra.
+search	Cerca (parole o #etichetta)
+tags	Etichette
+collections	Raccolte
+add	Aggiungi
+open	Apri
+folder	Mostra nella cartella
+share	Condividi
+trim	Taglia
+gif	Crea GIF
+encrypt	Cifra
+decrypt	Decifra
+delete	Elimina
+transcribe	Trascrivi
+password	Password
+from_s	Da (s)
+to_s	A (s)
+empty_library	La libreria è vuota.
+server_start	Avvia il server di condivisione
+server_stop	Ferma il server
+server_running	Server attivo su
+server_off	Il server è fermo; i link non sono raggiungibili.
+link_copied	Link copiato negli appunti
+copy_link	Copia link
+copy_embed	Copia codice di incorporamento
+views	Visualizzazioni
+visitors	Visitatori
+watch_time	Tempo di visione
+revoke	Revoca link
+revoked	revocato/scaduto
+expires_hours	Scade dopo (ore, 0 = mai)
+upload_webdav	Carica su WebDAV
+upload_custom	Carica su endpoint personalizzato
+no_links	Nessun link. Condividi un elemento dalla libreria.
+language	Lingua
+output_dir	Cartella di uscita
+fps	Fotogrammi al secondo
+quality	Qualità
+q_low	Bassa
+q_medium	Media
+q_high	Alta
+q_lossless	Senza perdita
+container	Formato
+encoder	Codificatore
+cursor	Mostra il cursore
+countdown	Conto alla rovescia (s)
+max_duration	Durata massima (s, 0 = illimitata)
+webcam	Webcam
+pip_size	Dimensione webcam (%)
+pip_corner	Angolo della webcam
+minimize	Riduci la finestra durante la registrazione
+auto_copy	Copia automaticamente il link dopo la condivisione
+port	Porta
+lan	Raggiungibile dalla rete locale
+ffmpeg_path	Percorso di FFmpeg (vuoto = automatico)
+replay_secs	Buffer di replay (s)
+save_settings	Salva impostazioni
+no_ffmpeg	FFmpeg non trovato. Installalo o indica il percorso nelle impostazioni.
+about_text	Registrazione dello schermo, catture annotate e condivisione self-hosted. Libero, senza account, senza cloud, senza tracciamento.
+fx_mirror	Specchio
+fx_flip	Capovolto
+fx_gray	Bianco e nero
+fx_sepia	Seppia
+fx_negative	Negativo
+fx_blur	Sfocato
+fx_pixel	Pixelato
+fx_edges	Contorni
+fx_vignette	Vignetta
+fx_sharpen	Nitido
+fx_warm	Caldo
+fx_cool	Freddo
+fx_vivid	Vivido
+fx_poster	Poster
+fx_oldfilm	Vecchia pellicola
+fx_glitch	Glitch
+fx_greenscreen	Schermo verde
+effects	Effetti webcam
+cam_photo	Foto dalla webcam
+cam_source_hint	dispositivo, file video/immagine o indirizzo di flusso
+cam_size	Risoluzione webcam (es. 1280x720)
+pip_circle	Webcam rotonda
+virtual_cam	Webcam virtuale
+net_cam	Webcam di rete
+live	In diretta
+log_ips	Conserva gli indirizzi IP dei visitatori (altrimenti solo uno pseudonimo)
+confirm_delete	Eliminare davvero il file? Premi di nuovo.
+password_again	Password di nuovo
+password_mismatch	Le password non coincidono.
+precise	esatto (ricodifica)
+recover	Recupera registrazioni interrotte
+download	Scarica
+speed	Velocità
+shared_with	condiviso con
+t_redact	Oscura
+t_spotlight	Riflettore
+redo	Ripeti
+beautify	Incornicia
+qr	Codice QR
+auto_share	Condividi automaticamente dopo la registrazione
+mic_denoise	Riduci il rumore del microfono
+separate_audio	Microfono e audio su tracce separate
+follow_mouse	L'area segue il cursore
+show_region	Mostra il bordo dell'area
+max_size	Dimensione massima (MiB, 0 = illimitata)
+hotkeys_global	Scorciatoie globali (Ctrl+Alt+F8/F9/F10)
+blur_region	Sfoca area (X,Y,LxA)
+audio_fix	Pulisci l'audio
+burn_subs	Imprimi i sottotitoli
+frame_video	Incornicia su sfondo
+max_views	Visualizzazioni massime (0 = illimitate)
+no_download	Senza pulsante di download
+low_disk	Disco quasi pieno: la registrazione è stata fermata e salvata.
+https	HTTPS con certificato autofirmato (il browser chiede conferma)
+fingerprint	Impronta del certificato
+ocr	Leggi il testo (OCR)
+ocr_copied	Testo copiato negli appunti
+highlight_clicks	Evidenzia i clic
+highlight_keys	Mostra le scorciatoie premute
+shortcuts	Scorciatoie: F9 avvia/ferma · F10 pausa · F8 cattura
+trim_visual	Taglio visivo
+trim_selected	Durata selezionata
+trim_exact	Taglia esattamente (ricodifica)
+trim_quick	Taglia veloce (senza ricodifica)
+trim_close	Chiudi
+trim_loading	caricamento dei fotogrammi…
+trim_no_duration	Impossibile determinare la durata della clip.

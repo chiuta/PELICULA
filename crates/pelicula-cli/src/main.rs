@@ -872,7 +872,7 @@ fn run() -> Result<()> {
         }
         Cmd::Effects => {
             for (key, _) in pelicula_core::effects::CATALOG {
-                let name = pelicula_core::i18n::TABLE.iter().map(|(k, _)| *k).find(|k| k.strip_prefix("fx_") == Some(key)).unwrap_or("effects");
+                let name = pelicula_core::i18n::keys().iter().copied().find(|k| k.strip_prefix("fx_") == Some(key)).unwrap_or("effects");
                 println!("{key:<10} {}", pelicula_core::i18n::t(&settings.language, name));
             }
         }
