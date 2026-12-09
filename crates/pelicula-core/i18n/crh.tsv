@@ -179,3 +179,16 @@ trim_quick	Tez kes (yañıdan kodlamadan)
 trim_close	Qapat
 trim_loading	kadrlar yüklene…
 trim_no_duration	Klipniñ müddetini añlap olmadım.
+srv_busy	Server meşğul. Telim yañıdan deñeñiz.
+srv_file_gone	Fayl endi yoq.
+srv_read_err	Oqıv hatası.
+srv_range	Yañlış aralıq.
+srv_root	PELICULA — paylaşuv serveri. Size yollanğan bağlantını açıñız.
+srv_notfound	Sayfa tapılmadı.
+srv_expired	Bu bağlantınıñ vaqtı bitti yaki keri alındı.
+srv_unavailable	Paylaşılğan fayl endi mevcut degil.
+srv_views	Bu bağlantı eñ çoq baqıv sayısına yetti.
+srv_ratelimit	Pek çoq deneme. Bir daqqadan soñ telim deñeñiz.
+srv_password	Parol kerek.
+srv_open_link	Baqıv bağlantısını açıñız.
+srv_method	Usul keçmey.

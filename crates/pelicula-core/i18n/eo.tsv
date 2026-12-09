@@ -179,3 +179,16 @@ trim_quick	Tondi rapide (sen rekodigo)
 trim_close	Fermi
 trim_loading	kadroj ŝargiĝas…
 trim_no_duration	Mi ne povas ekscii la daŭron de la klipo.
+srv_busy	La servilo estas okupata. Reprovu.
+srv_file_gone	La dosiero ne plu ekzistas.
+srv_read_err	Legeraro.
+srv_range	Nevalida intervalo.
+srv_root	PELICULA — kunhava servilo. Malfermu ricevitan ligilon.
+srv_notfound	Paĝo ne trovita.
+srv_expired	Tiu ĉi ligilo eksvalidiĝis aŭ estis retirita.
+srv_unavailable	La kunhavigita dosiero ne plu estas disponebla.
+srv_views	Tiu ĉi ligilo atingis la maksimuman nombron da spektadoj.
+srv_ratelimit	Tro multaj provoj. Reprovu post unu minuto.
+srv_password	Pasvorto necesas.
+srv_open_link	Malfermu la spektan ligilon.
+srv_method	Metodo ne permesata.

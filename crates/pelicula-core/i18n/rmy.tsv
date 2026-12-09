@@ -179,3 +179,16 @@ trim_quick	Čhin sig (bi pale kodo)
 trim_close	Phand
 trim_loading	ladinel e kadri…
 trim_no_duration	Našti džanav o vaxt e cliposki.
+srv_busy	O server si zhutino. Probuin kidi.
+srv_file_gone	O file naj ma si.
+srv_read_err	Ghalutni sikavni.
+srv_range	Naj lokho than.
+srv_root	PELICULA — server vash kerdino. Putrav jekh link so tut bitjardile.
+srv_notfound	O than naj arakhlo.
+srv_expired	Kado link nashadilo vaj lo lele palpale.
+srv_unavailable	O file kerdino naj ma te dikhel pe.
+srv_views	Kado link ashilo ando maksimum dikhimata.
+srv_ratelimit	But probimata. Probuin kidi pala jekh minuta.
+srv_password	Trubul tut jekh parola.
+srv_open_link	Putrav o link vash te dikhes.
+srv_method	E metoda naj ichardi.

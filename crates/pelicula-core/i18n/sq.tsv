@@ -179,3 +179,16 @@ trim_quick	Pri shpejt (pa rikodim)
 trim_close	Mbyll
 trim_loading	duke ngarkuar kuadrot…
 trim_no_duration	Nuk mund ta përcaktoj kohëzgjatjen e klipit.
+srv_busy	Serveri është i zënë. Provoni përsëri.
+srv_file_gone	Skedari nuk ekziston më.
+srv_read_err	Gabim leximi.
+srv_range	Interval i pavlefshëm.
+srv_root	PELICULA — server ndarjeje. Hapni një lidhje që ju është dërguar.
+srv_notfound	Faqja nuk u gjet.
+srv_expired	Kjo lidhje ka skaduar ose është tërhequr.
+srv_unavailable	Skedari i ndarë nuk është më i disponueshëm.
+srv_views	Kjo lidhje ka arritur numrin maksimal të shikimeve.
+srv_ratelimit	Shumë përpjekje. Provoni përsëri pas një minute.
+srv_password	Kërkohet një fjalëkalim.
+srv_open_link	Hapni lidhjen e shikimit.
+srv_method	Metoda nuk lejohet.

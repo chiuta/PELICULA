@@ -306,7 +306,7 @@ def render(code, fixed):
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     sh = lambda s: "sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()
     csp = (f"default-src 'none'; style-src '{sh(CSS)}'; script-src '{sh(JS)}' '{sh(blob)}'; "
-           "img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+           "img-src 'self' data:; base-uri 'none'; form-action 'none'")
     icon = "data:image/svg+xml," + "".join(c if c.isalnum() else f"%{ord(c):02X}" for c in
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#07182a"/><circle cx="32" cy="32" r="20" fill="none" stroke="#eaf3fb" stroke-width="4"/><circle cx="32" cy="19" r="5" fill="#ffc933"/><circle cx="43" cy="38" r="5" fill="#eaf3fb"/><circle cx="21" cy="38" r="5" fill="#eaf3fb"/></svg>')
     return f"""<!doctype html>

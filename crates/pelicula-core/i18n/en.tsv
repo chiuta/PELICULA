@@ -179,3 +179,16 @@ trim_quick	Cut fast (no re-encoding)
 trim_close	Close
 trim_loading	loading frames…
 trim_no_duration	Cannot determine the clip duration.
+srv_busy	Server busy. Please try again.
+srv_file_gone	The file no longer exists.
+srv_read_err	Read error.
+srv_range	Invalid range.
+srv_root	PELICULA — sharing server. Open a link you were sent.
+srv_notfound	Page not found.
+srv_expired	This link has expired or was withdrawn.
+srv_unavailable	The shared file is no longer available.
+srv_views	This link has reached its maximum number of views.
+srv_ratelimit	Too many attempts. Try again in a minute.
+srv_password	A password is required.
+srv_open_link	Open the viewing link.
+srv_method	Method not allowed.

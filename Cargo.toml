@@ -11,6 +11,7 @@ members = [
     "crates/pelicula-audio",
     "crates/pelicula-wayland",
 ]
+exclude = ["vendor"]
 
 [workspace.package]
 version = "0.1.0-alpha.5"
@@ -32,3 +33,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 opt-level = 3
 lto = "thin"
 strip = true
+
+# tiny_http 0.12.0 cu o singură corecție (tampon limitat la golirea corpului cererii): vezi vendor/tiny_http/src/util/equal_reader.rs
+[patch.crates-io]
+tiny_http = { path = "vendor/tiny_http" }

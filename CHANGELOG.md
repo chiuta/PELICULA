@@ -1,5 +1,11 @@
 # Jurnal de modificări
 
+## Nepublicat
+
+- Securitate: o cerere cu `Content-Length` uriaș oprea serverul de partajare; `tiny_http` este inclus în `vendor/` cu corectura. Adnotările cu `radius` sau `size` uriașe nu mai blochează sau opresc procesul.
+- Erorile serverului de partajare sunt în limba vizitatorului (27 de limbi) și `Accept-Language` respectă valorile q.
+- Raport: runda 4 din `AUDIT.md`.
+
 ## 0.1.0-alpha.5 — 2026-12-09
 
 - Interfața în 27 de limbi (ro, en, fr, it, es, pt, de, hu + uk, rmy, tr, crh, ru, sr, sk, bg, hr, el, yi, cs, pl, hy, rue, sq, mk, eo, la): textele sunt acum fișiere `crates/pelicula-core/i18n/<cod>.tsv`, cu teste de completitudine, de scriere și de marcatori.

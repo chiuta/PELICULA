@@ -397,7 +397,10 @@ impl Server {
                         // Plafon de cereri simultane: fiecare transfer ține un fir.
                         if guard.active.fetch_add(1, Ordering::SeqCst) >= MAX_CONCURRENT {
                             guard.active.fetch_sub(1, Ordering::SeqCst);
-                            let _ = req.respond(text(503, "Server ocupat. Reîncercați."));
+                            {
+                                let msg = m(&req, "srv_busy");
+                                let _ = req.respond(text(503, &msg));
+                            }
                             continue;
                         }
                         let (store, guard) = (store.clone(), guard.clone());
@@ -473,6 +476,11 @@ fn mime(path: &Path) -> &'static str {
         "vtt" => "text/vtt; charset=utf-8",
         _ => "application/octet-stream",
     }
+}
+
+/// Mesaj scurt în limba vizitatorului (după `Accept-Language`).
+fn m(req: &Request, key: &'static str) -> String {
+    crate::i18n::t(page_lang(&find_header(req, "Accept-Language").unwrap_or_default()), key).to_string()
 }
 
 fn text(status: u16, body: &str) -> Response<std::io::Cursor<Vec<u8>>> {
@@ -568,8 +576,18 @@ audio{width:100%;background:none}a{color:#8ab4f8}footer{margin-top:14px;font-siz
 
 /// Limba paginii, după preferința vizitatorului (`Accept-Language`).
 fn page_lang(accept: &str) -> &'static str {
-    for part in accept.split(',') {
-        let code = part.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+    // Se respectă valorile q (cele cu q=0 sunt excluse); la egalitate, ordinea din antet.
+    let mut prefs: Vec<(f32, usize, String)> = Vec::new();
+    for (i, part) in accept.split(',').take(32).enumerate() {
+        let mut it = part.split(';');
+        let code = it.next().unwrap_or("").trim().to_ascii_lowercase();
+        let q = it.find_map(|p| p.trim().strip_prefix("q=").map(|v| v.trim().parse::<f32>().unwrap_or(0.0))).unwrap_or(1.0);
+        if q > 0.0 && !code.is_empty() {
+            prefs.push((q, i, code));
+        }
+    }
+    prefs.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal).then(a.1.cmp(&b.1)));
+    for (_, _, code) in prefs {
         if let Some((c, _)) = crate::i18n::LANGS.iter().find(|(c, _)| code == *c || code.starts_with(&format!("{c}-"))) {
             return c;
         }
@@ -630,7 +648,10 @@ setInterval(tick,1000);setInterval(send,10000);addEventListener('pagehide',send)
 
 fn serve_file(req: Request, path: &Path, download: bool) {
     let Ok(mut file) = File::open(path) else {
-        let _ = req.respond(text(404, "Fișierul nu mai există."));
+        {
+            let msg = m(&req, "srv_file_gone");
+            let _ = req.respond(text(404, &msg));
+        }
         return;
     };
     let len = file.metadata().map(|m| m.len()).unwrap_or(0);
@@ -652,14 +673,18 @@ fn serve_file(req: Request, path: &Path, download: bool) {
             Some((start, end)) => {
                 let n = end - start + 1;
                 if file.seek(SeekFrom::Start(start)).is_err() {
-                    let _ = req.respond(text(500, "Eroare de citire."));
+                    {
+                        let msg = m(&req, "srv_read_err");
+                        let _ = req.respond(text(500, &msg));
+                    }
                     return;
                 }
                 headers.push(header("Content-Range", &format!("bytes {start}-{end}/{len}")));
                 let _ = req.respond(Response::new(StatusCode(206), headers, file.take(n), Some(n as usize), None));
             }
             None => {
-                let _ = req.respond(text(416, "Interval invalid.").with_header(header("Content-Range", &format!("bytes */{len}"))));
+                let msg = m(&req, "srv_range");
+                let _ = req.respond(text(416, &msg).with_header(header("Content-Range", &format!("bytes */{len}"))));
             }
         },
         None => {
@@ -683,25 +708,40 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
     let mut seg = path.trim_start_matches('/').splitn(2, '/');
     let (route, token) = (seg.next().unwrap_or(""), seg.next().unwrap_or(""));
     if route.is_empty() && token.is_empty() {
-        let _ = req.respond(text(200, "PELICULA — server de partajare. Deschideți un link primit."));
+        {
+            let msg = m(&req, "srv_root");
+            let _ = req.respond(text(200, &msg));
+        }
         return;
     }
     let valid_token = token.len() == 32 && token.bytes().all(|b| b.is_ascii_hexdigit());
     if !valid_token || !matches!(route, "v" | "e" | "f" | "s" | "b" | "p") {
-        let _ = req.respond(text(404, "Pagină inexistentă."));
+        {
+            let msg = m(&req, "srv_notfound");
+            let _ = req.respond(text(404, &msg));
+        }
         return;
     }
     let Some(link) = cached_link(store, guard, token) else {
-        let _ = req.respond(text(404, "Link inexistent."));
+        {
+            let msg = m(&req, "srv_notfound");
+            let _ = req.respond(text(404, &msg));
+        }
         return;
     };
     if !link.is_active() {
-        let _ = req.respond(text(410, "Acest link a expirat sau a fost retras."));
+        {
+            let msg = m(&req, "srv_expired");
+            let _ = req.respond(text(410, &msg));
+        }
         return;
     }
     // Dacă fișierul a fost înlocuit de când s-a creat linkul, nu se servește altceva sub același link.
     if link.size > 0 && link.path.metadata().map(|m| m.len() != link.size).unwrap_or(true) {
-        let _ = req.respond(text(410, "Fișierul partajat nu mai este disponibil."));
+        {
+            let msg = m(&req, "srv_unavailable");
+            let _ = req.respond(text(410, &msg));
+        }
         return;
     }
     let real_ip = req
@@ -714,11 +754,17 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
     match authorized(&req, &link, guard, &real_ip) {
         Auth::Ok => {}
         Auth::Locked => {
-            let _ = req.respond(text(429, "Prea multe încercări. Reveniți peste un minut.").with_header(header("Retry-After", "60")));
+            {
+                let msg = m(&req, "srv_ratelimit");
+                let _ = req.respond(text(429, &msg).with_header(header("Retry-After", "60")));
+            }
             return;
         }
         Auth::Denied => {
-            let _ = req.respond(text(401, "Este nevoie de parolă.").with_header(header("WWW-Authenticate", "Basic realm=\"PELICULA\", charset=\"UTF-8\"")));
+            {
+                let msg = m(&req, "srv_password");
+                let _ = req.respond(text(401, &msg).with_header(header("WWW-Authenticate", "Basic realm=\"PELICULA\", charset=\"UTF-8\"")));
+            }
             return;
         }
     }
@@ -734,7 +780,10 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
                 let n = counts.entry(link.token.clone()).or_insert_with(|| store.views(&link.token).len() as u32);
                 if *n >= link.max_views {
                     drop(counts);
-                    let _ = req.respond(text(410, "Acest link a atins numărul maxim de vizionări."));
+                    {
+                        let msg = m(&req, "srv_views");
+                        let _ = req.respond(text(410, &msg));
+                    }
                     return;
                 }
                 *n += 1;
@@ -756,7 +805,10 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
                 let v = query.split('&').find_map(|kv| kv.strip_prefix("v=")).unwrap_or("");
                 let ok = guard.issued.lock().map(|i| i.get(v).map(|(tok, _)| *tok == link.token).unwrap_or(false)).unwrap_or(false);
                 if !ok {
-                    let _ = req.respond(text(403, "Deschideți linkul de vizionare."));
+                    {
+                        let msg = m(&req, "srv_open_link");
+                        let _ = req.respond(text(403, &msg));
+                    }
                     return;
                 }
             }
@@ -773,7 +825,10 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
                     if poster.is_file() {
                         serve_file(req, &poster, false);
                     } else {
-                        let _ = req.respond(text(404, "Fără miniatură."));
+                        {
+                            let msg = m(&req, "srv_notfound");
+                            let _ = req.respond(text(404, &msg));
+                        }
                     }
                 }
             }
@@ -805,7 +860,8 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
             let _ = req.respond(Response::empty(204));
         }
         _ => {
-            let _ = req.respond(text(405, "Metodă nepermisă."));
+            let msg = m(&req, "srv_method");
+            let _ = req.respond(text(405, &msg));
         }
     }
 }
@@ -880,6 +936,33 @@ mod tests {
         }
         let b = base64::engine::general_purpose::STANDARD.encode("x:inca-una");
         assert_eq!(code(ureq::get(&f).set("Authorization", &format!("Basic {b}")).call()), 429);
+
+        // Erorile serverului respectă limba vizitatorului, inclusiv valorile q din Accept-Language.
+        let err_body = |lang: &str| match ureq::get(&format!("{base}/v/{}", "0".repeat(32))).set("Accept-Language", lang).call() {
+            Err(ureq::Error::Status(404, r)) => r.into_string().unwrap(),
+            other => panic!("{other:?}"),
+        };
+        assert_eq!(err_body("de-DE,de;q=0.9"), "Seite nicht gefunden.");
+        assert_eq!(err_body("fr;q=0.2, es;q=0.9"), "Página no encontrada.");
+        assert_eq!(err_body("de;q=0, ru"), "Страница не найдена.");
+        assert_eq!(err_body("xx"), "Pagină inexistentă.");
+        assert_eq!(page_lang(&"a,".repeat(5000)), "ro");
+
+        // Regresie (audit): un `Content-Length` uriaș, fără corp, oprea tot procesul prin alocare eșuată.
+        {
+            use std::io::{Read, Write};
+            let addr = base.trim_start_matches("http://").to_string();
+            for len in ["99999999999", "18446744073709551615", "5000000000"] {
+                let mut s = std::net::TcpStream::connect(&addr).unwrap();
+                s.set_read_timeout(Some(Duration::from_millis(800))).unwrap();
+                write!(s, "POST /v/x HTTP/1.1\r\nHost: x\r\nContent-Length: {len}\r\n\r\n").unwrap();
+                let mut sink = [0u8; 64];
+                let _ = s.read(&mut sink);
+                drop(s);
+                std::thread::sleep(Duration::from_millis(150));
+                assert_eq!(code(ureq::get(&format!("{base}/f/{}", open.token)).call()), 200, "serverul trebuie să trăiască după Content-Length={len}");
+            }
+        }
 
         // Vizionări limitate: fișierul nu se dă fără sesiune, a doua deschidere este refuzată,
         // pagina nu oferă descărcarea și respectă limba vizitatorului.

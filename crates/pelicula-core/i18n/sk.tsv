@@ -179,3 +179,16 @@ trim_quick	Orezať rýchlo (bez prekódovania)
 trim_close	Zavrieť
 trim_loading	načítavajú sa snímky…
 trim_no_duration	Nepodarilo sa zistiť dĺžku klipu.
+srv_busy	Server je zaneprázdnený. Skúste to znova.
+srv_file_gone	Súbor už neexistuje.
+srv_read_err	Chyba čítania.
+srv_range	Neplatný rozsah.
+srv_root	PELICULA — server na zdieľanie. Otvorte odkaz, ktorý vám bol zaslaný.
+srv_notfound	Stránka sa nenašla.
+srv_expired	Platnosť tohto odkazu vypršala alebo bol odvolaný.
+srv_unavailable	Zdieľaný súbor už nie je dostupný.
+srv_views	Tento odkaz dosiahol maximálny počet zobrazení.
+srv_ratelimit	Príliš veľa pokusov. Skúste to znova o minútu.
+srv_password	Vyžaduje sa heslo.
+srv_open_link	Otvorte odkaz na prehliadanie.
+srv_method	Metóda nie je povolená.

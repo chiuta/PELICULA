@@ -179,3 +179,16 @@ trim_quick	Obreži brzo (bez ponovnog kodiranja)
 trim_close	Zatvori
 trim_loading	učitavanje okvira…
 trim_no_duration	Nije moguće utvrditi trajanje isječka.
+srv_busy	Poslužitelj je zauzet. Pokušajte ponovno.
+srv_file_gone	Datoteka više ne postoji.
+srv_read_err	Pogreška pri čitanju.
+srv_range	Nevažeći raspon.
+srv_root	PELICULA — poslužitelj za dijeljenje. Otvorite primljenu poveznicu.
+srv_notfound	Stranica nije pronađena.
+srv_expired	Ova je poveznica istekla ili povučena.
+srv_unavailable	Dijeljena datoteka više nije dostupna.
+srv_views	Ova je poveznica dosegnula najveći broj pregleda.
+srv_ratelimit	Previše pokušaja. Pokušajte ponovno za minutu.
+srv_password	Potrebna je lozinka.
+srv_open_link	Otvorite poveznicu za gledanje.
+srv_method	Metoda nije dopuštena.

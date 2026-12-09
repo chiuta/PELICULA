@@ -13,3 +13,5 @@ inventaria cu `cargo license` sau `cargo deny`.
 Interfața grafică încorporează fontul DejaVu Sans (crates/pelicula-gui/assets),
 sub licența fonturilor DejaVu/Bitstream Vera (vezi DejaVu-LICENSE.txt), pentru
 a afișa armeana și idișul pe orice sistem.
+
+vendor/tiny_http: tiny_http 0.12.0 (MIT OR Apache-2.0, https://github.com/tiny-http/tiny-http), cu o corecție în src/util/equal_reader.rs; licențele originale sunt în directorul respectiv.

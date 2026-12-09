@@ -179,3 +179,16 @@ trim_quick	Gyors vágás (újrakódolás nélkül)
 trim_close	Bezárás
 trim_loading	képkockák betöltése…
 trim_no_duration	A klip hossza nem állapítható meg.
+srv_busy	A kiszolgáló foglalt. Próbálja újra.
+srv_file_gone	A fájl már nem létezik.
+srv_read_err	Olvasási hiba.
+srv_range	Érvénytelen tartomány.
+srv_root	PELICULA — megosztó kiszolgáló. Nyisson meg egy kapott hivatkozást.
+srv_notfound	Az oldal nem található.
+srv_expired	Ez a hivatkozás lejárt vagy vissza lett vonva.
+srv_unavailable	A megosztott fájl már nem érhető el.
+srv_views	Ez a hivatkozás elérte a megtekintések maximális számát.
+srv_ratelimit	Túl sok próbálkozás. Próbálja újra egy perc múlva.
+srv_password	Jelszó szükséges.
+srv_open_link	Nyissa meg a megtekintési hivatkozást.
+srv_method	A módszer nem engedélyezett.

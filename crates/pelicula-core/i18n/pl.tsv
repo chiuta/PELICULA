@@ -179,3 +179,16 @@ trim_quick	Przytnij szybko (bez ponownego kodowania)
 trim_close	Zamknij
 trim_loading	wczytywanie klatek…
 trim_no_duration	Nie można ustalić długości klipu.
+srv_busy	Serwer jest zajęty. Spróbuj ponownie.
+srv_file_gone	Plik już nie istnieje.
+srv_read_err	Błąd odczytu.
+srv_range	Nieprawidłowy zakres.
+srv_root	PELICULA — serwer udostępniania. Otwórz otrzymany link.
+srv_notfound	Nie znaleziono strony.
+srv_expired	Ten link wygasł lub został wycofany.
+srv_unavailable	Udostępniony plik nie jest już dostępny.
+srv_views	Ten link osiągnął maksymalną liczbę wyświetleń.
+srv_ratelimit	Zbyt wiele prób. Spróbuj ponownie za minutę.
+srv_password	Wymagane jest hasło.
+srv_open_link	Otwórz link do oglądania.
+srv_method	Metoda niedozwolona.

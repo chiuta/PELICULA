@@ -178,8 +178,12 @@ fn fill_triangle(img: &mut RgbaImage, t: [P; 3], color: Color) {
 }
 
 fn fill_circle(img: &mut RgbaImage, c: P, r: f32, color: Color) {
-    for y in (c[1] - r - 1.0).floor() as i32..=(c[1] + r + 1.0).ceil() as i32 {
-        for x in (c[0] - r - 1.0).floor() as i32..=(c[0] + r + 1.0).ceil() as i32 {
+    // Intervalele se taie la imagine: o rază uriașă dintr-un fișier de adnotări nu mai blochează procesul.
+    let (w, h) = (img.width() as i32, img.height() as i32);
+    let (y0, y1) = (((c[1] - r - 1.0).floor() as i32).max(0), ((c[1] + r + 1.0).ceil() as i32).min(h - 1));
+    let (x0, x1) = (((c[0] - r - 1.0).floor() as i32).max(0), ((c[0] + r + 1.0).ceil() as i32).min(w - 1));
+    for y in y0..=y1 {
+        for x in x0..=x1 {
             let d = ((x as f32 + 0.5 - c[0]).powi(2) + (y as f32 + 0.5 - c[1]).powi(2)).sqrt();
             blend(img, x, y, color, r + 0.5 - d);
         }
@@ -261,7 +265,9 @@ pub fn text_width(text: &str, size: f32) -> f32 {
 
 fn draw_text(img: &mut RgbaImage, at: P, text: &str, size: f32, color: Color) {
     let Some(font) = system_font() else { return };
-    let scale = PxScale::from(size.max(6.0));
+    // Mărimea se limitează la de două ori latura imaginii (cel mult 4096 px): fără alocări uriașe.
+    let cap = (img.width().max(img.height()) as f32 * 2.0).clamp(64.0, 4096.0);
+    let scale = PxScale::from(if size.is_finite() { size.clamp(6.0, cap) } else { 6.0 });
     let sf = font.as_scaled(scale);
     let mut y = at[1] + sf.ascent();
     for line in text.lines() {
@@ -353,7 +359,7 @@ fn draw_shape(img: &mut RgbaImage, s: &Shape) {
         Shape::Step { at, number, radius, color } => {
             fill_circle(img, *at, *radius, *color);
             let label = number.to_string();
-            let size = radius * 1.25;
+            let size = radius.clamp(0.0, 4096.0) * 1.25;
             let w = text_width(&label, size);
             draw_text(img, [at[0] - w / 2.0, at[1] - size * 0.6], &label, size, contrast(*color));
         }
@@ -467,6 +473,22 @@ mod tests {
         assert_eq!(framed.get_pixel(0, 0).0, [30, 41, 59, 255], "colțul pânzei este fundalul");
         assert_ne!(framed.get_pixel(20, 20).0, [255, 255, 255, 255], "colțul imaginii este rotunjit");
         assert!(framed.get_pixel(70, 88).0[0] < 30, "sub imagine cade umbra");
+    }
+
+    #[test]
+    fn hostile_sizes_are_bounded() {
+        // Regresie (audit): `radius`/`size` uriașe blocau procesul sau cereau gigaocteți.
+        let base = white(100, 80);
+        let t = std::time::Instant::now();
+        let shapes = [
+            Shape::Step { at: [5.0, 5.0], number: u32::MAX, radius: 1e9, color: [1, 2, 3, 255] },
+            Shape::Text { at: [0.0, 0.0], text: "A".repeat(2000), size: 1e9, color: [0, 0, 0, 255] },
+            Shape::Text { at: [0.0, 0.0], text: "x".into(), size: f32::INFINITY, color: [0, 0, 0, 255] },
+            Shape::Arrow { a: [-1e30, 1e30], b: [0.0, 0.0], color: [255, 0, 0, 255], width: 1e9 },
+        ];
+        let out = render(&base, &shapes);
+        assert_eq!((out.width(), out.height()), (100, 80));
+        assert!(t.elapsed().as_secs() < 20, "durată: {:?}", t.elapsed());
     }
 
     #[test]

@@ -179,3 +179,16 @@ trim_quick	Hızlı kes (yeniden kodlamadan)
 trim_close	Kapat
 trim_loading	kareler yükleniyor…
 trim_no_duration	Klip süresi belirlenemiyor.
+srv_busy	Sunucu meşgul. Lütfen tekrar deneyin.
+srv_file_gone	Dosya artık mevcut değil.
+srv_read_err	Okuma hatası.
+srv_range	Geçersiz aralık.
+srv_root	PELICULA — paylaşım sunucusu. Size gönderilen bir bağlantıyı açın.
+srv_notfound	Sayfa bulunamadı.
+srv_expired	Bu bağlantının süresi doldu veya geri çekildi.
+srv_unavailable	Paylaşılan dosya artık kullanılamıyor.
+srv_views	Bu bağlantı en fazla görüntüleme sayısına ulaştı.
+srv_ratelimit	Çok fazla deneme. Bir dakika sonra tekrar deneyin.
+srv_password	Parola gerekli.
+srv_open_link	Görüntüleme bağlantısını açın.
+srv_method	Yönteme izin verilmiyor.

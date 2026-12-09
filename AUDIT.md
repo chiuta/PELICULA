@@ -1,5 +1,44 @@
 # Audit adversarial — PELICULA
 
+## Runda 4 (după alpha.5), 9 decembrie 2026: traduceri, server, adnotări, pagină
+
+Metodă: atac prin intrări ostile, fiecare defect reprodus înainte de corectură („măsurat”)
+și cu test de regresie care, pe codul vechi, eșuează. Mediul nu are Windows, macOS,
+Wayland sau placă audio, deci nimic din ele nu a fost atins aici.
+
+### R4.1 Corectate
+
+| # | Gravitate | Defect | Reproducere | Corectură |
+|---|---|---|---|---|
+| 1 | **Critică** | O singură cerere HTTP, fără parolă, cu `Content-Length: 99999999999` oprea tot serverul de partajare (`memory allocation … failed`, SIGABRT). Cauza este în `tiny_http 0.12.0`, la golirea corpului nefolosit al cererii. Valorile 5 GB și 2^64−1 aveau același efect. | măsurat: `POST /v/x` cu antetul, apoi serverul nu mai răspunde | Biblioteca este inclusă în `vendor/tiny_http` cu o singură modificare (tampon de cel mult 8 KiB), legată prin `[patch.crates-io]`; test de regresie în `share.rs` (pe codul vechi: SIGABRT) |
+| 2 | Medie | Adnotare `step` cu `radius` uriaș (1e9) bloca procesul peste 40 s (parcurgea tot intervalul, nu doar imaginea) | măsurat: timeout la 40 s | intervalele se taie la imagine; test |
+| 3 | Medie | Adnotare `text` cu `size` uriaș (1e9) cerea ~1,6·10^18 octeți și oprea procesul | măsurat: SIGABRT | mărimea se limitează la dublul laturii imaginii (cel mult 4096 px); test |
+| 4 | Joasă | Mesajele de eroare ale serverului (404, 401, 403, 405, 410, 416, 429, 503) erau doar în română, deși pagina de vizionare era tradusă | măsurat cu `Accept-Language` | 13 chei noi, traduse în toate cele 27 de limbi; test |
+| 5 | Joasă | `Accept-Language` ignora valorile q (`de;q=0, ru` alegea germana) | măsurat | se respectă q, cele cu q=0 sunt excluse, cel mult 32 de intrări; test |
+| 6 | Informativă | Antetul CSP din pagina de prezentare conținea `frame-ancestors`, ignorat în `<meta>` și raportat ca avertisment în consolă | Chrome, consolă | scos (protecția împotriva încadrării cere antet HTTP, imposibil pe GitHub Pages) |
+
+### R4.2 Încercat și rezistat (fără defect)
+
+- **Traduceri (27 × 194 chei):** paritate de chei, substituenți, `<`/`>` neașteptate, caractere de control sau bidi ascunse, spații la capete, linii goale, `\n` nepotrivit, lungimi suspecte, scrieri greșite (litere latine în chirilică, greacă, armeană, idiș), texte rămase identice cu româna sau engleza: 0 probleme. Singurele cuvinte latine rămase în limbile cu alt alfabet sunt nume proprii (WebDAV; în greacă „cloud” și „Glitch”).
+- **Server:** traversare de cale (`../`, `%2e%2e`, `%00`, cale de 5000 și de 100 000 de caractere), metode (POST, PUT, DELETE, TRACE, OPTIONS, PATCH → 405), antete de 200 KB, mizerie binară, `Content-Length: -1`, 400 de conexiuni inactive simultan (serverul rămâne în picioare), `Range` greșit sau multiplu (416/206 corecte), parolă lipsă sau greșită, blocare după încercări repetate (429), titlu de fișier cu `<img onerror>` (escapat peste tot).
+- **Criptare:** fișiere trunchiate la 1, 5, 12, 20, 33 și 50 de octeți, un octet stricat, gunoi aleatoriu, fișier gol: toate dau eroare, niciun panic.
+- **Scene JSON:** pânză de 0, 4·10^9 sau 100 000 px, culoare invalidă, 8000 de straturi, cale spre `/etc/passwd`, 5000 de efecte: toate refuzate cu mesaj clar.
+- **Pagina de prezentare:** zero erori de consolă (en, yi, hy), zero gestionare inline, zero resurse externe, câte un `<h1>`, toate legăturile interne există, `lang`/`dir` corecte pe toate cele 28 de pagini.
+
+### R4.3 Rămase deschise
+
+1. **Linia de comandă este doar în română**: ajutorul `--help` și cele ~73 de mesaje `eprintln!` nu trec prin traduceri (doar 4 din 77). Interfața grafică, pagina de vizionare și erorile serverului sunt traduse. Rămâne de făcut: aproximativ 100 de chei × 26 de limbi.
+2. Adnotare `pen` cu 2 milioane de puncte pe o imagine de 100×80 durează ~32 s (liniar în numărul de puncte); nu blochează, dar un fișier de zeci de milioane de puncte ar ține procesul minute.
+3. La decriptarea unui fișier trunchiat între antet și date, mesajul este eroarea brută a bibliotecii (`failed to fill whole buffer`), nu „fișier deteriorat”.
+4. Ajutorul generat de clap are texte implicite în engleză („Usage”, „Options”, „Print help”).
+5. Traducerile celor 19 limbi noi rămân asistate de AI și nerevizuite de vorbitori nativi (cele mai nesigure: rmy, crh, yi, rue, eo, la); mesajele de server adăugate acum la fel.
+6. Neverificat în acest mediu: Windows, macOS, Wayland, WASAPI, GitHub Pages cu domeniu propriu (DNS), Chrome pe telefon.
+
+---
+
+# Rundele anterioare
+
+
 Trei runde, toate din 9 decembrie 2026. Metodă: recitirea codului cu intenția
 de a-l strica (pierdere de date, scurgeri, falsificare, blocare), urmată de
 reproducerea practică a problemelor acolo unde mediul a permis. „Măsurat”

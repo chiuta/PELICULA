@@ -179,3 +179,16 @@ trim_quick	Taie rapid (fără recodificare)
 trim_close	Închide
 trim_loading	se încarcă cadrele…
 trim_no_duration	Nu pot afla durata clipului.
+srv_busy	Server ocupat. Reîncercați.
+srv_file_gone	Fișierul nu mai există.
+srv_read_err	Eroare de citire.
+srv_range	Interval invalid.
+srv_root	PELICULA — server de partajare. Deschideți un link primit.
+srv_notfound	Pagină inexistentă.
+srv_expired	Acest link a expirat sau a fost retras.
+srv_unavailable	Fișierul partajat nu mai este disponibil.
+srv_views	Acest link a atins numărul maxim de vizionări.
+srv_ratelimit	Prea multe încercări. Reveniți peste un minut.
+srv_password	Este nevoie de parolă.
+srv_open_link	Deschideți linkul de vizionare.
+srv_method	Metodă nepermisă.

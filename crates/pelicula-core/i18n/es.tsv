@@ -179,3 +179,16 @@ trim_quick	Cortar rápido (sin recodificar)
 trim_close	Cerrar
 trim_loading	cargando fotogramas…
 trim_no_duration	No se puede determinar la duración del clip.
+srv_busy	Servidor ocupado. Inténtelo de nuevo.
+srv_file_gone	El archivo ya no existe.
+srv_read_err	Error de lectura.
+srv_range	Rango no válido.
+srv_root	PELICULA — servidor para compartir. Abra un enlace que le hayan enviado.
+srv_notfound	Página no encontrada.
+srv_expired	Este enlace ha caducado o se ha retirado.
+srv_unavailable	El archivo compartido ya no está disponible.
+srv_views	Este enlace ha alcanzado su número máximo de visualizaciones.
+srv_ratelimit	Demasiados intentos. Vuelva a intentarlo dentro de un minuto.
+srv_password	Se necesita una contraseña.
+srv_open_link	Abra el enlace de visualización.
+srv_method	Método no permitido.

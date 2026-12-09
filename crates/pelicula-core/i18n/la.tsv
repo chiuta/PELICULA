@@ -179,3 +179,16 @@ trim_quick	Celeriter seca (sine recodificatione)
 trim_close	Claude
 trim_loading	tabulae onerantur…
 trim_no_duration	Durationem clipei invenire non possum.
+srv_busy	Servus occupatus est. Iterum conare.
+srv_file_gone	Fasciculus iam non exstat.
+srv_read_err	Error lectionis.
+srv_range	Intervallum invalidum.
+srv_root	PELICULA — servus communicationis. Aperi nexum tibi missum.
+srv_notfound	Pagina non inventa.
+srv_expired	Hic nexus exspiravit vel revocatus est.
+srv_unavailable	Fasciculus communicatus iam non praesto est.
+srv_views	Hic nexus maximum numerum visionum attigit.
+srv_ratelimit	Nimis multi conatus. Post minutum iterum conare.
+srv_password	Tessera necessaria est.
+srv_open_link	Aperi nexum spectandi.
+srv_method	Methodus non permittitur.

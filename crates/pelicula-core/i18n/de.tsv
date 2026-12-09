@@ -179,3 +179,16 @@ trim_quick	Schnell schneiden (ohne Neukodierung)
 trim_close	Schließen
 trim_loading	Bilder werden geladen…
 trim_no_duration	Die Dauer des Clips lässt sich nicht ermitteln.
+srv_busy	Server ausgelastet. Bitte erneut versuchen.
+srv_file_gone	Die Datei existiert nicht mehr.
+srv_read_err	Lesefehler.
+srv_range	Ungültiger Bereich.
+srv_root	PELICULA — Freigabeserver. Öffnen Sie einen Link, den Sie erhalten haben.
+srv_notfound	Seite nicht gefunden.
+srv_expired	Dieser Link ist abgelaufen oder wurde zurückgezogen.
+srv_unavailable	Die freigegebene Datei ist nicht mehr verfügbar.
+srv_views	Dieser Link hat die maximale Anzahl an Aufrufen erreicht.
+srv_ratelimit	Zu viele Versuche. Bitte in einer Minute erneut versuchen.
+srv_password	Ein Passwort ist erforderlich.
+srv_open_link	Öffnen Sie den Ansichtslink.
+srv_method	Methode nicht erlaubt.
