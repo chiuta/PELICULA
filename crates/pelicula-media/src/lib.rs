@@ -46,7 +46,7 @@ fn par_rows<F>(out: &mut [u8], row_len: usize, f: F)
 where
     F: Fn(usize, &mut [u8]) + Sync,
 {
-    let rows = if row_len == 0 { 0 } else { out.len() / row_len };
+    let rows = out.len().checked_div(row_len).unwrap_or(0);
     let n = workers(rows);
     if n <= 1 {
         f(0, out);
@@ -252,9 +252,9 @@ pub fn overlay(dst: &mut Image, top: &Image, x: i64, y: i64) {
                 continue;
             }
             let i = (dy as usize * dst.width + dx as usize) * 4;
-            for c in 0..3 {
+            for (c, sc) in s.iter().take(3).enumerate() {
                 let d = u32::from(dst.data[i + c]);
-                dst.data[i + c] = ((u32::from(s[c]) * a + d * (255 - a) + 127) / 255) as u8;
+                dst.data[i + c] = ((u32::from(*sc) * a + d * (255 - a) + 127) / 255) as u8;
             }
             dst.data[i + 3] = 255;
         }
