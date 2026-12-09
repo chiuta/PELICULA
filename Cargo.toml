@@ -1,6 +1,16 @@
 [workspace]
 resolver = "2"
-members = ["crates/pelicula-core", "crates/pelicula-cli", "crates/pelicula-gui"]
+members = [
+    "crates/pelicula-core",
+    "crates/pelicula-cli",
+    "crates/pelicula-gui",
+    "crates/pelicula-tls",
+    "crates/pelicula-native",
+    "crates/pelicula-input",
+    "crates/pelicula-extras",
+    "crates/pelicula-audio",
+    "crates/pelicula-wayland",
+]
 
 [workspace.package]
 version = "0.1.0-alpha.3"
