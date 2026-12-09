@@ -4,7 +4,8 @@
 
 - Securitate: o cerere cu `Content-Length` uriaș oprea serverul de partajare; `tiny_http` este inclus în `vendor/` cu corectura. Adnotările cu `radius` sau `size` uriașe nu mai blochează sau opresc procesul.
 - Erorile serverului de partajare sunt în limba vizitatorului (27 de limbi) și `Accept-Language` respectă valorile q.
-- Raport: runda 4 din `AUDIT.md`.
+- Biblioteca salvează căi absolute (o cale relativă putea duce la ștergerea altui fișier cu `remove --delete-file`); indexurile de partajare și de bibliotecă stricate sunt păstrate înainte de a fi înlocuite; adnotarea `pen` cu multe puncte este plafonată.
+- Raport: rundele 4 și 5 din `AUDIT.md`.
 
 ## 0.1.0-alpha.5 — 2026-12-09
 

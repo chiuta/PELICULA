@@ -215,7 +215,10 @@ impl Library {
             // Întâi fișierul: dacă ștergerea eșuează, indexul rămâne neschimbat.
             if delete_file && items[pos].path.exists() {
                 if items[pos].path.is_relative() {
-                    anyhow::bail!("calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual", items[pos].path.display());
+                    anyhow::bail!(
+                        "calea fișierului este relativă („{}”); nu îl șterg, ca să nu lovesc alt fișier. Ștergeți-l manual",
+                        items[pos].path.display()
+                    );
                 }
                 std::fs::remove_file(&items[pos].path)?;
             }

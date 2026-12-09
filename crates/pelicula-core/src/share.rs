@@ -898,7 +898,8 @@ mod tests {
         store.create(&file, &LinkOptions::default()).unwrap();
         std::fs::write(store.links_path(), "{ stricat").unwrap();
         store.create(&file, &LinkOptions::default()).unwrap();
-        let backups: Vec<_> = std::fs::read_dir(dir.path().join("share")).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().contains("corupt")).collect();
+        let backups: Vec<_> =
+            std::fs::read_dir(dir.path().join("share")).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().contains("corupt")).collect();
         assert_eq!(backups.len(), 1);
         assert_eq!(std::fs::read_to_string(backups[0].path()).unwrap(), "{ stricat");
     }

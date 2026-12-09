@@ -1,5 +1,34 @@
 # Audit adversarial — PELICULA
 
+## Runda 5 (după alpha.5), 9 decembrie 2026: stocare, bibliotecă, ffmpeg, cursă între procese
+
+### R5.1 Corectate
+
+| # | Gravitate | Defect | Reproducere | Corectură |
+|---|---|---|---|---|
+| 1 | **Mare (pierdere de date)** | Biblioteca salva căi **relative**. Din alt director, `library remove ID --delete-file` a șters fișierul cu același nume din directorul curent, nu pe cel din bibliotecă; `share` și `audio` acționau pe alt fișier | măsurat: fișier-momeală șters | calea se salvează absolută (`std::path::absolute`); ștergerea refuză intrările vechi cu cale relativă; teste |
+| 2 | Mare (pierdere de date) | `links.json` stricat era înlocuit în tăcere la următoarea partajare: toate linkurile dispăreau, fără copie | măsurat: 1 link în loc de toate | copie `links.json.corupt-AAAALLZZ-OOMMSS` înainte de scriere; test |
+| 3 | Medie | Indexul bibliotecii stricat între deschidere și scriere era suprascris fără copie (copia exista doar la deschidere) | citire de cod, apoi test | copie datată în tranzacție; test |
+| 4 | Medie | Adnotare `pen` cu milioane de puncte: cost pixeli × puncte (2 milioane de puncte pe 100×80 px = 32 s; pe o imagine mare, practic nesfârșit) | măsurat: 32 s | puncte aproape suprapuse eliminate, plafon 20 000; măsurat acum sub 10 s; test |
+| 5 | Joasă | `share fisier-inexistent` spunea „identificator invalid”, înșelător | măsurat | „fișierul nu există: …” |
+| 6 | Joasă | `trim 0 inf` arăta eroarea brută FFmpeg | măsurat | valori finite cerute, mesaj propriu |
+| 7 | Joasă | Fișier criptat trunchiat arăta `failed to fill whole buffer` | măsurat | „fișierul criptat este deteriorat sau trunchiat” |
+
+### R5.2 Încercat și rezistat
+
+- **Injecție prin nume de fișier** în `trim`, `subtitles`, `blur`, `watermark`, `gif`, `frame`: 12 nume ostile (`$(touch …)`, backtick, apostrof, două puncte, virgulă, paranteze drepte, backslash, `-x.mp4`, emoji, spațiu, `%`, `;`), fără execuție de cod și fără eșec.
+- **Argumente numerice ostile** (peste 45 de combinații: `nan`, `inf`, `1e308`, valori negative, zero, enorme) la `blur`, `speed`, `trim`, `gif`, `frame`, `convert`, `share`, `qr`: toate refuzate sau limitate, niciun panic.
+- **Cursă între procese:** 10 × `share` și 10 × `library add` simultane: toate 20 de intrări păstrate, JSON valid.
+- **Permisiuni:** `library.json` și directorul `tmp` cu 0600/0700.
+
+### R5.3 Rămas deschis
+
+1. **Mesajele de eroare din nucleu (123) și din linia de comandă (67), plus ajutorul `--help` (94 de linii) sunt doar în română**; ele apar și în interfața grafică (zona de stare). Pentru traducere sunt necesare: transformarea apelurilor `bail!`/`anyhow!`/`eprintln!` în chei cu substituenți (aproximativ 280 de texte) și traducerea lor în 26 de limbi (aproximativ 7000 de texte).
+2. `share /etc/shadow` creează un link: este decizia proprietarului calculatorului; nu există avertisment pentru căi sensibile.
+3. Limitele din rundele anterioare rămân valabile (Windows, macOS, Wayland, WASAPI neverificate aici).
+
+---
+
 ## Runda 4 (după alpha.5), 9 decembrie 2026: traduceri, server, adnotări, pagină
 
 Metodă: atac prin intrări ostile, fiecare defect reprodus înainte de corectură („măsurat”)
