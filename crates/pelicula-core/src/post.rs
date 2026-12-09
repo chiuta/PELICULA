@@ -111,6 +111,92 @@ pub fn cut(ffmpeg: &Path, src: &Path, keep: &[(f64, f64)]) -> Result<PathBuf> {
     Ok(dst)
 }
 
+/// Citește ieșirea `silencedetect` și întoarce intervalele de liniște (început, sfârșit) în secunde.
+pub fn parse_silence(stderr: &str, duration: f64) -> Vec<(f64, f64)> {
+    let mut out = Vec::new();
+    let mut start: Option<f64> = None;
+    for l in stderr.lines() {
+        if let Some(v) = l.split("silence_start:").nth(1).and_then(|v| v.trim().parse::<f64>().ok()) {
+            start = Some(v.max(0.0));
+        } else if let Some(v) = l.split("silence_end:").nth(1).and_then(|v| v.split_whitespace().next()?.parse::<f64>().ok()) {
+            if let Some(s) = start.take() {
+                out.push((s, v));
+            }
+        }
+    }
+    if let Some(s) = start {
+        out.push((s, duration));
+    }
+    out
+}
+
+/// Intervalele care rămân după scoaterea liniștilor mai lungi de `min` secunde; `pad` păstrează o gură de aer la margini.
+pub fn keep_ranges(silences: &[(f64, f64)], duration: f64, min: f64, pad: f64) -> Vec<(f64, f64)> {
+    let mut keep = Vec::new();
+    let mut cursor = 0.0;
+    for &(s, e) in silences.iter().filter(|(s, e)| e - s >= min) {
+        let end = (s + pad).min(e);
+        if end - cursor > 0.05 {
+            keep.push((cursor, end));
+        }
+        cursor = (e - pad).max(end);
+    }
+    if duration - cursor > 0.05 {
+        keep.push((cursor, duration));
+    }
+    keep
+}
+
+/// Elimină pauzele (liniștea) dintr-un clip. Întoarce clipul nou și durata rămasă; `None` dacă nu există nimic de scos.
+pub fn remove_silence(ffmpeg: &Path, src: &Path, noise_db: f64, min: f64) -> Result<Option<(PathBuf, f64)>> {
+    let Some(duration) = crate::ffmpeg::probe_duration(ffmpeg, src) else { bail!("{}", tr!("nu pot determina durata clipului")) };
+    if !probe_streams(ffmpeg, src).1 {
+        bail!("{}", tr!("clipul nu are sunet, deci nu pot găsi pauze"));
+    }
+    let o = crate::quiet_command(ffmpeg)
+        .args(["-hide_banner", "-nostats", "-i"])
+        .arg(crate::config::absolute(src))
+        .args(["-vn", "-af", &format!("silencedetect=noise={noise_db}dB:d={min}"), "-f", "null", "-"])
+        .stdin(Stdio::null())
+        .output()?;
+    let keep = keep_ranges(&parse_silence(&String::from_utf8_lossy(&o.stderr), duration), duration, min, 0.15);
+    let kept: f64 = keep.iter().map(|(a, b)| b - a).sum();
+    if keep.is_empty() || duration - kept < 0.3 {
+        return Ok(None);
+    }
+    Ok(Some((cut(ffmpeg, src, &keep)?, kept)))
+}
+
+/// Graful pentru format vertical/pătrat: imaginea întreagă în centru, peste o copie mărită și estompată a ei.
+pub fn reframe_graph(out_w: u32, out_h: u32) -> String {
+    format!(
+        "[0:v]split[a][b];[a]scale={out_w}:{out_h}:force_original_aspect_ratio=increase,crop={out_w}:{out_h},boxblur=30:5,setsar=1[bg];[b]scale={out_w}:{out_h}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]"
+    )
+}
+
+/// Dimensiunile ieșirii pentru un raport: `9:16` (1080×1920), `1:1` (1080×1080), `4:5` (1080×1350).
+pub fn ratio_size(ratio: &str) -> Option<(u32, u32)> {
+    match ratio {
+        "9:16" => Some((1080, 1920)),
+        "1:1" => Some((1080, 1080)),
+        "4:5" => Some((1080, 1350)),
+        _ => None,
+    }
+}
+
+/// Refăcut pentru rețele sociale: același clip, în alt raport, fără benzi negre.
+pub fn reframe(ffmpeg: &Path, src: &Path, ratio: &str) -> Result<PathBuf> {
+    let Some((w, h)) = ratio_size(ratio) else { bail!("{}", tr!("raport necunoscut: {} (folosiți 9:16, 1:1 sau 4:5)", ratio)) };
+    let ext = ext_of(src);
+    let dst = derived(src, ratio.replace(':', "x").as_str(), ext);
+    let mut a: Vec<String> =
+        vec!["-i".into(), p(src), "-filter_complex".into(), reframe_graph(w, h), "-map".into(), "[v]".into(), "-map".into(), "0:a?".into()];
+    a.extend(video_codec_for(ext));
+    a.extend(["-c:a".to_string(), "copy".to_string(), p(&dst)]);
+    run(ffmpeg, &a)?;
+    Ok(dst)
+}
+
 /// GIF animat cu paletă optimizată.
 pub fn to_gif(ffmpeg: &Path, src: &Path, fps: u32, width: u32) -> Result<PathBuf> {
     let dst = derived(src, "anim", "gif");
@@ -441,5 +527,29 @@ mod tests {
         assert!(trim(none, Path::new("a.mp4"), 5.0, 2.0, false).is_err());
         assert!(!p(Path::new("-opțiune.mp4")).starts_with('-'));
         assert!(speed(none, Path::new("a.mp4"), 9.0).is_err());
+    }
+}
+
+#[cfg(test)]
+mod silence_tests {
+    use super::*;
+
+    #[test]
+    fn silence_is_parsed_and_the_rest_is_kept_with_padding() {
+        let s = "[silencedetect @ x] silence_start: 2.0\n[silencedetect @ x] silence_end: 5.0 | silence_duration: 3.0\n[silencedetect @ x] silence_start: 9.5";
+        let sil = parse_silence(s, 10.0);
+        assert_eq!(sil, vec![(2.0, 5.0), (9.5, 10.0)]);
+        let keep = keep_ranges(&sil, 10.0, 0.7, 0.15);
+        assert_eq!(keep.len(), 2, "the 0.5 s tail is shorter than min and stays");
+        assert!((keep[0].0 - 0.0).abs() < 1e-9 && (keep[0].1 - 2.15).abs() < 1e-9);
+        assert!((keep[1].0 - 4.85).abs() < 1e-9 && (keep[1].1 - 10.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn reframe_sizes_and_graph() {
+        assert_eq!(ratio_size("9:16"), Some((1080, 1920)));
+        assert_eq!(ratio_size("3:2"), None);
+        let g = reframe_graph(1080, 1920);
+        assert!(g.contains("crop=1080:1920") && g.ends_with("[v]"));
     }
 }

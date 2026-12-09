@@ -424,10 +424,14 @@ dimensiunea țintă este prea mică pentru durata clipului	թիրախային չ
 fișierul nu conține imagine video	ֆայլը վիդեո չի պարունակում
 codec necunoscut: {}	անհայտ կոդեկ՝ {}
 profil: {}; {} → {} octeți (−{}%)	պրոֆիլ՝ {}; {} → {} բայթ (−{}%)
-tesseract nu este instalat; este necesar pentru a găsi datele sensibile	tesseract nu este instalat; este necesar pentru a găsi datele sensibile
-nu am găsit date sensibile în clip	nu am găsit date sensibile în clip
-zone acoperite: {}	zone acoperite: {}
-nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)	nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)
-origine invalidă „{}”; forma este X,Y	origine invalidă „{}”; forma este X,Y
-clicuri urmărite: {}	clicuri urmărite: {}
-interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde	interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde
+tesseract nu este instalat; este necesar pentru a găsi datele sensibile	tesseract-ը տեղադրված չէ․ այն անհրաժեշտ է զգայուն տվյալներ գտնելու համար
+nu am găsit date sensibile în clip	կլիպում զգայուն տվյալներ չեն գտնվել
+zone acoperite: {}	ծածկված տարածքներ՝ {}
+nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)	չկա սեղմում, որի վրա կարելի է մեծացնել (ձայնագրեք --clicks-ով)
+origine invalidă „{}”; forma este X,Y	անվավեր սկզբնակետ «{}»․ ձևաչափը X,Y է
+clicuri urmărite: {}	հետևված սեղմումներ՝ {}
+interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde	անվավեր միջակայք «{}»․ ձևաչափը ՍԿԻԶԲ-ԱՎԱՐՏ է, վայրկյաններով
+clipul nu are sunet, deci nu pot găsi pauze	կլիպը ձայն չունի, ուստի դադարներ չեմ կարող գտնել
+raport necunoscut: {} (folosiți 9:16, 1:1 sau 4:5)	անհայտ հարաբերակցություն՝ {} (օգտագործեք 9:16, 1:1 կամ 4:5)
+a rămas {} s	մնաց {} վ
+nu am găsit pauze de scos	հեռացնելու դադարներ չեն գտնվել

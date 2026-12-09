@@ -431,3 +431,7 @@ nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --cl
 origine invalidă „{}”; forma este X,Y	invalid origin "{}"; the format is X,Y
 clicuri urmărite: {}	clicks followed: {}
 interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde	invalid range "{}"; the format is START-END, in seconds
+clipul nu are sunet, deci nu pot găsi pauze	the clip has no audio, so I cannot find pauses
+raport necunoscut: {} (folosiți 9:16, 1:1 sau 4:5)	unknown ratio: {} (use 9:16, 1:1 or 4:5)
+a rămas {} s	{} s remaining
+nu am găsit pauze de scos	no pauses found to remove

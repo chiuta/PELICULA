@@ -424,10 +424,14 @@ dimensiunea țintă este prea mică pentru durata clipului	a célméret túl kic
 fișierul nu conține imagine video	a fájl nem tartalmaz videót
 codec necunoscut: {}	ismeretlen kodek: {}
 profil: {}; {} → {} octeți (−{}%)	profil: {}; {} → {} bájt (−{}%)
-tesseract nu este instalat; este necesar pentru a găsi datele sensibile	tesseract nu este instalat; este necesar pentru a găsi datele sensibile
-nu am găsit date sensibile în clip	nu am găsit date sensibile în clip
-zone acoperite: {}	zone acoperite: {}
-nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)	nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)
-origine invalidă „{}”; forma este X,Y	origine invalidă „{}”; forma este X,Y
-clicuri urmărite: {}	clicuri urmărite: {}
-interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde	interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde
+tesseract nu este instalat; este necesar pentru a găsi datele sensibile	a tesseract nincs telepítve; a személyes adatok megtalálásához szükséges
+nu am găsit date sensibile în clip	nem található érzékeny adat a klipben
+zone acoperite: {}	letakart területek: {}
+nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)	nincs kattintás, amire nagyítani lehetne (rögzítsen a --clicks kapcsolóval)
+origine invalidă „{}”; forma este X,Y	érvénytelen kezdőpont: „{}”; a formátum X,Y
+clicuri urmărite: {}	követett kattintások: {}
+interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde	érvénytelen időköz: „{}”; a formátum KEZDET-VÉG, másodpercben
+clipul nu are sunet, deci nu pot găsi pauze	a klipben nincs hang, ezért nem találok szüneteket
+raport necunoscut: {} (folosiți 9:16, 1:1 sau 4:5)	ismeretlen képarány: {} (használja a 9:16, 1:1 vagy 4:5 értéket)
+a rămas {} s	{} mp maradt
+nu am găsit pauze de scos	nincs eltávolítandó szünet

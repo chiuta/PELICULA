@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- **`pelicula silence`** scoate pauzele dintr-un clip (prag și durată reglabile, cu o gură de aer la margini); **`pelicula reframe <clip> 9:16|1:1|4:5`** refă clipul pentru rețele sociale, cu fundal estompat în loc de benzi negre. Mesajele noi (`redact`, `zoom`, `cut`, `silence`, `reframe`) sunt traduse în toate cele 27 de limbi (AI-asistat, fără verificare nativă).
+
 - **Auto-zoom** (`pelicula zoom <clip>`): apropiere lină spre fiecare clic din `nume.evenimente.json` (creat de `record --clicks`), cu netezire exponențială; **montaj** (`pelicula cut <clip> --keep 0-5 --keep 12-20`): păstrează și lipește intervale, exact la cadru; **`compact --codec hw`**: codificator hardware (NVENC, QSV, AMF, VideoToolbox) cu revenire automată la software. Codificarea hardware nu a putut fi testată pe un GPU real; mesajele noi sunt traduse doar în română și engleză.
 
 - **Estompare automată a datelor sensibile** (`pelicula redact <clip>`): OCR pe un cadru pe secundă; acoperă e-mailuri, numere de card, IBAN, chei/token-uri și valoarea de după „parola:” doar cât sunt vizibile. Euristică: verificați rezultatul. Butonul „Compact” în interfață; mesajele de comprimare sunt traduse în toate limbile (cele trei mesaje de `redact` rămân deocamdată doar în română și engleză).

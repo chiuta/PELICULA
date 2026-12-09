@@ -231,6 +231,22 @@ enum Cmd {
         #[arg(long = "keep", required = true)]
         keep: Vec<String>,
     },
+    /// Scoate pauzele (liniștea) dintr-un clip, cu o gură de aer la margini
+    Silence {
+        item: String,
+        /// Pragul de liniște în dB
+        #[arg(long, default_value_t = -35.0)]
+        db: f64,
+        /// Cea mai scurtă pauză scoasă, în secunde
+        #[arg(long, default_value_t = 0.8)]
+        min: f64,
+    },
+    /// Refă clipul pentru rețele sociale: 9:16, 1:1 sau 4:5, cu fundal estompat în loc de benzi negre
+    Reframe {
+        item: String,
+        #[arg(default_value = "9:16")]
+        ratio: String,
+    },
     /// Transformă un clip în GIF animat
     Gif {
         item: String,
@@ -1098,6 +1114,16 @@ fn run() -> Result<()> {
             }
             finish(post::cut(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &ranges)?, &settings)?
         }
+        Cmd::Silence { item, db, min } => {
+            match post::remove_silence(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, db.clamp(-90.0, -10.0), min.clamp(0.2, 30.0))? {
+                Some((out, kept)) => {
+                    eprintln!("{}", tr!("a rămas {} s", format!("{kept:.1}")));
+                    finish(out, &settings)?
+                }
+                None => eprintln!("{}", tr!("nu am găsit pauze de scos")),
+            }
+        }
+        Cmd::Reframe { item, ratio } => finish(post::reframe(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &ratio)?, &settings)?,
         Cmd::Gif { item, fps, width } => finish(post::to_gif(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, fps, width)?, &settings)?,
         Cmd::Convert { item, format } => finish(post::convert(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &format)?, &settings)?,
         Cmd::Qr { text, out } => match out {

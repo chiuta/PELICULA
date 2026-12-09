@@ -424,10 +424,14 @@ dimensiunea țintă este prea mică pentru durata clipului	целната гол
 fișierul nu conține imagine video	датотеката не содржи видео
 codec necunoscut: {}	непознат кодек: {}
 profil: {}; {} → {} octeți (−{}%)	профил: {}; {} → {} бајти (−{}%)
-tesseract nu este instalat; este necesar pentru a găsi datele sensibile	tesseract nu este instalat; este necesar pentru a găsi datele sensibile
-nu am găsit date sensibile în clip	nu am găsit date sensibile în clip
-zone acoperite: {}	zone acoperite: {}
-nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)	nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)
-origine invalidă „{}”; forma este X,Y	origine invalidă „{}”; forma este X,Y
-clicuri urmărite: {}	clicuri urmărite: {}
-interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde	interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde
+tesseract nu este instalat; este necesar pentru a găsi datele sensibile	tesseract не е инсталиран; потребен е за наоѓање чувствителни податоци
+nu am găsit date sensibile în clip	во клипот не се пронајдени чувствителни податоци
+zone acoperite: {}	покриени области: {}
+nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)	нема клик на кој да се зумира (снимајте со --clicks)
+origine invalidă „{}”; forma este X,Y	неважечки почеток „{}“; форматот е X,Y
+clicuri urmărite: {}	следени кликови: {}
+interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde	неважечки интервал „{}“; форматот е ПОЧЕТОК-КРАЈ, во секунди
+clipul nu are sunet, deci nu pot găsi pauze	клипот нема звук, па не можам да најдам паузи
+raport necunoscut: {} (folosiți 9:16, 1:1 sau 4:5)	непознат сооднос: {} (користете 9:16, 1:1 или 4:5)
+a rămas {} s	остануваат {} с
+nu am găsit pauze de scos	не се пронајдени паузи за отстранување
