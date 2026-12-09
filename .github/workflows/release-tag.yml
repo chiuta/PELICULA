@@ -1,0 +1,37 @@
+name: Etichetă de lansare
+# Alternativă la `git push origin vX.Y.Z` când împingerea etichetelor din mediul local este blocată:
+# o pornești tu manual din Actions → „Etichetă de lansare” → Run workflow. Eticheta pornește apoi
+# workflow-urile Release și Mobile, care construiesc pachetele și le atașează la o ciornă de lansare.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Eticheta (ex. v0.1.0-alpha.5)"
+        required: true
+        default: "v0.1.0-alpha.5"
+permissions:
+  contents: write
+  actions: write
+jobs:
+  tag:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Creează eticheta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]] || { echo "Etichetă invalidă: $TAG"; exit 1; }
+          git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1 && { echo "Eticheta există deja."; exit 1; }
+          git tag "$TAG" && git push origin "$TAG"
+      # Etichetele create cu GITHUB_TOKEN nu declanșează alte workflow-uri; le pornim explicit.
+      - name: Pornește construirea pachetelor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh workflow run release.yml --ref "$TAG"
+          gh workflow run mobile.yml --ref "$TAG"

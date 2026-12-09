@@ -22,3 +22,8 @@ Limite cunoscute: pe Android sunetul intern al telefonului nu se înregistrează
 - CI: `.github/workflows/mobile.yml` construiește APK-ul și IPA-ul nesemnat la fiecare modificare în `mobile/` și le atașează la ciorna de lansare la etichetele `v*`.
 
 Traducerile cheilor mobile sunt asistate de IA și nerevizuite de vorbitori nativi (cel mai puțin sigure: rmy, crh, yi, rue, eo, la).
+
+## Instalare fără magazin · Installing without a store
+
+- **Android:** descarcă `PELICULA-*-android.apk` din artefactele rulării Mobile (sau din lansare), apoi permite „Instalare din surse necunoscute” pentru aplicația de pe care îl deschizi.
+- **iOS/iPadOS:** IPA-ul din CI este nesemnat. Variante: AltStore sau SideStore (cont Apple gratuit, reîmprospătare la 7 zile), Sideloadly, sau Xcode cu contul tău (`xcodegen generate`, apoi Run pe dispozitiv). Pentru TestFlight/App Store ai nevoie de contul de dezvoltator Apple.
