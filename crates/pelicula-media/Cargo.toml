@@ -1,0 +1,11 @@
+[package]
+name = "pelicula-media"
+description = "PELICULA — motor media propriu, în Rust pur: redimensionare, conversie de culori, estompare și suprapunere, pe mai multe fire"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]

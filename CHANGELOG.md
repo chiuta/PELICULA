@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- **`pelicula-media`** (crate nou, Rust pur, fără dependențe): redimensionare, conversie RGBA→YUV420, estompare și suprapunere pe mai multe fire, cu teste și măsurători față de FFmpeg (`cargo run --release -p pelicula-media --example bench`). Nu înlocuiește FFmpeg: nu are containere și codecuri.
+
 - **Cursor neted**: `record --cursor-track` notează poziția indicatorului (~20 Hz, doar la mișcare), iar `pelicula zoom` urmărește lin cursorul cât ține apropierea. **GUI**: butoane pentru scoaterea pauzelor, format vertical 9:16, auto-zoom pe clicuri și acoperirea datelor sensibile.
 
 - **`pelicula silence`** scoate pauzele dintr-un clip (prag și durată reglabile, cu o gură de aer la margini); **`pelicula reframe <clip> 9:16|1:1|4:5`** refă clipul pentru rețele sociale, cu fundal estompat în loc de benzi negre. Mesajele noi (`redact`, `zoom`, `cut`, `silence`, `reframe`) sunt traduse în toate cele 27 de limbi (AI-asistat, fără verificare nativă).

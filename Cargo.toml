@@ -11,6 +11,7 @@ members = [
     "crates/pelicula-audio",
     "crates/pelicula-wayland",
     "crates/pelicula-msg",
+    "crates/pelicula-media",
 ]
 exclude = ["vendor"]
 

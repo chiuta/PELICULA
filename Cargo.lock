@@ -2890,6 +2890,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "pelicula-media"
+version = "0.1.0-alpha.5"
+
+[[package]]
 name = "pelicula-msg"
 version = "0.1.0-alpha.5"
 
