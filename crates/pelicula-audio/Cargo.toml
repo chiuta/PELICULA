@@ -1,6 +1,6 @@
 [package]
 name = "pelicula-audio"
-description = "PELICULA — modul audio"
+description = "PELICULA — sunetul sistemului: captură WASAPI loopback (Windows) și server PCM pentru FFmpeg"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,6 +10,10 @@ repository.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+
+# Numai pe Windows: pe Linux cpal ar cere antetele ALSA.
+[target.'cfg(windows)'.dependencies]
+cpal = "0.18"
 
 [dev-dependencies]
 tempfile = "3"

@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "PELICULA folosește camera numai când înregistrați cu camera web.";
+"NSMicrophoneUsageDescription" = "PELICULA folosește microfonul numai când înregistrați cu sunet.";
+"NSScreenCaptureUsageDescription" = "PELICULA înregistrează ecranul numai la cererea dumneavoastră; permiteți „Înregistrare ecran” în Configurări sistem.";

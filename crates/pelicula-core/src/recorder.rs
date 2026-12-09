@@ -77,12 +77,21 @@ pub fn free_space(dir: &Path) -> Option<u64> {
 
 /// Rezolvă setările și cererea într-un plan concret pentru platforma curentă.
 pub fn prepare(settings: &Settings, req: &Request) -> Result<Prepared> {
+    prepare_scene(settings, req, None)
+}
+
+/// Ca `prepare`, dar imaginea vine dintr-o scenă (compoziție liberă) când aceasta este dată.
+/// Sunetul, codificatorul, limitele și felul sesiunii rămân cele din setări și din cerere.
+pub fn prepare_scene(settings: &Settings, req: &Request, scene: Option<&crate::scene::Scene>) -> Result<Prepared> {
     crate::control::ensure_free()?;
     let os = Os::current();
     let ffmpeg_path = ffmpeg::locate(settings)?;
     let encoders = ffmpeg::probe_encoders(&ffmpeg_path);
     let display = screens::effective_display(&settings.display);
-    let needs_screen = matches!(req.mode, Mode::Screen | Mode::ScreenAndCam);
+    let needs_screen = match scene {
+        Some(sc) => sc.has_screen(),
+        None => matches!(req.mode, Mode::Screen | Mode::ScreenAndCam),
+    };
     if needs_screen && os == Os::Linux && screens::is_wayland() && std::env::var_os("PELICULA_ALLOW_WAYLAND").is_none() {
         bail!(
             "sesiunea rulează pe Wayland, unde captura X11 nu vede ferestrele native. \
@@ -131,6 +140,7 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<Prepared> {
         }
     }
     let (prefix, ext) = match req.mode {
+        _ if scene.is_some() => ("scena", settings.container.ext()),
         Mode::AudioOnly => ("audio", if webm { "opus" } else { "m4a" }),
         Mode::CamOnly => ("camera", settings.container.ext()),
         _ => ("ecran", settings.container.ext()),
@@ -148,6 +158,17 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<Prepared> {
         Kind::File => Output::File(PathBuf::new()),
         Kind::VirtualCam => Output::VirtualCam(settings.virtual_cam_device.clone()),
         Kind::NetCam => Output::MjpegPipe,
+    };
+    // Scena: textul devine imagini temporare, iar zonele de ecran sunt aduse în desktop.
+    let scene = match scene {
+        Some(sc) => {
+            let mut sc = sc.resolve(&crate::config::private_tmp()?)?;
+            if let Some(bounds) = screens::desktop_bounds(&monitors) {
+                sc.clamp_screens(bounds);
+            }
+            Some(sc)
+        }
+        None => None,
     };
     let plan = RecordPlan {
         os,
@@ -173,9 +194,15 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<Prepared> {
         display,
         max_duration_secs: settings.max_duration_secs,
         output,
+        scene,
     };
     // Validare timpurie a planului.
-    ffmpeg::build_record_args(&plan)?;
+    if let Err(e) = ffmpeg::build_record_args(&plan) {
+        if let Some(sc) = &plan.scene {
+            sc.cleanup();
+        }
+        return Err(e);
+    }
     Ok(Prepared { ffmpeg: ffmpeg_path, plan, final_path, replay_seconds: settings.replay_seconds, netcam_port: settings.netcam_port, lan: settings.share_lan })
 }
 
@@ -433,6 +460,10 @@ impl Recorder {
 
 impl Drop for Recorder {
     fn drop(&mut self) {
+        // Imaginile temporare ale scenei (textul desenat) nu mai sunt necesare.
+        if let Some(sc) = &self.plan.scene {
+            sc.cleanup();
+        }
         if let Some(mut child) = self.child.take() {
             let _ = child.kill();
             let _ = child.wait();

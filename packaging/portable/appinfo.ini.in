@@ -1,0 +1,38 @@
+[Format]
+Type=PortableAppsFormat
+Version=3.7
+
+[Details]
+Name=PELICULA Portable
+AppID=PELICULAPortable
+Publisher=Alexandru-Ionut Chiuta (Alexio) & PELICULA contributors
+Homepage=https://pelicula.chiuta.ro
+Donate=
+Category=Music & Video
+Description=Screen recorder with annotated screenshots and self-hosted sharing.
+Language=Multilingual
+Trademarks=
+InstallType=
+
+[License]
+Shareable=true
+OpenSource=true
+Freeware=true
+CommercialUse=true
+EULAVersion=
+
+[Version]
+PackageVersion=@PACKAGE_VERSION@
+DisplayVersion=@DISPLAY_VERSION@
+
+[SpecialPaths]
+Plugins=NONE
+
+[Dependencies]
+UsesGhostscript=no
+UsesJava=no
+UsesDotNetVersion=
+
+[Control]
+Icons=1
+Start=@START@

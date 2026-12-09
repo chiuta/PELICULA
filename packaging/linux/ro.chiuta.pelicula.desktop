@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PELICULA
+GenericName=Screen Recorder
+GenericName[ro]=Înregistrator de ecran
+Comment=Record the screen, annotate screenshots and share from your own machine
+Comment[ro]=Înregistrare de ecran, capturi adnotate și partajare auto-găzduită
+Exec=pelicula-gui
+Icon=ro.chiuta.pelicula
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+Keywords=screen;record;screencast;screenshot;capture;webcam;
+Keywords[ro]=ecran;înregistrare;captură;cameră;film;
+StartupNotify=true
+X-AppImage-Version=@VERSION@

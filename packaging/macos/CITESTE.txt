@@ -1,0 +1,16 @@
+PELICULA pentru macOS
+=====================
+
+1. Trageți PELICULA în Applications.
+2. Aplicația NU este semnată cu Developer ID și NU este notarizată de Apple.
+   La prima pornire: clic dreapta (sau Control-clic) pe PELICULA → Open → Open.
+   Pe macOS 15 sau mai nou: Configurări sistem → Intimitate și securitate →
+   „Open Anyway”.
+3. FFmpeg nu este inclus. Instalați-l, de exemplu: brew install ffmpeg
+4. La prima înregistrare macOS cere permisiunile „Înregistrare ecran”,
+   „Cameră” și „Microfon”.
+5. Linia de comandă: /Applications/PELICULA.app/Contents/MacOS/pelicula doctor
+
+English: unsigned and not notarized — right-click → Open on first launch.
+FFmpeg is not bundled (brew install ffmpeg). CLI lives at
+PELICULA.app/Contents/MacOS/pelicula.

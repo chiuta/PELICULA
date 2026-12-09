@@ -108,6 +108,9 @@ struct RecordArgs {
     /// Creează un link de partajare la final
     #[arg(long)]
     share: bool,
+    /// Compoziție liberă: fișier JSON cu o scenă (vezi `pelicula scene-example`)
+    #[arg(long)]
+    scene: Option<PathBuf>,
 }
 
 #[derive(Subcommand)]
@@ -185,6 +188,8 @@ enum Cmd {
     },
     /// Listează efectele disponibile pentru cameră
     Effects,
+    /// Tipărește o scenă de pornire (JSON) pentru `pelicula record --scene`
+    SceneExample,
     /// Recuperează înregistrările rămase neterminate după o oprire forțată
     Recover,
     /// Listează monitoarele
@@ -494,7 +499,14 @@ fn record(a: RecordArgs) -> Result<()> {
         settings.max_size_mb = m;
     }
     let req = Request { mode, target: target_of(&a.target)?, kind: kind.clone() };
-    let prepared = recorder::prepare(&settings, &req)?;
+    let scene = match &a.scene {
+        Some(path) => {
+            let text = std::fs::read_to_string(path).with_context(|| format!("nu pot citi {}", path.display()))?;
+            Some(pelicula_core::scene::Scene::from_json(&text)?)
+        }
+        None => None,
+    };
+    let prepared = recorder::prepare_scene(&settings, &req, scene.as_ref())?;
     let ffmpeg_path = prepared.ffmpeg.clone();
 
     let wait = match &a.start_at {
@@ -666,6 +678,7 @@ fn run() -> Result<()> {
                 println!("{key:<10} {}", pelicula_core::i18n::t(&settings.language, name));
             }
         }
+        Cmd::SceneExample => println!("{}", serde_json::to_string_pretty(&pelicula_core::scene::Scene::example())?),
         Cmd::Recover => {
             let (found, too_fresh) = recorder::recover_orphans(&settings)?;
             if too_fresh > 0 {

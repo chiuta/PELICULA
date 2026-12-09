@@ -1,0 +1,11 @@
+FFmpeg nu este inclus in PELICULA Portable (licenta LGPL/GPL diferita de
+Apache-2.0 si aproximativ 100 MB in plus).
+
+Puneti aici ffmpeg.exe (si, optional, ffprobe.exe) dintr-o distributie FFmpeg
+pentru Windows pe 64 de biti, de exemplu de la https://ffmpeg.org/download.html.
+Lansatoarele PELICULAPortable.cmd si PELICULAPortable-cli.cmd il folosesc
+automat (variabila PELICULA_FFMPEG).
+
+--
+FFmpeg is not bundled. Drop ffmpeg.exe into this folder; the launchers
+PELICULAPortable.cmd / PELICULAPortable-cli.cmd pick it up automatically.

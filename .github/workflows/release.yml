@@ -25,10 +25,26 @@ jobs:
           cp target/release/pelicula target/release/pelicula-gui "$d/" 2>/dev/null || cp target/release/pelicula.exe target/release/pelicula-gui.exe "$d/"
           cp README.md README.en.md LICENSE NOTICE CLEANROOM.md CHANGELOG.md "$d/"
           if [ "$RUNNER_OS" = "Windows" ]; then 7z a "$d.zip" "$d"; else tar czf "$d.tar.gz" "$d"; fi
+      - name: AppImage (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends desktop-file-utils curl
+          scripts/package-appimage.sh target/release "${GITHUB_REF_NAME#v}" dist
+          dist/PELICULA-*.AppImage --appimage-extract-and-run cli --version
+      - name: Pachet portabil (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: scripts/package-portable.sh target/release "${GITHUB_REF_NAME#v}" dist
+      - name: DMG (macOS)
+        if: runner.os == 'macOS'
+        run: scripts/package-dmg.sh target/release "${GITHUB_REF_NAME#v}" dist
       - name: Ciornă de pre-lansare
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --prerelease --title "PELICULA $GITHUB_REF_NAME" --notes-file CHANGELOG.md
-          gh release upload "$GITHUB_REF_NAME" PELICULA-* --clobber
+          shopt -s nullglob
+          files=(PELICULA-*.tar.gz PELICULA-*.zip dist/*.AppImage dist/*.AppImage.sha256 dist/*.zip dist/*.dmg)
+          gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber

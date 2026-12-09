@@ -1,6 +1,6 @@
 [package]
 name = "pelicula-input"
-description = "PELICULA — modul input"
+description = "PELICULA — evidențierea clicurilor și a tastelor apăsate într-o înregistrare de ecran"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,6 +10,12 @@ repository.workspace = true
 
 [dependencies]
 anyhow.workspace = true
-
-[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
 tempfile = "3"
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+x11rb = { version = "0.13", features = ["xinput"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dev-dependencies]
+x11rb = { version = "0.13", features = ["xinput", "xtest"] }

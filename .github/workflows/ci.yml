@@ -34,6 +34,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg xvfb curl
           scripts/e2e.sh target/release/pelicula
+      - name: Probă de împachetare (AppImage)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y --no-install-recommends desktop-file-utils
+          v="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
+          scripts/package-appimage.sh target/release "$v" dist
+          dist/PELICULA-"$v"-x86_64.AppImage --appimage-extract-and-run cli --version
+          mkdir -p dist/Data
+          dist/PELICULA-"$v"-x86_64.AppImage --appimage-extract-and-run cli doctor | grep -F "$PWD/dist/Data"
+          scripts/package-dmg.sh --plist-only "$v" > /dev/null
       - uses: actions/upload-artifact@v4
         with:
           name: pelicula-${{ matrix.os }}

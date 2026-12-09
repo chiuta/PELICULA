@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "PELICULA uses the camera only when you record with the webcam.";
+"NSMicrophoneUsageDescription" = "PELICULA uses the microphone only when you record with sound.";
+"NSScreenCaptureUsageDescription" = "PELICULA records the screen only when you ask it to; allow “Screen Recording” in System Settings.";

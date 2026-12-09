@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>PELICULA Portable @DISPLAY_VERSION@ — ajutor</title>
+<style>
+body{font-family:system-ui,"Segoe UI",sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1b2033}
+h1{display:flex;align-items:center;gap:.6rem}code{background:#eef0f6;padding:.1rem .3rem;border-radius:4px}
+.note{border-left:4px solid #d81f2a;padding:.4rem .8rem;background:#fdf1f1}
+</style>
+</head>
+<body>
+<h1><img src="App/AppInfo/appicon_32.png" alt="" width="32" height="32"> PELICULA Portable @DISPLAY_VERSION@</h1>
+<p>Înregistrare de ecran, capturi adnotate și partajare auto-găzduită. Licență Apache-2.0.
+Pagina proiectului: <a href="https://pelicula.chiuta.ro">pelicula.chiuta.ro</a> ·
+<a href="https://github.com/chiuta/PELICULA">cod sursă</a>.</p>
+
+<h2>Pornire</h2>
+<ul>
+<li><strong>@START@</strong> — pornește interfața grafică în mod portabil.</li>
+<li><strong>PELICULAPortable-cli.cmd</strong> — linia de comandă, de exemplu <code>PELICULAPortable-cli.cmd doctor</code>.</li>
+</ul>
+<p class="note">Porniți programul prin lansatoarele de mai sus. Ele stabilesc <code>PELICULA_HOME</code> la dosarul
+<code>Data</code> de lângă ele, așa că setările și biblioteca rămân pe stick. Dacă porniți direct
+<code>App\PELICULA\pelicula-gui.exe</code>, programul funcționează, dar își ține datele în profilul
+utilizatorului Windows (<code>%APPDATA%</code>), nu în <code>Data</code>.</p>
+
+<h2>FFmpeg</h2>
+<p>PELICULA are nevoie de FFmpeg, care <strong>nu este inclus</strong> (altă licență, dimensiune mare).
+Copiați <code>ffmpeg.exe</code> în <code>App\ffmpeg\</code>; lansatoarele îl găsesc singure. Verificare:
+<code>PELICULAPortable-cli.cmd doctor</code>.</p>
+
+<h2>Despre acest pachet</h2>
+<p>Dosarele respectă structura PortableApps.com Format (<code>App</code>, <code>Data</code>, <code>Other</code>,
+<code>App\AppInfo\appinfo.ini</code>), dar pachetul <strong>nu este un instalator oficial <code>.paf.exe</code></strong>
+și nu conține PortableApps.com Launcher; nu este verificat sau aprobat de PortableApps.com.
+Pe Windows, starea de rulare pe mașini reale este descrisă în README (secțiunea „Limitări cunoscute”).</p>
+
+<hr>
+<p lang="en"><em>English:</em> start <strong>@START@</strong> (GUI) or <strong>PELICULAPortable-cli.cmd</strong> (CLI); both keep
+settings and library in the <code>Data</code> folder. FFmpeg is not bundled — drop <code>ffmpeg.exe</code> into
+<code>App\ffmpeg\</code>. This is a PortableApps.com-Format-compatible layout, not an official <code>.paf.exe</code>.</p>
+</body>
+</html>

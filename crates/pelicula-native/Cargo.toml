@@ -1,6 +1,6 @@
 [package]
 name = "pelicula-native"
-description = "PELICULA — modul native"
+description = "PELICULA — motor de captură nativ (X11 / GDI) și scriitor AVI-MJPEG, fără FFmpeg"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,6 +10,13 @@ repository.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+image.workspace = true
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+x11rb = { version = "0.13", features = ["xfixes"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging"] }
 
 [dev-dependencies]
 tempfile = "3"

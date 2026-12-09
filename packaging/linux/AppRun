@@ -1,0 +1,37 @@
+#!/bin/sh
+# AppRun pentru PELICULA (AppImage).
+#   fără argumente / `gui …`      → interfața grafică
+#   `cli …` sau legătură simbolică numită `pelicula` → linia de comandă
+# Mod portabil: dacă lângă fișierul AppImage există dosarul
+# `<nume fișier AppImage>.Data` sau `Data`, acolo se țin setările și biblioteca.
+set -e
+HERE="$(dirname "$(readlink -f "$0")")"
+BIN="$HERE/usr/bin"
+
+if [ -n "${APPIMAGE:-}" ]; then
+    AI_DIR="$(dirname "$APPIMAGE")"
+    if [ -z "${PELICULA_HOME:-}" ]; then
+        if [ -d "$APPIMAGE.Data" ]; then
+            PELICULA_HOME="$APPIMAGE.Data"; export PELICULA_HOME
+        elif [ -d "$AI_DIR/Data" ]; then
+            PELICULA_HOME="$AI_DIR/Data"; export PELICULA_HOME
+        fi
+    fi
+    # FFmpeg nu este inclus; unul pus lângă AppImage are prioritate față de PATH.
+    if [ -z "${PELICULA_FFMPEG:-}" ]; then
+        if [ -f "$AI_DIR/ffmpeg" ] && [ -x "$AI_DIR/ffmpeg" ]; then
+            PELICULA_FFMPEG="$AI_DIR/ffmpeg"; export PELICULA_FFMPEG
+        elif [ -x "$AI_DIR/ffmpeg/ffmpeg" ]; then
+            PELICULA_FFMPEG="$AI_DIR/ffmpeg/ffmpeg"; export PELICULA_FFMPEG
+        fi
+    fi
+fi
+
+case "$(basename "${ARGV0:-$0}")" in
+    pelicula) exec "$BIN/pelicula" "$@" ;;
+esac
+case "${1:-}" in
+    cli) shift; exec "$BIN/pelicula" "$@" ;;
+    gui) shift; exec "$BIN/pelicula-gui" "$@" ;;
+esac
+exec "$BIN/pelicula-gui" "$@"

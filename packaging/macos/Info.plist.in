@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>PELICULA</string>
+	<key>CFBundleDisplayName</key>
+	<string>PELICULA</string>
+	<key>CFBundleIdentifier</key>
+	<string>ro.chiuta.pelicula</string>
+	<key>CFBundleExecutable</key>
+	<string>pelicula-gui</string>
+	<key>CFBundleIconFile</key>
+	<string>PELICULA</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@SHORT_VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@BUNDLE_VERSION@</string>
+	<key>PELICULAFullVersion</key>
+	<string>@VERSION@</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ro</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ro</string>
+		<string>en</string>
+	</array>
+	<key>LSMinimumSystemVersion</key>
+	<string>@MIN_MACOS@</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.video</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) și contribuitorii PELICULA. Apache-2.0.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>PELICULA folosește camera numai când înregistrați cu camera web. / PELICULA uses the camera only when you record with the webcam.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>PELICULA folosește microfonul numai când înregistrați cu sunet. / PELICULA uses the microphone only when you record with sound.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>PELICULA înregistrează ecranul numai la cererea dumneavoastră; permiteți „Înregistrare ecran” în Configurări sistem. / PELICULA records the screen only when you ask it to; allow “Screen Recording” in System Settings.</string>
+	<key>LSEnvironment</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/opt/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+</dict>
+</plist>

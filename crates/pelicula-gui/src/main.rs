@@ -4,6 +4,7 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod editor;
+mod trim;
 
 use editor::{Editor, Tool};
 use eframe::egui;
@@ -103,6 +104,7 @@ struct App {
     pass_in2: String,
     confirm_delete: Option<String>,
     trim_fast: bool,
+    trim_editor: Option<trim::TrimEditor>,
     lib_stamp: Option<std::time::SystemTime>,
     lib_checked: Instant,
     blur_in: String,
@@ -213,6 +215,7 @@ impl App {
             pass_in2: String::new(),
             confirm_delete: None,
             trim_fast: false,
+            trim_editor: None,
             lib_stamp: std::fs::metadata(Library::default_path()).and_then(|m| m.modified()).ok(),
             lib_checked: Instant::now(),
             blur_in: String::new(),
@@ -973,6 +976,12 @@ impl App {
                         if ui.checkbox(&mut precise, t("precise")).changed() {
                             self.trim_fast = !precise;
                         }
+                        if ui.button(format!("🎞 {}", t("trim_visual"))).clicked() {
+                            match trim::TrimEditor::new(ctx, &self.s, &item.title, &path, item.kind == ItemKind::Video, item.duration_secs) {
+                                Ok(ed) => self.trim_editor = Some(ed),
+                                Err(e) => self.fail(e),
+                            }
+                        }
                     });
                     ui.horizontal_wrapped(|ui| {
                         if item.kind == ItemKind::Video && ui.button(t("gif")).clicked() {
@@ -1523,6 +1532,18 @@ impl eframe::App for App {
             });
             if !open {
                 self.qr = None;
+            }
+        }
+        // Editorul vizual de tăiere, deschis din bibliotecă.
+        if let Some(ed) = self.trim_editor.as_mut() {
+            match ed.ui(ctx, &lang, self.job.is_some()) {
+                trim::Action::None => {}
+                trim::Action::Close => self.trim_editor = None,
+                trim::Action::Cut { src, start, end, fast } => {
+                    self.trim_editor = None;
+                    let s = self.s.clone();
+                    self.run_job(ctx, move || finish_job(&s, post::trim(&ffmpeg::locate(&s)?, &src, start, end, fast)?));
+                }
             }
         }
         egui::CentralPanel::default().show(ctx, |ui| match self.tab {

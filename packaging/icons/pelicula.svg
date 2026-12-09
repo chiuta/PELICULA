@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PELICULA — pictogramă originală (cadru de film + punct de înregistrare).
+     Copyright 2026 Alexandru-Ionuț Chiuță (Alexio). Apache-2.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#27304a"/>
+      <stop offset="1" stop-color="#0f1320"/>
+    </linearGradient>
+    <radialGradient id="rec" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#ff7a66"/>
+      <stop offset="1" stop-color="#d81f2a"/>
+    </radialGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="url(#bg)"/>
+  <!-- perforații -->
+  <g fill="#e9edf5" opacity="0.92">
+    <rect x="60" y="92" width="44" height="52" rx="12"/>
+    <rect x="60" y="184" width="44" height="52" rx="12"/>
+    <rect x="60" y="276" width="44" height="52" rx="12"/>
+    <rect x="60" y="368" width="44" height="52" rx="12"/>
+    <rect x="408" y="92" width="44" height="52" rx="12"/>
+    <rect x="408" y="184" width="44" height="52" rx="12"/>
+    <rect x="408" y="276" width="44" height="52" rx="12"/>
+    <rect x="408" y="368" width="44" height="52" rx="12"/>
+  </g>
+  <!-- cadrul -->
+  <rect x="136" y="112" width="240" height="288" rx="28" fill="#f4f6fb"/>
+  <!-- colțuri de vizor -->
+  <g fill="none" stroke="#27304a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M166 182 v-40 h40"/>
+    <path d="M346 182 v-40 h-40"/>
+    <path d="M166 330 v40 h40"/>
+    <path d="M346 330 v40 h-40"/>
+  </g>
+  <!-- punctul de înregistrare -->
+  <circle cx="256" cy="256" r="62" fill="url(#rec)"/>
+</svg>

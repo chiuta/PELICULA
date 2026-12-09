@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ro.chiuta.pelicula</id>
+  <name>PELICULA</name>
+  <summary>Screen recording, annotated screenshots and self-hosted sharing</summary>
+  <summary xml:lang="ro">Înregistrare de ecran, capturi adnotate și partajare auto-găzduită</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="ro.chiuta">
+    <name>Alexandru-Ionuț Chiuță (Alexio)</name>
+  </developer>
+  <description>
+    <p>PELICULA is a clean-room screen recorder written in Rust: record the whole screen, a monitor, a region or a window, with microphone, system sound and webcam; take annotated screenshots; share through links served by your own computer. No account, no cloud, no tracking.</p>
+    <p xml:lang="ro">PELICULA este un înregistrator de ecran scris de la zero în Rust: înregistrează tot ecranul, un monitor, o zonă sau o fereastră, cu microfon, sunetul calculatorului și cameră web; face capturi adnotate; partajează prin linkuri servite de propriul calculator. Fără cont, fără nor, fără urmărire.</p>
+    <p>FFmpeg is required at run time and is not bundled.</p>
+    <p xml:lang="ro">Este nevoie de FFmpeg la rulare; acesta nu este inclus.</p>
+  </description>
+  <launchable type="desktop-id">ro.chiuta.pelicula.desktop</launchable>
+  <url type="homepage">https://pelicula.chiuta.ro</url>
+  <url type="bugtracker">https://github.com/chiuta/PELICULA/issues</url>
+  <url type="vcs-browser">https://github.com/chiuta/PELICULA</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Recorder</category>
+  </categories>
+  <provides>
+    <binary>pelicula-gui</binary>
+    <binary>pelicula</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@" type="@RELEASE_TYPE@"/>
+  </releases>
+</component>

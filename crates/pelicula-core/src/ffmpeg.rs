@@ -179,6 +179,9 @@ pub struct RecordPlan {
     pub display: String,
     pub max_duration_secs: u32,
     pub output: Output,
+    /// Compoziție liberă: când este prezentă, imaginea vine din scenă, nu din `mode`/`target`.
+    /// Trebuie să fie deja pregătită cu `Scene::resolve` (fără straturi de text).
+    pub scene: Option<crate::scene::Scene>,
 }
 
 fn s(v: impl ToString) -> String {
@@ -273,11 +276,11 @@ pub fn cam_source_kind(cam: &str) -> CamSource {
     }
 }
 
-fn valid_size(size: &str) -> bool {
+pub(crate) fn valid_size(size: &str) -> bool {
     size.split_once('x').map(|(w, h)| !w.is_empty() && !h.is_empty() && w.bytes().chain(h.bytes()).all(|b| b.is_ascii_digit())).unwrap_or(false)
 }
 
-fn cam_input_args(os: Os, cam: &str, size: &str, fps: u32) -> Result<Vec<String>> {
+pub(crate) fn cam_input_args(os: Os, cam: &str, size: &str, fps: u32) -> Result<Vec<String>> {
     let mut a = vec![s("-thread_queue_size"), s("1024")];
     match cam_source_kind(cam) {
         // Un fișier sau un flux folosit drept cameră: redat în timp real, fișierele în buclă.
@@ -401,8 +404,13 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
     let mut cam_idx: Option<usize> = None;
     let mut audio_idx: Vec<usize> = Vec::new();
 
-    let has_screen = matches!(p.mode, Mode::Screen | Mode::ScreenAndCam);
-    let has_cam = matches!(p.mode, Mode::ScreenAndCam | Mode::CamOnly);
+    // O scenă înlocuiește cu totul partea video: ecranul și camera din `mode` nu se mai folosesc.
+    let scene = match &p.scene {
+        Some(sc) => Some(sc.graph(p.os, p.fps, p.cursor, &p.display, 0)?),
+        None => None,
+    };
+    let has_screen = scene.is_none() && matches!(p.mode, Mode::Screen | Mode::ScreenAndCam);
+    let has_cam = scene.is_none() && matches!(p.mode, Mode::ScreenAndCam | Mode::CamOnly);
     let video_only_output = matches!(p.output, Output::VirtualCam(_) | Output::MjpegPipe);
     let effects = if has_cam { crate::effects::chain(&p.cam_effects)? } else { Vec::new() };
 
@@ -420,6 +428,11 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
         }
         next += 1;
     }
+    if let Some(g) = &scene {
+        a.extend(g.inputs.iter().cloned());
+        video_idx = Some(next);
+        next += g.input_count;
+    }
     if !video_only_output {
         for name in [&p.mic, &p.system_audio].into_iter().flatten() {
             a.extend(audio_input_args(p.os, name));
@@ -427,7 +440,7 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
             next += 1;
         }
     }
-    if p.mode == Mode::AudioOnly {
+    if p.mode == Mode::AudioOnly && scene.is_none() {
         if video_only_output {
             bail!("camera virtuală și camera de rețea au nevoie de imagine");
         }
@@ -445,6 +458,10 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
             }
         }
         let mut cur = format!("[{v}:v]");
+        if let Some(g) = &scene {
+            filters.extend(g.filters.iter().cloned());
+            cur = s(crate::scene::OUT_LABEL);
+        }
         if let Some(c) = cam_idx {
             let pct = p.pip.width_percent.clamp(5, 60);
             let w = even(p.frame_width.map(|fw| fw * pct / 100).unwrap_or(320).max(64));
@@ -632,6 +649,7 @@ mod tests {
             display: ":99".into(),
             max_duration_secs: 0,
             output: Output::File(PathBuf::from("out.mkv")),
+            scene: None,
         }
     }
 

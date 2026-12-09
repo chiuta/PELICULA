@@ -1,6 +1,6 @@
 [package]
 name = "pelicula-tls"
-description = "PELICULA — modul tls"
+description = "PELICULA — proxy frontal care termină TLS în fața serverelor HTTP locale"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,6 +10,9 @@ repository.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+sha2 = "0.10"
 
 [dev-dependencies]
 tempfile = "3"
