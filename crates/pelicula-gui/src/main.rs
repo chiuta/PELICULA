@@ -1095,16 +1095,21 @@ impl App {
                             let (s, p) = (self.s.clone(), path.clone());
                             self.run_job(ctx, move || {
                                 let ev = pelicula_input::load(&p.with_extension("evenimente.json"))?;
-                                let clicks: Vec<pelicula_core::zoom::Click> = ev
-                                    .iter()
-                                    .filter_map(|e| match e.kind {
-                                        pelicula_input::InputKind::Click { x, y, .. } => {
-                                            Some(pelicula_core::zoom::Click { t: e.t_ms as f64 / 1000.0, x: x as f64, y: y as f64 })
-                                        }
-                                        _ => None,
-                                    })
-                                    .collect();
-                                let r = pelicula_core::zoom::apply(&ffmpeg::locate(&s)?, &p, &clicks, &[], &pelicula_core::zoom::Options::default())?;
+                                let pick = |want_move: bool| -> Vec<pelicula_core::zoom::Click> {
+                                    ev.iter()
+                                        .filter_map(|e| match e.kind {
+                                            pelicula_input::InputKind::Click { x, y, .. } if !want_move => {
+                                                Some(pelicula_core::zoom::Click { t: e.t_ms as f64 / 1000.0, x: x as f64, y: y as f64 })
+                                            }
+                                            pelicula_input::InputKind::Move { x, y } if want_move => {
+                                                Some(pelicula_core::zoom::Click { t: e.t_ms as f64 / 1000.0, x: x as f64, y: y as f64 })
+                                            }
+                                            _ => None,
+                                        })
+                                        .collect()
+                                };
+                                let (clicks, moves) = (pick(false), pick(true));
+                                let r = pelicula_core::zoom::apply(&ffmpeg::locate(&s)?, &p, &clicks, &moves, &pelicula_core::zoom::Options::default())?;
                                 finish_job(&s, r.dst)
                             });
                         }
