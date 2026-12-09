@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- **`pelicula pair`**: primește fișiere de pe telefon — cod QR în terminal, iar telefonul trimite înregistrări din browser (fără aplicații) direct în folder și în bibliotecă. Jeton aleator de 128 de biți, sesiune cu expirare, limită de octeți, extensii permise; HTTP simplu doar în rețeaua locală. Aplicațiile Android/iOS nu s-au modificat. **Montaj în editorul vizual**: segmente adăugate din selecție, listate și șterse individual, apoi asamblate cu `cut`. Mesajul de avertizare al `pair` este tradus doar în română și engleză.
+
 - **`pelicula-media`** (crate nou, Rust pur, fără dependențe): redimensionare, conversie RGBA→YUV420, estompare și suprapunere pe mai multe fire, cu teste și măsurători față de FFmpeg (`cargo run --release -p pelicula-media --example bench`). Nu înlocuiește FFmpeg: nu are containere și codecuri.
 
 - **Cursor neted**: `record --cursor-track` notează poziția indicatorului (~20 Hz, doar la mișcare), iar `pelicula zoom` urmărește lin cursorul cât ține apropierea. **GUI**: butoane pentru scoaterea pauzelor, format vertical 9:16, auto-zoom pe clicuri și acoperirea datelor sensibile.

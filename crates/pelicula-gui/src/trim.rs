@@ -143,11 +143,40 @@ enum Msg {
     PreviewFailed,
 }
 
+/// Adaugă intervalul la montaj: segmentele care se suprapun sau se ating (sub 0,05 s) se unesc, iar lista rămâne cronologică.
+pub fn add_segment(list: &mut Vec<(f64, f64)>, start: f64, end: f64) {
+    if !(start.is_finite() && end.is_finite() && end > start) {
+        return;
+    }
+    let (mut s, mut e) = (start, end);
+    list.retain(|&(a, b)| {
+        if a <= e + 0.05 && s <= b + 0.05 {
+            s = s.min(a);
+            e = e.max(b);
+            false
+        } else {
+            true
+        }
+    });
+    list.push((s, e));
+    list.sort_by(|a, b| a.0.total_cmp(&b.0));
+}
+
 /// Ce a cerut utilizatorul în cadrul curent.
 pub enum Action {
     None,
     Close,
-    Cut { src: PathBuf, start: f64, end: f64, fast: bool },
+    Cut {
+        src: PathBuf,
+        start: f64,
+        end: f64,
+        fast: bool,
+    },
+    /// Montaj: păstrează doar segmentele date (în ordine cronologică) și le lipește.
+    Montage {
+        src: PathBuf,
+        keep: Vec<(f64, f64)>,
+    },
 }
 
 pub struct TrimEditor {
@@ -161,6 +190,8 @@ pub struct TrimEditor {
     start: f64,
     end: f64,
     last: Handle,
+    /// Segmentele păstrate în montaj, sortate și fără suprapuneri.
+    segments: Vec<(f64, f64)>,
     dragging: Option<Handle>,
     dir: PathBuf,
     cancel: Arc<AtomicBool>,
@@ -223,6 +254,7 @@ impl TrimEditor {
             start: 0.0,
             end: duration.unwrap_or(0.0),
             last: Handle::Start,
+            segments: Vec::new(),
             dragging: None,
             dir,
             cancel,
@@ -431,6 +463,26 @@ impl TrimEditor {
                     ui.label(format!("{}: {:.1} s / {:.1} s", t("trim_selected"), self.end - self.start, dur));
                 });
                 ui.add_space(4.0);
+                if !self.segments.is_empty() {
+                    ui.separator();
+                    ui.strong(t("trim_segments"));
+                    let mut remove = None;
+                    ui.horizontal_wrapped(|ui| {
+                        for (i, (a, b)) in self.segments.iter().enumerate() {
+                            if ui.button(format!("{} – {}  ✕", fmt_time(*a), fmt_time(*b))).clicked() {
+                                remove = Some(i);
+                            }
+                        }
+                    });
+                    if let Some(i) = remove {
+                        self.segments.remove(i);
+                    }
+                    let total: f64 = self.segments.iter().map(|(a, b)| b - a).sum();
+                    if ui.add_enabled(!busy && !self.segments.is_empty(), egui::Button::new(format!("🎬 {} ({:.1} s)", t("trim_montage"), total))).clicked() {
+                        action = Action::Montage { src: self.src.clone(), keep: self.segments.clone() };
+                    }
+                    ui.separator();
+                }
                 ui.horizontal_wrapped(|ui| {
                     ui.add_enabled_ui(!busy && self.end > self.start, |ui| {
                         for (key, fast) in [("trim_exact", false), ("trim_quick", true)] {
@@ -439,6 +491,9 @@ impl TrimEditor {
                             }
                         }
                     });
+                    if ui.add_enabled(!busy && self.end > self.start, egui::Button::new(format!("＋ {}", t("trim_add")))).clicked() {
+                        add_segment(&mut self.segments, self.start, self.end);
+                    }
                     if busy {
                         ui.spinner();
                     }
@@ -465,6 +520,20 @@ impl Drop for TrimEditor {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn segments_merge_sort_and_ignore_bad_input() {
+        let mut v = Vec::new();
+        super::add_segment(&mut v, 10.0, 12.0);
+        super::add_segment(&mut v, 1.0, 3.0);
+        super::add_segment(&mut v, 2.5, 4.0);
+        super::add_segment(&mut v, 4.02, 5.0);
+        super::add_segment(&mut v, 7.0, 7.0);
+        super::add_segment(&mut v, f64::NAN, 9.0);
+        assert_eq!(v, vec![(1.0, 5.0), (10.0, 12.0)]);
+        super::add_segment(&mut v, 0.0, 20.0);
+        assert_eq!(v, vec![(0.0, 20.0)]);
+    }
+
     use super::*;
 
     #[test]

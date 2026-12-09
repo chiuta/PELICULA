@@ -583,7 +583,7 @@ audio{width:100%;background:none}a{color:#8ab4f8}footer{margin-top:14px;font-siz
 .embed{padding:0}.embed video,.embed img{max-height:100vh;border-radius:0}";
 
 /// Limba paginii, după preferința vizitatorului (`Accept-Language`).
-fn page_lang(accept: &str) -> &'static str {
+pub(crate) fn page_lang(accept: &str) -> &'static str {
     // Se respectă valorile q (cele cu q=0 sunt excluse); la egalitate, ordinea din antet.
     let mut prefs: Vec<(f32, usize, String)> = Vec::new();
     for (i, part) in accept.split(',').take(32).enumerate() {

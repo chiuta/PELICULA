@@ -18,6 +18,7 @@ pub use pelicula_msg as msg;
 pub use pelicula_msg::tr;
 pub mod library;
 pub mod netcam;
+pub mod pair;
 pub mod post;
 pub mod qr;
 pub mod recorder;

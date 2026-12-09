@@ -197,3 +197,9 @@ silence_btn	Прибрати паузи
 vertical_btn	Вертикальний формат 9:16
 zoom_btn	Автозум на кліки
 redact_btn	Приховати чутливі дані
+pair_title	Надіслати на комп’ютер
+pair_pick	Обрати файли
+pair_done	Надіслано
+trim_add	Додати вибране до монтажу
+trim_montage	Змонтувати
+trim_segments	Збережені сегменти

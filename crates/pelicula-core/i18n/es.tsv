@@ -197,3 +197,9 @@ silence_btn	Quitar pausas
 vertical_btn	Formato vertical 9:16
 zoom_btn	Zoom automático en clics
 redact_btn	Ocultar datos sensibles
+pair_title	Enviar al ordenador
+pair_pick	Elegir archivos
+pair_done	Enviado
+trim_add	Añadir la selección al montaje
+trim_montage	Montar
+trim_segments	Segmentos conservados

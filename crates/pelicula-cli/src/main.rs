@@ -331,6 +331,17 @@ enum Cmd {
         #[arg(long)]
         qr: bool,
     },
+    /// Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA
+    Pair {
+        /// Cât durează sesiunea, în minute
+        #[arg(long, default_value_t = 10)]
+        minutes: u32,
+        /// Limita totală de primit, în MiB
+        #[arg(long, default_value_t = 2048)]
+        max_mib: u64,
+        #[arg(long, default_value_t = 0)]
+        port: u16,
+    },
     /// Arată un cod QR pentru un text sau o adresă
     Qr {
         text: String,
@@ -1134,6 +1145,30 @@ fn run() -> Result<()> {
             }
         }
         Cmd::Reframe { item, ratio } => finish(post::reframe(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &ratio)?, &settings)?,
+        Cmd::Pair { minutes, max_mib, port } => {
+            let p = pelicula_core::pair::Pair::start(&settings, true, port, minutes, max_mib)?;
+            eprintln!("{}", tr!("Rețea locală, HTTP simplu: folosiți doar o rețea de încredere. Ctrl+C oprește sesiunea."));
+            println!("{}", pelicula_core::qr::to_terminal(&p.url)?);
+            println!("{}", p.url);
+            let stop = Arc::new(AtomicBool::new(false));
+            {
+                let f = stop.clone();
+                ctrlc::set_handler(move || f.store(true, Ordering::SeqCst)).ok();
+            }
+            let mut shown = 0;
+            while !stop.load(Ordering::SeqCst) && !p.finished() {
+                std::thread::sleep(Duration::from_millis(300));
+                let got = p.received();
+                for f in got.iter().skip(shown) {
+                    let dur = ffmpeg::locate(&settings).ok().and_then(|ff| ffmpeg::probe_duration(&ff, f));
+                    let id = Library::open_default().add(f, dur)?;
+                    println!("{}", f.display());
+                    eprintln!("{}", tr!("Adăugat în bibliotecă: {}", id));
+                }
+                shown = got.len();
+            }
+            p.stop();
+        }
         Cmd::Gif { item, fps, width } => finish(post::to_gif(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, fps, width)?, &settings)?,
         Cmd::Convert { item, format } => finish(post::convert(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &format)?, &settings)?,
         Cmd::Qr { text, out } => match out {

@@ -197,3 +197,9 @@ silence_btn	Szünetek eltávolítása
 vertical_btn	Álló formátum 9:16
 zoom_btn	Automatikus nagyítás kattintásra
 redact_btn	Érzékeny adatok elrejtése
+pair_title	Küldés a számítógépre
+pair_pick	Fájlok kiválasztása
+pair_done	Elküldve
+trim_add	Kijelölés hozzáadása a vágáshoz
+trim_montage	Összeállítás
+trim_segments	Megtartott szakaszok

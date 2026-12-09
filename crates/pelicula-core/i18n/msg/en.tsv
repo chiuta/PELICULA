@@ -435,3 +435,4 @@ clipul nu are sunet, deci nu pot găsi pauze	the clip has no audio, so I cannot 
 raport necunoscut: {} (folosiți 9:16, 1:1 sau 4:5)	unknown ratio: {} (use 9:16, 1:1 or 4:5)
 a rămas {} s	{} s remaining
 nu am găsit pauze de scos	no pauses found to remove
+Rețea locală, HTTP simplu: folosiți doar o rețea de încredere. Ctrl+C oprește sesiunea.	Local network, plain HTTP: use only a trusted network. Ctrl+C stops the session.

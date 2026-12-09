@@ -197,3 +197,9 @@ silence_btn	Remove pauses
 vertical_btn	Vertical 9:16
 zoom_btn	Auto-zoom on clicks
 redact_btn	Hide sensitive data
+pair_title	Send to the computer
+pair_pick	Choose files
+pair_done	Sent
+trim_add	Add selection to the edit
+trim_montage	Assemble
+trim_segments	Kept segments

@@ -197,3 +197,9 @@ silence_btn	Pausen entfernen
 vertical_btn	Hochformat 9:16
 zoom_btn	Auto-Zoom auf Klicks
 redact_btn	Sensible Daten verdecken
+pair_title	An den Computer senden
+pair_pick	Dateien auswählen
+pair_done	Gesendet
+trim_add	Auswahl zum Schnitt hinzufügen
+trim_montage	Zusammenfügen
+trim_segments	Behaltene Segmente

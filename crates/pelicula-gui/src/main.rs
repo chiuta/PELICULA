@@ -1679,6 +1679,11 @@ impl eframe::App for App {
             match ed.ui(ctx, &lang, self.job.is_some()) {
                 trim::Action::None => {}
                 trim::Action::Close => self.trim_editor = None,
+                trim::Action::Montage { src, keep } => {
+                    self.trim_editor = None;
+                    let s = self.s.clone();
+                    self.run_job(ctx, move || finish_job(&s, post::cut(&ffmpeg::locate(&s)?, &src, &keep)?));
+                }
                 trim::Action::Cut { src, start, end, fast } => {
                     self.trim_editor = None;
                     let s = self.s.clone();
