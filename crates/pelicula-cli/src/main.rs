@@ -225,6 +225,12 @@ enum Cmd {
         #[arg(long)]
         fast: bool,
     },
+    /// Montaj: păstrează doar intervalele date și le lipește (ex. --keep 0-5 --keep 12.5-20)
+    Cut {
+        item: String,
+        #[arg(long = "keep", required = true)]
+        keep: Vec<String>,
+    },
     /// Transformă un clip în GIF animat
     Gif {
         item: String,
@@ -236,7 +242,7 @@ enum Cmd {
     /// Recodare compactă: același clip, mult mai mic (analiză automată; codec x265/x264/av1)
     Compact {
         item: String,
-        /// Codec: auto, x265, x264 sau av1
+        /// Codec: auto, x265, x264, av1 sau hw (placa video)
         #[arg(long, default_value = "auto")]
         codec: String,
         /// Dimensiune țintă în MiB (două treceri)
@@ -252,6 +258,19 @@ enum Cmd {
         /// Limbi tesseract (ex. eng ron)
         #[arg(long)]
         langs: Vec<String>,
+    },
+    /// Auto-zoom lin spre fiecare clic (din `nume.evenimente.json`, creat de `record --clicks`)
+    Zoom {
+        item: String,
+        /// Factorul de apropiere
+        #[arg(long, default_value_t = 1.8)]
+        zoom: f64,
+        /// Cât rămâne apropiat după clic, în secunde
+        #[arg(long, default_value_t = 1.8)]
+        hold: f64,
+        /// Colțul zonei capturate (X,Y), dacă clipul nu e tot ecranul
+        #[arg(long, default_value = "0,0")]
+        origin: String,
     },
     /// Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)
     Convert { item: String, format: String },
@@ -1047,6 +1066,37 @@ fn run() -> Result<()> {
             let r = pelicula_core::redact::redact(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &langs)?;
             eprintln!("{}", tr!("zone acoperite: {}", r.zones));
             finish(r.dst, &settings)?
+        }
+        Cmd::Zoom { item, zoom, hold, origin } => {
+            let src = resolve_item(&item)?;
+            let (ox, oy) = origin
+                .split_once(',')
+                .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+                .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
+            let events = pelicula_input::load(&events_path(&src))?;
+            let clicks: Vec<pelicula_core::zoom::Click> = events
+                .iter()
+                .filter_map(|e| match e.kind {
+                    pelicula_input::InputKind::Click { x, y, .. } => {
+                        Some(pelicula_core::zoom::Click { t: e.t_ms as f64 / 1000.0, x: x as f64 - ox, y: y as f64 - oy })
+                    }
+                    _ => None,
+                })
+                .collect();
+            let o = pelicula_core::zoom::Options { zoom: zoom.clamp(1.2, 4.0), hold: hold.clamp(0.5, 10.0), ..Default::default() };
+            let r = pelicula_core::zoom::apply(&ffmpeg::locate(&settings)?, &src, &clicks, &o)?;
+            eprintln!("{}", tr!("clicuri urmărite: {}", r.clicks));
+            finish(r.dst, &settings)?
+        }
+        Cmd::Cut { item, keep } => {
+            let mut ranges = Vec::new();
+            for k in &keep {
+                let Some((a, b)) = k.split_once('-').and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?))) else {
+                    bail!("{}", tr!("interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde", k))
+                };
+                ranges.push((a, b));
+            }
+            finish(post::cut(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &ranges)?, &settings)?
         }
         Cmd::Gif { item, fps, width } => finish(post::to_gif(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, fps, width)?, &settings)?,
         Cmd::Convert { item, format } => finish(post::convert(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &format)?, &settings)?,

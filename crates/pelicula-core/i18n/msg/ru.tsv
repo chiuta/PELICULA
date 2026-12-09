@@ -427,3 +427,7 @@ profil: {}; {} → {} octeți (−{}%)	профиль: {}; {} → {} байт (�
 tesseract nu este instalat; este necesar pentru a găsi datele sensibile	tesseract nu este instalat; este necesar pentru a găsi datele sensibile
 nu am găsit date sensibile în clip	nu am găsit date sensibile în clip
 zone acoperite: {}	zone acoperite: {}
+nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)	nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)
+origine invalidă „{}”; forma este X,Y	origine invalidă „{}”; forma este X,Y
+clicuri urmărite: {}	clicuri urmărite: {}
+interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde	interval invalid „{}”; forma este ÎNCEPUT-SFÂRȘIT, în secunde

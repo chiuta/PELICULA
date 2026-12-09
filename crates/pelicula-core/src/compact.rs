@@ -18,6 +18,8 @@ pub enum Codec {
     X265,
     X264,
     Av1,
+    /// Codificator hardware (NVENC, QSV, AMF sau VideoToolbox), primul disponibil: mai rapid, mai puțin eficient.
+    Hw,
 }
 
 impl Codec {
@@ -27,6 +29,7 @@ impl Codec {
             "x265" | "hevc" | "h265" => Some(Codec::X265),
             "x264" | "h264" | "avc" => Some(Codec::X264),
             "av1" => Some(Codec::Av1),
+            "hw" | "gpu" => Some(Codec::Hw),
             _ => None,
         }
     }
@@ -65,10 +68,12 @@ pub struct Caps {
     pub x265: bool,
     pub x264: bool,
     pub av1: bool,
+    pub hw: Option<&'static str>,
 }
 
 pub fn parse_caps(encoders_output: &str) -> Caps {
-    Caps { x265: encoders_output.contains("libx265"), x264: encoders_output.contains("libx264"), av1: encoders_output.contains("libsvtav1") }
+    let hw = ["hevc_nvenc", "hevc_qsv", "hevc_amf", "hevc_videotoolbox"].into_iter().find(|n| encoders_output.contains(n));
+    Caps { x265: encoders_output.contains("libx265"), x264: encoders_output.contains("libx264"), av1: encoders_output.contains("libsvtav1"), hw }
 }
 
 /// Profilul ales și argumentele FFmpeg (fără intrare/ieșire) ale fiecărei treceri.
@@ -134,6 +139,7 @@ pub fn plan(a: &Analysis, o: &Options, caps: &Caps, passlog: &str) -> Result<Pla
         Codec::X265 if caps.x265 => Codec::X265,
         Codec::X264 if caps.x264 => Codec::X264,
         Codec::Av1 if caps.av1 => Codec::Av1,
+        Codec::Hw if caps.hw.is_some() => Codec::Hw,
         _ => bail!("{}", tr!("codificatorul cerut nu este disponibil în FFmpeg")),
     };
     let (name, level) = profile(a.activity);
@@ -209,6 +215,18 @@ pub fn plan(a: &Analysis, o: &Options, caps: &Caps, passlog: &str) -> Result<Pla
                     None => v.extend([s("-crf"), s(crf)]),
                 }
                 v.extend([s("-svtav1-params"), s("tune=0:enable-overlays=1")]);
+            }
+            Codec::Hw => {
+                let enc = caps.hw.unwrap_or("hevc_nvenc");
+                v.extend([s("-c:v"), s(enc), s("-tag:v"), s("hvc1"), s("-g"), s(gop)]);
+                let q = [30, 28, 26][level];
+                match (enc, video_kbps) {
+                    (_, Some(k)) => v.extend([s("-b:v"), format!("{k}k")]),
+                    ("hevc_nvenc", None) => v.extend([s("-preset"), s("p6"), s("-rc"), s("vbr"), s("-cq"), s(q), s("-b:v"), s("0")]),
+                    ("hevc_qsv", None) => v.extend([s("-global_quality"), s(q)]),
+                    ("hevc_videotoolbox", None) => v.extend([s("-q:v"), s(70 - (q - 26) * 3)]),
+                    _ => v.extend([s("-rc"), s("cqp"), s("-qp_i"), s(q), s("-qp_p"), s(q + 2)]),
+                }
             }
             Codec::Auto => unreachable!(),
         }
@@ -302,6 +320,14 @@ fn run_pass(ffmpeg: &Path, input: &Path, args: &[String], out: &str) -> Result<(
 
 /// Comprimă `src` într-un fișier nou, lângă el (`nume.compact.mp4`).
 pub fn compact(ffmpeg: &Path, src: &Path, o: &Options) -> Result<Report> {
+    match compact_once(ffmpeg, src, o) {
+        // FFmpeg listează codificatoarele hardware chiar și fără placa potrivită: la eșec se trece pe software.
+        Err(_) if o.codec == Codec::Hw => compact_once(ffmpeg, src, &Options { codec: Codec::Auto, ..o.clone() }),
+        r => r,
+    }
+}
+
+fn compact_once(ffmpeg: &Path, src: &Path, o: &Options) -> Result<Report> {
     let a = analyze(ffmpeg, src)?;
     let caps = detect_caps(ffmpeg);
     let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
@@ -350,7 +376,7 @@ mod tests {
     fn clip(activity: f64) -> Analysis {
         Analysis { width: 1920, height: 1080, fps: 30.0, duration: 120.0, has_audio: true, activity }
     }
-    const ALL: Caps = Caps { x265: true, x264: true, av1: true };
+    const ALL: Caps = Caps { x265: true, x264: true, av1: true, hw: Some("hevc_nvenc") };
 
     #[test]
     fn static_screen_gets_vfr_and_decimation_and_motion_does_not() {
@@ -367,7 +393,7 @@ mod tests {
 
     #[test]
     fn codec_falls_back_in_order_and_errors_when_none() {
-        let only264 = Caps { x265: false, x264: true, av1: false };
+        let only264 = Caps { x265: false, x264: true, av1: false, hw: None };
         assert_eq!(plan(&clip(0.3), &Options::default(), &only264, "l").unwrap().codec, Codec::X264);
         let none = Caps::default();
         assert!(plan(&clip(0.3), &Options::default(), &none, "l").is_err());
@@ -404,6 +430,18 @@ mod tests {
         assert_eq!(parse_fps(t), Some(25.0));
         assert_eq!(count_kept("[Parsed_showinfo_3 @ x] n:   0 pts\n[Parsed_showinfo_3 @ x] n:   1 pts\nnoise"), 2);
         assert!(parse_caps(" V..... libx265 HEVC").x265);
+    }
+
+    #[test]
+    fn hardware_encoder_is_picked_from_the_list_and_needs_to_exist() {
+        let caps = parse_caps(" V....D hevc_qsv Intel\n V....D hevc_nvenc NVIDIA");
+        assert_eq!(caps.hw, Some("hevc_nvenc"));
+        let o = Options { codec: Codec::Hw, ..Options::default() };
+        let p = plan(&clip(0.3), &o, &ALL, "l").unwrap();
+        assert!(p.passes[0].join(" ").contains("-c:v hevc_nvenc") && p.passes[0].join(" ").contains("-cq 28"));
+        let no_hw = Caps { hw: None, ..ALL };
+        assert!(plan(&clip(0.3), &o, &no_hw, "l").is_err());
+        assert_eq!(Codec::parse("gpu"), Some(Codec::Hw));
     }
 
     #[test]

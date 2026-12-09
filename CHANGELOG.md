@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- **Auto-zoom** (`pelicula zoom <clip>`): apropiere lină spre fiecare clic din `nume.evenimente.json` (creat de `record --clicks`), cu netezire exponențială; **montaj** (`pelicula cut <clip> --keep 0-5 --keep 12-20`): păstrează și lipește intervale, exact la cadru; **`compact --codec hw`**: codificator hardware (NVENC, QSV, AMF, VideoToolbox) cu revenire automată la software. Codificarea hardware nu a putut fi testată pe un GPU real; mesajele noi sunt traduse doar în română și engleză.
+
 - **Estompare automată a datelor sensibile** (`pelicula redact <clip>`): OCR pe un cadru pe secundă; acoperă e-mailuri, numere de card, IBAN, chei/token-uri și valoarea de după „parola:” doar cât sunt vizibile. Euristică: verificați rezultatul. Butonul „Compact” în interfață; mesajele de comprimare sunt traduse în toate limbile (cele trei mesaje de `redact` rămân deocamdată doar în română și engleză).
 
 - **Comprimare compactă** (`pelicula compact <clip> [--codec auto|x265|x264|av1] [--target-mib N] [--denoise]`): analizează clipul (cât din imagine se schimbă, cu `mpdecimate`) și alege singur codecul, CRF-ul, presetul și filtrele; ecranele statice primesc cadre variabile fără dubluri. Cu `--target-mib` se face codare în două treceri spre dimensiunea cerută. Optimizarea este euristică (analiză de conținut), nu o rețea neuronală. Mesajele noi sunt traduse doar în română și engleză deocamdată (restul folosesc textul român ca rezervă).

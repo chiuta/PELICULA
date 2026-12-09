@@ -27,6 +27,7 @@ pub mod screens;
 pub mod screenshot;
 pub mod share;
 pub mod upload;
+pub mod zoom;
 
 pub const APP_NAME: &str = "PELICULA";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

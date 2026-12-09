@@ -67,6 +67,50 @@ pub fn trim(ffmpeg: &Path, src: &Path, start: f64, end: f64, fast: bool) -> Resu
     Ok(dst)
 }
 
+/// Filtrul care păstrează doar intervalele date (secunde) și le lipește în ordine; `audio` adaugă și pista audio.
+pub fn cut_graph(keep: &[(f64, f64)], audio: bool) -> String {
+    let mut g = String::new();
+    for (i, (a, b)) in keep.iter().enumerate() {
+        g.push_str(&format!("[0:v]trim=start={a:.3}:end={b:.3},setpts=PTS-STARTPTS[v{i}];"));
+        if audio {
+            g.push_str(&format!("[0:a]atrim=start={a:.3}:end={b:.3},asetpts=PTS-STARTPTS[a{i}];"));
+        }
+    }
+    for i in 0..keep.len() {
+        g.push_str(&format!("[v{i}]"));
+        if audio {
+            g.push_str(&format!("[a{i}]"));
+        }
+    }
+    g.push_str(&format!("concat=n={}:v=1:a={}[v]", keep.len(), u8::from(audio)));
+    if audio {
+        g.push_str("[a]");
+    }
+    g
+}
+
+/// Păstrează doar intervalele date (începutul, sfârșitul în secunde, în ordinea dorită) și le lipește într-un clip nou:
+/// o tăiere cu mai multe segmente, exactă la cadru.
+pub fn cut(ffmpeg: &Path, src: &Path, keep: &[(f64, f64)]) -> Result<PathBuf> {
+    if keep.is_empty() || keep.iter().any(|(a, b)| !(a.is_finite() && b.is_finite() && *a >= 0.0 && b > a)) {
+        bail!("{}", tr!("interval invalid: sfârșitul trebuie să fie după început (valori finite, în secunde)"));
+    }
+    let (_, audio) = probe_streams(ffmpeg, src);
+    let ext = ext_of(src);
+    let dst = derived(src, "montat", ext);
+    let mut a: Vec<String> = vec!["-i".into(), p(src), "-filter_complex".into(), cut_graph(keep, audio), "-map".into(), "[v]".into()];
+    if audio {
+        a.extend(["-map".to_string(), "[a]".to_string()]);
+    }
+    a.extend(video_codec_for(ext));
+    if audio {
+        a.extend(["-c:a", if ext == "webm" { "libopus" } else { "aac" }].map(String::from));
+    }
+    a.push(p(&dst));
+    run(ffmpeg, &a)?;
+    Ok(dst)
+}
+
 /// GIF animat cu paletă optimizată.
 pub fn to_gif(ffmpeg: &Path, src: &Path, fps: u32, width: u32) -> Result<PathBuf> {
     let dst = derived(src, "anim", "gif");
@@ -359,6 +403,14 @@ pub fn join(ffmpeg: &Path, parts: &[PathBuf]) -> Result<PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn cut_graph_concatenates_the_kept_ranges() {
+        let g = super::cut_graph(&[(1.0, 2.5), (10.0, 12.0)], true);
+        assert!(g.contains("trim=start=1.000:end=2.500") && g.contains("atrim=start=10.000:end=12.000"));
+        assert!(g.ends_with("concat=n=2:v=1:a=1[v][a]"));
+        assert!(super::cut_graph(&[(0.0, 1.0)], false).ends_with("[v0]concat=n=1:v=1:a=0[v]"));
+    }
+
     use super::*;
 
     #[test]
