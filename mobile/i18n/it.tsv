@@ -1,0 +1,12 @@
+m_perm_screen	Consenti l'acquisizione dello schermo quando richiesto.
+m_perm_mic	Per l'audio, consenti l'accesso al microfono.
+m_notif_title	PELICULA sta registrando lo schermo
+m_notif_text	Tocca per interrompere la registrazione.
+m_system_audio_phone	Audio del telefono (Android 10+)
+m_show_touches	Mostra i tocchi
+m_storage	Spazio libero
+m_version	Versione
+m_no_support	Questa funzione non è disponibile su questo dispositivo.
+m_rec_hint	Premi «Avvia registrazione»; lo schermo viene registrato finché non lo interrompi dalla notifica.
+m_ios_broadcast	Registra tutto il sistema (estensione di trasmissione)
+m_open_settings	Apri impostazioni

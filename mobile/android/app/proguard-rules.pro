@@ -1,0 +1,1 @@
+-keep class tf.trom.pelicula.** { *; }

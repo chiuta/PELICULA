@@ -1,0 +1,6 @@
+ios/PELICULA.xcodeproj/
+ios/build/
+ios/Sources/App/Info.plist
+ios/Sources/BroadcastExtension/Info.plist
+ios/Sources/App/*.entitlements
+ios/Sources/BroadcastExtension/*.entitlements

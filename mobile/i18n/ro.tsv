@@ -1,0 +1,12 @@
+m_perm_screen	Permite captura ecranului când ți se cere.
+m_perm_mic	Pentru sunet, permite accesul la microfon.
+m_notif_title	PELICULA înregistrează ecranul
+m_notif_text	Atinge pentru a opri înregistrarea.
+m_system_audio_phone	Sunetul telefonului (Android 10+)
+m_show_touches	Arată atingerile
+m_storage	Spațiu liber
+m_version	Versiune
+m_no_support	Această funcție nu este disponibilă pe acest dispozitiv.
+m_rec_hint	Apasă „Pornește înregistrarea”; ecranul se înregistrează până o oprești din notificare.
+m_ios_broadcast	Înregistrează tot sistemul (extensie de difuzare)
+m_open_settings	Deschide setările

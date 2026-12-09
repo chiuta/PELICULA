@@ -1,0 +1,12 @@
+m_perm_screen	Keď sa to vyžiada, povoľte zachytávanie obrazovky.
+m_perm_mic	Ak chcete zvuk, povoľte prístup k mikrofónu.
+m_notif_title	PELICULA nahráva obrazovku
+m_notif_text	Ťuknutím zastavíte nahrávanie.
+m_system_audio_phone	Zvuk telefónu (Android 10+)
+m_show_touches	Zobraziť dotyky
+m_storage	Voľné miesto
+m_version	Verzia
+m_no_support	Táto funkcia nie je na tomto zariadení dostupná.
+m_rec_hint	Stlačte „Spustiť nahrávanie“; obrazovka sa nahráva, kým ju nezastavíte z oznámenia.
+m_ios_broadcast	Nahrávať celý systém (rozšírenie na vysielanie)
+m_open_settings	Otvoriť nastavenia

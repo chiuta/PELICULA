@@ -1,0 +1,12 @@
+m_perm_screen	Lejo kapjen e ekranit kur të kërkohet.
+m_perm_mic	Për zërin, lejo qasjen te mikrofoni.
+m_notif_title	PELICULA po regjistron ekranin
+m_notif_text	Prek për ta ndalur regjistrimin.
+m_system_audio_phone	Zëri i telefonit (Android 10+)
+m_show_touches	Shfaq prekjet
+m_storage	Hapësira e lirë
+m_version	Versioni
+m_no_support	Ky funksion nuk është i disponueshëm në këtë pajisje.
+m_rec_hint	Shtyp „Nis regjistrimin”; ekrani regjistrohet derisa ta ndalosh nga njoftimi.
+m_ios_broadcast	Regjistro gjithë sistemin (shtesë transmetimi)
+m_open_settings	Hap cilësimet

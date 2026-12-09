@@ -1,0 +1,12 @@
+m_perm_screen	Erlauben Sie die Bildschirmaufnahme, wenn Sie danach gefragt werden.
+m_perm_mic	Erlauben Sie für den Ton den Zugriff auf das Mikrofon.
+m_notif_title	PELICULA nimmt den Bildschirm auf
+m_notif_text	Tippen, um die Aufnahme zu beenden.
+m_system_audio_phone	Ton des Telefons (Android 10+)
+m_show_touches	Berührungen anzeigen
+m_storage	Freier Speicher
+m_version	Version
+m_no_support	Diese Funktion ist auf diesem Gerät nicht verfügbar.
+m_rec_hint	Tippen Sie auf „Aufnahme starten“; der Bildschirm wird aufgenommen, bis Sie die Aufnahme über die Benachrichtigung beenden.
+m_ios_broadcast	Gesamtes System aufnehmen (Broadcast-Erweiterung)
+m_open_settings	Einstellungen öffnen

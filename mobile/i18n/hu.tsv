@@ -1,0 +1,12 @@
+m_perm_screen	Kérésre engedélyezze a képernyő rögzítését.
+m_perm_mic	A hanghoz engedélyezze a mikrofon használatát.
+m_notif_title	A PELICULA rögzíti a képernyőt
+m_notif_text	Érintse meg a felvétel leállításához.
+m_system_audio_phone	A telefon hangja (Android 10+)
+m_show_touches	Érintések megjelenítése
+m_storage	Szabad hely
+m_version	Verzió
+m_no_support	Ez a funkció nem érhető el ezen az eszközön.
+m_rec_hint	Koppintson a „Felvétel indítása” gombra; a képernyőt addig rögzíti, amíg le nem állítja az értesítésből.
+m_ios_broadcast	A teljes rendszer rögzítése (közvetítési bővítmény)
+m_open_settings	Beállítások megnyitása

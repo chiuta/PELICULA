@@ -1,0 +1,12 @@
+m_perm_screen	Autorisez la capture d'écran lorsque cela vous est demandé.
+m_perm_mic	Pour le son, autorisez l'accès au microphone.
+m_notif_title	PELICULA enregistre l'écran
+m_notif_text	Touchez pour arrêter l'enregistrement.
+m_system_audio_phone	Son du téléphone (Android 10+)
+m_show_touches	Afficher les pressions
+m_storage	Espace libre
+m_version	Version
+m_no_support	Cette fonction n'est pas disponible sur cet appareil.
+m_rec_hint	Appuyez sur « Démarrer l'enregistrement » ; l'écran est enregistré jusqu'à ce que vous l'arrêtiez depuis la notification.
+m_ios_broadcast	Enregistrer tout le système (extension de diffusion)
+m_open_settings	Ouvrir les réglages

@@ -1,0 +1,12 @@
+m_perm_screen	İstendiğinde ekran yakalamaya izin verin.
+m_perm_mic	Ses için mikrofon erişimine izin verin.
+m_notif_title	PELICULA ekranı kaydediyor
+m_notif_text	Kaydı durdurmak için dokunun.
+m_system_audio_phone	Telefon sesi (Android 10+)
+m_show_touches	Dokunuşları göster
+m_storage	Boş alan
+m_version	Sürüm
+m_no_support	Bu özellik bu aygıtta kullanılamıyor.
+m_rec_hint	“Kaydı başlat”a basın; ekran, bildirimden durdurana kadar kaydedilir.
+m_ios_broadcast	Tüm sistemi kaydet (yayın uzantısı)
+m_open_settings	Ayarları aç

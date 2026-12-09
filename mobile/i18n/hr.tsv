@@ -1,0 +1,12 @@
+m_perm_screen	Dopustite snimanje zaslona kada se zatraži.
+m_perm_mic	Za zvuk dopustite pristup mikrofonu.
+m_notif_title	PELICULA snima zaslon
+m_notif_text	Dodirnite za zaustavljanje snimanja.
+m_system_audio_phone	Zvuk telefona (Android 10+)
+m_show_touches	Prikaži dodire
+m_storage	Slobodan prostor
+m_version	Verzija
+m_no_support	Ova značajka nije dostupna na ovom uređaju.
+m_rec_hint	Pritisnite „Pokreni snimanje”; zaslon se snima dok ga ne zaustavite iz obavijesti.
+m_ios_broadcast	Snimaj cijeli sustav (proširenje za emitiranje)
+m_open_settings	Otvori postavke

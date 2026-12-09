@@ -1,0 +1,12 @@
+m_perm_screen	Permita a captura de ecrã quando for solicitado.
+m_perm_mic	Para o som, permita o acesso ao microfone.
+m_notif_title	A PELICULA está a gravar o ecrã
+m_notif_text	Toque para parar a gravação.
+m_system_audio_phone	Áudio do telemóvel (Android 10+)
+m_show_touches	Mostrar toques
+m_storage	Espaço livre
+m_version	Versão
+m_no_support	Esta funcionalidade não está disponível neste dispositivo.
+m_rec_hint	Prima «Iniciar gravação»; o ecrã é gravado até o parar a partir da notificação.
+m_ios_broadcast	Gravar todo o sistema (extensão de transmissão)
+m_open_settings	Abrir definições

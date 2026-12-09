@@ -1,0 +1,12 @@
+m_perm_screen	Permita la captura de pantalla cuando se le solicite.
+m_perm_mic	Para el sonido, permita el acceso al micrófono.
+m_notif_title	PELICULA está grabando la pantalla
+m_notif_text	Toque para detener la grabación.
+m_system_audio_phone	Audio del teléfono (Android 10+)
+m_show_touches	Mostrar toques
+m_storage	Espacio libre
+m_version	Versión
+m_no_support	Esta función no está disponible en este dispositivo.
+m_rec_hint	Pulse «Iniciar grabación»; la pantalla se graba hasta que la detenga desde la notificación.
+m_ios_broadcast	Grabar todo el sistema (extensión de difusión)
+m_open_settings	Abrir ajustes

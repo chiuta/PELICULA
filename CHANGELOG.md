@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- Variante mobile: aplicație Android (telefon și tabletă; înregistrare, captură, bibliotecă, interfață adaptivă) și aplicație iOS (iPhone și iPad; extensie ReplayKit, bibliotecă), în 27 de limbi, cu CI propriu (`mobile/`). Netestate pe dispozitive reale.
+
 - Mesajele din nucleu, linia de comandă, ajutorul și bibliotecile mici (≈420 de șabloane) sunt traduse în toate cele 27 de limbi (crate nou `pelicula-msg`, macro `tr!`); erorile proprii ale clap rămân în engleză. Traduceri asistate de IA, nerevizuite de vorbitori nativi.
 
 - Securitate: o cerere cu `Content-Length` uriaș oprea serverul de partajare; `tiny_http` este inclus în `vendor/` cu corectura. Adnotările cu `radius` sau `size` uriașe nu mai blochează sau opresc procesul.

@@ -1,0 +1,12 @@
+m_perm_screen	Permitte captionem tabulae cum petitur.
+m_perm_mic	Ad sonum, permitte aditum ad microphonum.
+m_notif_title	PELICULA tabulam recordatur
+m_notif_text	Tange ut recordationem sistas.
+m_system_audio_phone	Sonus telephoni (Android 10+)
+m_show_touches	Tactus ostende
+m_storage	Spatium liberum
+m_version	Versio
+m_no_support	Haec functio in hac machina non praesto est.
+m_rec_hint	Preme „Recordationem incipe”; tabula recordatur donec ex notificatione sistas.
+m_ios_broadcast	Totum systema recordare (extensio emissionis)
+m_open_settings	Aperi optiones

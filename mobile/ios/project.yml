@@ -1,0 +1,61 @@
+name: PELICULA
+options:
+  bundleIdPrefix: tf.trom
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    DEVELOPMENT_TEAM: ""
+targets:
+  PELICULA:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/App
+      - path: Sources/Resources
+        type: folder
+    entitlements:
+      path: Sources/App/PELICULA.entitlements
+      properties:
+        com.apple.security.application-groups: [group.tf.trom.pelicula]
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName: PELICULA
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSMicrophoneUsageDescription: PELICULA records the microphone when you turn it on.
+        NSPhotoLibraryAddUsageDescription: PELICULA saves recordings to Photos when you ask.
+        CFBundleLocalizations: [en, ro, fr, it, es, pt, de, hu, uk, rmy, tr, crh, ru, sr, sk, bg, hr, el, yi, cs, pl, hy, rue, sq, mk, eo, la]
+        CFBundleDevelopmentRegion: en
+    dependencies:
+      - target: BroadcastExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tf.trom.pelicula
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/BroadcastExtension
+    entitlements:
+      path: Sources/BroadcastExtension/BroadcastExtension.entitlements
+      properties:
+        com.apple.security.application-groups: [group.tf.trom.pelicula]
+    info:
+      path: Sources/BroadcastExtension/Info.plist
+      properties:
+        CFBundleDisplayName: PELICULA
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tf.trom.pelicula.BroadcastExtension
