@@ -12,13 +12,13 @@ use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, Salt
 use base64::Engine;
 use chrono::{DateTime, Local};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tiny_http::{Header, Method, Request, Response, StatusCode};
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -74,15 +74,65 @@ pub struct Stats {
 #[derive(Clone)]
 pub struct Store {
     dir: PathBuf,
+    log_ips: bool,
+}
+
+/// Limite de protecție ale serverului.
+const MAX_CONCURRENT: usize = 48;
+const MAX_AUTH_FAILS: u32 = 5;
+const LOCKOUT: Duration = Duration::from_secs(60);
+const MAX_ISSUED_VIEWS: usize = 20_000;
+const MAX_BEACONS_PER_VIEW: u32 = 3_000;
+
+#[derive(Default)]
+struct Guard {
+    /// Antete de autentificare deja verificate (Argon2 este scump intenționat).
+    auth_ok: Mutex<HashSet<(String, String)>>,
+    /// Sesiunile de vizionare emise de server: (jetonul linkului, câte semnale au sosit).
+    issued: Mutex<HashMap<String, (String, u32)>>,
+    /// Încercări greșite de parolă pe adresă: (număr, blocat până la).
+    fails: Mutex<HashMap<String, (u32, Instant)>>,
+    active: AtomicUsize,
+}
+
+enum Auth {
+    Ok,
+    Denied,
+    Locked,
 }
 
 impl Store {
     pub fn open_default() -> Store {
-        Store { dir: data_dir().join("share") }
+        Store { dir: data_dir().join("share"), log_ips: crate::config::Settings::load().share_log_ips }
     }
 
     pub fn open(dir: &Path) -> Store {
-        Store { dir: dir.to_path_buf() }
+        Store { dir: dir.to_path_buf(), log_ips: false }
+    }
+
+    /// Păstrează adresele IP reale în jurnal (altfel se păstrează doar un pseudonim).
+    pub fn with_ip_logging(mut self, on: bool) -> Store {
+        self.log_ips = on;
+        self
+    }
+
+    /// Identitatea vizitatorului în jurnal. Implicit un pseudonim: primele 6
+    /// octeți din SHA-256(sare locală ‖ adresă) — deosebește vizitatorii fără
+    /// a păstra adresa lor.
+    pub fn visitor(&self, ip: &str) -> String {
+        if self.log_ips {
+            return ip.to_string();
+        }
+        use sha2::{Digest, Sha256};
+        let salt_path = self.dir.join("sare");
+        let salt = std::fs::read(&salt_path).ok().filter(|s| s.len() == 16).unwrap_or_else(|| {
+            let mut s = vec![0u8; 16];
+            let _ = getrandom::getrandom(&mut s);
+            let _ = write_atomic(&salt_path, &s);
+            s
+        });
+        let digest = Sha256::new().chain_update(&salt).chain_update(ip.as_bytes()).finalize();
+        format!("v-{}", digest[..6].iter().map(|b| format!("{b:02x}")).collect::<String>())
     }
 
     fn links_path(&self) -> PathBuf {
@@ -200,13 +250,22 @@ impl Server {
         let port = server.server_addr().to_ip().map(|a| a.port()).unwrap_or(port);
         let stop = Arc::new(AtomicBool::new(false));
         let stop2 = stop.clone();
-        let auth_ok: Arc<Mutex<HashSet<(String, String)>>> = Arc::new(Mutex::new(HashSet::new()));
+        let guard = Arc::new(Guard::default());
         let handle = std::thread::spawn(move || {
             while !stop2.load(Ordering::Relaxed) {
                 match server.recv_timeout(Duration::from_millis(200)) {
                     Ok(Some(req)) => {
-                        let (store, auth_ok) = (store.clone(), auth_ok.clone());
-                        std::thread::spawn(move || handle(req, &store, &auth_ok));
+                        // Plafon de cereri simultane: fiecare transfer ține un fir.
+                        if guard.active.fetch_add(1, Ordering::SeqCst) >= MAX_CONCURRENT {
+                            guard.active.fetch_sub(1, Ordering::SeqCst);
+                            let _ = req.respond(text(503, "Server ocupat. Reîncercați."));
+                            continue;
+                        }
+                        let (store, guard) = (store.clone(), guard.clone());
+                        std::thread::spawn(move || {
+                            handle(req, &store, &guard);
+                            guard.active.fetch_sub(1, Ordering::SeqCst);
+                        });
                     }
                     Ok(None) => {}
                     Err(_) => break,
@@ -314,25 +373,49 @@ fn find_header(req: &Request, name: &'static str) -> Option<String> {
     req.headers().iter().find(|h| h.field.equiv(name)).map(|h| h.value.as_str().to_string())
 }
 
-fn authorized(req: &Request, link: &Link, cache: &Mutex<HashSet<(String, String)>>) -> bool {
-    let Some(hash) = &link.password_hash else { return true };
-    let Some(value) = find_header(req, "Authorization") else { return false };
+fn authorized(req: &Request, link: &Link, guard: &Guard, ip: &str) -> Auth {
+    let Some(hash) = &link.password_hash else { return Auth::Ok };
+    let Some(value) = find_header(req, "Authorization") else { return Auth::Denied };
     let key = (link.token.clone(), value.clone());
-    if cache.lock().map(|c| c.contains(&key)).unwrap_or(false) {
-        return true;
+    if guard.auth_ok.lock().map(|c| c.contains(&key)).unwrap_or(false) {
+        return Auth::Ok;
     }
-    let Some(b64) = value.strip_prefix("Basic ") else { return false };
-    let Ok(raw) = base64::engine::general_purpose::STANDARD.decode(b64.trim()) else { return false };
-    let creds = String::from_utf8_lossy(&raw).into_owned();
-    let password = creds.split_once(':').map(|(_, p)| p).unwrap_or("");
-    let Ok(parsed) = PasswordHash::new(hash) else { return false };
-    let ok = argon2::Argon2::default().verify_password(password.as_bytes(), &parsed).is_ok();
-    if ok {
-        if let Ok(mut c) = cache.lock() {
-            c.insert(key);
+    // Frână la ghicirea parolei: după câteva greșeli adresa așteaptă un minut.
+    let now = Instant::now();
+    if let Ok(mut fails) = guard.fails.lock() {
+        fails.retain(|_, (_, until)| *until > now);
+        if fails.get(ip).map(|(n, _)| *n >= MAX_AUTH_FAILS).unwrap_or(false) {
+            return Auth::Locked;
         }
     }
-    ok
+    let ok = value
+        .strip_prefix("Basic ")
+        .and_then(|b64| base64::engine::general_purpose::STANDARD.decode(b64.trim()).ok())
+        .map(|raw| {
+            let creds = String::from_utf8_lossy(&raw).into_owned();
+            let password = creds.split_once(':').map(|(_, p)| p).unwrap_or("");
+            PasswordHash::new(hash).map(|parsed| argon2::Argon2::default().verify_password(password.as_bytes(), &parsed).is_ok()).unwrap_or(false)
+        })
+        .unwrap_or(false);
+    if ok {
+        if let Ok(mut c) = guard.auth_ok.lock() {
+            if c.len() > 10_000 {
+                c.clear();
+            }
+            c.insert(key);
+        }
+        if let Ok(mut fails) = guard.fails.lock() {
+            fails.remove(ip);
+        }
+        Auth::Ok
+    } else {
+        if let Ok(mut fails) = guard.fails.lock() {
+            let e = fails.entry(ip.to_string()).or_insert((0, now));
+            e.0 += 1;
+            e.1 = now + LOCKOUT;
+        }
+        Auth::Denied
+    }
 }
 
 const STYLE: &str = "html,body{margin:0;background:#101418;color:#e8eaed;font-family:system-ui,sans-serif}\
@@ -415,7 +498,7 @@ fn serve_file(req: Request, path: &Path, download: bool) {
     }
 }
 
-fn handle(req: Request, store: &Store, cache: &Mutex<HashSet<(String, String)>>) {
+fn handle(req: Request, store: &Store, guard: &Guard) {
     let url = req.url().to_string();
     let (path, query) = url.split_once('?').unwrap_or((&url, ""));
     let mut seg = path.trim_start_matches('/').splitn(2, '/');
@@ -437,15 +520,29 @@ fn handle(req: Request, store: &Store, cache: &Mutex<HashSet<(String, String)>>)
         let _ = req.respond(text(410, "Acest link a expirat sau a fost retras."));
         return;
     }
-    if !authorized(&req, &link, cache) {
-        let _ = req.respond(text(401, "Este nevoie de parolă.").with_header(header("WWW-Authenticate", "Basic realm=\"PELICULA\", charset=\"UTF-8\"")));
-        return;
+    let real_ip = req.remote_addr().map(|a| a.ip().to_string()).unwrap_or_default();
+    match authorized(&req, &link, guard, &real_ip) {
+        Auth::Ok => {}
+        Auth::Locked => {
+            let _ = req.respond(text(429, "Prea multe încercări. Reveniți peste un minut.").with_header(header("Retry-After", "60")));
+            return;
+        }
+        Auth::Denied => {
+            let _ = req.respond(text(401, "Este nevoie de parolă.").with_header(header("WWW-Authenticate", "Basic realm=\"PELICULA\", charset=\"UTF-8\"")));
+            return;
+        }
     }
-    let ip = req.remote_addr().map(|a| a.ip().to_string()).unwrap_or_default();
+    let ip = store.visitor(&real_ip);
     let agent: String = find_header(&req, "User-Agent").unwrap_or_default().chars().take(200).collect();
     match (route, req.method()) {
         ("v" | "e", Method::Get) => {
             let view = random_hex(8);
+            if let Ok(mut issued) = guard.issued.lock() {
+                if issued.len() >= MAX_ISSUED_VIEWS {
+                    issued.clear();
+                }
+                issued.insert(view.clone(), (link.token.clone(), 0));
+            }
             let _ = store.record(&ViewEvent { token: link.token.clone(), view: view.clone(), at: Local::now(), ip, agent, seconds: 0 });
             let _ = req.respond(html(page(&link, &view, route == "e")));
         }
@@ -461,7 +558,18 @@ fn handle(req: Request, store: &Store, cache: &Mutex<HashSet<(String, String)>>)
                     _ => {}
                 }
             }
-            if view.len() == 16 && view.bytes().all(|b| b.is_ascii_hexdigit()) {
+            // Se acceptă doar semnale pentru sesiuni emise de acest server, pentru
+            // acest link, și doar un număr limitat: jurnalul nu poate fi umflat sau falsificat din afară.
+            let accepted = guard
+                .issued
+                .lock()
+                .ok()
+                .and_then(|mut issued| {
+                    let entry = issued.get_mut(view)?;
+                    (entry.0 == link.token && entry.1 < MAX_BEACONS_PER_VIEW).then(|| entry.1 += 1)
+                })
+                .is_some();
+            if accepted {
                 let _ = store.record(&ViewEvent { token: link.token.clone(), view: view.to_string(), at: Local::now(), ip, agent, seconds });
             }
             let _ = req.respond(Response::empty(204));
@@ -513,8 +621,15 @@ mod tests {
 
         ureq::post(&format!("{base}/b/{}?v={view}&s=40", open.token)).call().unwrap();
         ureq::post(&format!("{base}/b/{}?v={view}&s=25", open.token)).call().unwrap();
+        // Un semnal pentru o sesiune pe care serverul nu a emis-o este ignorat.
+        ureq::post(&format!("{base}/b/{}?v={}&s=9999", open.token, "ab".repeat(8))).call().unwrap();
         let st = store.stats(&open.token);
         assert_eq!((st.views, st.visitors, st.total_seconds), (1, 1, 40));
+        let who = &store.views(&open.token)[0].ip;
+        assert!(who.starts_with("v-") && !who.contains("127.0.0.1"), "adresa nu se păstrează implicit: {who}");
+        assert_eq!(store.clone().with_ip_logging(true).visitor("10.0.0.7"), "10.0.0.7");
+        assert_eq!(store.visitor("10.0.0.7"), store.visitor("10.0.0.7"));
+        assert_ne!(store.visitor("10.0.0.7"), store.visitor("10.0.0.8"));
 
         let code = |r: Result<ureq::Response, ureq::Error>| match r {
             Ok(r) => r.status(),
@@ -527,6 +642,13 @@ mod tests {
         assert_eq!(code(ureq::get(&f).set("Authorization", &format!("Basic {bad}")).call()), 401);
         let good = base64::engine::general_purpose::STANDARD.encode("oricine:taină");
         assert_eq!(code(ureq::get(&f).set("Authorization", &format!("Basic {good}")).call()), 200);
+        // Reușita a șters contorul; după alte cinci parole greșite adresa este blocată temporar.
+        for i in 0..5 {
+            let b = base64::engine::general_purpose::STANDARD.encode(format!("x:ghicit{i}"));
+            assert_eq!(code(ureq::get(&f).set("Authorization", &format!("Basic {b}")).call()), 401);
+        }
+        let b = base64::engine::general_purpose::STANDARD.encode("x:inca-una");
+        assert_eq!(code(ureq::get(&f).set("Authorization", &format!("Basic {b}")).call()), 429);
 
         store.revoke(&open.token[..8]).unwrap();
         assert_eq!(code(ureq::get(&link_url(&base, &open.token)).call()), 410);

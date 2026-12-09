@@ -8,7 +8,7 @@ PELICULA is a clean-room, from-scratch implementation of the "record my screen
 and send a link straight away" category of tools. The key difference: the link
 points to **your own computer or server**, not to someone else's cloud.
 
-> Status: `0.1.0-alpha.1`. Verified end to end on Linux/X11. Windows and macOS
+> Status: `0.1.0-alpha.2`. Verified end to end on Linux/X11. Windows and macOS
 > code paths are written and unit-tested but **have not yet been run on real
 > machines** — see [Known limitations](#known-limitations).
 
@@ -39,6 +39,13 @@ with automatic fallback · audio-only recording · upload to your own WebDAV or
 custom HTTP endpoint · control from another process (`pelicula stop|pause|resume|toggle|cancel`,
 bindable to system-wide shortcuts) · crash-resistant Matroska intermediate ·
 portable mode (`Data/` folder next to the executable).
+
+New in alpha.2: 16 combinable **camera effects** · any **video file, image or
+network stream as the camera** · round camera bubble · **camera photos** ·
+**network camera** (live MJPEG over HTTP for browsers and VLC) · Linux
+**virtual camera** through v4l2loopback · streaming to **several RTMP
+destinations** at once · **crash recovery** (`pelicula recover`) ·
+frame-accurate trim.
 
 ## Install
 
@@ -72,7 +79,9 @@ front; link passwords travel as Basic auth, so **use HTTPS outside your LAN**.
 - **Windows and macOS are untested on real hardware.** Their capture commands are generated and unit-tested, and CI builds all three systems, but the first real run is yours; reports are welcome.
 - **Wayland**: capture uses X11; native Wayland windows are not visible. Use an Xorg session. PipeWire portal capture is on the roadmap.
 - **Computer audio** works out of the box on Linux; Windows needs "Stereo Mix" or a virtual audio cable, macOS a loopback device such as BlackHole.
-- **Webcam, microphone, RTMP and transcription** could not be exercised in the build environment (no devices).
+- **Real webcams, microphone, system audio, the virtual camera and transcription** could not be exercised in the build environment (no devices). Effects and picture-in-picture were verified with a file used as the camera, RTMP with a local server.
+- The network camera has no password: anyone on the network can watch while it runs.
+- The full list of known problems is in [AUDIT.md](AUDIT.md) (Romanian).
 - **Global shortcuts** are done by binding the CLI commands in your desktop settings for now.
 - The fr, it, es, pt, de and hu translations need review by native speakers.
 

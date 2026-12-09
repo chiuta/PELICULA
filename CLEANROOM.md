@@ -9,7 +9,12 @@ fiecare idee din cod.
 1. **Lista publică de funcții** a categoriei de produse: pagina de prezentare
    publică screenrec.com (citită o singură dată, la 9 decembrie 2026, doar
    pentru enumerarea funcțiilor) și rezumate ale unor articole comparative
-   publice despre programe de înregistrat ecranul. Din ele s-a reținut exclusiv *ce* face un astfel de program, la nivel de
+   publice despre programe de înregistrat ecranul; pagina de prezentare publică
+   webcamoid.github.io (citită o singură dată, la aceeași dată, tot numai pentru
+   enumerarea funcțiilor: efecte pentru cameră, fișiere și fluxuri ca surse,
+   cameră virtuală, cameră de rețea, transmisie către mai multe destinații,
+   fotografii). Codul sursă al Webcamoid, deși public, **nu a fost deschis**.
+   Din aceste pagini s-a reținut exclusiv *ce* face un astfel de program, la nivel de
    enumerare: înregistrare ecran/cameră/sunet, capturi adnotate, link de
    partajare, acces privat, statistici de vizionare, etichete și colecții,
    dictare; plus, de la alte programe din categorie: pauză, tampon de reluare,
@@ -19,6 +24,8 @@ fiecare idee din cod.
    - RFC 9110 (HTTP, cereri pe intervale de octeți), RFC 7617 (autentificare Basic), RFC 4918 (WebDAV), RFC 7578 (multipart/form-data);
    - RFC 9106 (Argon2), RFC 8439 și construcția STREAM pentru criptare autentificată pe blocuri;
    - specificația WebVTT;
+   - formatul JPEG (marcajele SOI/EOI) și convenția `multipart/x-mixed-replace` pentru MJPEG prin HTTP;
+   - interfața Video4Linux2 de ieșire, așa cum o expune FFmpeg (`-f v4l2`), pentru camera virtuală;
    - convențiile PortableApps pentru dosarul `Data/`.
 
 ## Ce NU s-a consultat și nu se va consulta

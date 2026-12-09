@@ -47,6 +47,8 @@ if PELICULA_PASSWORD=gresit "$P" decrypt "$ENC" 2>/dev/null; then echo "decripta
 
 echo "6. partajare, interval de octeți, statistici"
 URL="$("$P" share "$CLIP2" --hours 1 2>/dev/null)"
+# Cinci parole greșite blochează temporar adresa.
+LOCKED="$("$P" share "$CLIP2" --password corecta 2>/dev/null)"; LT="${LOCKED##*/}"
 "$P" serve 2>/dev/null &
 SRV=$!
 sleep 1
@@ -54,7 +56,36 @@ TOKEN="${URL##*/}"; BASE="http://127.0.0.1:7878"
 test "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' "$BASE/v/$TOKEN")" = 200
 test "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-99' "$BASE/f/$TOKEN")" = 206
 "$P" links | grep -q "vizionări: 1"
+for i in 1 2 3 4 5; do curl -s --noproxy '*' -o /dev/null -u "x:gresit$i" "$BASE/f/$LT"; done
+test "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' -u "x:corecta" "$BASE/f/$LT")" = 429
+# Un semnal de vizionare pentru o sesiune neemisă de server nu schimbă statistica.
+curl -s --noproxy '*' -o /dev/null -X POST "$BASE/b/$TOKEN?v=abababababababab&s=9999"
+"$P" links | grep "$TOKEN" | grep -q "timp: 00:00:00"
 "$P" revoke "${TOKEN:0:8}"
 test "$(curl -s --noproxy '*' -o /dev/null -w '%{http_code}' "$BASE/v/$TOKEN")" = 410
 kill -INT $SRV; wait $SRV 2>/dev/null || true
+echo "7. cameră din fișier: imagine în imagine rotundă cu efecte, fotografie, cameră de rețea"
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=size=640x480:rate=30 -t 3 -pix_fmt yuv420p "$WORK/cam.mp4"
+PIP="$("$P" record --mode screen-cam --cam "$WORK/cam.mp4" --effect mirror --effect sepia --circle --duration 2 2>/dev/null)"
+test -s "$PIP"
+if "$P" record --mode screen-cam --cam "$WORK/cam.mp4" --effect 'hflip;movie=/etc/passwd' --duration 1 2>/dev/null; then echo "efectul necunoscut ar fi trebuit respins"; exit 1; fi
+"$P" photo --cam "$WORK/cam.mp4" --effect edges --out "$WORK/out/foto.png" >/dev/null
+test -s "$WORK/out/foto.png"
+"$P" record --netcam --mode cam --cam "$WORK/cam.mp4" >/dev/null 2>&1 &
+NC=$!
+sleep 3
+test "$(curl -s --noproxy '*' -o "$WORK/cadru.jpg" -w '%{http_code}' http://127.0.0.1:8090/cadru.jpg)" = 200
+test "$(head -c 2 "$WORK/cadru.jpg" | od -An -tx1 | tr -d ' ')" = ffd8
+"$P" stop; wait $NC
+
+echo "8. tăiere exactă și recuperare după oprire forțată"
+CUT="$("$P" trim "$CLIP2" 1 3)"
+D="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$CUT")"
+awk -v d="$D" 'BEGIN { exit !(d > 1.9 && d < 2.2) }'
+setsid "$P" record >/dev/null 2>&1 &
+sleep 4
+pkill -9 -x ffmpeg || true; pkill -9 -x pelicula || true
+sleep 1
+REC="$("$P" recover)"
+test -s "$REC"
 echo "TOATE VERIFICĂRILE AU TRECUT"

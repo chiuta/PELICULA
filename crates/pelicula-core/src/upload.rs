@@ -34,9 +34,19 @@ fn require_http(url: &str) -> Result<()> {
     Ok(())
 }
 
+fn is_loopback_url(url: &str) -> bool {
+    let host = url.split("://").nth(1).unwrap_or("").split('/').next().unwrap_or("");
+    let host = host.rsplit_once('@').map(|(_, h)| h).unwrap_or(host);
+    let name = if let Some(v6) = host.strip_prefix('[') { v6.split(']').next().unwrap_or("") } else { host.split(':').next().unwrap_or("") };
+    name == "localhost" || name.parse::<std::net::IpAddr>().map(|ip| ip.is_loopback()).unwrap_or(false)
+}
+
 /// Încarcă prin WebDAV (PUT) și întoarce adresa fișierului.
 pub fn webdav_put(cfg: &WebDav, path: &Path) -> Result<String> {
     require_http(&cfg.url)?;
+    if !cfg.user.is_empty() && cfg.url.starts_with("http://") && !is_loopback_url(&cfg.url) {
+        bail!("refuz să trimit parola WebDAV necriptat: folosiți o adresă https://");
+    }
     let url = format!("{}/{}", cfg.url.trim_end_matches('/'), encode_segment(&file_name(path)?));
     let file = File::open(path)?;
     let len = file.metadata()?.len();
@@ -101,6 +111,10 @@ mod tests {
         assert_eq!(extract_url(" https://x/y \n", "").unwrap(), "https://x/y");
         assert_eq!(extract_url(r#"{"data":{"link":"https://x/z"}}"#, "data.link").unwrap(), "https://x/z");
         assert!(extract_url("{}", "url").is_err());
+        let plain = WebDav { url: "http://nor.exemplu.ro/dav".into(), user: "u".into(), password: "p".into() };
+        assert!(webdav_put(&plain, Path::new("a.mp4")).unwrap_err().to_string().contains("https"));
+        assert!(is_loopback_url("http://127.0.0.1:8080/x") && !is_loopback_url("http://127.evil.example@nor.ro/"));
+        assert!(is_loopback_url("http://[::1]:80/") && is_loopback_url("http://localhost/") && !is_loopback_url("http://127.evil.example/"));
         assert!(webdav_put(&WebDav { url: "ftp://x".into(), ..Default::default() }, Path::new("a")).is_err());
     }
 

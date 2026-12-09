@@ -20,6 +20,30 @@ pub enum Kind {
     Stream(String),
     /// Tampon circular („salvează ultimele N secunde”).
     Replay,
+    /// Cameră virtuală (Linux, v4l2loopback): imaginea apare ca o cameră în alte programe.
+    VirtualCam,
+    /// Cameră de rețea: MJPEG prin HTTP pentru browser, VLC etc.
+    NetCam,
+}
+
+/// Tot ce trebuie pentru a porni o sesiune.
+#[derive(Debug, Clone)]
+pub struct Prepared {
+    pub ffmpeg: PathBuf,
+    pub plan: RecordPlan,
+    pub final_path: Option<PathBuf>,
+    pub replay_seconds: u32,
+    pub netcam_port: u16,
+    pub lan: bool,
+}
+
+/// Aduce o zonă în interiorul desktopului (FFmpeg refuză capturile care ies din ecran).
+pub fn clamp_rect(r: crate::ffmpeg::Rect, bounds: crate::ffmpeg::Rect) -> crate::ffmpeg::Rect {
+    let x = r.x.clamp(bounds.x, bounds.x + bounds.w as i32 - 2);
+    let y = r.y.clamp(bounds.y, bounds.y + bounds.h as i32 - 2);
+    let w = r.w.min((bounds.x + bounds.w as i32 - x) as u32).max(2);
+    let h = r.h.min((bounds.y + bounds.h as i32 - y) as u32).max(2);
+    crate::ffmpeg::Rect { x, y, w, h }
 }
 
 #[derive(Debug, Clone)]
@@ -39,7 +63,8 @@ pub enum State {
 const REPLAY_SEG_SECS: u32 = 5;
 
 /// Rezolvă setările și cererea într-un plan concret pentru platforma curentă.
-pub fn prepare(settings: &Settings, req: &Request) -> Result<(PathBuf, RecordPlan, Option<PathBuf>)> {
+pub fn prepare(settings: &Settings, req: &Request) -> Result<Prepared> {
+    crate::control::ensure_free()?;
     let os = Os::current();
     let ffmpeg_path = ffmpeg::locate(settings)?;
     let encoders = ffmpeg::probe_encoders(&ffmpeg_path);
@@ -65,6 +90,9 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<(PathBuf, RecordPla
             target = Target::Region(r);
         }
     }
+    if let (Target::Region(r), Some(bounds)) = (&target, screens::desktop_bounds(&monitors)) {
+        target = Target::Region(clamp_rect(*r, bounds));
+    }
     let frame_width = match &target {
         Target::Region(r) | Target::Monitor { rect: Some(r), .. } => Some(r.w),
         _ => screens::desktop_bounds(&monitors).map(|r| r.w),
@@ -83,7 +111,7 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<(PathBuf, RecordPla
         _ => ("ecran", settings.container.ext()),
     };
     let final_path = match req.kind {
-        Kind::Stream(_) => None,
+        Kind::Stream(_) | Kind::VirtualCam | Kind::NetCam => None,
         Kind::Replay => Some(settings.new_output_path("reluare", ext)?),
         Kind::File => Some(settings.new_output_path(prefix, ext)?),
     };
@@ -93,6 +121,8 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<(PathBuf, RecordPla
             Output::Replay { dir: PathBuf::new(), seg_secs: REPLAY_SEG_SECS, count: settings.replay_seconds.max(REPLAY_SEG_SECS).div_ceil(REPLAY_SEG_SECS) + 1 }
         }
         Kind::File => Output::File(PathBuf::new()),
+        Kind::VirtualCam => Output::VirtualCam(settings.virtual_cam_device.clone()),
+        Kind::NetCam => Output::MjpegPipe,
     };
     let plan = RecordPlan {
         os,
@@ -103,6 +133,9 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<(PathBuf, RecordPla
         mic,
         system_audio,
         cam: Some(settings.webcam_device.clone()),
+        cam_size: settings.cam_size.clone(),
+        cam_fps: settings.cam_fps,
+        cam_effects: settings.cam_effects.clone(),
         pip: settings.pip.clone(),
         frame_width,
         codec,
@@ -114,7 +147,7 @@ pub fn prepare(settings: &Settings, req: &Request) -> Result<(PathBuf, RecordPla
     };
     // Validare timpurie a planului.
     ffmpeg::build_record_args(&plan)?;
-    Ok((ffmpeg_path, plan, final_path))
+    Ok(Prepared { ffmpeg: ffmpeg_path, plan, final_path, replay_seconds: settings.replay_seconds, netcam_port: settings.netcam_port, lan: settings.share_lan })
 }
 
 pub struct Recorder {
@@ -128,10 +161,14 @@ pub struct Recorder {
     elapsed: Duration,
     final_path: Option<PathBuf>,
     log: PathBuf,
+    replay_seconds: u32,
+    netcam: Option<crate::netcam::NetCam>,
+    netcam_cfg: (u16, bool),
 }
 
 impl Recorder {
-    pub fn start(ffmpeg: PathBuf, plan: RecordPlan, final_path: Option<PathBuf>) -> Result<Recorder> {
+    pub fn start(prepared: Prepared) -> Result<Recorder> {
+        let Prepared { ffmpeg, plan, final_path, replay_seconds, netcam_port, lan } = prepared;
         let base = final_path.as_ref().and_then(|p| p.parent().map(|d| d.to_path_buf())).unwrap_or_else(std::env::temp_dir);
         let work = base.join(format!(".pelicula-{}", random_hex(4)));
         std::fs::create_dir_all(&work).with_context(|| format!("nu pot crea {}", work.display()))?;
@@ -147,6 +184,9 @@ impl Recorder {
             elapsed: Duration::ZERO,
             final_path,
             log,
+            replay_seconds,
+            netcam: None,
+            netcam_cfg: (netcam_port, lan),
         };
         if let Err(e) = r.start_segment() {
             let _ = std::fs::remove_dir_all(&r.work);
@@ -163,7 +203,7 @@ impl Recorder {
                 self.segments.push(p.clone());
             }
             Output::Replay { dir, .. } => *dir = self.work.clone(),
-            Output::Rtmp(_) => {}
+            Output::Rtmp(_) | Output::VirtualCam(_) | Output::MjpegPipe => {}
         }
         if plan.max_duration_secs > 0 {
             let left = (plan.max_duration_secs as u64).saturating_sub(self.elapsed.as_secs());
@@ -173,11 +213,12 @@ impl Recorder {
             plan.max_duration_secs = left as u32;
         }
         let args = ffmpeg::build_record_args(&plan)?;
+        let pipe_out = matches!(plan.output, Output::MjpegPipe);
         let logf = std::fs::OpenOptions::new().create(true).append(true).open(&self.log)?;
         let mut child = quiet_command(&self.ffmpeg)
             .args(&args)
             .stdin(Stdio::piped())
-            .stdout(Stdio::null())
+            .stdout(if pipe_out { Stdio::piped() } else { Stdio::null() })
             .stderr(Stdio::from(logf))
             .spawn()
             .context("nu pot porni FFmpeg")?;
@@ -185,6 +226,17 @@ impl Recorder {
         if let Ok(Some(status)) = child.try_wait() {
             if !status.success() {
                 bail!("FFmpeg s-a oprit imediat:\n{}", self.log_tail());
+            }
+        }
+        if pipe_out {
+            let stdout = child.stdout.take().ok_or_else(|| anyhow!("FFmpeg nu și-a deschis ieșirea"))?;
+            match crate::netcam::NetCam::start(stdout, self.netcam_cfg.0, self.netcam_cfg.1) {
+                Ok(cam) => self.netcam = Some(cam),
+                Err(e) => {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return Err(e);
+                }
             }
         }
         self.child = Some(child);
@@ -243,6 +295,11 @@ impl Recorder {
         }
     }
 
+    /// Adresa camerei de rețea, dacă sesiunea este una.
+    pub fn netcam_url(&self) -> Option<String> {
+        self.netcam.as_ref().map(|c| c.url())
+    }
+
     pub fn can_pause(&self) -> bool {
         matches!(self.plan.output, Output::File(_))
     }
@@ -274,12 +331,18 @@ impl Recorder {
     /// Renunță la înregistrare și șterge fișierele temporare.
     pub fn cancel(mut self) {
         self.stop_child();
+        if let Some(cam) = self.netcam.take() {
+            cam.stop();
+        }
         let _ = std::fs::remove_dir_all(&self.work);
     }
 
     /// Oprește și finalizează. Întoarce fișierul rezultat (nimic pentru flux live).
     pub fn stop(mut self) -> Result<Option<PathBuf>> {
         self.stop_child();
+        if let Some(cam) = self.netcam.take() {
+            cam.stop();
+        }
         self.state = State::Finished;
         let Some(final_path) = self.final_path.clone() else {
             let _ = std::fs::remove_dir_all(&self.work);
@@ -307,6 +370,13 @@ impl Recorder {
         match concat(&self.ffmpeg, &parts, &final_path, &self.work) {
             Ok(()) => {
                 let _ = std::fs::remove_dir_all(&self.work);
+                if matches!(self.plan.output, Output::Replay { .. }) {
+                    // Segmentele acoperă ceva mai mult decât s-a cerut: se păstrează doar coada.
+                    let long = ffmpeg::probe_duration(&self.ffmpeg, &final_path).map(|d| d > self.replay_seconds as f64 + 1.0).unwrap_or(false);
+                    if long {
+                        let _ = crate::post::keep_tail(&self.ffmpeg, &final_path, self.replay_seconds);
+                    }
+                }
                 Ok(Some(final_path))
             }
             Err(e) => {
@@ -358,4 +428,58 @@ pub fn concat(ffmpeg: &Path, parts: &[PathBuf], dest: &Path, work: &Path) -> Res
         bail!("finalizarea a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
     }
     Ok(())
+}
+
+/// Recuperează înregistrările rămase neterminate după o oprire forțată
+/// (pană de curent, proces omorât): lipește segmentele din fiecare dosar
+/// temporar `.pelicula-*` din directorul de ieșire într-un fișier `.mkv`.
+pub fn recover_orphans(settings: &Settings) -> Result<Vec<PathBuf>> {
+    crate::control::ensure_free()?;
+    if crate::control::current().is_some() {
+        bail!("o înregistrare este în curs în acest proces");
+    }
+    let ffmpeg_path = ffmpeg::locate(settings)?;
+    let mut recovered = Vec::new();
+    let Ok(entries) = std::fs::read_dir(&settings.output_dir) else { return Ok(recovered) };
+    for dir in entries.filter_map(|e| e.ok()).map(|e| e.path()) {
+        let is_work = dir.is_dir() && dir.file_name().map(|n| n.to_string_lossy().starts_with(".pelicula-")).unwrap_or(false);
+        if !is_work {
+            continue;
+        }
+        let mut parts: Vec<(std::time::SystemTime, PathBuf)> = std::fs::read_dir(&dir)?
+            .filter_map(|e| e.ok())
+            .map(|e| e.path())
+            .filter(|p| p.extension().map(|x| x == "mkv").unwrap_or(false) && p.metadata().map(|m| m.len() > 0).unwrap_or(false))
+            .filter_map(|p| Some((p.metadata().ok()?.modified().ok()?, p)))
+            .collect();
+        parts.sort();
+        let parts: Vec<PathBuf> = parts.into_iter().map(|(_, p)| p).collect();
+        if parts.is_empty() {
+            let _ = std::fs::remove_dir_all(&dir);
+            continue;
+        }
+        let dest = settings.new_output_path("recuperat", "mkv")?;
+        // Un segment întrerupt brusc poate avea indexul lipsă; copierea de fluxuri îl reface.
+        if concat(&ffmpeg_path, &parts, &dest, &dir).is_ok() {
+            let _ = std::fs::remove_dir_all(&dir);
+            recovered.push(dest);
+        }
+    }
+    Ok(recovered)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::ffmpeg::Rect;
+
+    #[test]
+    fn regions_are_clamped_into_the_desktop() {
+        let b = Rect { x: 0, y: 0, w: 1920, h: 1080 };
+        assert_eq!(clamp_rect(Rect { x: 1800, y: 1000, w: 500, h: 500 }, b), Rect { x: 1800, y: 1000, w: 120, h: 80 });
+        assert_eq!(clamp_rect(Rect { x: -50, y: -10, w: 100, h: 100 }, b), Rect { x: 0, y: 0, w: 100, h: 100 });
+        assert_eq!(clamp_rect(Rect { x: 5000, y: 5000, w: 10, h: 10 }, b), Rect { x: 1918, y: 1078, w: 2, h: 2 });
+        let neg = Rect { x: -1280, y: 0, w: 3200, h: 1080 };
+        assert_eq!(clamp_rect(Rect { x: -1280, y: 0, w: 800, h: 600 }, neg).x, -1280);
+    }
 }

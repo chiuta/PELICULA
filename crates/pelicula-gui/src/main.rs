@@ -55,6 +55,7 @@ struct Shared {
     rec: Option<Recorder>,
     live: Option<(State, Duration, bool)>,
     done: Option<Result<Option<PathBuf>, String>>,
+    netcam_url: Option<String>,
     grab: Option<(Result<image::RgbaImage, String>, Option<Purpose>)>,
 }
 
@@ -95,6 +96,11 @@ struct App {
     trim_a: f64,
     trim_b: f64,
     pass_in: String,
+    pass_in2: String,
+    confirm_delete: Option<String>,
+    trim_fast: bool,
+    lib_stamp: Option<std::time::SystemTime>,
+    lib_checked: Instant,
     share_hours: u32,
     share_pass: String,
     store: share::Store,
@@ -104,6 +110,22 @@ struct App {
 }
 
 fn load_texture(ctx: &egui::Context, name: &str, img: &image::RgbaImage) -> egui::TextureHandle {
+    // Un desktop cu mai multe monitoare poate depăși latura maximă a unei texturi:
+    // pentru afișare se folosește o copie micșorată (decuparea rămâne pe original).
+    let max = ctx.input(|i| i.max_texture_side).min(8192) as u32;
+    let small;
+    let img = if img.width() > max || img.height() > max {
+        let k = (max as f32 / img.width() as f32).min(max as f32 / img.height() as f32);
+        small = image::imageops::resize(
+            img,
+            ((img.width() as f32 * k) as u32).max(1),
+            ((img.height() as f32 * k) as u32).max(1),
+            image::imageops::FilterType::Triangle,
+        );
+        &small
+    } else {
+        img
+    };
     let color = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
     ctx.load_texture(name, color, egui::TextureOptions::LINEAR)
 }
@@ -159,6 +181,11 @@ impl App {
             trim_a: 0.0,
             trim_b: 5.0,
             pass_in: String::new(),
+            pass_in2: String::new(),
+            confirm_delete: None,
+            trim_fast: false,
+            lib_stamp: std::fs::metadata(Library::default_path()).and_then(|m| m.modified()).ok(),
+            lib_checked: Instant::now(),
             share_hours: 0,
             share_pass: String::new(),
             store: share::Store::open_default(),
@@ -219,18 +246,20 @@ impl App {
     }
 
     fn start_now(&mut self, ctx: &egui::Context, req: Request) {
-        let result = recorder::prepare(&self.s, &req).and_then(|(ff, plan, out)| Recorder::start(ff, plan, out));
+        let result = recorder::prepare(&self.s, &req).and_then(Recorder::start);
         match result {
             Ok(rec) => {
                 self.rec_kind = req.kind.clone();
                 let _ = control::announce("gui");
                 if let Ok(mut g) = self.shared.lock() {
                     g.live = Some((State::Recording, Duration::ZERO, rec.can_pause()));
+                    g.netcam_url = rec.netcam_url();
                     g.rec = Some(rec);
                     g.done = None;
                 }
                 self.status.clear();
-                if self.s.minimize_on_record && self.mode != Mode::AudioOnly {
+                let to_file = matches!(req.kind, Kind::File | Kind::Replay);
+                if self.s.minimize_on_record && self.mode != Mode::AudioOnly && to_file {
                     ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
                 }
             }
@@ -440,13 +469,25 @@ impl App {
         if let Some((state, elapsed, can_pause)) = live {
             ui.vertical_centered(|ui| {
                 ui.add_space(40.0);
+                let live_kind = matches!(self.rec_kind, Kind::Stream(_) | Kind::VirtualCam | Kind::NetCam);
                 let (label, color) = if state == State::Paused {
                     (t("paused"), egui::Color32::from_rgb(251, 192, 45))
+                } else if live_kind {
+                    (t("live"), egui::Color32::from_rgb(67, 160, 71))
                 } else {
                     (t("recording"), egui::Color32::from_rgb(229, 57, 53))
                 };
                 ui.label(egui::RichText::new(format!("⏺ {label}")).size(26.0).color(color));
                 ui.label(egui::RichText::new(fmt_secs(elapsed.as_secs())).size(72.0).monospace());
+                if let Some(url) = self.shared.lock().ok().and_then(|g| g.netcam_url.clone()) {
+                    ui.horizontal(|ui| {
+                        ui.add_space((ui.available_width() - 360.0).max(0.0) / 2.0);
+                        ui.monospace(&url);
+                        if ui.small_button(t("copy_link")).clicked() {
+                            copy_text(&url);
+                        }
+                    });
+                }
                 ui.add_space(12.0);
                 ui.horizontal(|ui| {
                     ui.add_space((ui.available_width() - 420.0).max(0.0) / 2.0);
@@ -544,6 +585,34 @@ impl App {
                 self.request_start(Kind::Stream(url));
             }
         });
+        ui.horizontal(|ui| {
+            if ui.button(format!("{} ({})", t("net_cam"), self.s.netcam_port)).clicked() {
+                self.request_start(Kind::NetCam);
+            }
+            if Os::current() == Os::Linux && ui.button(format!("{} ({})", t("virtual_cam"), self.s.virtual_cam_device)).clicked() {
+                self.request_start(Kind::VirtualCam);
+            }
+        });
+        if matches!(self.mode, Mode::ScreenAndCam | Mode::CamOnly) {
+            ui.add_space(8.0);
+            ui.label(t("effects"));
+            ui.horizontal_wrapped(|ui| {
+                for (key, _) in pelicula_core::effects::CATALOG {
+                    let name: &'static str = fx_key(key);
+                    let mut on = self.s.cam_effects.iter().any(|e| e == key);
+                    if ui.toggle_value(&mut on, t(name)).changed() {
+                        self.s.cam_effects.retain(|e| e != key);
+                        if on {
+                            self.s.cam_effects.push(key.to_string());
+                        }
+                        let _ = self.s.save();
+                    }
+                }
+            });
+            if ui.checkbox(&mut self.s.pip.circle, t("pip_circle")).changed() {
+                let _ = self.s.save();
+            }
+        }
         ui.add_space(10.0);
         ui.weak(t("shortcuts"));
     }
@@ -560,6 +629,16 @@ impl App {
             }
             if ui.button(t("shot_region")).clicked() {
                 self.grab(ctx, Target::FullScreen, Duration::ZERO, Some(Purpose::ShotRegion));
+            }
+            if ui.button(t("cam_photo")).clicked() {
+                let (settings, shared, ctx2) = (self.s.clone(), self.shared.clone(), ctx.clone());
+                std::thread::spawn(move || {
+                    let res = screenshot::camera_photo(&settings).map_err(|e| e.to_string());
+                    if let Ok(mut g) = shared.lock() {
+                        g.grab = Some((res, None));
+                    }
+                    ctx2.request_repaint();
+                });
             }
         });
         ui.separator();
@@ -644,7 +723,28 @@ impl App {
     fn library_ui(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let lang = self.s.language.clone();
         let t = |k: &'static str| i18n::t(&lang, k);
+        // Indexul poate fi schimbat de linia de comandă: se reîncarcă atunci când fișierul s-a modificat.
+        if self.lib_checked.elapsed() > Duration::from_secs(1) {
+            self.lib_checked = Instant::now();
+            let stamp = std::fs::metadata(Library::default_path()).and_then(|m| m.modified()).ok();
+            if stamp != self.lib_stamp {
+                self.lib_stamp = stamp;
+                self.lib = Library::open_default();
+            }
+            ctx.request_repaint_after(Duration::from_secs(1));
+        }
         ui.horizontal(|ui| {
+            if ui.small_button(t("recover")).clicked() {
+                let s = self.s.clone();
+                self.run_job(ctx, move || {
+                    let found = recorder::recover_orphans(&s)?;
+                    for p in &found {
+                        let dur = ffmpeg::locate(&s).ok().and_then(|f| ffmpeg::probe_duration(&f, p));
+                        Library::open_default().add(p, dur)?;
+                    }
+                    Ok(format!("{}", found.len()))
+                });
+            }
             ui.add(egui::TextEdit::singleline(&mut self.query).hint_text(t("search")).desired_width(320.0));
             for tag in self.lib.all_tags() {
                 if ui.small_button(format!("#{tag}")).clicked() {
@@ -709,10 +809,19 @@ impl App {
                         let _ = open::that(dir);
                     }
                 }
-                if ui.button(t("delete")).clicked() {
-                    match self.lib.remove(&id, true) {
-                        Ok(_) => self.selected = None,
-                        Err(e) => self.fail(e),
+                // Ștergerea fișierului este definitivă: se cere o a doua apăsare.
+                let armed = self.confirm_delete.as_deref() == Some(id.as_str());
+                let label =
+                    if armed { egui::RichText::new(t("confirm_delete")).color(egui::Color32::from_rgb(229, 57, 53)) } else { egui::RichText::new(t("delete")) };
+                if ui.button(label).clicked() {
+                    if armed {
+                        self.confirm_delete = None;
+                        match self.lib.remove(&id, true) {
+                            Ok(_) => self.selected = None,
+                            Err(e) => self.fail(e),
+                        }
+                    } else {
+                        self.confirm_delete = Some(id.clone());
                     }
                 }
             });
@@ -764,8 +873,12 @@ impl App {
                         ui.label(t("to_s"));
                         ui.add(egui::DragValue::new(&mut self.trim_b).speed(0.1).range(0.0..=86400.0));
                         if ui.button(format!("✂ {}", t("trim"))).clicked() {
-                            let (s, p, a, b) = (self.s.clone(), path.clone(), self.trim_a, self.trim_b);
-                            self.run_job(ctx, move || finish_job(&s, post::trim(&ffmpeg::locate(&s)?, &p, a, b)?));
+                            let (s, p, a, b, fast) = (self.s.clone(), path.clone(), self.trim_a, self.trim_b, self.trim_fast);
+                            self.run_job(ctx, move || finish_job(&s, post::trim(&ffmpeg::locate(&s)?, &p, a, b, fast)?));
+                        }
+                        let mut precise = !self.trim_fast;
+                        if ui.checkbox(&mut precise, t("precise")).changed() {
+                            self.trim_fast = !precise;
                         }
                     });
                     ui.horizontal_wrapped(|ui| {
@@ -788,8 +901,17 @@ impl App {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(t("password"));
                     ui.add(egui::TextEdit::singleline(&mut self.pass_in).password(true).desired_width(140.0));
+                    if !item.encrypted {
+                        ui.label(t("password_again"));
+                        ui.add(egui::TextEdit::singleline(&mut self.pass_in2).password(true).desired_width(140.0));
+                    }
                     let label = if item.encrypted { t("decrypt") } else { t("encrypt") };
-                    if ui.button(format!("🔒 {label}")).clicked() && !self.pass_in.is_empty() {
+                    let clicked = ui.button(format!("🔒 {label}")).clicked() && !self.pass_in.is_empty();
+                    if clicked && !item.encrypted && self.pass_in != self.pass_in2 {
+                        // O greșeală de tastare ar face fișierul irecuperabil.
+                        self.fail(t("password_mismatch"));
+                    } else if clicked {
+                        self.pass_in2.clear();
                         let (p, pass, enc, id2) = (path.clone(), std::mem::take(&mut self.pass_in), item.encrypted, id.clone());
                         self.run_job(ctx, move || {
                             let name = p.to_string_lossy().into_owned();
@@ -1010,13 +1132,26 @@ impl App {
                 ui.end_row();
                 ui.label(t("webcam"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.s.webcam_device).desired_width(240.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.s.webcam_device).hint_text(t("cam_source_hint")).desired_width(340.0));
                     for v in self.devs.video.clone() {
                         if ui.small_button(&v).clicked() {
                             self.s.webcam_device = v;
                         }
                     }
                 });
+                ui.end_row();
+                ui.label(t("cam_size"));
+                ui.horizontal(|ui| {
+                    ui.add(egui::TextEdit::singleline(&mut self.s.cam_size).hint_text("1280x720").desired_width(110.0));
+                    ui.label(t("fps"));
+                    ui.add(egui::DragValue::new(&mut self.s.cam_fps).range(0..=240));
+                });
+                ui.end_row();
+                ui.label(t("virtual_cam"));
+                ui.add(egui::TextEdit::singleline(&mut self.s.virtual_cam_device).desired_width(160.0));
+                ui.end_row();
+                ui.label(t("net_cam"));
+                ui.add(egui::DragValue::new(&mut self.s.netcam_port).range(1024..=65535));
                 ui.end_row();
                 ui.label(t("pip_size"));
                 ui.add(egui::Slider::new(&mut self.s.pip.width_percent, 5..=60));
@@ -1077,6 +1212,8 @@ impl App {
             ui.checkbox(&mut self.s.minimize_on_record, t("minimize"));
             ui.checkbox(&mut self.s.copy_link, t("auto_copy"));
             ui.checkbox(&mut self.s.share_lan, t("lan"));
+            ui.checkbox(&mut self.s.share_log_ips, t("log_ips"));
+            ui.checkbox(&mut self.s.pip.circle, t("pip_circle"));
             ui.checkbox(&mut self.s.screenshot_jpeg, "JPEG");
         });
         if self.s != before {
@@ -1085,6 +1222,11 @@ impl App {
             }
         }
     }
+}
+
+/// Cheia de traducere a unui efect („fx_<cheie>”), ca text static.
+fn fx_key(key: &str) -> &'static str {
+    i18n::TABLE.iter().map(|(k, _)| *k).find(|k| k.strip_prefix("fx_") == Some(key)).unwrap_or("effects")
 }
 
 fn finish_job(s: &Settings, path: PathBuf) -> anyhow::Result<String> {
@@ -1119,6 +1261,7 @@ fn spawn_watcher(shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
         if finish || cancel {
             let rec = g.rec.take().expect("verificat");
             g.live = None;
+            g.netcam_url = None;
             drop(g);
             control::clear();
             let result = if cancel {

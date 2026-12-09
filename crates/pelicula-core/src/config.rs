@@ -69,11 +69,13 @@ pub struct Pip {
     /// Lățimea camerei ca procent din lățimea imaginii (5–60).
     pub width_percent: u32,
     pub margin: u32,
+    /// Camera decupată ca un cerc („bulă”).
+    pub circle: bool,
 }
 
 impl Default for Pip {
     fn default() -> Self {
-        Pip { corner: Corner::BottomRight, width_percent: 22, margin: 24 }
+        Pip { corner: Corner::BottomRight, width_percent: 22, margin: 24, circle: false }
     }
 }
 
@@ -112,12 +114,25 @@ pub struct Settings {
     pub max_duration_secs: u32,
     pub mic: AudioSource,
     pub system_audio: AudioSource,
+    /// Dispozitiv, sau un fișier video/imagine ori o adresă de flux folosite drept „cameră”.
     pub webcam_device: String,
+    /// Rezoluția cerută camerei, „LxH” (gol = implicită).
+    pub cam_size: String,
+    /// Cadre pe secundă cerute camerei (0 = implicit).
+    pub cam_fps: u32,
+    /// Efecte aplicate camerei, în ordine (vezi `effects::CATALOG`).
+    pub cam_effects: Vec<String>,
     pub pip: Pip,
     /// Afișajul X11 (gol = variabila DISPLAY).
     pub display: String,
     pub share_port: u16,
     pub share_lan: bool,
+    /// Păstrează adresele IP ale vizitatorilor (altfel doar un pseudonim nereversibil).
+    pub share_log_ips: bool,
+    /// Dispozitivul v4l2loopback pentru camera virtuală (Linux).
+    pub virtual_cam_device: String,
+    /// Portul camerei de rețea (MJPEG prin HTTP).
+    pub netcam_port: u16,
     pub copy_link: bool,
     pub minimize_on_record: bool,
     pub screenshot_jpeg: bool,
@@ -148,10 +163,16 @@ impl Default for Settings {
             mic: AudioSource::Off,
             system_audio: AudioSource::Off,
             webcam_device: String::new(),
+            cam_size: String::new(),
+            cam_fps: 0,
+            cam_effects: Vec::new(),
             pip: Pip::default(),
             display: String::new(),
             share_port: 7878,
             share_lan: true,
+            share_log_ips: false,
+            virtual_cam_device: "/dev/video10".into(),
+            netcam_port: 8090,
             copy_link: true,
             minimize_on_record: true,
             screenshot_jpeg: false,
@@ -188,8 +209,19 @@ impl Settings {
         data_dir().join("settings.json")
     }
 
+    /// Încarcă setările. Un fișier corupt nu este suprascris în tăcere:
+    /// se păstrează o copie `.corupt` înainte de revenirea la valorile implicite.
     pub fn load() -> Settings {
-        Self::load_from(&Self::path()).unwrap_or_default()
+        let path = Self::path();
+        match Self::load_from(&path) {
+            Ok(s) => s,
+            Err(_) => {
+                if path.is_file() {
+                    let _ = std::fs::copy(&path, path.with_extension("json.corupt"));
+                }
+                Settings::default()
+            }
+        }
     }
 
     pub fn load_from(path: &Path) -> Result<Settings> {
@@ -208,11 +240,13 @@ impl Settings {
     /// Nume de fișier nou în directorul de ieșire: `prefix_AAAA-LL-ZZ_HH-MM-SS.ext`.
     pub fn new_output_path(&self, prefix: &str, ext: &str) -> Result<PathBuf> {
         std::fs::create_dir_all(&self.output_dir).with_context(|| format!("nu pot crea {}", self.output_dir.display()))?;
+        // Cale absolută: un nume relativ care începe cu „-” ar fi luat de FFmpeg drept opțiune.
+        let dir = std::fs::canonicalize(&self.output_dir).unwrap_or_else(|_| absolute(&self.output_dir));
         let stamp = chrono::Local::now().format("%Y-%m-%d_%H-%M-%S");
-        let mut p = self.output_dir.join(format!("{prefix}_{stamp}.{ext}"));
+        let mut p = dir.join(format!("{prefix}_{stamp}.{ext}"));
         let mut n = 2;
         while p.exists() {
-            p = self.output_dir.join(format!("{prefix}_{stamp}_{n}.{ext}"));
+            p = dir.join(format!("{prefix}_{stamp}_{n}.{ext}"));
             n += 1;
         }
         Ok(p)
@@ -224,10 +258,49 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> Result<()> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)?;
     }
-    let tmp = path.with_extension(format!("tmp{}", std::process::id()));
-    std::fs::write(&tmp, bytes)?;
-    std::fs::rename(&tmp, path)?;
+    // Sufix aleator: două fire ale aceluiași proces nu se calcă pe fișierul temporar.
+    let tmp = path.with_extension(format!("tmp{}", crate::random_hex(4)));
+    {
+        use std::io::Write;
+        let mut opts = std::fs::OpenOptions::new();
+        opts.write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            // Setările pot conține parole, iar jurnalele adrese: doar proprietarul le citește.
+            use std::os::unix::fs::OpenOptionsExt;
+            opts.mode(0o600);
+        }
+        let mut f = opts.open(&tmp)?;
+        f.write_all(bytes)?;
+        f.sync_all()?;
+    }
+    if let Err(e) = std::fs::rename(&tmp, path) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(e.into());
+    }
     Ok(())
+}
+
+/// Dosar temporar privat (0700 pe Unix), în directorul de date — nu în `/tmp`
+/// comun, unde o captură ar putea fi citită o clipă de alți utilizatori.
+pub fn private_tmp() -> Result<PathBuf> {
+    let dir = data_dir().join("tmp");
+    std::fs::create_dir_all(&dir)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let _ = std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700));
+    }
+    Ok(dir)
+}
+
+/// Face o cale sigură ca argument FFmpeg: absolută, deci niciodată începând cu „-”.
+pub fn absolute(path: &Path) -> PathBuf {
+    if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        std::env::current_dir().map(|d| d.join(path)).unwrap_or_else(|_| Path::new(".").join(path))
+    }
 }
 
 #[cfg(test)]
@@ -245,5 +318,18 @@ mod tests {
         let t = Settings::load_from(&p).unwrap();
         assert_eq!(t.fps, 15);
         assert_eq!(t.container, Container::Mp4);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn data_files_are_private_and_paths_absolute() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("secret.json");
+        write_atomic(&p, b"{}").unwrap();
+        write_atomic(&p, b"[1]").unwrap();
+        assert_eq!(std::fs::metadata(&p).unwrap().permissions().mode() & 0o777, 0o600);
+        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1, "fără resturi temporare");
+        assert!(absolute(Path::new("-rău.mp4")).is_absolute());
     }
 }

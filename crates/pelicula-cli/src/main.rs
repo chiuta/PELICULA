@@ -69,6 +69,21 @@ struct RecordArgs {
     /// Tampon de reluare: la oprire se salvează doar ultimele secunde
     #[arg(long)]
     replay: bool,
+    /// Cameră virtuală (Linux, v4l2loopback): trimite imaginea către alte programe
+    #[arg(long, conflicts_with_all = ["replay", "stream", "netcam"])]
+    virtual_cam: bool,
+    /// Cameră de rețea: servește imaginea ca MJPEG prin HTTP
+    #[arg(long, conflicts_with_all = ["replay", "stream"])]
+    netcam: bool,
+    /// Efect pentru cameră (se poate repeta; vezi `pelicula effects`)
+    #[arg(long = "effect")]
+    effects: Vec<String>,
+    /// Camera: dispozitiv, fișier video/imagine sau adresă de flux
+    #[arg(long)]
+    cam: Option<String>,
+    /// Camera ca bulă rotundă
+    #[arg(long)]
+    circle: bool,
     /// Creează un link de partajare la final
     #[arg(long)]
     share: bool,
@@ -138,6 +153,19 @@ enum Cmd {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// Face o fotografie cu camera (cu efectele alese)
+    Photo {
+        #[arg(long = "effect")]
+        effects: Vec<String>,
+        #[arg(long)]
+        cam: Option<String>,
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Listează efectele disponibile pentru cameră
+    Effects,
+    /// Recuperează înregistrările rămase neterminate după o oprire forțată
+    Recover,
     /// Listează monitoarele
     Monitors,
     /// Listează microfoanele și camerele
@@ -145,8 +173,15 @@ enum Cmd {
     /// Biblioteca: etichete, colecții, căutare
     #[command(subcommand)]
     Library(LibCmd),
-    /// Taie un clip între două momente (secunde), fără recodificare
-    Trim { item: String, start: f64, end: f64 },
+    /// Taie un clip între două momente (secunde); exact la cadru, sau rapid cu --fast
+    Trim {
+        item: String,
+        start: f64,
+        end: f64,
+        /// Fără recodificare (începutul se rotunjește la cadrul-cheie anterior)
+        #[arg(long)]
+        fast: bool,
+    },
     /// Transformă un clip în GIF animat
     Gif {
         item: String,
@@ -180,6 +215,7 @@ enum Cmd {
         item: String,
         #[arg(long, default_value_t = 0)]
         hours: u32,
+        /// Parola linkului; „-” o citește din PELICULA_PASSWORD sau o cere (nu apare în lista de procese)
         #[arg(long, default_value = "")]
         password: String,
         #[arg(long, default_value = "")]
@@ -265,11 +301,8 @@ fn password(arg: &str) -> Result<String> {
             return Ok(p);
         }
     }
-    eprint!("Parolă: ");
-    std::io::stderr().flush().ok();
-    let mut line = String::new();
-    std::io::stdin().read_line(&mut line)?;
-    let p = line.trim_end_matches(['\r', '\n']).to_string();
+    // Parola nu se afișează în timp ce este tastată.
+    let p = rpassword::prompt_password("Parolă: ")?;
     if p.is_empty() {
         bail!("parola nu poate fi goală");
     }
@@ -342,13 +375,22 @@ fn record(a: RecordArgs) -> Result<()> {
     let kind = match (&a.stream, a.replay) {
         (Some(url), _) => Kind::Stream(url.clone()),
         (None, true) => Kind::Replay,
+        _ if a.virtual_cam => Kind::VirtualCam,
+        _ if a.netcam => Kind::NetCam,
         _ => Kind::File,
     };
-    if control::current().is_some() {
-        eprintln!("Atenție: există deja o sesiune anunțată; dacă a rămas de la o oprire forțată, va fi înlocuită.");
+    if !a.effects.is_empty() {
+        settings.cam_effects = a.effects.clone();
+    }
+    if let Some(cam) = &a.cam {
+        settings.webcam_device = cam.clone();
+    }
+    if a.circle {
+        settings.pip.circle = true;
     }
     let req = Request { mode, target: target_of(&a.target)?, kind: kind.clone() };
-    let (ffmpeg_path, plan, final_path) = recorder::prepare(&settings, &req)?;
+    let prepared = recorder::prepare(&settings, &req)?;
+    let ffmpeg_path = prepared.ffmpeg.clone();
 
     if !a.no_countdown {
         for n in (1..=settings.countdown_secs).rev() {
@@ -362,11 +404,16 @@ fn record(a: RecordArgs) -> Result<()> {
         let flag = interrupted.clone();
         ctrlc::set_handler(move || flag.store(true, Ordering::SeqCst)).ok();
     }
-    let mut rec = Recorder::start(ffmpeg_path.clone(), plan, final_path)?;
+    let mut rec = Recorder::start(prepared)?;
+    if let Some(url) = rec.netcam_url() {
+        eprintln!("Cameră de rețea la {url} (flux: {url}flux.mjpg, cadru: {url}cadru.jpg)");
+    }
     control::announce(match kind {
         Kind::File => "file",
         Kind::Stream(_) => "stream",
         Kind::Replay => "replay",
+        Kind::VirtualCam => "virtual-cam",
+        Kind::NetCam => "netcam",
     })?;
     eprintln!("Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia.");
     let mut cancelled = false;
@@ -425,7 +472,24 @@ fn load_shapes(path: &Path) -> Result<Vec<annotate::Shape>> {
     serde_json::from_str(&text).context("fișierul de adnotări nu este valid")
 }
 
-fn main() -> Result<()> {
+fn main() {
+    // Ieșirea trimisă într-un program care se închide devreme (`| head`) nu este o eroare.
+    let default_hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let msg = info.payload().downcast_ref::<String>().map(|s| s.as_str()).unwrap_or("");
+        if msg.contains("failed printing to stdout") {
+            std::process::exit(0);
+        }
+        default_hook(info);
+    }));
+    // Erorile sunt pentru oameni: un mesaj scurt, fără urme de stivă.
+    if let Err(e) = run() {
+        eprintln!("Eroare: {e:#}");
+        std::process::exit(1);
+    }
+}
+
+fn run() -> Result<()> {
     let cli = Cli::parse();
     let settings = Settings::load();
     match cli.cmd {
@@ -457,6 +521,40 @@ fn main() -> Result<()> {
             let path = out.unwrap_or_else(|| post::derived(&image, "adnotat", "png"));
             screenshot::save(&done, &path)?;
             println!("{}", path.display());
+        }
+        Cmd::Photo { effects, cam, out } => {
+            let mut s = settings.clone();
+            if !effects.is_empty() {
+                s.cam_effects = effects;
+            }
+            if let Some(cam) = cam {
+                s.webcam_device = cam;
+            }
+            let img = screenshot::camera_photo(&s)?;
+            let path = match out {
+                Some(p) => p,
+                None => s.new_output_path("foto", if s.screenshot_jpeg { "jpg" } else { "png" })?,
+            };
+            screenshot::save(&img, &path)?;
+            Library::open_default().add(&path, None)?;
+            println!("{}", path.display());
+        }
+        Cmd::Effects => {
+            for (key, _) in pelicula_core::effects::CATALOG {
+                let name: &'static str = Box::leak(format!("fx_{key}").into_boxed_str());
+                println!("{key:<10} {}", pelicula_core::i18n::t(&settings.language, name));
+            }
+        }
+        Cmd::Recover => {
+            let found = recorder::recover_orphans(&settings)?;
+            if found.is_empty() {
+                eprintln!("Nu am găsit înregistrări întrerupte.");
+            }
+            for path in found {
+                let dur = ffmpeg::locate(&settings).ok().and_then(|f| ffmpeg::probe_duration(&f, &path));
+                Library::open_default().add(&path, dur)?;
+                println!("{}", path.display());
+            }
         }
         Cmd::Monitors => {
             let ff = ffmpeg::locate(&settings).ok();
@@ -509,7 +607,7 @@ fn main() -> Result<()> {
                 LibCmd::Prune => eprintln!("{} intrări curățate.", lib.prune_missing()?),
             }
         }
-        Cmd::Trim { item, start, end } => finish(post::trim(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, start, end)?, &settings)?,
+        Cmd::Trim { item, start, end, fast } => finish(post::trim(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, start, end, fast)?, &settings)?,
         Cmd::Gif { item, fps, width } => finish(post::to_gif(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, fps, width)?, &settings)?,
         Cmd::Convert { item, format } => finish(post::convert(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &format)?, &settings)?,
         Cmd::Audio { item } => finish(post::extract_audio(&ffmpeg::locate(&settings)?, &resolve_item(&item)?)?, &settings)?,
@@ -524,7 +622,15 @@ fn main() -> Result<()> {
             if dst.exists() {
                 bail!("{} există deja", dst.display());
             }
-            crypto::encrypt_file(&src, &dst, &password("")?)?;
+            let pass = password("")?;
+            if std::env::var("PELICULA_PASSWORD").map(|p| p.is_empty()).unwrap_or(true) {
+                // Parolă tastată: se cere a doua oară, fiindcă o greșeală ar face fișierul irecuperabil.
+                eprint!("Din nou, pentru confirmare. ");
+                if password("")? != pass {
+                    bail!("parolele nu coincid; nu am criptat nimic");
+                }
+            }
+            crypto::encrypt_file(&src, &dst, &pass)?;
             let mut lib = Library::open_default();
             if let Some(it) = lib.items.iter_mut().find(|i| i.path == src) {
                 it.path = dst.clone();
@@ -551,7 +657,11 @@ fn main() -> Result<()> {
             }
             println!("{}", dst.display());
         }
-        Cmd::Share { item, hours, password: pass, title } => make_link(&settings, &resolve_item(&item)?, &title, hours, &pass)?,
+        Cmd::Share { item, hours, password: pass, title } => {
+            // O parolă dată ca argument se vede în lista de procese: se preferă variabila de mediu.
+            let pass = if pass == "-" { password("")? } else { pass };
+            make_link(&settings, &resolve_item(&item)?, &title, hours, &pass)?
+        }
         Cmd::Serve => {
             let server = share::Server::start(share::Store::open_default(), settings.share_port, settings.share_lan)?;
             eprintln!("Server de partajare la {} (Ctrl+C oprește).", server.base_url());

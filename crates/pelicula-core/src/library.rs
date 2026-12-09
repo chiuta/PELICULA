@@ -114,6 +114,10 @@ impl Library {
 
     /// Găsește după identificator complet sau după un prefix unic.
     pub fn find(&self, id: &str) -> Result<&Item> {
+        // Un prefix gol sau de o literă ar putea nimeri (și șterge) un element neintenționat.
+        if id.len() < 3 || !id.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err(anyhow!("identificator invalid „{id}” (cel puțin 3 caractere hexazecimale)"));
+        }
         let hits: Vec<&Item> = self.items.iter().filter(|i| i.id.starts_with(id)).collect();
         match hits.len() {
             1 => Ok(hits[0]),
@@ -153,10 +157,11 @@ impl Library {
     pub fn remove(&mut self, id: &str, delete_file: bool) -> Result<PathBuf> {
         let full = self.find(id)?.id.clone();
         let pos = self.items.iter().position(|i| i.id == full).expect("tocmai găsit");
-        let it = self.items.remove(pos);
-        if delete_file && it.path.exists() {
-            std::fs::remove_file(&it.path)?;
+        // Întâi fișierul: dacă ștergerea eșuează, indexul rămâne neschimbat.
+        if delete_file && self.items[pos].path.exists() {
+            std::fs::remove_file(&self.items[pos].path)?;
         }
+        let it = self.items.remove(pos);
         self.save()?;
         Ok(it.path)
     }
@@ -247,6 +252,7 @@ mod tests {
         std::fs::remove_file(&f1).unwrap();
         assert_eq!(lib.prune_missing().unwrap(), 1);
         assert!(lib.find("zz").is_err());
+        assert!(lib.find("").is_err() && lib.find("a").is_err(), "prefixele prea scurte sunt respinse");
     }
 
     #[test]

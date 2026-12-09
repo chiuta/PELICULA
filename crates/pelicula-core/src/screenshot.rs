@@ -25,7 +25,7 @@ pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<Rgb
             target = Target::Region(r);
         }
     }
-    let tmp = std::env::temp_dir().join(format!("pelicula-{}.png", random_hex(6)));
+    let tmp = crate::config::private_tmp()?.join(format!("pelicula-{}.png", random_hex(6)));
     let mut cmd = quiet_command(&ffmpeg_path);
     cmd.args(["-hide_banner", "-loglevel", "error", "-y"]);
     cmd.args(ffmpeg::screen_input_args(os, &target, 30, cursor, &display)?);
@@ -44,6 +44,21 @@ pub fn capture(settings: &Settings, target: &Target, cursor: bool) -> Result<Rgb
         }
     }
     Ok(img)
+}
+
+/// Fotografie făcută cu camera (sau cu sursa folosită drept cameră), cu efectele din setări.
+pub fn camera_photo(settings: &Settings) -> Result<RgbaImage> {
+    let ffmpeg_path = ffmpeg::locate(settings)?;
+    let tmp = crate::config::private_tmp()?.join(format!("pelicula-{}.png", random_hex(6)));
+    let args = ffmpeg::build_photo_args(Os::current(), &settings.webcam_device, &settings.cam_size, settings.cam_fps, &settings.cam_effects, &tmp)?;
+    let out = quiet_command(&ffmpeg_path).args(&args).stdin(std::process::Stdio::null()).output()?;
+    if !out.status.success() || !tmp.exists() {
+        let _ = std::fs::remove_file(&tmp);
+        bail!("fotografia a eșuat: {}", String::from_utf8_lossy(&out.stderr).trim());
+    }
+    let img = image::open(&tmp).map(|i| i.to_rgba8());
+    let _ = std::fs::remove_file(&tmp);
+    Ok(img?)
 }
 
 /// Decupează o zonă, limitată la marginile imaginii.

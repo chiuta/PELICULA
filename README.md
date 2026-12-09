@@ -8,7 +8,7 @@ PELICULA este o implementare *clean-room*, scrisă de la zero, a categoriei de
 programe „înregistrez ecranul și trimit imediat un link”. Diferența de fond:
 linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 
-> Stare: `0.1.0-alpha.1`. Verificat cap-coadă pe Linux/X11. Windows și macOS
+> Stare: `0.1.0-alpha.2`. Verificat cap-coadă pe Linux/X11. Windows și macOS
 > sunt scrise și acoperite de teste unitare, dar **nu au fost încă rulate pe
 > mașini reale** — vezi [Limitări cunoscute](#limitări-cunoscute).
 
@@ -38,6 +38,13 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **GIF animat** cu paletă optimizată, **tăiere** fără recodificare, **conversie** MP4/WebM/MKV, **extragere audio**, **schimbarea vitezei**.
 - **Numărătoare inversă**, ascunderea cursorului, FPS și calitate reglabile, codificare hardware (NVENC, QSV, VideoToolbox) cu degradare automată.
 - **Înregistrare doar audio.**
+- **Efecte pentru cameră** (16, combinabile): oglindă, alb-negru, sepia, contururi, film vechi etc.
+- **Orice sursă drept cameră**: un fișier video, o imagine sau un flux de rețea; cameră rotundă în imaginea-în-imagine.
+- **Fotografie cu camera** (`pelicula photo`).
+- **Cameră de rețea**: imaginea în direct ca MJPEG prin HTTP, pentru browser sau VLC, mai mulți clienți deodată.
+- **Cameră virtuală** pe Linux (v4l2loopback): ecranul sau camera cu efecte apar ca o cameră în alte programe.
+- **Transmisie către mai multe destinații RTMP** deodată.
+- **Recuperare** după o oprire forțată (`pelicula recover`).
 - **Încărcare pe infrastructura proprie**: WebDAV (Nextcloud) sau un punct HTTP personalizat.
 - **Control din alt proces**: `pelicula stop|pause|resume|toggle|cancel` — se leagă la scurtăturile globale ale sistemului.
 - **Rezistență la întreruperi**: se înregistrează în Matroska și se mută în MP4 abia la final; dacă finalizarea eșuează, segmentul brut rămâne pe disc.
@@ -64,15 +71,22 @@ pelicula record --mode screen-cam --duration 60 --share
 pelicula record --replay                     # la `pelicula stop` salvează ultimele secunde
 pelicula record --stream rtmp://server/live/cheie
 
+pelicula record --mode screen-cam --effect mirror --effect sepia --circle
+pelicula record --mode cam --cam prezentare.mp4 --netcam    # cameră de rețea la http://…:8090/
+pelicula record --virtual-cam                # Linux, cere modulul v4l2loopback
+pelicula photo --effect gray                 # fotografie cu camera
+pelicula effects                             # lista efectelor
+pelicula recover                             # după o pană de curent
+
 pelicula shot --delay 3                      # captură după 3 secunde
 pelicula shot --annotate forme.json          # captură cu adnotări
 
 pelicula library list '#tutorial'
 pelicula gif a1b2 --width 640                # elementele se pot numi prin prefixul identificatorului
-pelicula trim a1b2 5 42.5
+pelicula trim a1b2 5 42.5                    # exact la cadru; --fast copiază fără recodificare
 pelicula encrypt a1b2                        # parola: PELICULA_PASSWORD sau întrebare
 
-pelicula share a1b2 --hours 48 --password taina
+pelicula share a1b2 --hours 48 --password -  # parola din PELICULA_PASSWORD sau cerută, nu din lista de procese
 pelicula serve                               # servește linkurile
 pelicula links                               # vizionări, vizitatori, timp vizionat
 ```
@@ -88,6 +102,10 @@ locală. Pentru acces din internet puneți în față propriul proxy invers cu H
 (Caddy, nginx, YunoHost) sau un tunel; parola linkului călătorește ca „Basic
 auth”, deci **în afara rețelei locale folosiți numai HTTPS**. Alternativ,
 încărcați fișierul pe WebDAV-ul propriu și trimiteți acea adresă.
+
+Despre vizitatori se păstrează implicit doar un pseudonim nereversibil, nu
+adresa IP. După cinci parole greșite, adresa respectivă așteaptă un minut.
+**Camera de rețea nu are parolă**: cât timp rulează, o vede oricine din rețea.
 
 ## Arhitectură
 
@@ -108,14 +126,15 @@ criptarea — este cod Rust propriu.
 - **Windows și macOS nu au fost încă testate pe mașini reale.** Comenzile lor sunt generate și verificate prin teste unitare, iar CI-ul compilează pe toate cele trei sisteme, dar prima rulare reală vă aparține; rapoartele sunt binevenite.
 - **Wayland**: captura folosește X11; într-o sesiune Wayland ferestrele native nu sunt vizibile. Folosiți o sesiune Xorg. Captura prin portalul PipeWire este pe foaia de parcurs.
 - **Sunetul calculatorului**: pe Linux merge direct (monitorul PulseAudio/PipeWire). Pe Windows cere „Stereo Mix” sau un cablu audio virtual, iar pe macOS un dispozitiv de buclă precum BlackHole.
-- **Camera, microfonul, RTMP și transcrierea** nu au putut fi verificate în mediul de construcție (fără dispozitive); căile lor sunt acoperite doar de teste pe comenzile generate.
+- **Camerele reale, microfonul, sunetul de sistem, camera virtuală și transcrierea** nu au putut fi verificate în mediul de construcție (fără dispozitive); căile lor sunt acoperite doar de teste pe comenzile generate. Efectele și imaginea-în-imagine au fost verificate cu un fișier folosit drept cameră, iar RTMP cu un server local.
+- Lista completă a problemelor cunoscute este în [AUDIT.md](AUDIT.md).
 - **Scurtăturile globale** se fac deocamdată prin legarea comenzilor CLI în sistem.
 - Minimizarea ferestrei la înregistrare depinde de administratorul de ferestre.
 - Traducerile în fr, it, es, pt, de, hu au nevoie de revizuirea unor vorbitori nativi.
 
 ## Foaie de parcurs
 
-Captură Wayland prin PipeWire · sunet de sistem nativ pe Windows (WASAPI loopback) · scurtături globale native · evidențierea clicurilor și a tastelor apăsate · captură cu derulare · OCR pe capturi · editor de tăiere vizual · pachete PortableApps/AppImage/DMG · pagina de prezentare `pelicula.chiuta.ro`.
+TLS integrat pentru partajare · compoziție liberă cu mai multe surse · captură Wayland prin PipeWire · sunet de sistem nativ pe Windows (WASAPI loopback) · scurtături globale native · evidențierea clicurilor și a tastelor apăsate · captură cu derulare · OCR pe capturi · editor de tăiere vizual · pachete PortableApps/AppImage/DMG · pagina de prezentare `pelicula.chiuta.ro`.
 
 ## Licență și proveniență
 

@@ -21,6 +21,7 @@ argon2 = "0.5"
 tiny_http = "0.12"
 ureq = "2"
 base64 = "0.22"
+sha2 = "0.10"
 ab_glyph = "0.2"
 fontdb = "0.23"
 

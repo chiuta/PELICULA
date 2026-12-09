@@ -54,28 +54,42 @@ pub fn encrypt_file(src: &Path, dst: &Path, passphrase: &str) -> Result<()> {
     let mut enc = EncryptorBE32::from_aead(cipher, (&nonce).into());
 
     let mut input = BufReader::new(File::open(src)?);
-    let mut out = BufWriter::new(File::create(dst)?);
-    out.write_all(MAGIC)?;
-    out.write_all(&salt)?;
-    out.write_all(&nonce)?;
-
-    let mut cur = vec![0u8; CHUNK];
-    let mut next = vec![0u8; CHUNK];
-    let mut cur_len = read_full(&mut input, &mut cur)?;
-    loop {
-        let next_len = read_full(&mut input, &mut next)?;
-        if next_len == 0 {
-            let ct = enc.encrypt_last(&cur[..cur_len]).map_err(|_| anyhow!("criptarea a eșuat"))?;
+    // Se scrie într-un fișier temporar: o criptare întreruptă nu lasă un `.pelicula` trunchiat.
+    let tmp = dst.with_extension(format!("part{}", crate::random_hex(4)));
+    let result = (|| -> Result<()> {
+        let mut out = BufWriter::new(File::create(&tmp)?);
+        out.write_all(MAGIC)?;
+        out.write_all(&salt)?;
+        out.write_all(&nonce)?;
+        let mut cur = vec![0u8; CHUNK];
+        let mut next = vec![0u8; CHUNK];
+        let mut cur_len = read_full(&mut input, &mut cur)?;
+        loop {
+            let next_len = read_full(&mut input, &mut next)?;
+            if next_len == 0 {
+                let ct = enc.encrypt_last(&cur[..cur_len]).map_err(|_| anyhow!("criptarea a eșuat"))?;
+                out.write_all(&ct)?;
+                break;
+            }
+            let ct = enc.encrypt_next(&cur[..cur_len]).map_err(|_| anyhow!("criptarea a eșuat"))?;
             out.write_all(&ct)?;
-            break;
+            std::mem::swap(&mut cur, &mut next);
+            cur_len = next_len;
         }
-        let ct = enc.encrypt_next(&cur[..cur_len]).map_err(|_| anyhow!("criptarea a eșuat"))?;
-        out.write_all(&ct)?;
-        std::mem::swap(&mut cur, &mut next);
-        cur_len = next_len;
+        out.flush()?;
+        out.get_ref().sync_all()?;
+        Ok(())
+    })();
+    match result {
+        Ok(()) => {
+            std::fs::rename(&tmp, dst)?;
+            Ok(())
+        }
+        Err(e) => {
+            let _ = std::fs::remove_file(&tmp);
+            Err(e)
+        }
     }
-    out.flush()?;
-    Ok(())
 }
 
 pub fn decrypt_file(src: &Path, dst: &Path, passphrase: &str) -> Result<()> {
@@ -93,7 +107,7 @@ pub fn decrypt_file(src: &Path, dst: &Path, passphrase: &str) -> Result<()> {
     let cipher = XChaCha20Poly1305::new((&key).into());
     let mut dec = DecryptorBE32::from_aead(cipher, (&nonce).into());
 
-    let tmp = dst.with_extension(format!("part{}", std::process::id()));
+    let tmp = dst.with_extension(format!("part{}", crate::random_hex(4)));
     let result = (|| -> Result<()> {
         let mut out = BufWriter::new(File::create(&tmp)?);
         let mut cur = vec![0u8; CHUNK + TAG];

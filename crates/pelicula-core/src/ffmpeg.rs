@@ -139,10 +139,14 @@ pub enum Mode {
 pub enum Output {
     /// Fișier intermediar Matroska (rezistă la întreruperi).
     File(PathBuf),
-    /// Flux live RTMP (de ex. un server PeerTube/Owncast propriu).
+    /// Flux live RTMP către una sau mai multe adrese (separate prin spațiu sau virgulă).
     Rtmp(String),
     /// Tampon circular: segmente de `seg_secs` secunde, `count` păstrate.
     Replay { dir: PathBuf, seg_secs: u32, count: u32 },
+    /// Cameră virtuală Linux: cadre brute către un dispozitiv v4l2loopback.
+    VirtualCam(String),
+    /// Cadre JPEG pe ieșirea standard, pentru camera de rețea.
+    MjpegPipe,
 }
 
 #[derive(Debug, Clone)]
@@ -156,6 +160,9 @@ pub struct RecordPlan {
     pub mic: Option<String>,
     pub system_audio: Option<String>,
     pub cam: Option<String>,
+    pub cam_size: String,
+    pub cam_fps: u32,
+    pub cam_effects: Vec<String>,
     pub pip: Pip,
     /// Lățimea imaginii capturate, dacă se cunoaște (pentru dimensiunea PiP).
     pub frame_width: Option<u32>,
@@ -222,22 +229,79 @@ pub fn screen_input_args(os: Os, target: &Target, fps: u32, cursor: bool, displa
     Ok(a)
 }
 
-fn cam_input_args(os: Os, cam: &str) -> Result<Vec<String>> {
+/// Ce fel de sursă este „camera”: un dispozitiv, sau un fișier ori flux folosit în locul lui.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CamSource {
+    Device,
+    Image,
+    Video,
+    Url,
+}
+
+pub fn cam_source_kind(cam: &str) -> CamSource {
+    let lower = cam.to_ascii_lowercase();
+    if ["rtsp://", "rtmp://", "http://", "https://", "udp://", "srt://"].iter().any(|p| lower.starts_with(p)) {
+        return CamSource::Url;
+    }
+    if lower.starts_with("/dev/") {
+        return CamSource::Device;
+    }
+    match lower.rsplit_once('.').map(|(_, e)| e) {
+        Some("png" | "jpg" | "jpeg" | "webp" | "bmp") => CamSource::Image,
+        Some("mp4" | "mkv" | "webm" | "mov" | "avi" | "gif" | "m4v") => CamSource::Video,
+        _ => CamSource::Device,
+    }
+}
+
+fn valid_size(size: &str) -> bool {
+    size.split_once('x').map(|(w, h)| !w.is_empty() && !h.is_empty() && w.bytes().chain(h.bytes()).all(|b| b.is_ascii_digit())).unwrap_or(false)
+}
+
+fn cam_input_args(os: Os, cam: &str, size: &str, fps: u32) -> Result<Vec<String>> {
     let mut a = vec![s("-thread_queue_size"), s("1024")];
-    match os {
-        Os::Linux => {
-            let dev = if cam.is_empty() { "/dev/video0" } else { cam };
-            a.extend([s("-f"), s("v4l2"), s("-i"), s(dev)]);
+    match cam_source_kind(cam) {
+        // Un fișier sau un flux folosit drept cameră: redat în timp real, fișierele în buclă.
+        CamSource::Url => a.extend([s("-i"), s(cam)]),
+        CamSource::Image => {
+            a.extend([s("-loop"), s("1"), s("-framerate"), s("30"), s("-i"), crate::config::absolute(Path::new(cam)).to_string_lossy().into_owned()])
         }
-        Os::Windows => {
-            if cam.is_empty() {
-                bail!("alegeți o cameră web în Setări");
+        CamSource::Video => a.extend([s("-re"), s("-stream_loop"), s("-1"), s("-i"), crate::config::absolute(Path::new(cam)).to_string_lossy().into_owned()]),
+        CamSource::Device => {
+            if !size.is_empty() && !valid_size(size) {
+                bail!("rezoluția camerei trebuie să fie de forma 1280x720");
             }
-            a.extend([s("-f"), s("dshow"), s("-i"), format!("video={cam}")]);
-        }
-        Os::MacOs => {
-            let dev = if cam.is_empty() { "0" } else { cam };
-            a.extend([s("-f"), s("avfoundation"), s("-framerate"), s("30"), s("-i"), format!("{dev}:none")]);
+            let mut fmt: Vec<String> = Vec::new();
+            if !size.is_empty() {
+                fmt.extend([s("-video_size"), s(size)]);
+            }
+            if fps > 0 {
+                fmt.extend([s("-framerate"), s(fps.min(240))]);
+            }
+            match os {
+                Os::Linux => {
+                    let dev = if cam.is_empty() { "/dev/video0" } else { cam };
+                    a.extend([s("-f"), s("v4l2")]);
+                    a.extend(fmt);
+                    a.extend([s("-i"), s(dev)]);
+                }
+                Os::Windows => {
+                    if cam.is_empty() {
+                        bail!("alegeți o cameră web în Setări");
+                    }
+                    a.extend([s("-f"), s("dshow")]);
+                    a.extend(fmt);
+                    a.extend([s("-i"), format!("video={cam}")]);
+                }
+                Os::MacOs => {
+                    let dev = if cam.is_empty() { "0" } else { cam };
+                    a.extend([s("-f"), s("avfoundation")]);
+                    if fps == 0 {
+                        fmt.extend([s("-framerate"), s("30")]);
+                    }
+                    a.extend(fmt);
+                    a.extend([s("-i"), format!("{dev}:none")]);
+                }
+            }
         }
     }
     Ok(a)
@@ -295,9 +359,8 @@ fn codec_args(codec: VCodec, q: Quality, fps: u32) -> Vec<String> {
 
 /// Construiește lista completă de argumente FFmpeg pentru o înregistrare.
 pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
-    let mut a: Vec<String> = vec![s("-hide_banner"), s("-loglevel"), s("warning"), s("-y"), s("-nostdin")];
-    // „-nostdin” este scos de Recorder: oprirea se face trimițând „q” pe stdin.
-    a.pop();
+    // Fără „-nostdin”: oprirea se face trimițând „q” pe intrarea standard.
+    let mut a: Vec<String> = vec![s("-hide_banner"), s("-loglevel"), s("warning"), s("-y")];
     let mut next = 0usize;
     let mut video_idx: Option<usize> = None;
     let mut cam_idx: Option<usize> = None;
@@ -305,6 +368,8 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
 
     let has_screen = matches!(p.mode, Mode::Screen | Mode::ScreenAndCam);
     let has_cam = matches!(p.mode, Mode::ScreenAndCam | Mode::CamOnly);
+    let video_only_output = matches!(p.output, Output::VirtualCam(_) | Output::MjpegPipe);
+    let effects = if has_cam { crate::effects::chain(&p.cam_effects)? } else { Vec::new() };
 
     if has_screen {
         a.extend(screen_input_args(p.os, &p.target, p.fps, p.cursor, &p.display)?);
@@ -312,7 +377,7 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
         next += 1;
     }
     if has_cam {
-        a.extend(cam_input_args(p.os, p.cam.as_deref().unwrap_or(""))?);
+        a.extend(cam_input_args(p.os, p.cam.as_deref().unwrap_or(""), &p.cam_size, p.cam_fps)?);
         if has_screen {
             cam_idx = Some(next);
         } else {
@@ -320,13 +385,20 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
         }
         next += 1;
     }
-    for name in [&p.mic, &p.system_audio].into_iter().flatten() {
-        a.extend(audio_input_args(p.os, name));
-        audio_idx.push(next);
-        next += 1;
+    if !video_only_output {
+        for name in [&p.mic, &p.system_audio].into_iter().flatten() {
+            a.extend(audio_input_args(p.os, name));
+            audio_idx.push(next);
+            next += 1;
+        }
     }
-    if p.mode == Mode::AudioOnly && audio_idx.is_empty() {
-        bail!("pentru înregistrare doar audio activați microfonul sau sunetul sistemului");
+    if p.mode == Mode::AudioOnly {
+        if video_only_output {
+            bail!("camera virtuală și camera de rețea au nevoie de imagine");
+        }
+        if audio_idx.is_empty() {
+            bail!("pentru înregistrare doar audio activați microfonul sau sunetul sistemului");
+        }
     }
 
     let mut filters: Vec<String> = Vec::new();
@@ -346,12 +418,24 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
                 chain.clear();
                 cur = s("[scr]");
             }
-            filters.push(format!("[{c}:v]scale={w}:-2[cam]"));
+            let mut cam: Vec<String> = effects.iter().map(|f| f.to_string()).collect();
+            if p.pip.circle {
+                // „Bulă”: pătrat decupat din centru, apoi mască circulară pe canalul alfa.
+                cam.push(s("crop='min(iw,ih)':'min(iw,ih)'"));
+                cam.push(format!("scale={w}:{w}"));
+                cam.push(s("format=yuva420p"));
+                cam.push(s("geq=lum='p(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='if(lte(hypot(X-W/2,Y-H/2),W/2),255,0)'"));
+            } else {
+                cam.push(format!("scale={w}:-2"));
+            }
+            filters.push(format!("[{c}:v]{}[cam]", cam.join(",")));
             filters.push(format!("{cur}[cam]{}[mix]", overlay_expr(&p.pip)));
             cur = s("[mix]");
+        } else if !has_screen {
+            chain.extend(effects.iter().map(|f| f.to_string()));
         }
         chain.push(s("scale=trunc(iw/2)*2:trunc(ih/2)*2"));
-        chain.push(s("format=yuv420p"));
+        chain.push(s(if matches!(p.output, Output::MjpegPipe) { "format=yuvj420p" } else { "format=yuv420p" }));
         filters.push(format!("{cur}{}[vout]", chain.join(",")));
     }
     if audio_idx.len() == 2 {
@@ -369,7 +453,11 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
         _ => a.extend([s("-map"), s("[aout]")]),
     }
     if video_idx.is_some() {
-        a.extend(codec_args(p.codec, p.quality, p.fps));
+        match &p.output {
+            Output::VirtualCam(_) => a.extend([s("-c:v"), s("rawvideo")]),
+            Output::MjpegPipe => a.extend([s("-c:v"), s("mjpeg"), s("-q:v"), s("6")]),
+            _ => a.extend(codec_args(p.codec, p.quality, p.fps)),
+        }
     }
     if !audio_idx.is_empty() {
         let rtmp = matches!(p.output, Output::Rtmp(_));
@@ -383,15 +471,35 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
         a.extend([s("-t"), s(p.max_duration_secs)]);
     }
     match &p.output {
-        Output::File(path) => a.extend([s("-f"), s("matroska"), path.to_string_lossy().into_owned()]),
-        Output::Rtmp(url) => {
-            if !(url.starts_with("rtmp://") || url.starts_with("rtmps://")) {
-                bail!("adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://");
+        Output::File(path) => {
+            // Scriere pe disc după fiecare pachet și grupuri de o secundă: la o oprire
+            // forțată se pierde cel mult ultima secundă, nu tot ce era în tampoane.
+            a.extend([s("-flush_packets"), s("1"), s("-cluster_time_limit"), s("1000")]);
+            a.extend([s("-f"), s("matroska"), path.to_string_lossy().into_owned()]);
+        }
+        Output::Rtmp(urls) => {
+            let list: Vec<&str> = urls.split(|c: char| c.is_whitespace() || c == ',').filter(|u| !u.is_empty()).collect();
+            if list.is_empty() {
+                bail!("lipsește adresa fluxului");
+            }
+            for url in &list {
+                if !(url.starts_with("rtmp://") || url.starts_with("rtmps://")) {
+                    bail!("adresa fluxului trebuie să înceapă cu rtmp:// sau rtmps://");
+                }
+                if url.contains(['|', '[', ']']) {
+                    bail!("adresa fluxului conține caractere nepermise ( | [ ] )");
+                }
             }
             if p.webm || matches!(p.codec, VCodec::Vp9 | VCodec::Mpeg4) {
                 bail!("fluxul RTMP cere H.264; alegeți containerul MP4/MKV");
             }
-            a.extend([s("-f"), s("flv"), url.clone()]);
+            if list.len() == 1 {
+                a.extend([s("-f"), s("flv"), s(list[0])]);
+            } else {
+                // Mai multe destinații deodată; căderea uneia nu le oprește pe celelalte.
+                let tee: Vec<String> = list.iter().map(|u| format!("[f=flv:onfail=ignore]{u}")).collect();
+                a.extend([s("-flags"), s("+global_header"), s("-f"), s("tee"), tee.join("|")]);
+            }
         }
         Output::Replay { dir, seg_secs, count } => {
             a.extend([s("-force_key_frames"), format!("expr:gte(t,n_forced*{seg_secs})")]);
@@ -400,7 +508,33 @@ pub fn build_record_args(p: &RecordPlan) -> Result<Vec<String>> {
             a.extend([s("-segment_format"), s("matroska")]);
             a.push(dir.join("seg_%03d.mkv").to_string_lossy().into_owned());
         }
+        Output::VirtualCam(dev) => {
+            if p.os != Os::Linux {
+                bail!("camera virtuală este disponibilă doar pe Linux (modulul v4l2loopback)");
+            }
+            if !dev.starts_with("/dev/video") {
+                bail!("dispozitivul camerei virtuale trebuie să fie de forma /dev/videoN");
+            }
+            a.extend([s("-f"), s("v4l2"), dev.clone()]);
+        }
+        Output::MjpegPipe => a.extend([s("-f"), s("image2pipe"), s("pipe:1")]),
     }
+    Ok(a)
+}
+
+/// Argumentele pentru o fotografie făcută cu camera (un cadru, cu efecte).
+pub fn build_photo_args(os: Os, cam: &str, size: &str, fps: u32, effect_keys: &[String], out: &Path) -> Result<Vec<String>> {
+    let mut a: Vec<String> = vec![s("-hide_banner"), s("-loglevel"), s("error"), s("-y")];
+    a.extend(cam_input_args(os, cam, size, fps)?);
+    let effects = crate::effects::chain(effect_keys)?;
+    if !effects.is_empty() {
+        a.extend([s("-vf"), effects.join(",")]);
+    }
+    // Primele cadre ale unei camere reale sunt adesea întunecate: se sare peste o jumătate de secundă.
+    if cam_source_kind(cam) == CamSource::Device {
+        a.extend([s("-ss"), s("0.5")]);
+    }
+    a.extend([s("-frames:v"), s("1"), s("-update"), s("1"), out.to_string_lossy().into_owned()]);
     Ok(a)
 }
 
@@ -434,6 +568,9 @@ mod tests {
             mic: None,
             system_audio: None,
             cam: None,
+            cam_size: String::new(),
+            cam_fps: 0,
+            cam_effects: Vec::new(),
             pip: Pip::default(),
             frame_width: Some(1920),
             codec: VCodec::X264,
@@ -511,6 +648,61 @@ mod tests {
         p.output = Output::Replay { dir: PathBuf::from("d"), seg_secs: 5, count: 7 };
         let j = joined(&p);
         assert!(j.contains("-segment_time 5 -segment_wrap 7"));
+    }
+
+    #[test]
+    fn multi_rtmp_uses_tee_and_rejects_injection() {
+        let mut p = plan(Os::Linux);
+        p.output = Output::Rtmp("rtmp://a/live/1, rtmps://b/live/2".into());
+        let j = joined(&p);
+        assert!(j.ends_with("-flags +global_header -f tee [f=flv:onfail=ignore]rtmp://a/live/1|[f=flv:onfail=ignore]rtmps://b/live/2"), "{j}");
+        p.output = Output::Rtmp("rtmp://a/x|[f=null]/etc/x".into());
+        assert!(build_record_args(&p).is_err());
+    }
+
+    #[test]
+    fn camera_effects_circle_sources_and_format() {
+        let mut p = plan(Os::Linux);
+        p.mode = Mode::ScreenAndCam;
+        p.cam = Some("/dev/video2".into());
+        p.cam_size = "1280x720".into();
+        p.cam_fps = 30;
+        p.cam_effects = vec!["mirror".into(), "sepia".into()];
+        p.pip.circle = true;
+        let j = joined(&p);
+        assert!(j.contains("-f v4l2 -video_size 1280x720 -framerate 30 -i /dev/video2"), "{j}");
+        assert!(j.contains("[1:v]hflip,colorchannelmixer=.393") && j.contains("scale=422:422,format=yuva420p,geq="), "{j}");
+        p.cam_effects = vec!["nu-exista".into()];
+        assert!(build_record_args(&p).is_err());
+        p.cam_effects.clear();
+        p.cam_size = "1280x720;rm".into();
+        assert!(build_record_args(&p).is_err());
+        p.cam_size.clear();
+        p.cam = Some("/tmp/demo.MP4".into());
+        assert!(joined(&p).contains("-re -stream_loop -1 -i /tmp/demo.MP4"));
+        p.cam = Some("rtsp://cam.local/stream".into());
+        assert!(joined(&p).contains("-i rtsp://cam.local/stream"));
+        assert_eq!(cam_source_kind("Integrated Camera"), CamSource::Device);
+        assert_eq!(cam_source_kind("sigla.png"), CamSource::Image);
+    }
+
+    #[test]
+    fn virtual_cam_and_netcam_outputs() {
+        let mut p = plan(Os::Linux);
+        p.mic = Some("default".into());
+        p.output = Output::VirtualCam("/dev/video10".into());
+        let j = joined(&p);
+        assert!(j.ends_with("-c:v rawvideo -f v4l2 /dev/video10") && !j.contains("pulse"), "{j}");
+        p.output = Output::VirtualCam("/etc/passwd".into());
+        assert!(build_record_args(&p).is_err());
+        p.output = Output::MjpegPipe;
+        let j = joined(&p);
+        assert!(j.contains("format=yuvj420p") && j.ends_with("-c:v mjpeg -q:v 6 -f image2pipe pipe:1"), "{j}");
+        let mut w = plan(Os::Windows);
+        w.output = Output::VirtualCam("/dev/video10".into());
+        assert!(build_record_args(&w).is_err());
+        let ph = build_photo_args(Os::Linux, "", "", 0, &["gray".into()], Path::new("/t/o.png")).unwrap().join(" ");
+        assert!(ph.contains("-f v4l2 -i /dev/video0 -vf hue=s=0 -ss 0.5 -frames:v 1"), "{ph}");
     }
 
     #[test]
