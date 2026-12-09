@@ -372,7 +372,9 @@ pub fn with_lock<R>(target: &Path, f: impl FnOnce() -> Result<R>) -> Result<R> {
         match std::fs::OpenOptions::new().write(true).create_new(true).open(&lock) {
             Ok(_) => break,
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
-                let stale = std::fs::metadata(&lock).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).map(|d| d.as_secs() >= 10).unwrap_or(true);
+                // Dacă metadatele lipsesc, blocarea tocmai a fost eliberată: reîncercăm, nu o ștergem
+                // (altfel am putea șterge blocarea proaspătă a altui fir).
+                let stale = std::fs::metadata(&lock).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).map(|d| d.as_secs() >= 10).unwrap_or(false);
                 if stale {
                     let _ = std::fs::remove_file(&lock);
                 } else if start.elapsed().as_secs() >= 5 {
