@@ -49,9 +49,15 @@ pub enum InputKind {
     Click { x: i32, y: i32, button: u8 },
     /// Apăsare de tastă, deja transformată în etichetă lizibilă („Ctrl+S”, „Enter”, „F5”).
     Key { label: String },
+    /// Poziția indicatorului (eșantionată de ~20 de ori pe secundă, doar când se schimbă), pentru urmărirea lină a cursorului.
+    Move { x: i32, y: i32 },
 }
 
 impl InputEvent {
+    pub fn mv(t_ms: u64, x: i32, y: i32) -> Self {
+        InputEvent { t_ms, kind: InputKind::Move { x, y } }
+    }
+
     pub fn click(t_ms: u64, x: i32, y: i32, button: u8) -> Self {
         InputEvent { t_ms, kind: InputKind::Click { x, y, button } }
     }
@@ -67,6 +73,8 @@ pub struct LogOptions {
     /// `false` (implicit): numai taste netipăribile și combinații cu Ctrl/Alt/Super.
     /// `true`: toate tastele, inclusiv caracterele tipăribile — ATENȚIE, pot fi parole.
     pub all_keys: bool,
+    /// Notează și mișcarea indicatorului (fișierul de evenimente crește: ~20 de intrări pe secundă de mișcare).
+    pub track_moves: bool,
 }
 
 /// Scrie evenimentele ca JSON. Pe Unix fișierul este creat cu drepturi 0600 (conține date despre tastare).

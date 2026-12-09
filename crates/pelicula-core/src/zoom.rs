@@ -43,23 +43,30 @@ pub struct Frame {
 }
 
 /// Țintele nenetezite: ultimul clic activ ține zoom-ul; altfel imaginea întreagă, centrată.
-fn target(clicks: &[Click], t: f64, o: &Options, w: f64, h: f64) -> (f64, f64, f64) {
+fn target(clicks: &[Click], moves: &[Click], t: f64, o: &Options, w: f64, h: f64) -> (f64, f64, f64) {
     let lead = 0.25; // începe puțin înainte de clic, ca privirea să ajungă la timp
     match clicks.iter().rev().find(|c| c.t - lead <= t && t <= c.t + o.hold) {
-        Some(c) => (c.x, c.y, o.zoom),
+        Some(c) => {
+            // cât ține zoom-ul, camera urmărește cursorul (dacă a fost înregistrat), nu doar locul clicului
+            let cur = moves.iter().rev().find(|m| m.t <= t.max(c.t)).filter(|m| m.t >= c.t - 1.0);
+            match cur {
+                Some(m) => (m.x, m.y, o.zoom),
+                None => (c.x, c.y, o.zoom),
+            }
+        }
         None => (w / 2.0, h / 2.0, 1.0),
     }
 }
 
 /// Traiectoria netezită (centru + zoom) a camerei virtuale.
-pub fn path(clicks: &[Click], duration: f64, w: f64, h: f64, o: &Options) -> Vec<Frame> {
+pub fn path(clicks: &[Click], moves: &[Click], duration: f64, w: f64, h: f64, o: &Options) -> Vec<Frame> {
     let dt = 1.0 / o.rate.max(1.0);
     let k = 1.0 - (-dt / o.smooth.max(0.05)).exp();
     let (mut cx, mut cy, mut z) = (w / 2.0, h / 2.0, 1.0);
     let mut out = Vec::new();
     let mut t = 0.0;
     while t <= duration + dt {
-        let (tx, ty, tz) = target(clicks, t, o, w, h);
+        let (tx, ty, tz) = target(clicks, moves, t, o, w, h);
         cx += (tx - cx) * k;
         cy += (ty - cy) * k;
         z += (tz - z) * k;
@@ -95,7 +102,7 @@ pub struct Report {
 }
 
 /// Aplică auto-zoom pe `src`, după clicurile date (secunde de la începutul clipului, coordonate în clip).
-pub fn apply(ffmpeg: &Path, src: &Path, clicks: &[Click], o: &Options) -> Result<Report> {
+pub fn apply(ffmpeg: &Path, src: &Path, clicks: &[Click], moves: &[Click], o: &Options) -> Result<Report> {
     if clicks.is_empty() {
         bail!("{}", tr!("nu există niciun clic pe baza căruia să se facă zoom (înregistrați cu --clicks)"));
     }
@@ -105,7 +112,7 @@ pub fn apply(ffmpeg: &Path, src: &Path, clicks: &[Click], o: &Options) -> Result
         bail!("{}", tr!("nu pot determina durata clipului"));
     }
     let (fw, fh) = (vw as f64, vh as f64);
-    let frames = path(clicks, duration, fw, fh, o);
+    let frames = path(clicks, moves, duration, fw, fh, o);
     let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
     let cmd = std::env::temp_dir().join(format!("pelicula-zoom-{}-{stamp}.txt", std::process::id()));
     std::fs::write(&cmd, sendcmd(&frames, fw, fh))?;
@@ -154,13 +161,23 @@ mod tests {
     #[test]
     fn camera_zooms_towards_click_and_returns_smoothly() {
         let clicks = [Click { t: 2.0, x: 1500.0, y: 200.0 }];
-        let p = path(&clicks, 8.0, 1920.0, 1080.0, &O);
+        let p = path(&clicks, &[], 8.0, 1920.0, 1080.0, &O);
         let at = |t: f64| p.iter().min_by(|a, b| (a.t - t).abs().total_cmp(&(b.t - t).abs())).copied().unwrap();
         assert!((at(0.5).z - 1.0).abs() < 1e-9, "before the click: no zoom");
         assert!(at(2.8).z > 1.7 && at(2.8).cx > 1300.0, "during: zoomed on the click");
         assert!(at(7.5).z < 1.05 && (at(7.5).cx - 960.0).abs() < 60.0, "long after: back to full frame");
         // smooth: no step bigger than a fraction of the full change between two samples
         assert!(p.windows(2).all(|w| (w[1].z - w[0].z).abs() < 0.45));
+    }
+
+    #[test]
+    fn camera_follows_the_recorded_cursor_while_zoomed() {
+        let clicks = [Click { t: 2.0, x: 400.0, y: 300.0 }];
+        let moves: Vec<Click> = (0..20).map(|i| Click { t: 2.0 + i as f64 * 0.05, x: 400.0 + i as f64 * 60.0, y: 300.0 }).collect();
+        let with = path(&clicks, &moves, 6.0, 1920.0, 1080.0, &O);
+        let without = path(&clicks, &[], 6.0, 1920.0, 1080.0, &O);
+        let at = |p: &[Frame], t: f64| p.iter().min_by(|a, b| (a.t - t).abs().total_cmp(&(b.t - t).abs())).copied().unwrap();
+        assert!(at(&with, 2.9).cx > at(&without, 2.9).cx + 100.0, "the camera moves right with the cursor");
     }
 
     #[test]
@@ -174,7 +191,7 @@ mod tests {
 
     #[test]
     fn sendcmd_has_one_line_per_step() {
-        let p = path(&[Click { t: 1.0, x: 10.0, y: 10.0 }], 2.0, 1280.0, 720.0, &O);
+        let p = path(&[Click { t: 1.0, x: 10.0, y: 10.0 }], &[], 2.0, 1280.0, 720.0, &O);
         let s = sendcmd(&p, 1280.0, 720.0);
         assert_eq!(s.lines().count(), p.len());
         assert!(s.lines().next().unwrap().starts_with("0.000 crop w "));

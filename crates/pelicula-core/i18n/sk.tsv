@@ -193,3 +193,7 @@ srv_password	Vyžaduje sa heslo.
 srv_open_link	Otvorte odkaz na prehliadanie.
 srv_method	Metóda nie je povolená.
 compact	Komprimovať (menší súbor)
+silence_btn	Odstrániť pauzy
+vertical_btn	Zvislý formát 9:16
+zoom_btn	Automatické priblíženie na kliknutia
+redact_btn	Skryť citlivé údaje

@@ -193,3 +193,7 @@ srv_password	Jelszó szükséges.
 srv_open_link	Nyissa meg a megtekintési hivatkozást.
 srv_method	A módszer nem engedélyezett.
 compact	Tömörítés (kisebb fájl)
+silence_btn	Szünetek eltávolítása
+vertical_btn	Álló formátum 9:16
+zoom_btn	Automatikus nagyítás kattintásra
+redact_btn	Érzékeny adatok elrejtése

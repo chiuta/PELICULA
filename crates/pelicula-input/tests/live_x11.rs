@@ -5,7 +5,11 @@
 #![cfg(all(unix, not(target_os = "macos")))]
 
 use pelicula_input::{EventLogger, InputEvent, InputKind, LogOptions};
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
+
+/// Testele injectează evenimente pe același afișaj: nu pot rula în paralel.
+static DISPLAY_LOCK: Mutex<()> = Mutex::new(());
 use x11rb::connection::Connection;
 use x11rb::protocol::xproto::ConnectionExt as _;
 use x11rb::protocol::xtest::ConnectionExt as _;
@@ -85,6 +89,7 @@ fn labels(ev: &[InputEvent]) -> Vec<String> {
         .map(|e| match &e.kind {
             InputKind::Click { x, y, button } => format!("click {x},{y} b{button}"),
             InputKind::Key { label } => format!("key {label}"),
+            InputKind::Move { x, y } => format!("move {x},{y}"),
         })
         .collect()
 }
@@ -95,6 +100,7 @@ fn jurnalizatorul_vede_xtest_si_respecta_filtrul() {
         eprintln!("SĂRIT: PELICULA_TEST_DISPLAY nu este setat");
         return;
     };
+    let _lock = DISPLAY_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let inj = Injector::new(&display);
 
     // 1. Nimic înainte de `start`.
@@ -134,7 +140,7 @@ fn jurnalizatorul_vede_xtest_si_respecta_filtrul() {
     assert!(events[0].t_ms >= 150 && events.last().unwrap().t_ms <= elapsed, "timpi neplauzibili: {events:#?} (scurs: {elapsed} ms)");
 
     // 4. Cu `all_keys` cerut explicit se notează și textul.
-    let logger = EventLogger::start(&display, LogOptions { all_keys: true }).unwrap();
+    let logger = EventLogger::start(&display, LogOptions { all_keys: true, ..LogOptions::default() }).unwrap();
     inj.chord(&[XK_S]);
     inj.chord(&[XK_SHIFT_L, XK_S]);
     inj.chord(&[XK_SHIFT_L, XK_1]);
@@ -144,4 +150,28 @@ fn jurnalizatorul_vede_xtest_si_respecta_filtrul() {
 
     // 5. Un afișaj inexistent dă eroare, nu panică.
     assert!(EventLogger::start(":7919", LogOptions::default()).is_err());
+}
+
+#[test]
+fn miscarea_indicatorului_se_noteaza_doar_la_cerere() {
+    let Some(display) = std::env::var("PELICULA_TEST_DISPLAY").ok().filter(|d| !d.is_empty()) else {
+        eprintln!("SĂRIT: PELICULA_TEST_DISPLAY nu este setat");
+        return;
+    };
+    let _lock = DISPLAY_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let inj = Injector::new(&display);
+    // fără cerere: nicio mișcare notată
+    let logger = EventLogger::start(&display, LogOptions::default()).unwrap();
+    inj.fake(MOTION, 0, 100, 100);
+    inj.settle();
+    assert!(logger.stop().is_empty());
+    // cu cerere: pozițiile apar, în ordine, fără dubluri
+    let logger = EventLogger::start(&display, LogOptions { track_moves: true, ..LogOptions::default() }).unwrap();
+    for (x, y) in [(200, 150), (400, 300), (400, 300), (800, 500)] {
+        inj.fake(MOTION, 0, x, y);
+        inj.settle();
+    }
+    let ev = logger.stop();
+    let moves: Vec<String> = labels(&ev);
+    assert_eq!(moves, ["move 200,150", "move 400,300", "move 800,500"], "{ev:#?}");
 }

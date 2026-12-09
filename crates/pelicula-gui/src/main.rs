@@ -320,7 +320,7 @@ impl App {
                     // Jurnalul de clicuri/scurtături pornește odată cu captura (doar la înregistrarea în fișier).
                     if (self.s.highlight_clicks || self.s.highlight_keys) && req.kind == Kind::File {
                         let display = screens::effective_display(&self.s.display);
-                        if let Ok(l) = pelicula_input::EventLogger::start(&display, pelicula_input::LogOptions { all_keys: false }) {
+                        if let Ok(l) = pelicula_input::EventLogger::start(&display, pelicula_input::LogOptions { all_keys: false, track_moves: false }) {
                             self.logger = Some((l, rec.since_capture_start().as_millis() as u64));
                         }
                     }
@@ -382,6 +382,7 @@ impl App {
             .filter(|e| match e.kind {
                 pelicula_input::InputKind::Click { .. } => clicks,
                 pelicula_input::InputKind::Key { .. } => keys,
+                pelicula_input::InputKind::Move { .. } => false,
             })
             .map(|mut e| {
                 e.t_ms += offset;
@@ -1078,6 +1079,38 @@ impl App {
                         if item.kind == ItemKind::Video && ui.button(t("gif")).clicked() {
                             let (s, p) = (self.s.clone(), path.clone());
                             self.run_job(ctx, move || finish_job(&s, post::to_gif(&ffmpeg::locate(&s)?, &p, 12, 800)?));
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("silence_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || match post::remove_silence(&ffmpeg::locate(&s)?, &p, -35.0, 0.8)? {
+                                Some((out, _)) => finish_job(&s, out),
+                                None => Ok(tr!("nu am găsit pauze de scos").to_string()),
+                            });
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("vertical_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || finish_job(&s, post::reframe(&ffmpeg::locate(&s)?, &p, "9:16")?));
+                        }
+                        if item.kind == ItemKind::Video && path.with_extension("evenimente.json").is_file() && ui.button(t("zoom_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                let ev = pelicula_input::load(&p.with_extension("evenimente.json"))?;
+                                let clicks: Vec<pelicula_core::zoom::Click> = ev
+                                    .iter()
+                                    .filter_map(|e| match e.kind {
+                                        pelicula_input::InputKind::Click { x, y, .. } => {
+                                            Some(pelicula_core::zoom::Click { t: e.t_ms as f64 / 1000.0, x: x as f64, y: y as f64 })
+                                        }
+                                        _ => None,
+                                    })
+                                    .collect();
+                                let r = pelicula_core::zoom::apply(&ffmpeg::locate(&s)?, &p, &clicks, &[], &pelicula_core::zoom::Options::default())?;
+                                finish_job(&s, r.dst)
+                            });
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("redact_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || finish_job(&s, pelicula_core::redact::redact(&ffmpeg::locate(&s)?, &p, &[])?.dst));
                         }
                         if item.kind == ItemKind::Video && ui.button(t("compact")).clicked() {
                             let (s, p) = (self.s.clone(), path.clone());

@@ -193,3 +193,7 @@ srv_password	Pasvorto necesas.
 srv_open_link	Malfermu la spektan ligilon.
 srv_method	Metodo ne permesata.
 compact	Densigi (pli malgranda dosiero)
+silence_btn	Forigi paŭzojn
+vertical_btn	Vertikala formato 9:16
+zoom_btn	Aŭtomata zomo ĉe klakoj
+redact_btn	Kaŝi sentemajn datumojn

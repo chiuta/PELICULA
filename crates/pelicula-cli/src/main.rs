@@ -92,6 +92,9 @@ struct RecordArgs {
     /// Microfonul și sunetul sistemului pe piste separate
     #[arg(long)]
     separate_audio: bool,
+    /// Notează și mișcarea cursorului, pentru `pelicula zoom` care urmărește lin cursorul (Linux/X11)
+    #[arg(long)]
+    cursor_track: bool,
     /// Zona capturată urmărește cursorul (Linux/X11)
     #[arg(long)]
     follow_mouse: bool,
@@ -650,9 +653,9 @@ fn record(a: RecordArgs) -> Result<()> {
     // Jurnalul de clicuri și taste pornește odată cu captura și se oprește odată cu ea.
     let mut logger = None;
     let mut log_offset_ms = 0u64;
-    if a.clicks || a.keys {
+    if a.clicks || a.keys || a.cursor_track {
         let display = screens::effective_display(&settings.display);
-        match pelicula_input::EventLogger::start(&display, pelicula_input::LogOptions { all_keys: a.all_keys }) {
+        match pelicula_input::EventLogger::start(&display, pelicula_input::LogOptions { all_keys: a.all_keys, track_moves: a.cursor_track }) {
             Ok(l) => {
                 log_offset_ms = rec.since_capture_start().as_millis() as u64;
                 logger = Some(l);
@@ -716,6 +719,7 @@ fn record(a: RecordArgs) -> Result<()> {
             .filter(|e| match e.kind {
                 pelicula_input::InputKind::Click { .. } => a.clicks,
                 pelicula_input::InputKind::Key { .. } => a.keys,
+                pelicula_input::InputKind::Move { .. } => a.cursor_track,
             })
             .map(|mut e| {
                 e.t_ms += log_offset_ms;
@@ -1090,17 +1094,23 @@ fn run() -> Result<()> {
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
             let events = pelicula_input::load(&events_path(&src))?;
-            let clicks: Vec<pelicula_core::zoom::Click> = events
-                .iter()
-                .filter_map(|e| match e.kind {
-                    pelicula_input::InputKind::Click { x, y, .. } => {
-                        Some(pelicula_core::zoom::Click { t: e.t_ms as f64 / 1000.0, x: x as f64 - ox, y: y as f64 - oy })
-                    }
-                    _ => None,
-                })
-                .collect();
+            let pick = |want_move: bool| -> Vec<pelicula_core::zoom::Click> {
+                events
+                    .iter()
+                    .filter_map(|e| match e.kind {
+                        pelicula_input::InputKind::Click { x, y, .. } if !want_move => {
+                            Some(pelicula_core::zoom::Click { t: e.t_ms as f64 / 1000.0, x: x as f64 - ox, y: y as f64 - oy })
+                        }
+                        pelicula_input::InputKind::Move { x, y } if want_move => {
+                            Some(pelicula_core::zoom::Click { t: e.t_ms as f64 / 1000.0, x: x as f64 - ox, y: y as f64 - oy })
+                        }
+                        _ => None,
+                    })
+                    .collect()
+            };
+            let (clicks, moves) = (pick(false), pick(true));
             let o = pelicula_core::zoom::Options { zoom: zoom.clamp(1.2, 4.0), hold: hold.clamp(0.5, 10.0), ..Default::default() };
-            let r = pelicula_core::zoom::apply(&ffmpeg::locate(&settings)?, &src, &clicks, &o)?;
+            let r = pelicula_core::zoom::apply(&ffmpeg::locate(&settings)?, &src, &clicks, &moves, &o)?;
             eprintln!("{}", tr!("clicuri urmărite: {}", r.clicks));
             finish(r.dst, &settings)?
         }

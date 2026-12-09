@@ -193,3 +193,7 @@ srv_password	Wymagane jest hasło.
 srv_open_link	Otwórz link do oglądania.
 srv_method	Metoda niedozwolona.
 compact	Kompresuj (mniejszy plik)
+silence_btn	Usuń pauzy
+vertical_btn	Format pionowy 9:16
+zoom_btn	Autozoom na kliknięcia
+redact_btn	Ukryj dane wrażliwe

@@ -193,3 +193,7 @@ srv_password	Kërkohet një fjalëkalim.
 srv_open_link	Hapni lidhjen e shikimit.
 srv_method	Metoda nuk lejohet.
 compact	Ngjeshe (skedar më i vogël)
+silence_btn	Hiq pauzat
+vertical_btn	Format vertikal 9:16
+zoom_btn	Zmadhim automatik te klikimet
+redact_btn	Fshih të dhënat e ndjeshme

@@ -193,3 +193,7 @@ srv_password	Parola gerekli.
 srv_open_link	Görüntüleme bağlantısını açın.
 srv_method	Yönteme izin verilmiyor.
 compact	Sıkıştır (daha küçük dosya)
+silence_btn	Duraklamaları kaldır
+vertical_btn	Dikey biçim 9:16
+zoom_btn	Tıklamalara otomatik yakınlaştır
+redact_btn	Hassas verileri gizle

@@ -193,3 +193,7 @@ srv_password	È richiesta una password.
 srv_open_link	Apri il link di visualizzazione.
 srv_method	Metodo non consentito.
 compact	Comprimi (file più piccolo)
+silence_btn	Rimuovi le pause
+vertical_btn	Formato verticale 9:16
+zoom_btn	Zoom automatico sui clic
+redact_btn	Nascondi dati sensibili

@@ -193,3 +193,7 @@ srv_password	Ein Passwort ist erforderlich.
 srv_open_link	Öffnen Sie den Ansichtslink.
 srv_method	Methode nicht erlaubt.
 compact	Komprimieren (kleinere Datei)
+silence_btn	Pausen entfernen
+vertical_btn	Hochformat 9:16
+zoom_btn	Auto-Zoom auf Klicks
+redact_btn	Sensible Daten verdecken

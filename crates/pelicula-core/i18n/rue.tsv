@@ -193,3 +193,7 @@ srv_password	Потребне є гесло.
 srv_open_link	Отворте одказ на оглядане.
 srv_method	Метода не є позволена.
 compact	Стиснути (меншый файл)
+silence_btn	Забрати паузы
+vertical_btn	Вертикалный формат 9:16
+zoom_btn	Автозум на кліки
+redact_btn	Сховати чутливы дата

@@ -63,6 +63,8 @@ struct State {
     /// Modificatorii care erau deja apăsați la pornire (până la prima lor eliberare).
     initial: Mods,
     events: Vec<InputEvent>,
+    last_move: Instant,
+    last_pos: (i32, i32),
 }
 
 impl State {
@@ -125,6 +127,22 @@ impl State {
         self.events.push(InputEvent::click(t_ms, i32::from(p.root_x), i32::from(p.root_y), button.min(255) as u8));
     }
 
+    /// Notează poziția indicatorului la cel mult 50 ms, doar dacă s-a mișcat.
+    fn sample_move(&mut self) {
+        if !self.opts.track_moves || self.last_move.elapsed() < Duration::from_millis(50) {
+            return;
+        }
+        self.last_move = Instant::now();
+        let t_ms = self.now_ms();
+        if let Ok(Ok(p)) = self.conn.query_pointer(self.root).map(|c| c.reply()) {
+            let pos = (i32::from(p.root_x), i32::from(p.root_y));
+            if pos != self.last_pos {
+                self.last_pos = pos;
+                self.events.push(InputEvent::mv(t_ms, pos.0, pos.1));
+            }
+        }
+    }
+
     fn handle(&mut self, ev: Event) {
         match ev {
             Event::XinputRawKeyPress(e) => {
@@ -177,13 +195,25 @@ impl EventLogger {
 
         let stop = Arc::new(AtomicBool::new(false));
         let stop_thread = Arc::clone(&stop);
-        let mut st = State { conn, root, keymap, opts, t0: Instant::now(), held: HashSet::new(), initial, events: Vec::new() };
+        let mut st = State {
+            conn,
+            root,
+            keymap,
+            opts,
+            t0: Instant::now(),
+            held: HashSet::new(),
+            initial,
+            events: Vec::new(),
+            last_move: Instant::now(),
+            last_pos: (i32::MIN, i32::MIN),
+        };
         let thread = std::thread::Builder::new()
             .name("pelicula-input".into())
             .spawn(move || {
                 // Oprirea este verificată înaintea fiecărui eveniment: după `stop` nu se mai notează nimic,
                 // iar conexiunea se închide la ieșirea din fir.
                 while !stop_thread.load(Ordering::SeqCst) {
+                    st.sample_move();
                     match st.conn.poll_for_event() {
                         Ok(Some(ev)) => st.handle(ev),
                         Ok(None) => std::thread::sleep(Duration::from_millis(3)),
