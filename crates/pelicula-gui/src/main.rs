@@ -198,7 +198,13 @@ impl App {
         let monitors = screens::list_monitors(Os::current(), &s.display, ff.as_deref());
         let error = if ff.is_none() { i18n::t_ui(&s.language, "no_ffmpeg").to_string() } else { String::new() };
         App {
-            tab: Tab::Record,
+            tab: match std::env::var("PELICULA_TAB").as_deref() {
+                Ok("capture") => Tab::Capture,
+                Ok("library") => Tab::Library,
+                Ok("share") => Tab::Share,
+                Ok("settings") => Tab::Settings,
+                _ => Tab::Record,
+            },
             mode: Mode::Screen,
             target_kind: TargetKind::Full,
             monitor_idx: 0,

@@ -1,0 +1,31 @@
+name: Pagina de prezentare
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "crates/pelicula-core/src/i18n.rs"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-26.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruiește pagina și verifică
+        run: |
+          python3 site/build.py --strict
+          git diff --exit-code site || { echo "site/ nu este la zi: rulați python3 site/build.py"; exit 1; }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

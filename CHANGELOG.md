@@ -6,6 +6,8 @@
 - Idiș (de la dreapta la stânga) în interfața grafică și în pagina de vizionare (`dir="rtl"`); font DejaVu Sans încorporat pentru armeană și idiș.
 - README în 27 de limbi (`README.<cod>.md`, bară de limbi generată de `scripts/langbar.py`).
 - Pagină de prezentare în 27 de limbi (`site/`, construită cu `site/build.py`; fără scripturi externe, cu CSP prin hash).
+- Pagină de prezentare refăcută în stilul paginilor aplicațiilor Rust de pe chiuta.ro: erou cu povestea înregistrare → marcare → partajare → vizionare, capturi reale ale interfeței în fiecare limbă, comenzi copiabile, avertismente sincere; flux GitHub Pages (`.github/workflows/pages.yml`).
+- Variabila `PELICULA_TAB` (record, capture, library, share, settings) alege fila de pornire a interfeței grafice.
 - Traducerile noi sunt asistate de IA și nerevizuite de vorbitori nativi.
 
 ## 0.1.0-alpha.4 — 2026-12-09
