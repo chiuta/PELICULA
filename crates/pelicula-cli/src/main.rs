@@ -244,6 +244,19 @@ enum Cmd {
         #[arg(long, default_value_t = 0.8)]
         min: f64,
     },
+    /// Împarte clipul în capitole după schimbările de scenă (euristic; titluri „Capitolul N”), fără recodificare
+    Chapters {
+        item: String,
+        /// Sensibilitatea la schimbări de scenă (0,05–0,9; mai mic = mai multe capitole)
+        #[arg(long, default_value_t = 0.3)]
+        threshold: f64,
+        /// Cea mai scurtă distanță dintre capitole, în secunde
+        #[arg(long, default_value_t = 20.0)]
+        min_gap: f64,
+        /// Numărul maxim de capitole
+        #[arg(long, default_value_t = 12)]
+        max: usize,
+    },
     /// Refă clipul pentru rețele sociale: 9:16, 1:1 sau 4:5, cu fundal estompat în loc de benzi negre
     Reframe {
         item: String,
@@ -1142,6 +1155,15 @@ fn run() -> Result<()> {
                     finish(out, &settings)?
                 }
                 None => eprintln!("{}", tr!("nu am găsit pauze de scos")),
+            }
+        }
+        Cmd::Chapters { item, threshold, min_gap, max } => {
+            match pelicula_core::chapters::apply(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, threshold, min_gap, max.clamp(2, 100))? {
+                Some(c) => {
+                    eprintln!("{}", tr!("capitole create: {}", c.starts.len()));
+                    finish(c.dst, &settings)?
+                }
+                None => eprintln!("{}", tr!("nu am găsit unde să împart clipul în capitole")),
             }
         }
         Cmd::Reframe { item, ratio } => finish(post::reframe(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &ratio)?, &settings)?,

@@ -437,3 +437,7 @@ a rămas {} s	{} s restantes
 nu am găsit pauze de scos	aucune pause à supprimer
 Rețea locală, HTTP simplu: folosiți doar o rețea de încredere. Ctrl+C oprește sesiunea.	Rețea locală, HTTP simplu: folosiți doar o rețea de încredere. Ctrl+C oprește sesiunea.
 Rețea locală, HTTP simplu: folosiți doar o rețea de încredere. Ctrl+C oprește sesiunea.	Réseau local, HTTP simple : n’utilisez qu’un réseau de confiance. Ctrl+C arrête la session.
+Capitolul {}	Chapitre {}
+nu am găsit unde să împart clipul în capitole	impossible de trouver où découper le clip en chapitres
+capitole create: {}	chapitres créés : {}
+capitolele merg doar în mp4, mkv, mov sau webm	les chapitres ne fonctionnent qu’en mp4, mkv, mov ou webm

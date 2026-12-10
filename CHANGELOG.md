@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- **`pelicula chapters`**: împarte un clip în capitole după schimbările de scenă (euristic, titluri „Capitolul N”), fără recodificare; scrie capitolele în fișier și un `.vtt` alăturat. Funcționează în mp4, mkv, mov și webm. Verificat pe un clip cu 3 scene.
+
 - Butonul de zoom din GUI urmărește acum și mișcarea cursorului, când înregistrarea a fost făcută cu `--cursor-track`. Blocarea fișierelor nu mai șterge o blocare proaspătă a altui proces. Avertizarea `pair` e tradusă în toate limbile.
 
 - **`pelicula pair`**: primește fișiere de pe telefon — cod QR în terminal, iar telefonul trimite înregistrări din browser (fără aplicații) direct în folder și în bibliotecă. Jeton aleator de 128 de biți, sesiune cu expirare, limită de octeți, extensii permise; HTTP simplu doar în rețeaua locală. Aplicațiile Android/iOS nu s-au modificat. **Montaj în editorul vizual**: segmente adăugate din selecție, listate și șterse individual, apoi asamblate cu `cut`. Mesajul de avertizare al `pair` este tradus doar în română și engleză.

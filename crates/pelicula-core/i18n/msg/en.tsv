@@ -436,3 +436,7 @@ raport necunoscut: {} (folosiți 9:16, 1:1 sau 4:5)	unknown ratio: {} (use 9:16,
 a rămas {} s	{} s remaining
 nu am găsit pauze de scos	no pauses found to remove
 Rețea locală, HTTP simplu: folosiți doar o rețea de încredere. Ctrl+C oprește sesiunea.	Local network, plain HTTP: use only a trusted network. Ctrl+C stops the session.
+Capitolul {}	Chapter {}
+nu am găsit unde să împart clipul în capitole	could not find where to split the clip into chapters
+capitole create: {}	chapters created: {}
+capitolele merg doar în mp4, mkv, mov sau webm	chapters work only in mp4, mkv, mov or webm
