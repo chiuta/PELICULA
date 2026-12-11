@@ -122,11 +122,8 @@ pub fn keep_ranges(words: &[Word], removed: &[bool], duration: f64) -> Vec<(f64,
         while j + 1 < words.len() && removed[j + 1] {
             j += 1;
         }
-        let from = if i == 0 {
-            0.0
-        } else {
-            mid(words[(0..i).rev().find(|&k| !removed[k]).map_or(0, |k| k)].end, words[i].start, i > 0 && (0..i).any(|k| !removed[k]))
-        };
+        let from =
+            if i == 0 { 0.0 } else { mid(words[(0..i).rev().find(|&k| !removed[k]).unwrap_or(0)].end, words[i].start, i > 0 && (0..i).any(|k| !removed[k])) };
         let to = match (j + 1..words.len()).find(|&k| !removed[k]) {
             Some(k) => mid(words[j].end, words[k].start, true),
             None => duration,

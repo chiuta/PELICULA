@@ -211,7 +211,7 @@ fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64,
             };
             let declared = req.body_length().unwrap_or(0) as u64;
             // Scădere atomică: două încărcări simultane nu pot depăși împreună limita.
-            if declared == 0 || quota.fetch_update(Ordering::SeqCst, Ordering::SeqCst, |l| l.checked_sub(declared)).is_err() {
+            if declared == 0 || !take_quota(quota, declared) {
                 let _ = req.respond(plain(413, "too large"));
                 return;
             }
@@ -239,6 +239,18 @@ fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64,
         }
         _ => {
             let _ = req.respond(plain(405, "method not allowed"));
+        }
+    }
+}
+
+/// Scade `n` din cota rămasă, atomic; `false` dacă nu mai rămâne destul (bucla compare-exchange merge pe orice versiune de Rust).
+fn take_quota(quota: &std::sync::atomic::AtomicU64, n: u64) -> bool {
+    let mut cur = quota.load(Ordering::SeqCst);
+    loop {
+        let Some(next) = cur.checked_sub(n) else { return false };
+        match quota.compare_exchange(cur, next, Ordering::SeqCst, Ordering::SeqCst) {
+            Ok(_) => return true,
+            Err(seen) => cur = seen,
         }
     }
 }
