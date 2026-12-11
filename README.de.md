@@ -8,7 +8,7 @@
 
 PELICULA ist eine Clean-Room-Neuimplementierung von Grund auf für die Werkzeugkategorie „Bildschirm aufnehmen und sofort einen Link senden“. Der entscheidende Unterschied: Der Link zeigt auf **Ihren eigenen Rechner oder Server**, nicht auf die Cloud eines Dritten.
 
-> Status: `0.1.0-alpha.7`. Durchgängig unter Linux/X11 verifiziert. Die Codepfade für Windows und macOS sind geschrieben und per Unit-Test geprüft, **wurden aber noch nicht auf echten Rechnern ausgeführt** – siehe [Bekannte Einschränkungen](#bekannte-einschränkungen).
+> Status: `0.1.0-alpha.8`. Durchgängig unter Linux/X11 verifiziert. Die Codepfade für Windows und macOS sind geschrieben und per Unit-Test geprüft, **wurden aber noch nicht auf echten Rechnern ausgeführt** – siehe [Bekannte Einschränkungen](#bekannte-einschränkungen).
 
 ## Funktionen
 
@@ -47,6 +47,8 @@ Nehmen Sie ein Verfahren einmal auf. PELICULA macht daraus eine Schritt-für-Sch
 - **Live-Anleitung und lokaler KI-Zugriff.** Der Coach liest Ihren echten Bildschirm und sagt, bei welchem Schritt Sie sind; ein lokaler MCP-Server, nur lesend, lässt einen KI-Assistenten Ihre Anleitungen lesen, ohne dass sie Ihren Rechner verlassen.
 
 📖 Dokumentation: [GUIDES.de.md](docs/GUIDES.de.md)
+
+🔒 Version 0.1.0-alpha.8 folgt auf ein adversariales Sicherheitsaudit: strenge Signaturprüfung bei Mitsignaturen, ein neues Schlüssel-Salt bei jeder Ticket-Übertragung, Limits am Relay, Brute-Force-Schutz für geteilte Links und vollständigere Schwärzung von IBANs und Passwörtern.
 
 ### Sprachen (alpha.5)
 

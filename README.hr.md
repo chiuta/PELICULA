@@ -10,7 +10,7 @@ PELICULA je „clean-room” implementacija od nule za kategoriju alata „snimi
 i odmah pošalji poveznicu”. Ključna razlika: poveznica vodi na **vaše vlastito
 računalo ili poslužitelj**, a ne u tuđi oblak.
 
-> Stanje: `0.1.0-alpha.7`. Provjereno od početka do kraja na Linux/X11. Putovi
+> Stanje: `0.1.0-alpha.8`. Provjereno od početka do kraja na Linux/X11. Putovi
 > koda za Windows i macOS napisani su i testirani jediničnim testovima, ali
 > **još nisu pokrenuti na stvarnim računalima** — vidi [Poznata ograničenja](#poznata-ograničenja).
 
@@ -76,6 +76,8 @@ Snimite postupak jednom. PELICULA ga pretvara u vodič korak po korak, kviz, int
 - **Vodič uživo i lokalni pristup za AI.** Coach čita vaš stvarni zaslon i kaže na kojem ste koraku; lokalni MCP poslužitelj samo za čitanje omogućuje AI asistentu da čita vaše vodiče bez da napuste računalo.
 
 📖 Dokumentacija: [GUIDES.hr.md](docs/GUIDES.hr.md)
+
+🔒 Verzija 0.1.0-alpha.8 slijedi nakon suparničke sigurnosne revizije: stroga provjera potpisa kod supotpisa, nova sol ključa pri svakom prijenosu putem karte, ograničenja na releju, zaštita od pogađanja lozinke za dijeljene poveznice i potpunije skrivanje IBAN-ova i lozinki.
 
 ### Jezici (alpha.5)
 

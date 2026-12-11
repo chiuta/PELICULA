@@ -10,7 +10,7 @@ PELICULA është një zbatim "clean-room", i shkruar nga e para, i kategorisë s
 mjeteve "regjistro ekranin tim dhe dërgo menjëherë një lidhje". Dallimi kryesor:
 lidhja çon te **kompjuteri ose serveri juaj**, jo te reja kompjuterike e dikujt tjetër.
 
-> Gjendja: `0.1.0-alpha.7`. E verifikuar nga fillimi në fund në Linux/X11. Rrugët e
+> Gjendja: `0.1.0-alpha.8`. E verifikuar nga fillimi në fund në Linux/X11. Rrugët e
 > kodit për Windows dhe macOS janë shkruar dhe testuar njësi për njësi, por **nuk
 > janë ekzekutuar ende në makina reale** — shihni [Kufizime të njohura](#kufizime-të-njohura).
 
@@ -75,6 +75,8 @@ Regjistroni një procedurë vetëm një herë. PELICULA e kthen në udhëzues ha
 - **Udhëzues i drejtpërdrejtë dhe qasje lokale për IA-në.** Trajneri lexon ekranin tuaj real dhe thotë në cilin hap jeni; një server lokal MCP vetëm për lexim e lë një asistent IA të lexojë udhëzuesit tuaj pa dalë nga kompjuteri.
 
 📖 Dokumentacioni: [GUIDES.sq.md](docs/GUIDES.sq.md)
+
+🔒 Versioni 0.1.0-alpha.8 vjen pas një auditimi sigurie kundërshtar: verifikim i rreptë i nënshkrimeve te bashkënënshkrimet, kripë e re çelësi për çdo transferim me biletë, kufizime në rele, mbrojtje nga hamendësimi i fjalëkalimit për lidhjet e ndara dhe fshehje më e plotë e IBAN-eve dhe fjalëkalimeve.
 
 ### Gjuhët (alpha.5)
 

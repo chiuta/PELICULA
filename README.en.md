@@ -10,7 +10,7 @@ PELICULA is a clean-room, from-scratch implementation of the "record my screen
 and send a link straight away" category of tools. The key difference: the link
 points to **your own computer or server**, not to someone else's cloud.
 
-> Status: `0.1.0-alpha.7`. Verified end to end on Linux/X11. Windows and macOS
+> Status: `0.1.0-alpha.8`. Verified end to end on Linux/X11. Windows and macOS
 > code paths are written and unit-tested but **have not yet been run on real
 > machines** — see [Known limitations](#known-limitations).
 
@@ -73,6 +73,8 @@ Record a procedure once. PELICULA turns it into a step-by-step guide, a quiz, an
 - **Live guide and local AI access.** The coach reads your real screen and says which step you are on; a local, read-only MCP server lets an AI assistant read your guides without them leaving your computer.
 
 📖 Documentation: [GUIDES.en.md](docs/GUIDES.en.md)
+
+🔒 Version 0.1.0-alpha.8 follows an adversarial security audit: strict signature checking for co-signatures, a fresh key salt for every ticket transfer, limits on the relay, brute-force protection for shared links, and more complete redaction of IBANs and passwords.
 
 ### Languages (alpha.5)
 

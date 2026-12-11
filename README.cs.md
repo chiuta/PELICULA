@@ -10,7 +10,7 @@ PELICULA je zcela nová implementace metodou „clean-room“ pro kategorii nás
 typu „nahraj obrazovku a hned pošli odkaz“. Zásadní rozdíl: odkaz vede
 na **váš vlastní počítač nebo server**, ne do cizího cloudu.
 
-> Stav: `0.1.0-alpha.7`. Ověřeno od začátku do konce na Linux/X11. Kód pro
+> Stav: `0.1.0-alpha.8`. Ověřeno od začátku do konce na Linux/X11. Kód pro
 > Windows a macOS je napsaný a otestovaný jednotkovými testy, ale **zatím nebyl
 > spuštěn na skutečných počítačích** — viz [Známá omezení](#známá-omezení).
 
@@ -76,6 +76,8 @@ Nahrajte postup jednou. PELICULA z něj udělá průvodce krok za krokem, kvíz,
 - **Živý průvodce a místní přístup pro AI.** Kouč čte vaši skutečnou obrazovku a říká, v jakém kroku jste; místní MCP server jen pro čtení umožní asistentovi AI číst vaše průvodce, aniž by opustili váš počítač.
 
 📖 Dokumentace: [GUIDES.cs.md](docs/GUIDES.cs.md)
+
+🔒 Verze 0.1.0-alpha.8 následuje po adverzním bezpečnostním auditu: přísná kontrola podpisů u spolupodpisů, nová sůl klíče při každém přenosu pomocí lístku, limity na relé, ochrana proti hádání hesla u sdílených odkazů a úplnější zakrývání čísel IBAN a hesel.
 
 ### Jazyky (alpha.5)
 

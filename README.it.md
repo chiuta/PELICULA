@@ -11,7 +11,7 @@ strumenti del tipo «registro lo schermo e invio subito un link». La differenza
 fondamentale: il link punta al **tuo computer o al tuo server**, non al cloud di
 qualcun altro.
 
-> Stato: `0.1.0-alpha.7`. Verificato end to end su Linux/X11. I percorsi di
+> Stato: `0.1.0-alpha.8`. Verificato end to end su Linux/X11. I percorsi di
 > codice per Windows e macOS sono scritti e testati con unit test, ma **non sono
 > ancora stati eseguiti su macchine reali** — vedi
 > [Limitazioni note](#limitazioni-note).
@@ -79,6 +79,8 @@ Registrate una procedura una sola volta. PELICULA la trasforma in guida passo pa
 - **Guida dal vivo e accesso locale per l’IA.** Il coach legge lo schermo reale e dice a che passaggio siete; un server MCP locale, di sola lettura, permette a un assistente IA di leggere le vostre guide senza che lascino il computer.
 
 📖 Documentazione: [GUIDES.it.md](docs/GUIDES.it.md)
+
+🔒 La versione 0.1.0-alpha.8 segue un audit di sicurezza avversariale: verifica rigorosa delle firme per le cofirme, un nuovo salt della chiave a ogni trasferimento con ticket, limiti sul relay, protezione dagli attacchi a forza bruta per i link condivisi e oscuramento più completo di IBAN e password.
 
 ### Lingue (alpha.5)
 

@@ -398,6 +398,7 @@ def render(code, fixed):
 <div class="wrap">
 <h2 class="h2" data-i="sec_guides">{t("sec_guides")}</h2>
 <p class="lead" data-i="guides_d">{t("guides_d")}</p>
+<p class="lead" data-i="audit_d">{t("audit_d")}</p>
 <div class="grid">
 {feats2}
 </div>

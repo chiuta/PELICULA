@@ -11,7 +11,7 @@ temiz oda (clean-room) yöntemiyle, sıfırdan yazılmış bir uygulamasıdır. 
 fark: bağlantı, başkasının bulutuna değil **sizin kendi bilgisayarınıza veya
 sunucunuza** işaret eder.
 
-> Durum: `0.1.0-alpha.7`. Linux/X11 üzerinde uçtan uca doğrulandı. Windows ve
+> Durum: `0.1.0-alpha.8`. Linux/X11 üzerinde uçtan uca doğrulandı. Windows ve
 > macOS kod yolları yazıldı ve birim testlerinden geçti ancak **henüz gerçek
 > makinelerde çalıştırılmadı** — bkz. [Bilinen sınırlamalar](#bilinen-sınırlamalar).
 
@@ -77,6 +77,8 @@ Bir işlemi bir kez kaydedin. PELICULA onu adım adım rehbere, sınava, etkile�
 - **Canlı rehber ve yapay zekâ için yerel erişim.** Koç gerçek ekranınızı okur ve hangi adımda olduğunuzu söyler; yalnızca okuma yapan yerel bir MCP sunucusu, bir yapay zekâ asistanının rehberlerinizi bilgisayarınızdan çıkmadan okumasını sağlar.
 
 📖 Belgeler: [GUIDES.tr.md](docs/GUIDES.tr.md)
+
+🔒 Sürüm 0.1.0-alpha.8, hasımsal bir güvenlik denetiminin ardından geliyor: ortak imzalarda sıkı imza doğrulaması, her bilet aktarımında yeni bir anahtar tuzu, aktarıcıda sınırlar, paylaşılan bağlantılar için kaba kuvvet koruması ve IBAN numaralarının ile parolaların daha eksiksiz maskelenmesi.
 
 ### Diller (alpha.5)
 

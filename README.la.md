@@ -10,7 +10,7 @@ PELICULA est implementatio *clean-room*, ab initio scripta, generis instrumentor
 quae «tabulam meam recordant et statim nexum mittunt». Differentia praecipua: nexus
 ad **computatrum vel servitorem tuum** ducit, non ad nubem alienam.
 
-> Status: `0.1.0-alpha.7`. Ab initio ad finem in Linux/X11 probatum. Itinera codicis
+> Status: `0.1.0-alpha.8`. Ab initio ad finem in Linux/X11 probatum. Itinera codicis
 > pro Windows et macOS scripta et per probationes unitarias temptata sunt, sed
 > **in machinis veris nondum cucurrerunt** — vide [Limitationes notae](#limitationes-notae).
 
@@ -74,6 +74,8 @@ Proceduram semel inscribe. PELICULA eam in ductorem gradatim, quaestionarium, de
 - **Ductor vivus et aditus localis pro AI.** Exercitator tabulam tuam veram legit et dicit in quo gradu sis; servitor MCP localis, lectioni tantum, adiutorem AI ductores tuos legere sinit sine eo quod computatrum relinquant.
 
 📖 Documenta: [GUIDES.la.md](docs/GUIDES.la.md)
+
+🔒 Versio 0.1.0-alpha.8 sequitur auditum securitatis adversarium: severa subscriptionum probatio in cosubscriptionibus, novus clavis sal in omni translatione per tesseram, limites in relais, tutela contra coniecturam tesserae verbi pro nexibus communicatis, et plenior IBAN et tesserarum verborum occultatio.
 
 ### Linguae (alpha.5)
 

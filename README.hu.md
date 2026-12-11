@@ -8,7 +8,7 @@
 
 A PELICULA a „rögzítsd a képernyőm, és azonnal küldj egy linket” típusú eszközök tiszta szobás (clean-room), nulláról írt megvalósítása. A lényeges különbség: a link **a saját számítógépedre vagy szerveredre** mutat, nem valaki más felhőjébe.
 
-> Állapot: `0.1.0-alpha.7`. Linux/X11 alatt végponttól végpontig ellenőrizve. A Windows és macOS kódútvonalak megvannak és egységtesztekkel ellenőrzöttek, de **valódi gépen még nem futtattuk őket** – lásd az [Ismert korlátozások](#ismert-korlátozások) részt.
+> Állapot: `0.1.0-alpha.8`. Linux/X11 alatt végponttól végpontig ellenőrizve. A Windows és macOS kódútvonalak megvannak és egységtesztekkel ellenőrzöttek, de **valódi gépen még nem futtattuk őket** – lásd az [Ismert korlátozások](#ismert-korlátozások) részt.
 
 ## Funkciók
 
@@ -47,6 +47,8 @@ Vegyen fel egy eljárást egyszer. A PELICULA lépésről lépésre útmutatóv�
 - **Élő útmutató és helyi AI-hozzáférés.** A coach a valódi képernyőjét olvassa, és megmondja, melyik lépésnél tart; egy helyi, csak olvasható MCP-kiszolgáló lehetővé teszi, hogy egy AI-asszisztens elolvassa az útmutatóit anélkül, hogy azok elhagynák a gépét.
 
 📖 Dokumentáció: [GUIDES.hu.md](docs/GUIDES.hu.md)
+
+🔒 A 0.1.0-alpha.8 verzió egy ellenséges szemléletű biztonsági audit nyomán készült: szigorú aláírás-ellenőrzés az együttes aláírásoknál, új kulcssó minden jegyes átvitelnél, korlátok a közvetítőn, nyers erő elleni védelem a megosztott hivatkozásoknál, valamint az IBAN-ok és jelszavak teljesebb kitakarása.
 
 ### Nyelvek (alpha.5)
 

@@ -10,7 +10,7 @@ PELICULA estas "clean-room" realigo de nulo de la kategorio da iloj "registru
 mian ekranon kaj tuj sendu ligilon". La ŝlosila diferenco: la ligilo montras
 al **via propra komputilo aŭ servilo**, ne al nubo de iu alia.
 
-> Stato: `0.1.0-alpha.7`. Kontrolita de komenco ĝis fino en Linux/X11. La
+> Stato: `0.1.0-alpha.8`. Kontrolita de komenco ĝis fino en Linux/X11. La
 > kodvojoj por Windows kaj macOS estas skribitaj kaj unuotestitaj, sed **ankoraŭ
 > ne funkciis en realaj maŝinoj** — vidu [Konataj limigoj](#konataj-limigoj).
 
@@ -76,6 +76,8 @@ Registru proceduron nur unufoje. PELICULA igas ĝin paŝ-post-paŝa gvidilo, kvi
 - **Viva gvidilo kaj loka aliro por AI.** La trejnisto legas vian veran ekranon kaj diras ĉe kiu paŝo vi estas; loka nurlega MCP-servilo lasas AI-asistanton legi viajn gvidilojn sen ke ili forlasu vian komputilon.
 
 📖 Dokumentaro: [GUIDES.eo.md](docs/GUIDES.eo.md)
+
+🔒 Versio 0.1.0-alpha.8 sekvas post kontraŭula sekureca revizio: severa kontrolo de subskriboj ĉe kunsubskriboj, nova ŝlosila salo ĉe ĉiu transdono per bileto, limigoj ĉe la relajso, protekto kontraŭ diveno de pasvorto por komunigitaj ligiloj kaj pli plena kaŝado de IBAN-oj kaj pasvortoj.
 
 ### Lingvoj (alpha.5)
 

@@ -10,7 +10,7 @@ PELICULA to napisana od zera implementacja typu „clean-room” dla kategorii
 narzędzi „nagraj mój ekran i od razu wyślij link”. Kluczowa różnica: link
 wskazuje na **Twój własny komputer lub serwer**, a nie na cudzą chmurę.
 
-> Stan: `0.1.0-alpha.7`. Zweryfikowane od początku do końca w systemie Linux/X11. Ścieżki
+> Stan: `0.1.0-alpha.8`. Zweryfikowane od początku do końca w systemie Linux/X11. Ścieżki
 > kodu dla Windows i macOS są napisane i przetestowane jednostkowo, ale **nie były jeszcze
 > uruchamiane na prawdziwych maszynach** — zobacz [Znane ograniczenia](#znane-ograniczenia).
 
@@ -73,6 +73,8 @@ Nagraj procedurę raz. PELICULA zamieni ją w przewodnik krok po kroku, quiz, in
 - **Przewodnik na żywo i lokalny dostęp dla AI.** Coach czyta Twój prawdziwy ekran i mówi, na którym jesteś kroku; lokalny serwer MCP tylko do odczytu pozwala asystentowi AI czytać Twoje przewodniki bez wynoszenia ich z komputera.
 
 📖 Dokumentacja: [GUIDES.pl.md](docs/GUIDES.pl.md)
+
+🔒 Wersja 0.1.0-alpha.8 powstała po antagonistycznym audycie bezpieczeństwa: ścisła weryfikacja podpisów przy współpodpisach, nowa sól klucza przy każdym transferze z biletem, limity na przekaźniku, ochrona przed zgadywaniem hasła dla udostępnianych linków oraz pełniejsze maskowanie numerów IBAN i haseł.
 
 ### Języki (alpha.5)
 

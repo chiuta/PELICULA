@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+## 0.1.0-alpha.8 — 2026-12-11
+
 Audit adversarial (11 dec 2026), reparat:
 - Cosemnături, proveniență, amprentă și lanț de blocuri: verificare strictă Ed25519. Înainte, opt chei de ordin mic cu semnătură zero treceau drept aprobări valide pentru orice clip, deci `verify-cosign --prag` putea fi trecut fără niciun aprobator real.
 - Bilet: fiecare conexiune are o sare nouă; o reluare după o cădere nu mai refolosește aceeași cheie și aceleași nonce-uri pe date posibil diferite. Fișierul parțial se creează exclusiv. Biletele alpha.6 nu sunt compatibile cu alpha.7+.

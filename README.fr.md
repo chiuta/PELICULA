@@ -11,7 +11,7 @@ catégorie d'outils du type « j'enregistre mon écran et j'envoie un lien aussi
 La différence essentielle : le lien pointe vers **votre propre ordinateur ou
 serveur**, et non vers le cloud de quelqu'un d'autre.
 
-> Statut : `0.1.0-alpha.7`. Vérifié de bout en bout sous Linux/X11. Les chemins
+> Statut : `0.1.0-alpha.8`. Vérifié de bout en bout sous Linux/X11. Les chemins
 > de code pour Windows et macOS sont écrits et couverts par des tests unitaires,
 > mais **n'ont pas encore été exécutés sur de vraies machines** — voir
 > [Limites connues](#limites-connues).
@@ -78,6 +78,8 @@ Enregistrez une procédure une seule fois. PELICULA en fait un guide pas à pas,
 - **Guide en direct et accès local pour l’IA.** Le coach lit votre écran réel et indique l’étape où vous en êtes ; un serveur MCP local, en lecture seule, laisse un assistant IA lire vos guides sans qu’ils quittent votre ordinateur.
 
 📖 Documentation: [GUIDES.fr.md](docs/GUIDES.fr.md)
+
+🔒 La version 0.1.0-alpha.8 fait suite à un audit de sécurité adversarial : vérification stricte des signatures pour les cosignatures, nouveau sel de clé à chaque transfert par ticket, limites sur le relais, protection contre la force brute pour les liens partagés, et masquage plus complet des IBAN et des mots de passe.
 
 ### Langues (alpha.5)
 

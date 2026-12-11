@@ -10,7 +10,7 @@ PELICULA si jekh program kerdo katar o nulla (clean-room) vaš o lilvari
 „zapisar o ekrano thaj bićhal sigo jekh link”. I bari diferencia: o link
 dikhel ki **tiri korkori mašina vaj servero**, na ando nor e avrenqo.
 
-> Stato: `0.1.0-alpha.7`. Ladžardo dži ko agor pe Linux/X11. O kodo vaš Windows
+> Stato: `0.1.0-alpha.8`. Ladžardo dži ko agor pe Linux/X11. O kodo vaš Windows
 > thaj macOS si ramome thaj ladžardo pe tikne kotora, ali **ni jekhvar na si
 > ladžardo pe čačipaskere mašini** — dikh [Džande limiti](#džande-limiti).
 
@@ -77,6 +77,8 @@ Zapisin jekh procedura dojekh data. PELICULA kerel la ghid pașo-pașo, quiz, in
 - **Dzivo ghid thaj lokalno drom le AI-eske.** O coach citil o chacho ekrano thaj phenel pe savo pașo sal; jekh lokalno MCP server numa le citimaske mukhel jekhe AI-ajutoritoreske te citil le ghiduria bi te džan avri katar o kompjuteri.
 
 📖 Dokumentacija: [GUIDES.rmy.md](docs/GUIDES.rmy.md)
+
+🔒 O verzia 0.1.0-alpha.8 avel palal jekh audit e surakhatuneskoro: strikto dikhipen e semnaturenqo ko kosemnaturi, neve sal e ćhavesko kaj sakone bileteski bićhalďi, limiti ko relé, arakhipen kaj o zoralo pobućharipen e paroliako kaj e ćhidne linkuri thaj maj but garuvipen e IBAN-enqo thaj e parolenqo.
 
 ### Čhiba (alpha.5)
 
