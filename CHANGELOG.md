@@ -2,6 +2,13 @@
 
 ## Nepublicat
 
+## 0.1.0-alpha.7 — 2026-12-11
+
+Corecturi pentru Windows și traduceri; fără funcții noi.
+- CI verde pe Linux, macOS și Windows: scrierea audio are timp-limită, testele sunt portabile (căi, nume de fișier, UTF-8), testele Wayland rulează doar pe Unix.
+- Ghidurile (`docs/GUIDES.<cod>.md`) în 27 de limbi, cu legături din toate README-urile.
+- Ajutorul din linia de comandă (`--help`) tradus în toate cele 27 de limbi (asistat de IA, nerevizuit de vorbitori nativi).
+
 ## 0.1.0-alpha.6 — 2026-12-11
 
 Trei runde de funcții noi (a treia, a patra și a cincea recenzie comparativă) pe lângă cele din alpha.5; 393 de teste automate. Pagina de prezentare și README-urile (27 de limbi) au o secțiune nouă despre ghiduri și dovezi.
