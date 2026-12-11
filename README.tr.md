@@ -76,6 +76,8 @@ Bir işlemi bir kez kaydedin. PELICULA onu adım adım rehbere, sınava, etkile�
 - **Kaydın size ait olduğunun kanıtı.** İmzalı köken, mühürlü blok zinciri, zaman çıpası, farklı kişilerden birden çok imza, yeniden kodlanmış bir kopyayı tanıyan algısal parmak izi ve c2patool için bir C2PA bildirimi. PELICULA C2PA’yı kendisi imzalamaz.
 - **Canlı rehber ve yapay zekâ için yerel erişim.** Koç gerçek ekranınızı okur ve hangi adımda olduğunuzu söyler; yalnızca okuma yapan yerel bir MCP sunucusu, bir yapay zekâ asistanının rehberlerinizi bilgisayarınızdan çıkmadan okumasını sağlar.
 
+📖 Belgeler: [GUIDES.tr.md](docs/GUIDES.tr.md)
+
 ### Diller (alpha.5)
 
 Arayüz, bu README ve tanıtım sayfası 27 dilde mevcuttur: ro, en, fr, it, es,

@@ -75,6 +75,8 @@ Snimite postupak jednom. PELICULA ga pretvara u vodič korak po korak, kviz, int
 - **Dokaz da je snimka vaša.** Potpisano podrijetlo, zapečaćeni lanac blokova, vremensko sidro, više potpisa različitih osoba, perceptivni otisak koji prepoznaje ponovno kodiranu kopiju i C2PA manifest za c2patool. PELICULA sama ne potpisuje C2PA.
 - **Vodič uživo i lokalni pristup za AI.** Coach čita vaš stvarni zaslon i kaže na kojem ste koraku; lokalni MCP poslužitelj samo za čitanje omogućuje AI asistentu da čita vaše vodiče bez da napuste računalo.
 
+📖 Dokumentacija: [GUIDES.hr.md](docs/GUIDES.hr.md)
+
 ### Jezici (alpha.5)
 
 Sučelje, ovaj README i stranica za predstavljanje postoje na 27 jezika:

@@ -708,3 +708,131 @@ regulă de pronunție nevalidă la linia {}: {}	недопустимое пра�
 istoricul ghidului nu poate fi citit	историю руководства невозможно прочитать
 istoricul este stricat la versiunea {}; nu adaug peste el	история нарушена на версии {}; ничего не добавляю поверх
 ghidul nu s-a schimbat față de ultima versiune	руководство не менялось с последней версии
+Dicționar de pronunție pentru voce (rânduri „termen = pronunție”), folosit la narațiune, dublaj și audiodescriere	Словарь произношения для голоса (строки «термин = произношение»), используется при озвучивании, дубляже и аудиоописании
+Pune înregistrarea în pauză cât timp fereastra activă conține acest text în titlu sau clasă (repetabil; ex. keepass)	Приостанавливает запись, пока в заголовке или классе активного окна есть этот текст (можно повторять; напр. keepass)
+Notează și mișcarea cursorului, pentru `pelicula zoom` care urmărește lin cursorul (Linux/X11)	Записывает также движение курсора, для `pelicula zoom`, плавно следующего за курсором (Linux/X11)
+Montaj: păstrează doar intervalele date și le lipește (ex. --keep 0-5 --keep 12.5-20)	Монтаж: оставляет только указанные промежутки и склеивает их (напр. --keep 0-5 --keep 12.5-20)
+Scoate pauzele (liniștea) dintr-un clip, cu o gură de aer la margini	Убирает паузы (тишину) из клипа, оставляя вдох по краям
+Pragul de liniște în dB	Порог тишины в дБ
+Cea mai scurtă pauză scoasă, în secunde	Самая короткая удаляемая пауза, в секундах
+Împarte clipul în capitole după schimbările de scenă (euristic; titluri „Capitolul N”), fără recodificare	Делит клип на главы по сменам сцен (эвристика; названия «Глава N»), без перекодирования
+Sensibilitatea la schimbări de scenă (0,05–0,9; mai mic = mai multe capitole)	Чувствительность к сменам сцен (0,05–0,9; меньше = больше глав)
+Cea mai scurtă distanță dintre capitole, în secunde	Самое короткое расстояние между главами, в секундах
+Numărul maxim de capitole	Максимальное число глав
+Refă clipul pentru rețele sociale: 9:16, 1:1 sau 4:5, cu fundal estompat în loc de benzi negre	Переделывает клип для соцсетей: 9:16, 1:1 или 4:5, с размытым фоном вместо чёрных полос
+Recodare compactă: același clip, mult mai mic (analiză automată; codec x265/x264/av1)	Компактное перекодирование: тот же клип, намного меньше (автоматический анализ; кодек x265/x264/av1)
+Codec: auto, x265, x264, av1 sau hw (placa video)	Кодек: auto, x265, x264, av1 или hw (видеокарта)
+Dimensiune țintă în MiB (două treceri)	Целевой размер в МиБ (два прохода)
+Reduce zgomotul (pentru cameră; degradează textul fin)	Уменьшает шум (для камеры; ухудшает мелкий текст)
+Calitate cerută în loc de dimensiune: VMAF 0–100 (ex. 93); fără libvmaf, procent SSIM (ex. 98)	Желаемое качество вместо размера: VMAF 0–100 (напр. 93); без libvmaf — процент SSIM (напр. 98)
+CRF impus (ocolește alegerea automată)	Принудительный CRF (обходит автоматический выбор)
+Acoperă automat datele sensibile (e-mail, carduri, IBAN, chei, parole) cu OCR; verificați rezultatul	Автоматически закрывает конфиденциальные данные (e-mail, карты, IBAN, ключи, пароли) с помощью OCR; проверьте результат
+Limbi tesseract (ex. eng ron)	Языки tesseract (напр. eng ron)
+Auto-zoom lin spre fiecare clic (din `nume.evenimente.json`, creat de `record --clicks`)	Плавное автоувеличение к каждому щелчку (из `имя.evenimente.json`, созданного `record --clicks`)
+Factorul de apropiere	Коэффициент увеличения
+Cât rămâne apropiat după clic, în secunde	Сколько времени остаётся увеличение после щелчка, в секундах
+Colțul zonei capturate (X,Y), dacă clipul nu e tot ecranul	Угол захваченной области (X,Y), если клип не на весь экран
+Apropie și când narațiunea cere atenția („aici”, „look here”); cere `pelicula words` rulat înainte	Увеличивает и тогда, когда озвучивание просит внимания («здесь», «смотрите сюда»); нужен предварительный запуск `pelicula words`
+Ghid pas cu pas din clicurile și tastele înregistrate (cere --clicks la înregistrare; OCR pentru etichete)	Пошаговое руководство из записанных щелчков и клавиш (нужен --clicks при записи; OCR для подписей)
+Scrie Markdown cu un dosar de imagini în loc de un singur fișier HTML	Пишет Markdown с папкой изображений вместо одного файла HTML
+Nu construiește ghidul, ci verifică pe ecranul de acum că etichetele de sub clicuri s-au păstrat (doar primul clic)	Не строит руководство, а проверяет на текущем экране, что подписи под щелчками сохранились (только первый щелчок)
+Cu --check: redă clicurile pe afișajul X11 și verifică fiecare pas (rulați doar într-un mediu izolat de probă)	С --check: воспроизводит щелчки на дисплее X11 и проверяет каждый шаг (запускайте только в изолированной тестовой среде)
+Afișajul X11 pentru --check (implicit $DISPLAY)	Дисплей X11 для --check (по умолчанию $DISPLAY)
+Pauza după fiecare clic redat, în secunde	Пауза после каждого воспроизведённого щелчка, в секундах
+Cu --check: scrie și un raport JUnit XML (pentru integrare continuă)	С --check: пишет также отчёт JUnit XML (для непрерывной интеграции)
+Cu --check: scrie un raport JSON (pentru `guide-heal --raport`)	С --check: пишет отчёт JSON (для `guide-heal --raport`)
+Viteză adaptivă: accelerează automat porțiunile în care ecranul stă nemișcat; la clic/tastă revine la normal	Адаптивная скорость: автоматически ускоряет участки, где экран неподвижен; при щелчке/клавише возвращается к норме
+Accelerarea (1,5–16)	Ускорение (1,5–16)
+Cât trebuie să stea ecranul nemișcat ca să fie accelerat, în secunde	Сколько экран должен быть неподвижен, чтобы его ускорили, в секундах
+Diferențe între două ghiduri (două înregistrări ale aceluiași proces): ce pași au dispărut sau au apărut	Различия между двумя руководствами (две записи одного процесса): какие шаги исчезли или появились
+Colțul zonei capturate (X,Y), dacă clipurile nu sunt tot ecranul	Угол захваченной области (X,Y), если клипы не на весь экран
+Limbi tesseract (se poate repeta)	Языки tesseract (можно повторять)
+Audit de redactare: caută cu OCR, în clipul final, date care ar fi trebuit acoperite (e-mail, IBAN, CNP, telefon, token)	Аудит закрытия: ищет с помощью OCR в готовом клипе данные, которые должны были быть закрыты (e-mail, IBAN, личный код, телефон, токен)
+Interval între cadrele verificate, în secunde	Интервал между проверяемыми кадрами, в секундах
+Descriere pentru cine nu vede ecranul: pistă WebVTT din OCR + clicuri/taste (cu --speak și voce locală)	Описание для тех, кто не видит экран: дорожка WebVTT из OCR + щелчки/клавиши (с --speak и локальным голосом)
+Citește descrierea cu un motor de voce local și o amestecă în clip	Читает описание локальным голосовым движком и подмешивает его в клип
+Interval de indexare în secunde, dacă clipul nu are încă index	Интервал индексации в секундах, если у клипа ещё нет индекса
+Narare: citește pașii ghidului cu o voce locală (limba aplicației) și o amestecă în clip	Озвучивание: читает шаги руководства локальным голосом (языком приложения) и подмешивает в клип
+Ghid interactiv cu ramificare dintr-un singur HTML: dați două sau mai multe înregistrări ale aceluiași proces (prima e calea de bază)	Интерактивное ветвящееся руководство в одном HTML: дайте две или больше записей одного процесса (первая — основной путь)
+Quiz din ghid: pagină HTML cu întrebări „după pasul X, ce urmează?” și scor local (fără model de limbă)	Викторина из руководства: страница HTML с вопросами «что идёт после шага X?» и локальным счётом (без языковой модели)
+Verifică pașii ghidului după un fișier de reguli (interzis:, obligatoriu:, maxim-pasi:, ordine: A < B); ieșire cu eroare la încălcări	Проверяет шаги руководства по файлу правил (interzis:, obligatoriu:, maxim-pasi:, ordine: A < B); завершается с ошибкой при нарушениях
+Fișierul de reguli	Файл правил
+Audiodescriere: voce suplimentară care spune la fiecare pas ce se face și în ce zonă a ecranului (pentru persoane nevăzătoare)	Аудиоописание: дополнительный голос, который на каждом шаге говорит, что делается и в какой области экрана (для незрячих)
+Limba vocii	Язык голоса
+Limbi tesseract pentru etichete (se poate repeta)	Языки tesseract для подписей (можно повторять)
+Demo interactiv: cititorul trebuie să apese pe imagine locul clicului din fiecare pas; numără greșelile	Интерактивная демонстрация: читатель должен нажать на изображение там, где был щелчок каждого шага; ошибки считаются
+Scrie manifestul de proveniență C2PA (<clip>.c2pa.json) și, cu c2patool și un certificat, îl semnează în clip	Пишет манифест происхождения C2PA (<клип>.c2pa.json) и, с c2patool и сертификатом, подписывает его в клипе
+Certificatul și cheia pentru c2patool	Сертификат и ключ для c2patool
+Clipul a fost montat/editat	Клип смонтирован/отредактирован
+Amprentă perceptuală semnată a clipului (<clip>.amprenta.json), rezistentă la recodare și redimensionare	Подписанный перцептивный отпечаток клипа (<клип>.amprenta.json), устойчивый к перекодированию и изменению размера
+Secunde între eșantioane	Секунд между выборками
+Arată ce parte din clipul ORIGINAL se regăsește în COPIE (după amprentă); ieșire cu eroare dacă nu e o copie	Показывает, какая часть ОРИГИНАЛЬНОГО клипа есть в КОПИИ (по отпечатку); завершается с ошибкой, если это не копия
+Câte eșantioane de decalaj se caută, în ambele sensuri	Сколько смещений выборок искать в обе стороны
+Secunde între eșantioane (aceeași valoare ca la `fingerprint`)	Секунд между выборками (то же значение, что у `fingerprint`)
+Server MCP local, doar pentru citire (stdin/stdout): un asistent AI poate lista, citi și verifica ghidurile dintr-un dosar	Локальный MCP-сервер только для чтения (stdin/stdout): ИИ-помощник может перечислять, читать и проверять руководства из папки
+Dosarul cu ghiduri (*.ghid*.html)	Папка с руководствами (*.ghid*.html)
+Ghid în direct: citește ecranul (OCR) și spune la ce pas ați ajuns, după etichetele din clip; nu mișcă mouse-ul	Руководство в реальном времени: читает экран (OCR) и говорит, на каком вы шаге, по подписям клипа; мышь не двигает
+Afișajul X11 (altfel $DISPLAY)	Дисплей X11 (иначе $DISPLAY)
+Secunde între citirile ecranului	Секунд между считываниями экрана
+Se oprește singur după atâtea secunde	Останавливается сам через столько секунд
+Verifică accesibilitatea unei pagini HTML (limbă, titlu, h1, alt la imagini, viewport); ieșire cu eroare la lipsuri	Проверяет доступность страницы HTML (язык, заголовок, h1, alt изображений, viewport); завершается с ошибкой при недостатках
+Istoricul ghidului: instantanee legate prin hash (snapshot, history, show, publish, diff)	История руководства: снимки, связанные хешами (snapshot, history, show, publish, diff)
+Salvează pașii de acum ca versiune nouă	Сохраняет текущие шаги как новую версию
+Arată versiunile și verifică lanțul de hash-uri	Показывает версии и проверяет цепочку хешей
+Arată pașii unei versiuni	Показывает шаги версии
+Marchează o versiune ca publicată	Помечает версию как опубликованную
+Diferențele de text între două versiuni	Текстовые различия между двумя версиями
+Pachet SCORM 1.2 (ZIP) cu ghidul și un quiz care raportează scorul unui LMS	Пакет SCORM 1.2 (ZIP) с руководством и викториной, сообщающей счёт в LMS
+Ghid HTML care își notează local până unde a citit cititorul și poate exporta un fișier de progres (fără telemetrie)	Руководство HTML, которое локально отмечает, докуда дошёл читатель, и может экспортировать файл прогресса (без телеметрии)
+Adună fișierele de progres exportate de cititori și arată câți au ajuns la fiecare pas	Собирает файлы прогресса, экспортированные читателями, и показывает, сколько из них дошло до каждого шага
+Repară un ghid învechit: pașii din înregistrarea nouă (doar porțiunea refăcută) iau locul celor stricați	Чинит устаревшее руководство: шаги из новой записи (только переделанная часть) заменяют сломанные
+Primul pas vechi stricat (de la 1); altfel din raportul `guide --check --raport`	Первый сломанный старый шаг (с 1); иначе из отчёта `guide --check --raport`
+Ultimul pas vechi de înlocuit; altfel până la primul pas vechi care se potrivește cu ultimul pas nou	Последний старый шаг для замены; иначе до первого старого шага, совпадающего с последним новым
+Raportul scris de `guide --check --raport`	Отчёт, записанный `guide --check --raport`
+Creează un fișier-cheie pentru cosemnare (se păstrează secret) și scrie cheia publică	Создаёт файл ключа для соподписи (храните в тайне) и пишет открытый ключ
+Aprobă clipul cu cheia ta (mai multe persoane pot aproba, fiecare cu cheia ei)	Одобряет клип вашим ключом (одобрять могут несколько человек, каждый своим ключом)
+Verifică aprobările: cel puțin --prag semnături valide de la chei diferite (opțional doar din --cheie de încredere)	Проверяет одобрения: не менее --prag действительных подписей от разных ключей (при желании только от доверенного --cheie)
+Cheie publică de încredere (se poate repeta); fără ea contează orice cheie	Доверенный открытый ключ (можно повторять); без него учитывается любой ключ
+Pachet multilingv: subtitrări WebVTT și, unde există voce locală, clipul narat, pentru fiecare limbă cerută	Многоязычный пакет: субтитры WebVTT и, где есть локальный голос, озвученный клип для каждого запрошенного языка
+Limbile aplicației, separate prin virgulă (ex. ro,en,fr)	Языки приложения через запятую (напр. ro,en,fr)
+Limbi tesseract pentru etichetele de pe ecran (se poate repeta)	Языки tesseract для подписей на экране (можно повторять)
+Pachet de publicare: clip + ghid + descriere + index + transcript + proveniență + lanț, cu lista a ce nu s-a putut face	Пакет публикации: клип + руководство + описание + индекс + транскрипция + происхождение + цепочка, со списком того, что не удалось сделать
+Acoperă întâi datele sensibile din clip (OCR) și împachetează rezultatul	Сначала закрывает конфиденциальные данные в клипе (OCR) и упаковывает результат
+Limba transcrierii (whisper)	Язык транскрипции (whisper)
+Înregistrare cu acoperirea datelor sensibile LA SURSĂ: cadrele brute rămân în memorie, pe disc ajunge doar clipul acoperit	Запись с закрытием конфиденциальных данных У ИСТОЧНИКА: сырые кадры остаются в памяти, на диск попадает только закрытый клип
+Durata maximă, în secunde (Ctrl+C oprește mai devreme)	Максимальная длительность, в секундах (Ctrl+C останавливает раньше)
+Afișajul X11 (implicit $DISPLAY)	Дисплей X11 (по умолчанию $DISPLAY)
+Dimensiunea zonei, LĂȚIMExÎNĂLȚIME (implicit tot ecranul)	Размер области, ШИРИНАxВЫСОТА (по умолчанию весь экран)
+Colțul zonei, X,Y	Угол области, X,Y
+Un eșantion OCR la atâtea cadre	Одна выборка OCR на столько кадров
+Păstrează zonele acoperite într-un seif criptat cu parolă (a doua copie a datelor sensibile!), ca să se poată readuce cu restore-safe	Хранит закрытые области в зашифрованном паролем сейфе (вторая копия конфиденциальных данных!), чтобы их можно было восстановить с помощью restore-safe
+Readuce, cu parola seifului, imaginea originală în zonele acoperite de record-safe --seif	Восстанавливает паролем сейфа исходное изображение в областях, закрытых record-safe --seif
+Seiful (implicit lângă clip, cu extensia .seif)	Сейф (по умолчанию рядом с клипом, с расширением .seif)
+Transcrie cu timpi pe cuvânt (nume.cuvinte.json și nume.transcript.txt) pentru editare prin text	Транскрибирует с временем по словам (имя.cuvinte.json и имя.transcript.txt) для редактирования через текст
+Taie clipul după un transcript editat (doar ștergeri de cuvinte) sau fără cuvinte de umplutură	Обрезает клип по отредактированной транскрипции (только удаление слов) или без слов-паразитов
+Fișierul text editat (implicit nume.transcript.txt)	Отредактированный текстовый файл (по умолчанию имя.transcript.txt)
+Scoate și „ăă”, „um”, „uh” etc	Убирает также «э-э», «гм», «ну» и т. п.
+Indexează textul de pe ecran al unui clip (OCR), ca să poată fi căutat cu `find`	Индексирует текст на экране клипа (OCR), чтобы его можно было искать через `find`
+Un cadru la câte secunde	Один кадр через столько секунд
+Caută un cuvânt sau o „expresie” în indexurile din dosar (implicit dosarul de înregistrări)	Ищет слово или «выражение» в индексах папки (по умолчанию папка записей)
+Semnează proveniența: amprentă SHA-256 + pași declarați, semnat Ed25519 cu o cheie locală (nu e C2PA)	Подписывает происхождение: отпечаток SHA-256 + заявленные шаги, подписано Ed25519 локальным ключом (это не C2PA)
+Un pas de prelucrare de declarat (se poate repeta), de exemplu „redact”	Шаг обработки для заявления (можно повторять), например «redact»
+Sigilează clipul într-un lanț de blocuri semnat (scoaterea sau mutarea unui bloc se vede, cu poziția)	Запечатывает клип в подписанной цепочке блоков (удаление или перемещение блока видно, с позицией)
+Dimensiunea blocului în KiB	Размер блока в КиБ
+Ancorează lanțul sigilat la o autoritate externă de marcare a timpului (RFC 3161); trimite doar o amprentă de 32 de octeți	Привязывает запечатанную цепочку к внешнему органу меток времени (RFC 3161); отправляет только отпечаток в 32 байта
+Adresa autorității de timp (https)	Адрес органа времени (https)
+Verifică ancora de timp a unui clip; cu --ca verifică și semnătura autorității	Проверяет привязку ко времени клипа; с --ca проверяет и подпись органа
+Fișier PEM cu certificatele autorității	Файл PEM с сертификатами органа
+Verifică lanțul de blocuri al unui clip sigilat cu `seal`	Проверяет цепочку блоков клипа, запечатанного `seal`
+Verifică manifestul de proveniență al unui clip	Проверяет манифест происхождения клипа
+Bilet de transfer direct, o singură descărcare, fără server (criptat, dar nu trece de NAT)	Билет прямой передачи, одна загрузка, без сервера (зашифровано, но не проходит NAT)
+Minute cât așteaptă oferta	Сколько минут ждёт предложение
+Adresa de pus în bilet, dacă cea găsită automat nu e bună	Адрес для билета, если найденный автоматически не подходит
+Oferă printr-un releu (adresă:port) în loc să deschidă un port aici	Предлагает через ретранслятор (адрес:порт) вместо открытия порта здесь
+Pornește un releu pentru bilete (pentru părți fără port deschis); vede doar octeți criptați	Запускает ретранслятор для билетов (для сторон без открытого порта); видит только зашифрованные байты
+Descarcă un fișier cu un bilet primit de la `pelicula ticket`	Скачивает файл по билету, полученному от `pelicula ticket`
+Dosarul (sau fișierul) de destinație	Папка (или файл) назначения
+Numele fișierului primit	Имя полученного файла
+Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Принимает файлы с телефона: показывает QR-код, а телефон (из браузера) отправляет записи в папку PELICULA
+Cât durează sesiunea, în minute	Сколько длится сеанс, в минутах
+Limita totală de primit, în MiB	Общий лимит приёма, в МиБ

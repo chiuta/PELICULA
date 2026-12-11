@@ -708,3 +708,131 @@ regulă de pronunție nevalidă la linia {}: {}	érvénytelen kiejtési szabály
 istoricul ghidului nu poate fi citit	az útmutató előzményei nem olvashatók
 istoricul este stricat la versiunea {}; nu adaug peste el	az előzmények a(z) {}. verziónál megszakadtak; nem fűzök hozzá semmit
 ghidul nu s-a schimbat față de ultima versiune	az útmutató az utolsó verzió óta nem változott
+Dicționar de pronunție pentru voce (rânduri „termen = pronunție”), folosit la narațiune, dublaj și audiodescriere	Kiejtési szótár a hanghoz („kifejezés = kiejtés” sorok), a narrációnál, szinkronnál és hangleírásnál használatos
+Pune înregistrarea în pauză cât timp fereastra activă conține acest text în titlu sau clasă (repetabil; ex. keepass)	Szünetelteti a felvételt, amíg az aktív ablak címében vagy osztályában szerepel ez a szöveg (ismételhető; pl. keepass)
+Notează și mișcarea cursorului, pentru `pelicula zoom` care urmărește lin cursorul (Linux/X11)	A kurzor mozgását is rögzíti, a kurzort finoman követő `pelicula zoom` számára (Linux/X11)
+Montaj: păstrează doar intervalele date și le lipește (ex. --keep 0-5 --keep 12.5-20)	Vágás: csak a megadott tartományokat tartja meg és összeragasztja (pl. --keep 0-5 --keep 12.5-20)
+Scoate pauzele (liniștea) dintr-un clip, cu o gură de aer la margini	Kiveszi a szüneteket (csendet) egy klipből, a széleken egy lélegzetnyit hagyva
+Pragul de liniște în dB	Csendküszöb dB-ben
+Cea mai scurtă pauză scoasă, în secunde	A legrövidebb kivett szünet, másodpercben
+Împarte clipul în capitole după schimbările de scenă (euristic; titluri „Capitolul N”), fără recodificare	Fejezetekre bontja a klipet a jelenetváltásoknál (heurisztikus; „N. fejezet” címekkel), újrakódolás nélkül
+Sensibilitatea la schimbări de scenă (0,05–0,9; mai mic = mai multe capitole)	Jelenetváltás-érzékenység (0,05–0,9; kisebb = több fejezet)
+Cea mai scurtă distanță dintre capitole, în secunde	A fejezetek közti legrövidebb távolság, másodpercben
+Numărul maxim de capitole	A fejezetek legnagyobb száma
+Refă clipul pentru rețele sociale: 9:16, 1:1 sau 4:5, cu fundal estompat în loc de benzi negre	Átdolgozza a klipet közösségi hálókra: 9:16, 1:1 vagy 4:5, fekete sávok helyett elmosott háttérrel
+Recodare compactă: același clip, mult mai mic (analiză automată; codec x265/x264/av1)	Tömör újrakódolás: ugyanaz a klip, jóval kisebb (automatikus elemzés; x265/x264/av1 kodek)
+Codec: auto, x265, x264, av1 sau hw (placa video)	Kodek: auto, x265, x264, av1 vagy hw (videokártya)
+Dimensiune țintă în MiB (două treceri)	Célméret MiB-ban (két menet)
+Reduce zgomotul (pentru cameră; degradează textul fin)	Csökkenti a zajt (kamerához; rontja a finom szöveget)
+Calitate cerută în loc de dimensiune: VMAF 0–100 (ex. 93); fără libvmaf, procent SSIM (ex. 98)	Kért minőség méret helyett: VMAF 0–100 (pl. 93); libvmaf nélkül SSIM-százalék (pl. 98)
+CRF impus (ocolește alegerea automată)	Kikényszerített CRF (megkerüli az automatikus választást)
+Acoperă automat datele sensibile (e-mail, carduri, IBAN, chei, parole) cu OCR; verificați rezultatul	Automatikusan eltakarja az érzékeny adatokat (e-mail, kártyák, IBAN, kulcsok, jelszavak) OCR-rel; ellenőrizd az eredményt
+Limbi tesseract (ex. eng ron)	Tesseract nyelvek (pl. eng ron)
+Auto-zoom lin spre fiecare clic (din `nume.evenimente.json`, creat de `record --clicks`)	Finom automatikus nagyítás minden kattintásra (a `nev.evenimente.json` fájlból, amelyet a `record --clicks` hoz létre)
+Factorul de apropiere	A nagyítási tényező
+Cât rămâne apropiat după clic, în secunde	Mennyi ideig marad nagyítva a kattintás után, másodpercben
+Colțul zonei capturate (X,Y), dacă clipul nu e tot ecranul	A rögzített terület sarka (X,Y), ha a klip nem a teljes képernyő
+Apropie și când narațiunea cere atenția („aici”, „look here”); cere `pelicula words` rulat înainte	Akkor is nagyít, amikor a narráció figyelmet kér („itt”, „nézd itt”); előtte futtatni kell a `pelicula words` parancsot
+Ghid pas cu pas din clicurile și tastele înregistrate (cere --clicks la înregistrare; OCR pentru etichete)	Lépésről lépésre útmutató a rögzített kattintásokból és billentyűkből (felvételkor --clicks kell; címkékhez OCR)
+Scrie Markdown cu un dosar de imagini în loc de un singur fișier HTML	Markdownt ír képmappával egyetlen HTML-fájl helyett
+Nu construiește ghidul, ci verifică pe ecranul de acum că etichetele de sub clicuri s-au păstrat (doar primul clic)	Nem építi fel az útmutatót, hanem a jelenlegi képernyőn ellenőrzi, hogy a kattintások alatti címkék megmaradtak (csak az első kattintás)
+Cu --check: redă clicurile pe afișajul X11 și verifică fiecare pas (rulați doar într-un mediu izolat de probă)	--check esetén: lejátssza a kattintásokat az X11 kijelzőn és ellenőrzi minden lépést (csak elszigetelt tesztkörnyezetben futtasd)
+Afișajul X11 pentru --check (implicit $DISPLAY)	Az X11 kijelző a --check-hez (alapértelmezés $DISPLAY)
+Pauza după fiecare clic redat, în secunde	Szünet minden lejátszott kattintás után, másodpercben
+Cu --check: scrie și un raport JUnit XML (pentru integrare continuă)	--check esetén: JUnit XML jelentést is ír (folyamatos integrációhoz)
+Cu --check: scrie un raport JSON (pentru `guide-heal --raport`)	--check esetén: JSON jelentést ír (a `guide-heal --raport` számára)
+Viteză adaptivă: accelerează automat porțiunile în care ecranul stă nemișcat; la clic/tastă revine la normal	Adaptív sebesség: automatikusan gyorsítja azokat a részeket, ahol a képernyő mozdulatlan; kattintásnál/billentyűnél visszaáll a normálra
+Accelerarea (1,5–16)	A gyorsítás (1,5–16)
+Cât trebuie să stea ecranul nemișcat ca să fie accelerat, în secunde	Mennyi ideig kell mozdulatlannak lennie a képernyőnek a gyorsításhoz, másodpercben
+Diferențe între două ghiduri (două înregistrări ale aceluiași proces): ce pași au dispărut sau au apărut	Két útmutató közti különbségek (ugyanannak a folyamatnak két felvétele): mely lépések tűntek el vagy jelentek meg
+Colțul zonei capturate (X,Y), dacă clipurile nu sunt tot ecranul	A rögzített terület sarka (X,Y), ha a klipek nem a teljes képernyő
+Limbi tesseract (se poate repeta)	Tesseract nyelvek (ismételhető)
+Audit de redactare: caută cu OCR, în clipul final, date care ar fi trebuit acoperite (e-mail, IBAN, CNP, telefon, token)	Takarási audit: OCR-rel keres a kész klipben olyan adatokat, amelyeket el kellett volna takarni (e-mail, IBAN, személyi azonosító, telefon, token)
+Interval între cadrele verificate, în secunde	Az ellenőrzött képkockák közti időköz, másodpercben
+Descriere pentru cine nu vede ecranul: pistă WebVTT din OCR + clicuri/taste (cu --speak și voce locală)	Leírás azoknak, akik nem látják a képernyőt: WebVTT sáv OCR-ből + kattintásokból/billentyűkből (--speak és helyi hang mellett)
+Citește descrierea cu un motor de voce local și o amestecă în clip	Felolvassa a leírást helyi hangmotorral és belekeveri a klipbe
+Interval de indexare în secunde, dacă clipul nu are încă index	Indexelési időköz másodpercben, ha a klipnek még nincs indexe
+Narare: citește pașii ghidului cu o voce locală (limba aplicației) și o amestecă în clip	Narráció: helyi hanggal (az alkalmazás nyelvén) felolvassa az útmutató lépéseit és belekeveri a klipbe
+Ghid interactiv cu ramificare dintr-un singur HTML: dați două sau mai multe înregistrări ale aceluiași proces (prima e calea de bază)	Interaktív elágazó útmutató egyetlen HTML-ben: adj meg két vagy több felvételt ugyanarról a folyamatról (az első az alapút)
+Quiz din ghid: pagină HTML cu întrebări „după pasul X, ce urmează?” și scor local (fără model de limbă)	Kvíz az útmutatóból: HTML-oldal „az X. lépés után mi jön?” kérdésekkel és helyi pontszámmal (nyelvi modell nélkül)
+Verifică pașii ghidului după un fișier de reguli (interzis:, obligatoriu:, maxim-pasi:, ordine: A < B); ieșire cu eroare la încălcări	Ellenőrzi az útmutató lépéseit egy szabályfájl alapján (interzis:, obligatoriu:, maxim-pasi:, ordine: A < B); szabálysértésnél hibával lép ki
+Fișierul de reguli	A szabályfájl
+Audiodescriere: voce suplimentară care spune la fiecare pas ce se face și în ce zonă a ecranului (pentru persoane nevăzătoare)	Hangleírás: egy extra hang, amely minden lépésnél elmondja, mi történik és a képernyő melyik részén (látássérülteknek)
+Limba vocii	A hang nyelve
+Limbi tesseract pentru etichete (se poate repeta)	Tesseract nyelvek a címkékhez (ismételhető)
+Demo interactiv: cititorul trebuie să apese pe imagine locul clicului din fiecare pas; numără greșelile	Interaktív demó: az olvasónak a képen arra a helyre kell kattintania, ahol az egyes lépések kattintása történt; a hibákat megszámolja
+Scrie manifestul de proveniență C2PA (<clip>.c2pa.json) și, cu c2patool și un certificat, îl semnează în clip	Megírja a C2PA származási jegyzéket (<klip>.c2pa.json), és c2patoollal meg tanúsítvánnyal aláírja a klipbe
+Certificatul și cheia pentru c2patool	A tanúsítvány és a kulcs a c2patoolhoz
+Clipul a fost montat/editat	A klipet vágták/szerkesztették
+Amprentă perceptuală semnată a clipului (<clip>.amprenta.json), rezistentă la recodare și redimensionare	A klip aláírt észlelési ujjlenyomata (<klip>.amprenta.json), ellenáll az újrakódolásnak és az átméretezésnek
+Secunde între eșantioane	Másodperc a minták között
+Arată ce parte din clipul ORIGINAL se regăsește în COPIE (după amprentă); ieșire cu eroare dacă nu e o copie	Megmutatja, az EREDETI klip mely része található meg a MÁSOLATBAN (ujjlenyomat alapján); hibával lép ki, ha nem másolat
+Câte eșantioane de decalaj se caută, în ambele sensuri	Hány mintaeltolást keressen, mindkét irányban
+Secunde între eșantioane (aceeași valoare ca la `fingerprint`)	Másodperc a minták között (ugyanaz az érték, mint a `fingerprint`-nél)
+Server MCP local, doar pentru citire (stdin/stdout): un asistent AI poate lista, citi și verifica ghidurile dintr-un dosar	Helyi, csak olvasható MCP-szerver (stdin/stdout): egy MI-asszisztens listázhatja, olvashatja és ellenőrizheti egy mappa útmutatóit
+Dosarul cu ghiduri (*.ghid*.html)	Az útmutatókat tartalmazó mappa (*.ghid*.html)
+Ghid în direct: citește ecranul (OCR) și spune la ce pas ați ajuns, după etichetele din clip; nu mișcă mouse-ul	Élő útmutató: olvassa a képernyőt (OCR), és a klip címkéi alapján megmondja, hányadik lépésnél tartasz; nem mozdítja az egeret
+Afișajul X11 (altfel $DISPLAY)	Az X11 kijelző (különben $DISPLAY)
+Secunde între citirile ecranului	Másodperc a képernyőolvasások között
+Se oprește singur după atâtea secunde	Ennyi másodperc után magától leáll
+Verifică accesibilitatea unei pagini HTML (limbă, titlu, h1, alt la imagini, viewport); ieșire cu eroare la lipsuri	Ellenőrzi egy HTML-oldal akadálymentességét (nyelv, cím, h1, képek alt szövege, viewport); hiányosságnál hibával lép ki
+Istoricul ghidului: instantanee legate prin hash (snapshot, history, show, publish, diff)	Az útmutató története: hash-sel láncolt pillanatképek (snapshot, history, show, publish, diff)
+Salvează pașii de acum ca versiune nouă	A jelenlegi lépéseket új verzióként menti
+Arată versiunile și verifică lanțul de hash-uri	Megmutatja a verziókat és ellenőrzi a hash-láncot
+Arată pașii unei versiuni	Megmutatja egy verzió lépéseit
+Marchează o versiune ca publicată	Egy verziót közzétettnek jelöl
+Diferențele de text între două versiuni	Szövegbeli különbségek két verzió között
+Pachet SCORM 1.2 (ZIP) cu ghidul și un quiz care raportează scorul unui LMS	SCORM 1.2 csomag (ZIP) az útmutatóval és egy kvízzel, amely jelenti a pontszámot egy LMS-nek
+Ghid HTML care își notează local până unde a citit cititorul și poate exporta un fișier de progres (fără telemetrie)	HTML-útmutató, amely helyben jegyzi, meddig jutott az olvasó, és haladási fájlt tud exportálni (telemetria nélkül)
+Adună fișierele de progres exportate de cititori și arată câți au ajuns la fiecare pas	Összegyűjti az olvasók által exportált haladási fájlokat, és megmutatja, hányan jutottak el az egyes lépésekig
+Repară un ghid învechit: pașii din înregistrarea nouă (doar porțiunea refăcută) iau locul celor stricați	Megjavít egy elavult útmutatót: az új felvétel lépései (csak az újrakészített rész) lecserélik a hibásakat
+Primul pas vechi stricat (de la 1); altfel din raportul `guide --check --raport`	Az első elromlott régi lépés (1-től); különben a `guide --check --raport` jelentéséből
+Ultimul pas vechi de înlocuit; altfel până la primul pas vechi care se potrivește cu ultimul pas nou	Az utolsó lecserélendő régi lépés; különben az első olyan régi lépésig, amely egyezik az utolsó új lépéssel
+Raportul scris de `guide --check --raport`	A `guide --check --raport` által írt jelentés
+Creează un fișier-cheie pentru cosemnare (se păstrează secret) și scrie cheia publică	Kulcsfájlt hoz létre a társaláíráshoz (tartsd titokban) és kiírja a nyilvános kulcsot
+Aprobă clipul cu cheia ta (mai multe persoane pot aproba, fiecare cu cheia ei)	Jóváhagyja a klipet a kulcsoddal (több ember is jóváhagyhat, mindenki a saját kulcsával)
+Verifică aprobările: cel puțin --prag semnături valide de la chei diferite (opțional doar din --cheie de încredere)	Ellenőrzi a jóváhagyásokat: legalább --prag érvényes aláírás különböző kulcsoktól (opcionálisan csak megbízható --cheie-től)
+Cheie publică de încredere (se poate repeta); fără ea contează orice cheie	Megbízható nyilvános kulcs (ismételhető); nélküle bármely kulcs számít
+Pachet multilingv: subtitrări WebVTT și, unde există voce locală, clipul narat, pentru fiecare limbă cerută	Többnyelvű csomag: WebVTT feliratok, és ahol van helyi hang, a narrált klip, minden kért nyelven
+Limbile aplicației, separate prin virgulă (ex. ro,en,fr)	Az alkalmazás nyelvei, vesszővel elválasztva (pl. ro,en,fr)
+Limbi tesseract pentru etichetele de pe ecran (se poate repeta)	Tesseract nyelvek a képernyőn lévő címkékhez (ismételhető)
+Pachet de publicare: clip + ghid + descriere + index + transcript + proveniență + lanț, cu lista a ce nu s-a putut face	Közzétételi csomag: klip + útmutató + leírás + index + átirat + származás + lánc, azon dolgok listájával, amelyeket nem sikerült megtenni
+Acoperă întâi datele sensibile din clip (OCR) și împachetează rezultatul	Először eltakarja a klip érzékeny adatait (OCR), és becsomagolja az eredményt
+Limba transcrierii (whisper)	Az átirat nyelve (whisper)
+Înregistrare cu acoperirea datelor sensibile LA SURSĂ: cadrele brute rămân în memorie, pe disc ajunge doar clipul acoperit	Felvétel az érzékeny adatok eltakarásával A FORRÁSNÁL: a nyers képkockák a memóriában maradnak, csak az eltakart klip kerül a lemezre
+Durata maximă, în secunde (Ctrl+C oprește mai devreme)	Legnagyobb időtartam másodpercben (Ctrl+C korábban leállítja)
+Afișajul X11 (implicit $DISPLAY)	Az X11 kijelző (alapértelmezés $DISPLAY)
+Dimensiunea zonei, LĂȚIMExÎNĂLȚIME (implicit tot ecranul)	A terület mérete, SZÉLESSÉGxMAGASSÁG (alapértelmezés a teljes képernyő)
+Colțul zonei, X,Y	A terület sarka, X,Y
+Un eșantion OCR la atâtea cadre	Egy OCR-minta ennyi képkockánként
+Păstrează zonele acoperite într-un seif criptat cu parolă (a doua copie a datelor sensibile!), ca să se poată readuce cu restore-safe	Az eltakart területeket jelszóval titkosított széfben őrzi (az érzékeny adatok második másolata!), hogy a restore-safe visszaállíthassa őket
+Readuce, cu parola seifului, imaginea originală în zonele acoperite de record-safe --seif	A széf jelszavával visszaállítja az eredeti képet a record-safe --seif által eltakart területeken
+Seiful (implicit lângă clip, cu extensia .seif)	A széf (alapértelmezés a klip mellett, .seif kiterjesztéssel)
+Transcrie cu timpi pe cuvânt (nume.cuvinte.json și nume.transcript.txt) pentru editare prin text	Szavankénti időkkel írja át (nev.cuvinte.json és nev.transcript.txt), szövegen keresztüli szerkesztéshez
+Taie clipul după un transcript editat (doar ștergeri de cuvinte) sau fără cuvinte de umplutură	Kivágja a klipet egy szerkesztett átirat szerint (csak szótörlések) vagy töltelékszavak nélkül
+Fișierul text editat (implicit nume.transcript.txt)	A szerkesztett szövegfájl (alapértelmezés nev.transcript.txt)
+Scoate și „ăă”, „um”, „uh” etc	Kiveszi az „ööö”, „hmm”, „ööö” stb. hangokat is
+Indexează textul de pe ecran al unui clip (OCR), ca să poată fi căutat cu `find`	Indexeli egy klip képernyőn lévő szövegét (OCR), hogy a `find` kereshessen benne
+Un cadru la câte secunde	Egy képkocka ennyi másodpercenként
+Caută un cuvânt sau o „expresie” în indexurile din dosar (implicit dosarul de înregistrări)	Szót vagy „kifejezést” keres a mappa indexeiben (alapértelmezés a felvételek mappája)
+Semnează proveniența: amprentă SHA-256 + pași declarați, semnat Ed25519 cu o cheie locală (nu e C2PA)	Aláírja a származást: SHA-256 ujjlenyomat + megadott lépések, Ed25519-tel aláírva helyi kulccsal (nem C2PA)
+Un pas de prelucrare de declarat (se poate repeta), de exemplu „redact”	Egy megadandó feldolgozási lépés (ismételhető), például „redact”
+Sigilează clipul într-un lanț de blocuri semnat (scoaterea sau mutarea unui bloc se vede, cu poziția)	Lepecsételi a klipet egy aláírt blokkláncba (egy blokk eltávolítása vagy áthelyezése látszik, a helyével együtt)
+Dimensiunea blocului în KiB	A blokk mérete KiB-ban
+Ancorează lanțul sigilat la o autoritate externă de marcare a timpului (RFC 3161); trimite doar o amprentă de 32 de octeți	Egy külső időbélyegző hatóságnál (RFC 3161) horgonyozza le a lepecsételt láncot; csak egy 32 bájtos ujjlenyomatot küld
+Adresa autorității de timp (https)	Az időhatóság címe (https)
+Verifică ancora de timp a unui clip; cu --ca verifică și semnătura autorității	Ellenőrzi egy klip időhorgonyát; --ca esetén a hatóság aláírását is
+Fișier PEM cu certificatele autorității	PEM-fájl a hatóság tanúsítványaival
+Verifică lanțul de blocuri al unui clip sigilat cu `seal`	Ellenőrzi egy `seal`-lel lepecsételt klip blokkláncát
+Verifică manifestul de proveniență al unui clip	Ellenőrzi egy klip származási jegyzékét
+Bilet de transfer direct, o singură descărcare, fără server (criptat, dar nu trece de NAT)	Közvetlen átviteli jegy, egyetlen letöltés, szerver nélkül (titkosított, de a NAT-on nem megy át)
+Minute cât așteaptă oferta	Hány percig vár az ajánlat
+Adresa de pus în bilet, dacă cea găsită automat nu e bună	A jegybe teendő cím, ha az automatikusan talált nem jó
+Oferă printr-un releu (adresă:port) în loc să deschidă un port aici	Közvetítőn (cím:port) keresztül kínál fel ahelyett, hogy itt nyitna portot
+Pornește un releu pentru bilete (pentru părți fără port deschis); vede doar octeți criptați	Közvetítőt indít jegyekhez (nyitott port nélküli felekhez); csak titkosított bájtokat lát
+Descarcă un fișier cu un bilet primit de la `pelicula ticket`	Letölt egy fájlt a `pelicula ticket` által kapott jeggyel
+Dosarul (sau fișierul) de destinație	A célmappa (vagy fájl)
+Numele fișierului primit	A kapott fájl neve
+Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Fájlokat fogad telefonról: QR-kódot mutat, és a telefon (a böngészőből) felvételeket küld a PELICULA mappába
+Cât durează sesiunea, în minute	A munkamenet időtartama percben
+Limita totală de primit, în MiB	Az összes fogadható adat korlátja MiB-ban

@@ -77,6 +77,8 @@ Enregistrez une procédure une seule fois. PELICULA en fait un guide pas à pas,
 - **La preuve qu’un enregistrement est le vôtre.** Provenance signée, chaîne de blocs scellée, ancre de temps, plusieurs signatures de personnes différentes, une empreinte perceptuelle qui reconnaît une copie réencodée et un manifeste C2PA pour c2patool. PELICULA ne signe pas C2PA elle-même.
 - **Guide en direct et accès local pour l’IA.** Le coach lit votre écran réel et indique l’étape où vous en êtes ; un serveur MCP local, en lecture seule, laisse un assistant IA lire vos guides sans qu’ils quittent votre ordinateur.
 
+📖 Documentation: [GUIDES.fr.md](docs/GUIDES.fr.md)
+
 ### Langues (alpha.5)
 
 L'interface, ce README et la page de présentation existent en 27 langues :

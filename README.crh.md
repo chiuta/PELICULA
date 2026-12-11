@@ -66,6 +66,8 @@ Bir işni bir kere yazıñız. PELICULA onı adım-adım rehberge, sınavğa, et
 - **Yazınıñ sizge ait olğanınıñ isbatı.** İmzalı menşe, mühürlengen blok zinciri, vaqıt çapası, başqa-başqa insanlardan bir qaç imza, qaytadan kodlanğan kopiyanı tanığan qavrayış parmaq izi ve c2patool içün C2PA manifesti. PELICULA C2PA’nı özü imzalamay.
 - **Canlı rehber ve yapay zekâ içün yerli erişim.** Koç aqiqiy ekranıñıznı oqur ve qaysı adımda olğanıñıznı ayta; faqat oqumaq içün yerli MCP serveri yapay zekâ yardımcısına rehberlerinizni kompyuterinizden çıqarmadan oqumağa imkân bere.
 
+📖 Vesiqa: [GUIDES.crh.md](docs/GUIDES.crh.md)
+
 ### Tiller (alpha.5)
 
 Interfeys, bu README ve tanıştıruv saifesi 27 tilde bar:

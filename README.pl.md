@@ -72,6 +72,8 @@ Nagraj procedurę raz. PELICULA zamieni ją w przewodnik krok po kroku, quiz, in
 - **Dowód, że nagranie jest Twoje.** Podpisane pochodzenie, zapieczętowany łańcuch bloków, kotwica czasu, kilka podpisów różnych osób, odcisk percepcyjny rozpoznający ponownie zakodowaną kopię oraz manifest C2PA dla c2patool. PELICULA sama nie podpisuje C2PA.
 - **Przewodnik na żywo i lokalny dostęp dla AI.** Coach czyta Twój prawdziwy ekran i mówi, na którym jesteś kroku; lokalny serwer MCP tylko do odczytu pozwala asystentowi AI czytać Twoje przewodniki bez wynoszenia ich z komputera.
 
+📖 Dokumentacja: [GUIDES.pl.md](docs/GUIDES.pl.md)
+
 ### Języki (alpha.5)
 
 Interfejs, ten README i strona prezentacyjna są dostępne w 27 językach:

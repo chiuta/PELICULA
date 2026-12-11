@@ -72,6 +72,8 @@ Record a procedure once. PELICULA turns it into a step-by-step guide, a quiz, an
 - **Proof that a recording is yours.** Signed provenance, a sealed block chain, a time anchor, several signatures from different people, a perceptual fingerprint that recognises a re-encoded copy, and a C2PA manifest for c2patool. PELICULA does not sign C2PA by itself.
 - **Live guide and local AI access.** The coach reads your real screen and says which step you are on; a local, read-only MCP server lets an AI assistant read your guides without them leaving your computer.
 
+📖 Documentation: [GUIDES.en.md](docs/GUIDES.en.md)
+
 ### Languages (alpha.5)
 
 The interface, this README and the presentation page exist in 27 languages:

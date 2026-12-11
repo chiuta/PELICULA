@@ -46,6 +46,8 @@ Nehmen Sie ein Verfahren einmal auf. PELICULA macht daraus eine Schritt-für-Sch
 - **Der Beweis, dass eine Aufnahme von Ihnen stammt.** Signierte Herkunft, versiegelte Blockkette, Zeitanker, mehrere Signaturen verschiedener Personen, ein Wahrnehmungs-Fingerabdruck, der eine neu kodierte Kopie erkennt, und ein C2PA-Manifest für c2patool. PELICULA signiert C2PA nicht selbst.
 - **Live-Anleitung und lokaler KI-Zugriff.** Der Coach liest Ihren echten Bildschirm und sagt, bei welchem Schritt Sie sind; ein lokaler MCP-Server, nur lesend, lässt einen KI-Assistenten Ihre Anleitungen lesen, ohne dass sie Ihren Rechner verlassen.
 
+📖 Dokumentation: [GUIDES.de.md](docs/GUIDES.de.md)
+
 ### Sprachen (alpha.5)
 
 Die Oberfläche, diese README und die Präsentationsseite gibt es in 27 Sprachen: ro, en, fr, it, es, pt, de, hu und, neu in alpha.5, die Sprachen der nationalen Minderheiten Rumäniens – uk, rmy, tr, crh, ru, sr (kyrillisch), sk, bg, hr, el, yi (von rechts nach links), cs, pl, hy, rue, sq, mk – sowie Esperanto (eo) und Latein (la). Die GUI bettet die Schriftart DejaVu Sans ein, damit Armenisch und Jiddisch auf jedem System dargestellt werden.

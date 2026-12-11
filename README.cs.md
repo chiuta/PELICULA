@@ -75,6 +75,8 @@ Nahrajte postup jednou. PELICULA z něj udělá průvodce krok za krokem, kvíz,
 - **Důkaz, že nahrávka je vaše.** Podepsaný původ, zapečetěný řetězec bloků, časová kotva, více podpisů různých lidí, percepční otisk, který pozná překódovanou kopii, a manifest C2PA pro c2patool. PELICULA sama C2PA nepodepisuje.
 - **Živý průvodce a místní přístup pro AI.** Kouč čte vaši skutečnou obrazovku a říká, v jakém kroku jste; místní MCP server jen pro čtení umožní asistentovi AI číst vaše průvodce, aniž by opustili váš počítač.
 
+📖 Dokumentace: [GUIDES.cs.md](docs/GUIDES.cs.md)
+
 ### Jazyky (alpha.5)
 
 Rozhraní, toto README i prezentační stránka existují ve 27 jazycích:

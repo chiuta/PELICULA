@@ -245,3 +245,9 @@ yi (ייִדיש, YIVO) — termeni nesiguri:
 ## Pagina
 - "קירצווענגען" (shortcuts), "שפּאָטליכט" (spotlight), "פֿאַרשמירן" (blur), "וואָלקן" (cloud), "קי" (IA): calcuri/alegeri neconsacrate.
 - "וויכטואַלע קאַמערע" (virtual camera), "טראַפֿיקן טאָקן" (random token): nesigur.
+
+## Ghiduri, dovezi și ghidare în direct (GUIDES.*.md, alpha.6)
+
+Documentul `docs/GHIDURI.md` (ro) există și în celelalte 26 de limbi, ca `docs/GUIDES.<cod>.md`. Textul din `docs/GUIDES.en.md` este sursa pentru traduceri; comenzile, opțiunile și exemplele de cod rămân neschimbate (inclusiv cuvintele-cheie ale regulilor `interzis:`, `obligatoriu:`, `maxim-pasi:`, `ordine:`). Traducerile sunt asistate de IA și nerevizuite de vorbitori nativi. Cel mai puțin sigure: rmy, crh, yi, rue, la, eo.
+- Termeni de verificat: „amprentă perceptuală” (fingerprint), „ancoră de timp” (time anchor), „cosemnare” (co-signing), „audiodescriere”.
+- Exemplul de pronunție (`CNRED = see en ar ee dee`) este lăsat în engleză în toate limbile.

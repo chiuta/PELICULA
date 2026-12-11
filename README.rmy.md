@@ -76,6 +76,8 @@ Zapisin jekh procedura dojekh data. PELICULA kerel la ghid pașo-pașo, quiz, in
 - **Dovada kaj o zapisimos si tuko.** Semnime proveniența, sigilime lanțo le blokengo, timpo-ancora, but semnaturi katar aver manușa, perceptivno anglo so prindjarel jekh kopiya kodime palpale thaj manifesto C2PA le c2patool-esko. PELICULA korkori na semnil C2PA.
 - **Dzivo ghid thaj lokalno drom le AI-eske.** O coach citil o chacho ekrano thaj phenel pe savo pașo sal; jekh lokalno MCP server numa le citimaske mukhel jekhe AI-ajutoritoreske te citil le ghiduria bi te džan avri katar o kompjuteri.
 
+📖 Dokumentacija: [GUIDES.rmy.md](docs/GUIDES.rmy.md)
+
 ### Čhiba (alpha.5)
 
 O interfejso, kadava README thaj i pagina e sikaviposqi si ande 27 čhiba:

@@ -78,6 +78,8 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Dovada că o înregistrare este a dumneavoastră.** Proveniență semnată, lanț de blocuri sigilat, ancoră de timp, mai multe semnături de la persoane diferite, o amprentă perceptuală care recunoaște o copie recodată și un manifest C2PA pentru c2patool. PELICULA nu semnează C2PA singură.
 - **Ghid în direct și acces local pentru IA.** Coach-ul citește ecranul real și spune la ce pas ați ajuns; un server MCP local, doar pentru citire, lasă un asistent AI să vă citească ghidurile fără ca ele să plece de pe calculator.
 
+📖 Documentație: [GHIDURI.md](docs/GHIDURI.md)
+
 ### Limbi (alpha.5)
 
 Interfața, acest README și pagina de prezentare există în 27 de limbi: ro, en,

@@ -75,6 +75,8 @@ Nahrajte postup raz. PELICULA z neho urobí sprievodcu krok za krokom, kvíz, in
 - **Dôkaz, že nahrávka je vaša.** Podpísaný pôvod, zapečatený reťazec blokov, časová kotva, viac podpisov rôznych ľudí, percepčný odtlačok, ktorý spozná prekódovanú kópiu, a manifest C2PA pre c2patool. PELICULA sama C2PA nepodpisuje.
 - **Živý sprievodca a miestny prístup pre AI.** Tréner číta vašu skutočnú obrazovku a hovorí, v ktorom kroku ste; miestny MCP server len na čítanie umožní asistentovi AI čítať vašich sprievodcov bez toho, aby opustili váš počítač.
 
+📖 Dokumentácia: [GUIDES.sk.md](docs/GUIDES.sk.md)
+
 ### Jazyky (alpha.5)
 
 Rozhranie, toto README a prezentačná stránka existujú v 27 jazykoch:

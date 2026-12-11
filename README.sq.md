@@ -74,6 +74,8 @@ Regjistroni një procedurë vetëm një herë. PELICULA e kthen në udhëzues ha
 - **Prova që një regjistrim është i juaji.** Prejardhje e nënshkruar, zinxhir bllokqesh i vulosur, spirancë kohe, disa nënshkrime nga njerëz të ndryshëm, një gjurmë perceptuale që njeh një kopje të rikoduar dhe një manifest C2PA për c2patool. PELICULA nuk nënshkruan vetë C2PA.
 - **Udhëzues i drejtpërdrejtë dhe qasje lokale për IA-në.** Trajneri lexon ekranin tuaj real dhe thotë në cilin hap jeni; një server lokal MCP vetëm për lexim e lë një asistent IA të lexojë udhëzuesit tuaj pa dalë nga kompjuteri.
 
+📖 Dokumentacioni: [GUIDES.sq.md](docs/GUIDES.sq.md)
+
 ### Gjuhët (alpha.5)
 
 Ndërfaqja, ky README dhe faqja e prezantimit ekzistojnë në 27 gjuhë:

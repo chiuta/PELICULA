@@ -708,3 +708,131 @@ regulă de pronunție nevalidă la linia {}: {}	regla de pronunciación no váli
 istoricul ghidului nu poate fi citit	el historial de la guía no se puede leer
 istoricul este stricat la versiunea {}; nu adaug peste el	el historial está roto en la versión {}; no añado nada encima
 ghidul nu s-a schimbat față de ultima versiune	la guía no ha cambiado desde la última versión
+Dicționar de pronunție pentru voce (rânduri „termen = pronunție”), folosit la narațiune, dublaj și audiodescriere	Diccionario de pronunciación para la voz (líneas «término = pronunciación»), usado en la narración, el doblaje y la audiodescripción
+Pune înregistrarea în pauză cât timp fereastra activă conține acest text în titlu sau clasă (repetabil; ex. keepass)	Pone la grabación en pausa mientras la ventana activa contenga este texto en el título o la clase (repetible; p. ej. keepass)
+Notează și mișcarea cursorului, pentru `pelicula zoom` care urmărește lin cursorul (Linux/X11)	Anota también el movimiento del cursor, para `pelicula zoom`, que sigue el cursor con suavidad (Linux/X11)
+Montaj: păstrează doar intervalele date și le lipește (ex. --keep 0-5 --keep 12.5-20)	Montaje: conserva solo los intervalos dados y los une (p. ej. --keep 0-5 --keep 12.5-20)
+Scoate pauzele (liniștea) dintr-un clip, cu o gură de aer la margini	Quita las pausas (silencios) de un clip, dejando un respiro en los bordes
+Pragul de liniște în dB	Umbral de silencio en dB
+Cea mai scurtă pauză scoasă, în secunde	La pausa más corta que se quita, en segundos
+Împarte clipul în capitole după schimbările de scenă (euristic; titluri „Capitolul N”), fără recodificare	Divide el clip en capítulos en los cambios de escena (heurístico; títulos «Capítulo N»), sin recodificar
+Sensibilitatea la schimbări de scenă (0,05–0,9; mai mic = mai multe capitole)	Sensibilidad a los cambios de escena (0,05–0,9; menor = más capítulos)
+Cea mai scurtă distanță dintre capitole, în secunde	La distancia más corta entre capítulos, en segundos
+Numărul maxim de capitole	El número máximo de capítulos
+Refă clipul pentru rețele sociale: 9:16, 1:1 sau 4:5, cu fundal estompat în loc de benzi negre	Rehace el clip para redes sociales: 9:16, 1:1 o 4:5, con fondo difuminado en lugar de bandas negras
+Recodare compactă: același clip, mult mai mic (analiză automată; codec x265/x264/av1)	Recodificación compacta: el mismo clip, mucho más pequeño (análisis automático; códec x265/x264/av1)
+Codec: auto, x265, x264, av1 sau hw (placa video)	Códec: auto, x265, x264, av1 o hw (tarjeta gráfica)
+Dimensiune țintă în MiB (două treceri)	Tamaño objetivo en MiB (dos pasadas)
+Reduce zgomotul (pentru cameră; degradează textul fin)	Reduce el ruido (para la cámara; degrada el texto fino)
+Calitate cerută în loc de dimensiune: VMAF 0–100 (ex. 93); fără libvmaf, procent SSIM (ex. 98)	Calidad pedida en lugar del tamaño: VMAF 0–100 (p. ej. 93); sin libvmaf, porcentaje SSIM (p. ej. 98)
+CRF impus (ocolește alegerea automată)	CRF impuesto (evita la elección automática)
+Acoperă automat datele sensibile (e-mail, carduri, IBAN, chei, parole) cu OCR; verificați rezultatul	Tapa automáticamente los datos sensibles (correo, tarjetas, IBAN, claves, contraseñas) con OCR; revisa el resultado
+Limbi tesseract (ex. eng ron)	Idiomas de tesseract (p. ej. eng ron)
+Auto-zoom lin spre fiecare clic (din `nume.evenimente.json`, creat de `record --clicks`)	Zoom automático suave hacia cada clic (desde `nombre.evenimente.json`, creado por `record --clicks`)
+Factorul de apropiere	El factor de zoom
+Cât rămâne apropiat după clic, în secunde	Cuánto se mantiene el zoom tras el clic, en segundos
+Colțul zonei capturate (X,Y), dacă clipul nu e tot ecranul	Esquina del área capturada (X,Y), si el clip no es toda la pantalla
+Apropie și când narațiunea cere atenția („aici”, „look here”); cere `pelicula words` rulat înainte	Acerca también cuando la narración pide atención («aquí», «mira aquí»); requiere ejecutar antes `pelicula words`
+Ghid pas cu pas din clicurile și tastele înregistrate (cere --clicks la înregistrare; OCR pentru etichete)	Guía paso a paso a partir de los clics y teclas grabados (requiere --clicks al grabar; OCR para las etiquetas)
+Scrie Markdown cu un dosar de imagini în loc de un singur fișier HTML	Escribe Markdown con una carpeta de imágenes en lugar de un solo archivo HTML
+Nu construiește ghidul, ci verifică pe ecranul de acum că etichetele de sub clicuri s-au păstrat (doar primul clic)	No construye la guía, sino que comprueba en la pantalla actual que las etiquetas bajo los clics se han conservado (solo el primer clic)
+Cu --check: redă clicurile pe afișajul X11 și verifică fiecare pas (rulați doar într-un mediu izolat de probă)	Con --check: reproduce los clics en la pantalla X11 y verifica cada paso (ejecútalo solo en un entorno de prueba aislado)
+Afișajul X11 pentru --check (implicit $DISPLAY)	La pantalla X11 para --check (por defecto $DISPLAY)
+Pauza după fiecare clic redat, în secunde	Pausa tras cada clic reproducido, en segundos
+Cu --check: scrie și un raport JUnit XML (pentru integrare continuă)	Con --check: escribe también un informe JUnit XML (para integración continua)
+Cu --check: scrie un raport JSON (pentru `guide-heal --raport`)	Con --check: escribe un informe JSON (para `guide-heal --raport`)
+Viteză adaptivă: accelerează automat porțiunile în care ecranul stă nemișcat; la clic/tastă revine la normal	Velocidad adaptativa: acelera automáticamente los tramos en que la pantalla está quieta; con un clic/tecla vuelve a la normal
+Accelerarea (1,5–16)	La aceleración (1,5–16)
+Cât trebuie să stea ecranul nemișcat ca să fie accelerat, în secunde	Cuánto debe estar quieta la pantalla para acelerarse, en segundos
+Diferențe între două ghiduri (două înregistrări ale aceluiași proces): ce pași au dispărut sau au apărut	Diferencias entre dos guías (dos grabaciones del mismo proceso): qué pasos han desaparecido o aparecido
+Colțul zonei capturate (X,Y), dacă clipurile nu sunt tot ecranul	Esquina del área capturada (X,Y), si los clips no son toda la pantalla
+Limbi tesseract (se poate repeta)	Idiomas de tesseract (repetible)
+Audit de redactare: caută cu OCR, în clipul final, date care ar fi trebuit acoperite (e-mail, IBAN, CNP, telefon, token)	Auditoría de tapado: busca con OCR, en el clip final, datos que debieron taparse (correo, IBAN, identificador personal, teléfono, token)
+Interval între cadrele verificate, în secunde	Intervalo entre los fotogramas comprobados, en segundos
+Descriere pentru cine nu vede ecranul: pistă WebVTT din OCR + clicuri/taste (cu --speak și voce locală)	Descripción para quien no ve la pantalla: pista WebVTT a partir de OCR + clics/teclas (con --speak y voz local)
+Citește descrierea cu un motor de voce local și o amestecă în clip	Lee la descripción con un motor de voz local y la mezcla en el clip
+Interval de indexare în secunde, dacă clipul nu are încă index	Intervalo de indexado en segundos, si el clip aún no tiene índice
+Narare: citește pașii ghidului cu o voce locală (limba aplicației) și o amestecă în clip	Narración: lee los pasos de la guía con una voz local (el idioma de la aplicación) y la mezcla en el clip
+Ghid interactiv cu ramificare dintr-un singur HTML: dați două sau mai multe înregistrări ale aceluiași proces (prima e calea de bază)	Guía interactiva con ramas en un solo HTML: da dos o más grabaciones del mismo proceso (la primera es el camino base)
+Quiz din ghid: pagină HTML cu întrebări „după pasul X, ce urmează?” și scor local (fără model de limbă)	Cuestionario de la guía: página HTML con preguntas «después del paso X, ¿qué sigue?» y puntuación local (sin modelo de lenguaje)
+Verifică pașii ghidului după un fișier de reguli (interzis:, obligatoriu:, maxim-pasi:, ordine: A < B); ieșire cu eroare la încălcări	Comprueba los pasos de la guía con un archivo de reglas (interzis:, obligatoriu:, maxim-pasi:, ordine: A < B); sale con error si se incumplen
+Fișierul de reguli	El archivo de reglas
+Audiodescriere: voce suplimentară care spune la fiecare pas ce se face și în ce zonă a ecranului (pentru persoane nevăzătoare)	Audiodescripción: una voz adicional que dice en cada paso qué se hace y en qué zona de la pantalla (para personas ciegas)
+Limba vocii	Idioma de la voz
+Limbi tesseract pentru etichete (se poate repeta)	Idiomas de tesseract para las etiquetas (repetible)
+Demo interactiv: cititorul trebuie să apese pe imagine locul clicului din fiecare pas; numără greșelile	Demo interactiva: el lector debe hacer clic en la imagen donde ocurrió el clic de cada paso; se cuentan los errores
+Scrie manifestul de proveniență C2PA (<clip>.c2pa.json) și, cu c2patool și un certificat, îl semnează în clip	Escribe el manifiesto de procedencia C2PA (<clip>.c2pa.json) y, con c2patool y un certificado, lo firma en el clip
+Certificatul și cheia pentru c2patool	El certificado y la clave para c2patool
+Clipul a fost montat/editat	El clip se ha montado/editado
+Amprentă perceptuală semnată a clipului (<clip>.amprenta.json), rezistentă la recodare și redimensionare	Huella perceptual firmada del clip (<clip>.amprenta.json), resistente a la recodificación y al cambio de tamaño
+Secunde între eșantioane	Segundos entre muestras
+Arată ce parte din clipul ORIGINAL se regăsește în COPIE (după amprentă); ieșire cu eroare dacă nu e o copie	Muestra qué parte del clip ORIGINAL se encuentra en la COPIA (por huella); sale con error si no es una copia
+Câte eșantioane de decalaj se caută, în ambele sensuri	Cuántos desfases de muestras buscar, en ambos sentidos
+Secunde între eșantioane (aceeași valoare ca la `fingerprint`)	Segundos entre muestras (el mismo valor que en `fingerprint`)
+Server MCP local, doar pentru citire (stdin/stdout): un asistent AI poate lista, citi și verifica ghidurile dintr-un dosar	Servidor MCP local de solo lectura (stdin/stdout): un asistente de IA puede listar, leer y comprobar las guías de una carpeta
+Dosarul cu ghiduri (*.ghid*.html)	La carpeta con guías (*.ghid*.html)
+Ghid în direct: citește ecranul (OCR) și spune la ce pas ați ajuns, după etichetele din clip; nu mișcă mouse-ul	Guía en directo: lee la pantalla (OCR) y dice en qué paso estás, según las etiquetas del clip; no mueve el ratón
+Afișajul X11 (altfel $DISPLAY)	La pantalla X11 (si no, $DISPLAY)
+Secunde între citirile ecranului	Segundos entre lecturas de la pantalla
+Se oprește singur după atâtea secunde	Se detiene solo tras estos segundos
+Verifică accesibilitatea unei pagini HTML (limbă, titlu, h1, alt la imagini, viewport); ieșire cu eroare la lipsuri	Comprueba la accesibilidad de una página HTML (idioma, título, h1, alt de las imágenes, viewport); sale con error si faltan
+Istoricul ghidului: instantanee legate prin hash (snapshot, history, show, publish, diff)	Historial de la guía: instantáneas enlazadas por hash (snapshot, history, show, publish, diff)
+Salvează pașii de acum ca versiune nouă	Guarda los pasos actuales como versión nueva
+Arată versiunile și verifică lanțul de hash-uri	Muestra las versiones y verifica la cadena de hashes
+Arată pașii unei versiuni	Muestra los pasos de una versión
+Marchează o versiune ca publicată	Marca una versión como publicada
+Diferențele de text între două versiuni	Diferencias de texto entre dos versiones
+Pachet SCORM 1.2 (ZIP) cu ghidul și un quiz care raportează scorul unui LMS	Paquete SCORM 1.2 (ZIP) con la guía y un cuestionario que informa la puntuación a un LMS
+Ghid HTML care își notează local până unde a citit cititorul și poate exporta un fișier de progres (fără telemetrie)	Guía HTML que anota en local hasta dónde llegó el lector y puede exportar un archivo de progreso (sin telemetría)
+Adună fișierele de progres exportate de cititori și arată câți au ajuns la fiecare pas	Reúne los archivos de progreso exportados por los lectores y muestra cuántos llegaron a cada paso
+Repară un ghid învechit: pașii din înregistrarea nouă (doar porțiunea refăcută) iau locul celor stricați	Repara una guía obsoleta: los pasos de la nueva grabación (solo la parte rehecha) sustituyen a los rotos
+Primul pas vechi stricat (de la 1); altfel din raportul `guide --check --raport`	Primer paso antiguo roto (desde 1); si no, del informe de `guide --check --raport`
+Ultimul pas vechi de înlocuit; altfel până la primul pas vechi care se potrivește cu ultimul pas nou	Último paso antiguo que sustituir; si no, hasta el primer paso antiguo que coincide con el último paso nuevo
+Raportul scris de `guide --check --raport`	El informe escrito por `guide --check --raport`
+Creează un fișier-cheie pentru cosemnare (se păstrează secret) și scrie cheia publică	Crea un archivo de clave para la cofirma (mantenlo secreto) y escribe la clave pública
+Aprobă clipul cu cheia ta (mai multe persoane pot aproba, fiecare cu cheia ei)	Aprueba el clip con tu clave (varias personas pueden aprobar, cada una con su clave)
+Verifică aprobările: cel puțin --prag semnături valide de la chei diferite (opțional doar din --cheie de încredere)	Verifica las aprobaciones: al menos --prag firmas válidas de claves distintas (opcionalmente solo de una --cheie de confianza)
+Cheie publică de încredere (se poate repeta); fără ea contează orice cheie	Clave pública de confianza (repetible); sin ella vale cualquier clave
+Pachet multilingv: subtitrări WebVTT și, unde există voce locală, clipul narat, pentru fiecare limbă cerută	Paquete multilingüe: subtítulos WebVTT y, donde hay voz local, el clip narrado, para cada idioma pedido
+Limbile aplicației, separate prin virgulă (ex. ro,en,fr)	Idiomas de la aplicación, separados por comas (p. ej. ro,en,fr)
+Limbi tesseract pentru etichetele de pe ecran (se poate repeta)	Idiomas de tesseract para las etiquetas en pantalla (repetible)
+Pachet de publicare: clip + ghid + descriere + index + transcript + proveniență + lanț, cu lista a ce nu s-a putut face	Paquete de publicación: clip + guía + descripción + índice + transcripción + procedencia + cadena, con la lista de lo que no se pudo hacer
+Acoperă întâi datele sensibile din clip (OCR) și împachetează rezultatul	Primero tapa los datos sensibles del clip (OCR) y empaqueta el resultado
+Limba transcrierii (whisper)	Idioma de la transcripción (whisper)
+Înregistrare cu acoperirea datelor sensibile LA SURSĂ: cadrele brute rămân în memorie, pe disc ajunge doar clipul acoperit	Grabación con los datos sensibles tapados EN EL ORIGEN: los fotogramas en bruto se quedan en memoria, solo el clip tapado llega al disco
+Durata maximă, în secunde (Ctrl+C oprește mai devreme)	Duración máxima, en segundos (Ctrl+C detiene antes)
+Afișajul X11 (implicit $DISPLAY)	La pantalla X11 (por defecto $DISPLAY)
+Dimensiunea zonei, LĂȚIMExÎNĂLȚIME (implicit tot ecranul)	Tamaño del área, ANCHOxALTO (por defecto toda la pantalla)
+Colțul zonei, X,Y	Esquina del área, X,Y
+Un eșantion OCR la atâtea cadre	Una muestra de OCR cada tantos fotogramas
+Păstrează zonele acoperite într-un seif criptat cu parolă (a doua copie a datelor sensibile!), ca să se poată readuce cu restore-safe	Guarda las zonas tapadas en una caja fuerte cifrada con contraseña (¡una segunda copia de los datos sensibles!), para poder restaurarlas con restore-safe
+Readuce, cu parola seifului, imaginea originală în zonele acoperite de record-safe --seif	Restaura, con la contraseña de la caja fuerte, la imagen original en las zonas tapadas por record-safe --seif
+Seiful (implicit lângă clip, cu extensia .seif)	La caja fuerte (por defecto junto al clip, con extensión .seif)
+Transcrie cu timpi pe cuvânt (nume.cuvinte.json și nume.transcript.txt) pentru editare prin text	Transcribe con tiempos por palabra (nombre.cuvinte.json y nombre.transcript.txt) para editar mediante el texto
+Taie clipul după un transcript editat (doar ștergeri de cuvinte) sau fără cuvinte de umplutură	Corta el clip según una transcripción editada (solo borrado de palabras) o sin muletillas
+Fișierul text editat (implicit nume.transcript.txt)	El archivo de texto editado (por defecto nombre.transcript.txt)
+Scoate și „ăă”, „um”, „uh” etc	Quita también «eh», «mm», «um», etc.
+Indexează textul de pe ecran al unui clip (OCR), ca să poată fi căutat cu `find`	Indexa el texto en pantalla de un clip (OCR), para poder buscarlo con `find`
+Un cadru la câte secunde	Un fotograma cada tantos segundos
+Caută un cuvânt sau o „expresie” în indexurile din dosar (implicit dosarul de înregistrări)	Busca una palabra o una «expresión» en los índices de la carpeta (por defecto la carpeta de grabaciones)
+Semnează proveniența: amprentă SHA-256 + pași declarați, semnat Ed25519 cu o cheie locală (nu e C2PA)	Firma la procedencia: huella SHA-256 + pasos declarados, firmada con Ed25519 y una clave local (no es C2PA)
+Un pas de prelucrare de declarat (se poate repeta), de exemplu „redact”	Un paso de procesamiento que declarar (repetible), por ejemplo «redact»
+Sigilează clipul într-un lanț de blocuri semnat (scoaterea sau mutarea unui bloc se vede, cu poziția)	Sella el clip en una cadena de bloques firmada (quitar o mover un bloque se nota, con su posición)
+Dimensiunea blocului în KiB	Tamaño del bloque en KiB
+Ancorează lanțul sigilat la o autoritate externă de marcare a timpului (RFC 3161); trimite doar o amprentă de 32 de octeți	Ancla la cadena sellada en una autoridad externa de sellado de tiempo (RFC 3161); envía solo una huella de 32 bytes
+Adresa autorității de timp (https)	Dirección de la autoridad de tiempo (https)
+Verifică ancora de timp a unui clip; cu --ca verifică și semnătura autorității	Verifica el ancla de tiempo de un clip; con --ca verifica también la firma de la autoridad
+Fișier PEM cu certificatele autorității	Archivo PEM con los certificados de la autoridad
+Verifică lanțul de blocuri al unui clip sigilat cu `seal`	Verifica la cadena de bloques de un clip sellado con `seal`
+Verifică manifestul de proveniență al unui clip	Verifica el manifiesto de procedencia de un clip
+Bilet de transfer direct, o singură descărcare, fără server (criptat, dar nu trece de NAT)	Billete de transferencia directa, una sola descarga, sin servidor (cifrado, pero no atraviesa NAT)
+Minute cât așteaptă oferta	Minutos que espera la oferta
+Adresa de pus în bilet, dacă cea găsită automat nu e bună	Dirección que poner en el billete, si la hallada automáticamente no sirve
+Oferă printr-un releu (adresă:port) în loc să deschidă un port aici	Ofrece a través de un relé (dirección:puerto) en lugar de abrir un puerto aquí
+Pornește un releu pentru bilete (pentru părți fără port deschis); vede doar octeți criptați	Inicia un relé para billetes (para partes sin puerto abierto); solo ve bytes cifrados
+Descarcă un fișier cu un bilet primit de la `pelicula ticket`	Descarga un archivo con un billete recibido de `pelicula ticket`
+Dosarul (sau fișierul) de destinație	La carpeta (o archivo) de destino
+Numele fișierului primit	El nombre del archivo recibido
+Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Recibe archivos desde un teléfono: muestra un código QR y el teléfono (desde el navegador) envía grabaciones a la carpeta PELICULA
+Cât durează sesiunea, în minute	Cuánto dura la sesión, en minutos
+Limita totală de primit, în MiB	Límite total de recepción, en MiB

@@ -79,6 +79,8 @@ Grabe un procedimiento una sola vez. PELICULA lo convierte en guía paso a paso,
 - **La prueba de que una grabación es suya.** Procedencia firmada, cadena de bloques sellada, ancla de tiempo, varias firmas de personas distintas, una huella perceptual que reconoce una copia recodificada y un manifiesto C2PA para c2patool. PELICULA no firma C2PA por sí sola.
 - **Guía en directo y acceso local para la IA.** El coach lee su pantalla real y dice en qué paso está; un servidor MCP local, de solo lectura, permite que un asistente de IA lea sus guías sin que salgan de su ordenador.
 
+📖 Documentación: [GUIDES.es.md](docs/GUIDES.es.md)
+
 ### Idiomas (alpha.5)
 
 La interfaz, este README y la página de presentación existen en 27 idiomas:

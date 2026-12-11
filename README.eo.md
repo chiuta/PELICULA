@@ -75,6 +75,8 @@ Registru proceduron nur unufoje. PELICULA igas ĝin paŝ-post-paŝa gvidilo, kvi
 - **Pruvo ke registrado estas via.** Subskribita origino, sigelita blokĉeno, tempa ankro, pluraj subskriboj de malsamaj homoj, perceptebla fingrospuro kiu rekonas rekodigitan kopion, kaj C2PA-manifesto por c2patool. PELICULA mem ne subskribas C2PA.
 - **Viva gvidilo kaj loka aliro por AI.** La trejnisto legas vian veran ekranon kaj diras ĉe kiu paŝo vi estas; loka nurlega MCP-servilo lasas AI-asistanton legi viajn gvidilojn sen ke ili forlasu vian komputilon.
 
+📖 Dokumentaro: [GUIDES.eo.md](docs/GUIDES.eo.md)
+
 ### Lingvoj (alpha.5)
 
 La interfaco, ĉi tiu README kaj la prezenta paĝo ekzistas en 27 lingvoj:

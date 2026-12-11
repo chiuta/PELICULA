@@ -73,6 +73,8 @@ Proceduram semel inscribe. PELICULA eam in ductorem gradatim, quaestionarium, de
 - **Probatio inscriptionem tuam esse.** Origo signata, catena truncorum sigillata, ancora temporis, plures subscriptiones diversorum hominum, digitus perceptivus qui exemplum recodatum agnoscit, et manifestum C2PA pro c2patool. PELICULA ipsa C2PA non signat.
 - **Ductor vivus et aditus localis pro AI.** Exercitator tabulam tuam veram legit et dicit in quo gradu sis; servitor MCP localis, lectioni tantum, adiutorem AI ductores tuos legere sinit sine eo quod computatrum relinquant.
 
+📖 Documenta: [GUIDES.la.md](docs/GUIDES.la.md)
+
 ### Linguae (alpha.5)
 
 Interfacies, hoc README et pagina praesentationis in 27 linguis exstant:

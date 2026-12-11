@@ -78,6 +78,8 @@ Registrate una procedura una sola volta. PELICULA la trasforma in guida passo pa
 - **La prova che una registrazione è vostra.** Provenienza firmata, catena di blocchi sigillata, ancora temporale, più firme di persone diverse, un’impronta percettiva che riconosce una copia ricodificata e un manifesto C2PA per c2patool. PELICULA non firma C2PA da sola.
 - **Guida dal vivo e accesso locale per l’IA.** Il coach legge lo schermo reale e dice a che passaggio siete; un server MCP locale, di sola lettura, permette a un assistente IA di leggere le vostre guide senza che lascino il computer.
 
+📖 Documentazione: [GUIDES.it.md](docs/GUIDES.it.md)
+
 ### Lingue (alpha.5)
 
 L'interfaccia, questo README e la pagina di presentazione esistono in 27 lingue:

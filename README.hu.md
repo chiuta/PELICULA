@@ -46,6 +46,8 @@ Vegyen fel egy eljárást egyszer. A PELICULA lépésről lépésre útmutatóv�
 - **Bizonyíték, hogy a felvétel az öné.** Aláírt eredet, lepecsételt blokklánc, időhorgony, több különböző személytől származó aláírás, egy érzékelési ujjlenyomat, amely felismeri az újrakódolt másolatot, és egy C2PA-jegyzék a c2patoolhoz. A PELICULA maga nem ír alá C2PA-t.
 - **Élő útmutató és helyi AI-hozzáférés.** A coach a valódi képernyőjét olvassa, és megmondja, melyik lépésnél tart; egy helyi, csak olvasható MCP-kiszolgáló lehetővé teszi, hogy egy AI-asszisztens elolvassa az útmutatóit anélkül, hogy azok elhagynák a gépét.
 
+📖 Dokumentáció: [GUIDES.hu.md](docs/GUIDES.hu.md)
+
 ### Nyelvek (alpha.5)
 
 A felület, ez a README és a bemutatóoldal 27 nyelven érhető el: ro, en, fr, it, es, pt, de, hu, valamint az alpha.5-ben hozzáadott, Románia nemzeti kisebbségeinek nyelvei – uk, rmy, tr, crh, ru, sr (cirill), sk, bg, hr, el, yi (jobbról balra), cs, pl, hy, rue, sq, mk –, továbbá az eszperantó (eo) és a latin (la). A grafikus felület beágyazza a DejaVu Sans betűtípust, hogy az örmény és a jiddis minden rendszeren megjelenjen.
