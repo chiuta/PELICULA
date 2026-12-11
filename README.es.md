@@ -11,7 +11,7 @@ de herramientas del tipo «graba mi pantalla y envía un enlace al instante». L
 diferencia clave: el enlace apunta a **tu propio ordenador o servidor**, no a la
 nube de otra persona.
 
-> Estado: `0.1.0-alpha.6`. Verificado de principio a fin en Linux/X11. El código
+> Estado: `0.1.0-alpha.7`. Verificado de principio a fin en Linux/X11. El código
 > de Windows y macOS está escrito y probado con pruebas unitarias, pero **aún no
 > se ha ejecutado en máquinas reales**; consulta [Limitaciones conocidas](#limitaciones-conocidas).
 

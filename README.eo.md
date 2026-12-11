@@ -10,7 +10,7 @@ PELICULA estas "clean-room" realigo de nulo de la kategorio da iloj "registru
 mian ekranon kaj tuj sendu ligilon". La ŝlosila diferenco: la ligilo montras
 al **via propra komputilo aŭ servilo**, ne al nubo de iu alia.
 
-> Stato: `0.1.0-alpha.6`. Kontrolita de komenco ĝis fino en Linux/X11. La
+> Stato: `0.1.0-alpha.7`. Kontrolita de komenco ĝis fino en Linux/X11. La
 > kodvojoj por Windows kaj macOS estas skribitaj kaj unuotestitaj, sed **ankoraŭ
 > ne funkciis en realaj maŝinoj** — vidu [Konataj limigoj](#konataj-limigoj).
 

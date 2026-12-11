@@ -10,7 +10,7 @@ PELICULA si jekh program kerdo katar o nulla (clean-room) vaš o lilvari
 „zapisar o ekrano thaj bićhal sigo jekh link”. I bari diferencia: o link
 dikhel ki **tiri korkori mašina vaj servero**, na ando nor e avrenqo.
 
-> Stato: `0.1.0-alpha.6`. Ladžardo dži ko agor pe Linux/X11. O kodo vaš Windows
+> Stato: `0.1.0-alpha.7`. Ladžardo dži ko agor pe Linux/X11. O kodo vaš Windows
 > thaj macOS si ramome thaj ladžardo pe tikne kotora, ali **ni jekhvar na si
 > ladžardo pe čačipaskere mašini** — dikh [Džande limiti](#džande-limiti).
 

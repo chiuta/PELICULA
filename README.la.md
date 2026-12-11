@@ -10,7 +10,7 @@ PELICULA est implementatio *clean-room*, ab initio scripta, generis instrumentor
 quae «tabulam meam recordant et statim nexum mittunt». Differentia praecipua: nexus
 ad **computatrum vel servitorem tuum** ducit, non ad nubem alienam.
 
-> Status: `0.1.0-alpha.6`. Ab initio ad finem in Linux/X11 probatum. Itinera codicis
+> Status: `0.1.0-alpha.7`. Ab initio ad finem in Linux/X11 probatum. Itinera codicis
 > pro Windows et macOS scripta et per probationes unitarias temptata sunt, sed
 > **in machinis veris nondum cucurrerunt** — vide [Limitationes notae](#limitationes-notae).
 

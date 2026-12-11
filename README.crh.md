@@ -8,7 +8,7 @@
 
 PELICULA — "ekranımnı kayd et ve derhal link yolla" türündeki programlarnıñ clean-room usulında, bütünley noldan yapılğan bir amelge keçirilüvidir. Baş farq: link **öz kompyuteriñizge yaki serveriñizge** bara, başqasınıñ bulutına degil.
 
-> Alı: `0.1.0-alpha.6`. Linux/X11'de başından soñuna qadar tekşerilgen. Windows ve macOS
+> Alı: `0.1.0-alpha.7`. Linux/X11'de başından soñuna qadar tekşerilgen. Windows ve macOS
 > kod yolları yazılğan ve birim-sınavdan keçirilgen, amma **aqiqiy kompyuterlerde daa
 > çalıştırılmağan** — [Bilinğen kısıtlamalar](#bilinğen-kısıtlamalar) bölümine baqıñız.
 
