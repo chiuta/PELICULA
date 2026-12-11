@@ -64,6 +64,7 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Rezistență la întreruperi**: se înregistrează în Matroska și se mută în MP4 abia la final; dacă finalizarea eșuează, segmentul brut rămâne pe disc.
 - **Mod portabil**: un dosar `Data/` lângă executabil ține setările și biblioteca.
 - **Ghid, transcript, căutare, proveniență, bilet** (CLI): `guide` (pași cu cadre din clicurile înregistrate), `words` + `edit-text` (montaj prin ștergerea cuvintelor), `index` + `find` (căutare în textul de pe ecran), `zoom --voice`, `compact --score`, `record --deny-window`, `sign` + `verify` (semnătură Ed25519 locală, **nu C2PA**), `ticket` + `fetch` (transfer direct, o descărcare, criptat; `relay` pentru NAT, fără hole punching). Detalii și limite în CHANGELOG.
+- **Încă opt**: `bundle` (pachet cu lista a ce nu s-a făcut), `ramp` (viteză adaptivă), `seal` + `verify-chain` (lanț de blocuri semnat), `guide --check` (ghid verificat pe ecran viu), `describe` și `narrate` (descriere WebVTT și voce locală), curba de reținere în `stats`, `record-safe` (acoperire la sursă, Linux/X11). Limite în CHANGELOG.
 
 ### Limbi (alpha.5)
 

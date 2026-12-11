@@ -19,6 +19,7 @@ use std::path::Path;
 pub mod ass;
 pub mod burn;
 pub mod keys;
+pub mod replay;
 pub mod window;
 
 #[cfg(all(unix, not(target_os = "macos")))]

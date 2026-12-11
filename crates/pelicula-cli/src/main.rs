@@ -328,6 +328,87 @@ enum Cmd {
         /// Scrie Markdown cu un dosar de imagini în loc de un singur fișier HTML
         #[arg(long)]
         markdown: bool,
+        /// Nu construiește ghidul, ci verifică pe ecranul de acum că etichetele de sub clicuri s-au păstrat (doar primul clic)
+        #[arg(long)]
+        check: bool,
+        /// Cu --check: redă clicurile pe afișajul X11 și verifică fiecare pas (rulați doar într-un mediu izolat de probă)
+        #[arg(long, requires = "check")]
+        replay: bool,
+        /// Afișajul X11 pentru --check (implicit $DISPLAY)
+        #[arg(long)]
+        display: Option<String>,
+        /// Pauza după fiecare clic redat, în secunde
+        #[arg(long, default_value_t = 1.5)]
+        wait: f64,
+    },
+    /// Viteză adaptivă: accelerează automat porțiunile în care ecranul stă nemișcat; la clic/tastă revine la normal
+    Ramp {
+        item: String,
+        /// Accelerarea (1,5–16)
+        #[arg(long, default_value_t = 4.0)]
+        factor: f64,
+        /// Cât trebuie să stea ecranul nemișcat ca să fie accelerat, în secunde
+        #[arg(long, default_value_t = 2.0)]
+        min_idle: f64,
+    },
+    /// Descriere pentru cine nu vede ecranul: pistă WebVTT din OCR + clicuri/taste (cu --speak și voce locală)
+    Describe {
+        item: String,
+        /// Citește descrierea cu un motor de voce local și o amestecă în clip
+        #[arg(long)]
+        speak: bool,
+        /// Interval de indexare în secunde, dacă clipul nu are încă index
+        #[arg(long, default_value_t = 2.0)]
+        every: f64,
+        /// Limbi tesseract (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Narare: citește pașii ghidului cu o voce locală (limba aplicației) și o amestecă în clip
+    Narrate {
+        item: String,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Pachet de publicare: clip + ghid + descriere + index + transcript + proveniență + lanț, cu lista a ce nu s-a putut face
+    Bundle {
+        item: String,
+        /// Acoperă întâi datele sensibile din clip (OCR) și împachetează rezultatul
+        #[arg(long)]
+        redact: bool,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        /// Limbi tesseract (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+        /// Limba transcrierii (whisper)
+        #[arg(long, default_value = "")]
+        language: String,
+    },
+    /// Înregistrare cu acoperirea datelor sensibile LA SURSĂ: cadrele brute rămân în memorie, pe disc ajunge doar clipul acoperit
+    RecordSafe {
+        /// Durata maximă, în secunde (Ctrl+C oprește mai devreme)
+        #[arg(long, default_value_t = 60)]
+        seconds: u32,
+        #[arg(long, default_value_t = 5)]
+        fps: u32,
+        /// Afișajul X11 (implicit $DISPLAY)
+        #[arg(long)]
+        display: Option<String>,
+        /// Dimensiunea zonei, LĂȚIMExÎNĂLȚIME (implicit tot ecranul)
+        #[arg(long)]
+        size: Option<String>,
+        /// Colțul zonei, X,Y
+        #[arg(long, default_value = "0,0")]
+        at: String,
+        /// Un eșantion OCR la atâtea cadre
+        #[arg(long, default_value_t = 3)]
+        sample_every: u64,
+        /// Limbi tesseract (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
     },
     /// Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)
     Convert { item: String, format: String },
@@ -379,6 +460,15 @@ enum Cmd {
         #[arg(long = "step")]
         steps: Vec<String>,
     },
+    /// Sigilează clipul într-un lanț de blocuri semnat (scoaterea sau mutarea unui bloc se vede, cu poziția)
+    Seal {
+        item: String,
+        /// Dimensiunea blocului în KiB
+        #[arg(long, default_value_t = 1024)]
+        block_kib: u64,
+    },
+    /// Verifică lanțul de blocuri al unui clip sigilat cu `seal`
+    VerifyChain { item: String },
     /// Verifică manifestul de proveniență al unui clip
     Verify { item: String },
     /// Bilet de transfer direct, o singură descărcare, fără server (criptat, dar nu trece de NAT)
@@ -904,6 +994,22 @@ fn record(a: RecordArgs) -> Result<()> {
 }
 
 /// Fișierul de evenimente de lângă un clip: `nume.evenimente.json`.
+fn guide_events(src: &Path) -> Result<(Vec<pelicula_core::guide::Click>, Vec<pelicula_core::guide::Key>)> {
+    let events = pelicula_input::load(&events_path(src))?;
+    let (mut clicks, mut keys) = (Vec::new(), Vec::new());
+    for e in &events {
+        let t = e.t_ms as f64 / 1000.0;
+        match &e.kind {
+            pelicula_input::InputKind::Click { x, y, button } => {
+                clicks.push(pelicula_core::guide::Click { t, x: f64::from(*x), y: f64::from(*y), button: *button })
+            }
+            pelicula_input::InputKind::Key { label } => keys.push(pelicula_core::guide::Key { t, label: label.clone() }),
+            pelicula_input::InputKind::Move { .. } => {}
+        }
+    }
+    Ok((clicks, keys))
+}
+
 fn events_path(video: &Path) -> PathBuf {
     video.with_extension("evenimente.json")
 }
@@ -1242,24 +1348,35 @@ fn run() -> Result<()> {
             eprintln!("{}", tr!("zone acoperite: {}", r.zones));
             finish(r.dst, &settings)?
         }
-        Cmd::Guide { item, origin, langs, markdown } => {
+        Cmd::Guide { item, origin, langs, markdown, check, replay, display, wait } => {
             let src = resolve_item(&item)?;
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
-            let events = pelicula_input::load(&events_path(&src))?;
-            let mut clicks = Vec::new();
-            let mut keys = Vec::new();
-            for e in &events {
-                let t = e.t_ms as f64 / 1000.0;
-                match &e.kind {
-                    pelicula_input::InputKind::Click { x, y, button } => {
-                        clicks.push(pelicula_core::guide::Click { t, x: f64::from(*x), y: f64::from(*y), button: *button })
+            let (clicks, keys) = guide_events(&src)?;
+            if check {
+                use pelicula_core::guide::{Check, Outcome};
+                let ff = ffmpeg::locate(&settings)?;
+                let display =
+                    display.or_else(|| std::env::var("DISPLAY").ok()).ok_or_else(|| anyhow!("{}", tr!("lipsește afișajul X11 (--display sau $DISPLAY)")))?;
+                let steps = pelicula_core::guide::step_labels(&ff, &src, &clicks, &keys, (ox, oy), &langs)?;
+                let wait = Duration::from_secs_f64(wait.clamp(0.0, 30.0));
+                let rep =
+                    pelicula_core::guide::check_live(&ff, &display, &steps, &langs, replay, wait, |x, y, b| pelicula_input::replay::click(&display, x, y, b))?;
+                let mut drift = 0;
+                for (i, o) in &rep.results {
+                    if let Outcome::Checked(Check::Drift { expected, found }) = o {
+                        drift += 1;
+                        eprintln!("{}", tr!("pasul {}: așteptam „{}”, am găsit „{}”", i + 1, expected, found.clone().unwrap_or_else(|| tr!("nimic"))));
                     }
-                    pelicula_input::InputKind::Key { label } => keys.push(pelicula_core::guide::Key { t, label: label.clone() }),
-                    pelicula_input::InputKind::Move { .. } => {}
                 }
+                if drift > 0 {
+                    bail!("{}", tr!("ghidul nu mai corespunde interfeței ({} abatere)", drift));
+                }
+                let ok = rep.results.iter().filter(|(_, o)| matches!(o, Outcome::Checked(Check::Ok))).count();
+                println!("{}", tr!("ghid verificat: {} pași potriviți, {} clicuri redate", ok, rep.replayed));
+                return Ok(());
             }
             let fmt = if markdown { pelicula_core::guide::Format::Markdown } else { pelicula_core::guide::Format::Html };
             let r = pelicula_core::guide::build(&ffmpeg::locate(&settings)?, &src, &clicks, &keys, (ox, oy), &langs, fmt)?;
@@ -1267,6 +1384,221 @@ fn run() -> Result<()> {
                 eprintln!("{}", tr!("tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite"));
             }
             eprintln!("{}", tr!("ghid creat: {} pași", r.steps));
+            finish(r.dst, &settings)?
+        }
+        Cmd::Ramp { item, factor, min_idle } => {
+            let src = resolve_item(&item)?;
+            let actions: Vec<f64> = pelicula_input::load(&events_path(&src))
+                .map(|ev| ev.iter().filter(|e| !matches!(e.kind, pelicula_input::InputKind::Move { .. })).map(|e| e.t_ms as f64 / 1000.0).collect())
+                .unwrap_or_default();
+            let r = pelicula_core::ramp::run(&ffmpeg::locate(&settings)?, &src, &actions, min_idle, factor)?;
+            match r.dst {
+                Some(d) => {
+                    eprintln!("{}", tr!("{} porțiuni accelerate: {} s → {} s", r.fast_segments, r.original.round() as u64, r.result.round() as u64));
+                    finish(d, &settings)?
+                }
+                None => eprintln!("{}", tr!("nu am găsit porțiuni nemișcate de accelerat")),
+            }
+        }
+        Cmd::RecordSafe { seconds, fps, display, size, at, sample_every, langs } => {
+            let display =
+                display.or_else(|| std::env::var("DISPLAY").ok()).ok_or_else(|| anyhow!("{}", tr!("lipsește afișajul X11 (--display sau $DISPLAY)")))?;
+            let pair = |s: &str, sep: char| -> Option<(u32, u32)> {
+                let (a, b) = s.split_once(sep)?;
+                Some((a.trim().parse().ok()?, b.trim().parse().ok()?))
+            };
+            let size = match size {
+                Some(s) => Some(pair(&s.to_lowercase(), 'x').ok_or_else(|| anyhow!("{}", tr!("dimensiune invalidă „{}”; forma este LĂȚIMExÎNĂLȚIME", s)))?),
+                None => None,
+            };
+            let origin = pair(&at, ',').ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", at)))?;
+            std::fs::create_dir_all(&settings.output_dir)?;
+            let dst = settings.output_dir.join(format!("ecran-acoperit-{}.mp4", chrono::Local::now().format("%Y%m%d-%H%M%S")));
+            let stop = Arc::new(AtomicBool::new(false));
+            let flag = stop.clone();
+            ctrlc::set_handler(move || flag.store(true, Ordering::SeqCst)).ok();
+            eprintln!("{}", tr!("Înregistrez cu acoperire la sursă (întârziere de câteva secunde). Ctrl+C oprește."));
+            let o = pelicula_core::redactlive::Options { display, origin, size, fps, seconds, sample_every, langs };
+            let r = pelicula_core::redactlive::record(&ffmpeg::locate(&settings)?, &dst, &o, &stop)?;
+            eprintln!("{}", tr!("{} cadre, {} zone acoperite, {} cadre complet negre", r.frames, r.zones, r.blacked_frames));
+            finish(r.dst, &settings)?
+        }
+        Cmd::Bundle { item, redact, origin, langs, language } => {
+            use pelicula_core::bundle::{readme, Omitted, Part};
+            let orig = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = origin
+                .split_once(',')
+                .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+                .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
+            let mut omitted: Vec<Omitted> = Vec::new();
+            let mut parts: Vec<Part> = Vec::new();
+            let base = if redact {
+                match pelicula_core::redact::redact(&ff, &orig, &langs) {
+                    Ok(r) => {
+                        eprintln!("{}", tr!("zone acoperite: {}", r.zones));
+                        r.dst
+                    }
+                    Err(e) => {
+                        omitted.push(Omitted { what: tr!("acoperirea datelor sensibile"), why: e.to_string() });
+                        orig.clone()
+                    }
+                }
+            } else {
+                omitted.push(Omitted { what: tr!("acoperirea datelor sensibile"), why: tr!("nu s-a cerut (--redact): clipul poate conține date sensibile") });
+                orig.clone()
+            };
+            let mut dir = base.with_extension("pachet");
+            let mut n = 2;
+            while dir.exists() {
+                dir = base.with_extension(format!("pachet{n}"));
+                n += 1;
+            }
+            std::fs::create_dir_all(&dir)?;
+            let name = base.file_name().ok_or_else(|| anyhow!("{}", tr!("cale invalidă")))?;
+            let video = dir.join(name);
+            std::fs::copy(&base, &video)?;
+            pelicula_core::config::restrict(&video);
+            parts.push(Part { file: name.to_string_lossy().into_owned(), what: tr!("clipul") });
+            let what_guide = tr!("ghid pas cu pas");
+            match guide_events(&orig).and_then(|(c, k)| pelicula_core::guide::build(&ff, &video, &c, &k, (ox, oy), &langs, pelicula_core::guide::Format::Html))
+            {
+                Ok(r) => {
+                    if !r.ocr {
+                        omitted.push(Omitted { what: tr!("etichetele pașilor"), why: tr!("tesseract lipsește") });
+                    }
+                    parts.push(Part { file: r.dst.file_name().unwrap_or_default().to_string_lossy().into_owned(), what: what_guide });
+                }
+                Err(e) => omitted.push(Omitted { what: what_guide, why: e.to_string() }),
+            }
+            let idx = match pelicula_core::search::build(&ff, &video, 2.0, &langs) {
+                Ok(i) => {
+                    parts.push(Part {
+                        file: pelicula_core::search::index_path(&video).file_name().unwrap_or_default().to_string_lossy().into_owned(),
+                        what: tr!("indexul textului de pe ecran"),
+                    });
+                    Some(i)
+                }
+                Err(e) => {
+                    omitted.push(Omitted { what: tr!("indexul textului de pe ecran"), why: e.to_string() });
+                    None
+                }
+            };
+            if let Some(idx) = idx {
+                let mut evs = Vec::new();
+                if let (Some((w, h)), _) = post::probe_streams(&ff, &video) {
+                    for e in pelicula_input::load(&events_path(&orig)).unwrap_or_default() {
+                        let t = e.t_ms as f64 / 1000.0;
+                        match e.kind {
+                            pelicula_input::InputKind::Click { x, y, button } => evs.push(pelicula_core::describe::Event {
+                                t,
+                                what: pelicula_core::describe::What::Click {
+                                    x_pct: (f64::from(x) / f64::from(w) * 100.0).clamp(0.0, 100.0).round() as u32,
+                                    y_pct: (f64::from(y) / f64::from(h) * 100.0).clamp(0.0, 100.0).round() as u32,
+                                    right: button == 3,
+                                },
+                            }),
+                            pelicula_input::InputKind::Key { label } => {
+                                evs.push(pelicula_core::describe::Event { t, what: pelicula_core::describe::What::Keys(label) })
+                            }
+                            pelicula_input::InputKind::Move { .. } => {}
+                        }
+                    }
+                }
+                let cues = pelicula_core::describe::cues(&idx.frames, &evs);
+                if cues.is_empty() {
+                    omitted.push(Omitted { what: tr!("descrierea (WebVTT)"), why: tr!("nu am găsit nimic de descris") });
+                } else {
+                    let vtt = post::derived(&video, "descriere", "vtt");
+                    pelicula_core::config::write_atomic(
+                        &vtt,
+                        pelicula_core::describe::webvtt(&cues, pelicula_core::ffmpeg::probe_duration(&ff, &video).unwrap_or(0.0)).as_bytes(),
+                    )?;
+                    pelicula_core::config::restrict(&vtt);
+                    parts.push(Part { file: vtt.file_name().unwrap_or_default().to_string_lossy().into_owned(), what: tr!("descrierea (WebVTT)") });
+                }
+            }
+            match pelicula_core::textedit::transcribe_words(&settings, &ff, &video, &language) {
+                Ok(_) => parts.push(Part {
+                    file: pelicula_core::textedit::text_path(&video).file_name().unwrap_or_default().to_string_lossy().into_owned(),
+                    what: tr!("transcrierea"),
+                }),
+                Err(e) => omitted.push(Omitted { what: tr!("transcrierea"), why: e.to_string() }),
+            }
+            pelicula_core::provenance::sign(&video, &[tr!("împachetat cu pelicula bundle")])?;
+            parts.push(Part {
+                file: pelicula_core::provenance::manifest_path(&video).file_name().unwrap_or_default().to_string_lossy().into_owned(),
+                what: tr!("proveniența semnată"),
+            });
+            pelicula_core::chain::seal(&video, pelicula_core::chain::DEFAULT_BLOCK)?;
+            parts.push(Part {
+                file: pelicula_core::chain::chain_path(&video).file_name().unwrap_or_default().to_string_lossy().into_owned(),
+                what: tr!("lanțul de blocuri semnat"),
+            });
+            let title = video.file_stem().and_then(|s| s.to_str()).unwrap_or("clip").to_string();
+            let txt = dir.join("CITESTE.txt");
+            pelicula_core::config::write_atomic(&txt, readme(&title, &parts, &omitted).as_bytes())?;
+            pelicula_core::config::restrict(&txt);
+            for o in &omitted {
+                eprintln!("{}", tr!("omis: {} ({})", o.what, o.why));
+            }
+            println!("{}", dir.display());
+        }
+        Cmd::Describe { item, speak, every, langs } => {
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let ipath = pelicula_core::search::index_path(&src);
+            let idx = match std::fs::read(&ipath).ok().and_then(|d| serde_json::from_slice::<pelicula_core::search::Index>(&d).ok()) {
+                Some(i) => i,
+                None => pelicula_core::search::build(&ff, &src, every, &langs)?,
+            };
+            let (Some((w, h)), _) = post::probe_streams(&ff, &src) else { bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
+            let mut evs = Vec::new();
+            for e in pelicula_input::load(&events_path(&src)).unwrap_or_default() {
+                let t = e.t_ms as f64 / 1000.0;
+                match e.kind {
+                    pelicula_input::InputKind::Click { x, y, button } => evs.push(pelicula_core::describe::Event {
+                        t,
+                        what: pelicula_core::describe::What::Click {
+                            x_pct: (f64::from(x) / f64::from(w) * 100.0).clamp(0.0, 100.0).round() as u32,
+                            y_pct: (f64::from(y) / f64::from(h) * 100.0).clamp(0.0, 100.0).round() as u32,
+                            right: button == 3,
+                        },
+                    }),
+                    pelicula_input::InputKind::Key { label } => {
+                        evs.push(pelicula_core::describe::Event { t, what: pelicula_core::describe::What::Keys(label) })
+                    }
+                    pelicula_input::InputKind::Move { .. } => {}
+                }
+            }
+            let cues = pelicula_core::describe::cues(&idx.frames, &evs);
+            if cues.is_empty() {
+                bail!("{}", tr!("nu am găsit nimic de descris (fără text pe ecran și fără clicuri)"));
+            }
+            let dur = pelicula_core::ffmpeg::probe_duration(&ff, &src).unwrap_or(0.0);
+            let vtt = post::derived(&src, "descriere", "vtt");
+            pelicula_core::config::write_atomic(&vtt, pelicula_core::describe::webvtt(&cues, dur).as_bytes())?;
+            pelicula_core::config::restrict(&vtt);
+            eprintln!("{}", tr!("{} replici de descriere", cues.len()));
+            println!("{}", vtt.display());
+            if speak {
+                let c: Vec<_> = cues.into_iter().map(|(t, text)| pelicula_core::narrate::Cue { t, text }).collect();
+                let r = pelicula_core::narrate::narrate(&ff, &src, &c, pelicula_core::msg::language())?;
+                finish(r.dst, &settings)?
+            }
+        }
+        Cmd::Narrate { item, origin, langs } => {
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = origin
+                .split_once(',')
+                .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+                .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
+            let (clicks, keys) = guide_events(&src)?;
+            let texts = pelicula_core::guide::step_texts(&ff, &src, &clicks, &keys, (ox, oy), &langs)?;
+            let c: Vec<_> = texts.into_iter().map(|(t, text)| pelicula_core::narrate::Cue { t, text }).collect();
+            let r = pelicula_core::narrate::narrate(&ff, &src, &c, pelicula_core::msg::language())?;
+            eprintln!("{}", tr!("{} replici citite", r.cues));
             finish(r.dst, &settings)?
         }
         Cmd::Zoom { item, zoom, hold, origin, voice } => {
@@ -1441,6 +1773,22 @@ fn run() -> Result<()> {
             let src = resolve_item(&item)?;
             println!("{}", pelicula_core::provenance::sign(&src, &steps)?.display());
         }
+        Cmd::Seal { item, block_kib } => {
+            let src = resolve_item(&item)?;
+            println!("{}", pelicula_core::chain::seal(&src, block_kib.saturating_mul(1024))?.display());
+        }
+        Cmd::VerifyChain { item } => {
+            use pelicula_core::chain::Verdict;
+            let (v, c) = pelicula_core::chain::verify(&resolve_item(&item)?)?;
+            match v {
+                Verdict::Intact => println!("{}", tr!("intact: {} blocuri, lanțul semnat se potrivește", c.lant.len())),
+                Verdict::Broken { block, offset } => {
+                    bail!("{}", tr!("lanț rupt: primul bloc diferit este {} (de la octetul {})", block, offset))
+                }
+                Verdict::Resized { expected, found } => bail!("{}", tr!("lungime schimbată: sigilat {} octeți, acum {}", expected, found)),
+                Verdict::BadManifest => bail!("{}", tr!("jurnalul înlănțuit a fost alterat sau nu este valid")),
+            }
+        }
         Cmd::Verify { item } => {
             use pelicula_core::provenance::Verdict;
             let (v, m) = pelicula_core::provenance::verify(&resolve_item(&item)?)?;
@@ -1595,6 +1943,16 @@ fn run() -> Result<()> {
             println!("{} — {}", link.title, link.path.display());
             for v in store.views(&link.token) {
                 println!("{}  {}  {}  {}", v.at.format("%Y-%m-%d %H:%M:%S"), v.ip, fmt_secs(v.seconds as u64), v.agent);
+            }
+            match store.retention(&link.token) {
+                Some(r) => {
+                    println!("{}", tr!("Curba de reținere (intervale de {} s, {} vizionări):", share::BUCKET_SECS, r.views));
+                    for (i, c) in r.counts.iter().enumerate() {
+                        let pct = c * 100 / r.views.max(1);
+                        println!("{:>6}  {:<20} {}%", fmt_secs(i as u64 * u64::from(share::BUCKET_SECS)), "#".repeat(pct / 5), pct);
+                    }
+                }
+                None => eprintln!("{}", tr!("curba de reținere apare de la {} vizionări (sub prag nu se arată)", share::RETENTION_MIN_VIEWS)),
             }
         }
         Cmd::Revoke { token } => share::Store::open_default().revoke(&token)?,

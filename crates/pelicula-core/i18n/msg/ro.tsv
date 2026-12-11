@@ -493,3 +493,64 @@ transfer încheiat	transfer încheiat
 oferta a expirat fără transfer	oferta a expirat fără transfer
 releul a refuzat oferta (id deja folosit sau releu plin)	releul a refuzat oferta (id deja folosit sau releu plin)
 Releu pe portul {} (Ctrl+C îl oprește).	Releu pe portul {} (Ctrl+C îl oprește).
+lipsește afișajul X11 (--display sau $DISPLAY)	lipsește afișajul X11 (--display sau $DISPLAY)
+pasul {}: așteptam „{}”, am găsit „{}”	pasul {}: așteptam „{}”, am găsit „{}”
+nimic	nimic
+ghidul nu mai corespunde interfeței ({} abatere)	ghidul nu mai corespunde interfeței ({} abatere)
+ghid verificat: {} pași potriviți, {} clicuri redate	ghid verificat: {} pași potriviți, {} clicuri redate
+{} porțiuni accelerate: {} s → {} s	{} porțiuni accelerate: {} s → {} s
+nu am găsit porțiuni nemișcate de accelerat	nu am găsit porțiuni nemișcate de accelerat
+dimensiune invalidă „{}”; forma este LĂȚIMExÎNĂLȚIME	dimensiune invalidă „{}”; forma este LĂȚIMExÎNĂLȚIME
+Înregistrez cu acoperire la sursă (întârziere de câteva secunde). Ctrl+C oprește.	Înregistrez cu acoperire la sursă (întârziere de câteva secunde). Ctrl+C oprește.
+{} cadre, {} zone acoperite, {} cadre complet negre	{} cadre, {} zone acoperite, {} cadre complet negre
+acoperirea datelor sensibile	acoperirea datelor sensibile
+nu s-a cerut (--redact): clipul poate conține date sensibile	nu s-a cerut (--redact): clipul poate conține date sensibile
+cale invalidă	cale invalidă
+clipul	clipul
+ghid pas cu pas	ghid pas cu pas
+etichetele pașilor	etichetele pașilor
+tesseract lipsește	tesseract lipsește
+indexul textului de pe ecran	indexul textului de pe ecran
+descrierea (WebVTT)	descrierea (WebVTT)
+nu am găsit nimic de descris	nu am găsit nimic de descris
+transcrierea	transcrierea
+împachetat cu pelicula bundle	împachetat cu pelicula bundle
+proveniența semnată	proveniența semnată
+lanțul de blocuri semnat	lanțul de blocuri semnat
+omis: {} ({})	omis: {} ({})
+nu am găsit nimic de descris (fără text pe ecran și fără clicuri)	nu am găsit nimic de descris (fără text pe ecran și fără clicuri)
+{} replici de descriere	{} replici de descriere
+{} replici citite	{} replici citite
+intact: {} blocuri, lanțul semnat se potrivește	intact: {} blocuri, lanțul semnat se potrivește
+lanț rupt: primul bloc diferit este {} (de la octetul {})	lanț rupt: primul bloc diferit este {} (de la octetul {})
+lungime schimbată: sigilat {} octeți, acum {}	lungime schimbată: sigilat {} octeți, acum {}
+jurnalul înlănțuit a fost alterat sau nu este valid	jurnalul înlănțuit a fost alterat sau nu este valid
+Curba de reținere (intervale de {} s, {} vizionări):	Curba de reținere (intervale de {} s, {} vizionări):
+curba de reținere apare de la {} vizionări (sub prag nu se arată)	curba de reținere apare de la {} vizionări (sub prag nu se arată)
+Pachet PELICULA: {}	Pachet PELICULA: {}
+Nimic omis: toți pașii s-au făcut.	Nimic omis: toți pașii s-au făcut.
+ATENȚIE, ce NU s-a făcut:	ATENȚIE, ce NU s-a făcut:
+Conținut:	Conținut:
+dimensiunea blocului trebuie să fie între 4 KiB și 64 MiB	dimensiunea blocului trebuie să fie între 4 KiB și 64 MiB
+fișierul este gol	fișierul este gol
+nu pot citi {}: {}	nu pot citi {}: {}
+jurnalul înlănțuit nu este valid	jurnalul înlănțuit nu este valid
+Pe ecran: {}	Pe ecran: {}
+Ecranul se schimbă complet: {}	Ecranul se schimbă complet: {}
+Text nou: {}	Text nou: {}
+Clic la {}% din lățime, {}% din înălțime	Clic la {}% din lățime, {}% din înălțime
+Clic dreapta la {}% din lățime, {}% din înălțime	Clic dreapta la {}% din lățime, {}% din înălțime
+Se apasă {}	Se apasă {}
+verificarea cere tesseract (OCR), care nu este instalat	verificarea cere tesseract (OCR), care nu este instalat
+motorul de voce nu are voce pentru limba „{}”	motorul de voce nu are voce pentru limba „{}”
+replică goală	replică goală
+motorul de voce a eșuat: {}	motorul de voce a eșuat: {}
+nu găsesc un motor de voce local (espeak-ng, espeak sau `say`); instalați unul	nu găsesc un motor de voce local (espeak-ng, espeak sau `say`); instalați unul
+nu am nicio replică de citit	nu am nicio replică de citit
+factorul de accelerare trebuie să fie între 1,5 și 16	factorul de accelerare trebuie să fie între 1,5 și 16
+pauza minimă trebuie să fie între 0,5 și 600 de secunde	pauza minimă trebuie să fie între 0,5 și 600 de secunde
+cadru de dimensiune greșită	cadru de dimensiune greșită
+tesseract a eșuat	tesseract a eșuat
+tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez
+fps trebuie să fie între 1 și 30	fps trebuie să fie între 1 și 30
+codificarea a eșuat sau nu s-a captat niciun cadru	codificarea a eșuat sau nu s-a captat niciun cadru

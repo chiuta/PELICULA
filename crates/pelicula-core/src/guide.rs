@@ -311,12 +311,143 @@ pub fn build(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: 
     Ok(Report { dst, steps: rendered.len(), ocr: tess.is_some() })
 }
 
+/// Pașii cu eticheta citită din clipul înregistrat (fără imagini).
+pub fn step_labels(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: (f64, f64), langs: &[String]) -> Result<Vec<(Step, Option<String>)>> {
+    let mut steps = plan(clicks, keys);
+    steps.truncate(MAX_STEPS);
+    let tess = crate::redact::which_tesseract();
+    let lang = if langs.is_empty() { "eng".to_string() } else { langs.join("+") };
+    let tmp = PrivateDir::new("guide-txt")?;
+    let mut out = Vec::new();
+    for (i, s) in steps.into_iter().enumerate() {
+        let at = s.at.map(|(x, y)| (x - origin.0, y - origin.1));
+        let mut label = None;
+        if let (Some(t), Some((x, y))) = (&tess, at) {
+            let png = tmp.path().join(format!("s{i}.png"));
+            if grab(ffmpeg, src, s.frame_t, &png).is_ok() {
+                if let Ok(o) = quiet_command(t).arg(&png).arg("stdout").args(["-l", &lang, "--psm", "11", "tsv"]).stdin(Stdio::null()).output() {
+                    if o.status.success() {
+                        label = label_at(&parse_tsv(&String::from_utf8_lossy(&o.stdout)), x, y);
+                    }
+                }
+                let _ = std::fs::remove_file(&png);
+            }
+        }
+        out.push((s, label));
+    }
+    Ok(out)
+}
+
+/// Textele pașilor cu momentul fiecăruia (pentru narare), fără imagini.
+pub fn step_texts(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: (f64, f64), langs: &[String]) -> Result<Vec<(f64, String)>> {
+    Ok(step_labels(ffmpeg, src, clicks, keys, origin, langs)?.into_iter().map(|(s, l)| (s.frame_t, step_text(&s, l.as_deref()))).collect())
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Check {
+    /// Eticheta de sub clic e cea înregistrată.
+    Ok,
+    /// Altă etichetă (sau niciuna) sub clic: interfața s-a schimbat.
+    Drift { expected: String, found: Option<String> },
+}
+
+fn same_label(a: &str, b: &str) -> bool {
+    let (a, b) = (crate::search::fold(a), crate::search::fold(b));
+    !a.is_empty() && (a == b || a.contains(&b) || b.contains(&a))
+}
+
+/// Compară eticheta așteptată cu cea de sub punctul `(x, y)` pe ecranul de acum.
+pub fn compare(expected: &str, words: &[Word], x: f64, y: f64) -> Check {
+    match label_at(words, x, y) {
+        Some(f) if same_label(expected, &f) => Check::Ok,
+        found => Check::Drift { expected: expected.to_string(), found },
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Outcome {
+    Checked(Check),
+    /// Pas cu taste, sau clic fără etichetă înregistrată: nu se poate verifica (tastele nu se redau niciodată).
+    Skipped,
+}
+
+pub struct CheckReport {
+    pub results: Vec<(usize, Outcome)>,
+    /// Câte clicuri s-au redat.
+    pub replayed: usize,
+}
+
+fn live_words(ffmpeg: &Path, display: &str, lang: &str) -> Result<Vec<Word>> {
+    let tess = crate::redact::which_tesseract().ok_or_else(|| anyhow::anyhow!("{}", tr!("verificarea cere tesseract (OCR), care nu este instalat")))?;
+    let tmp = PrivateDir::new("guide-live")?;
+    let png = tmp.path().join("ecran.png");
+    let o = quiet_command(ffmpeg)
+        .args(["-hide_banner", "-loglevel", "error", "-y", "-f", "x11grab", "-draw_mouse", "0", "-i", display, "-frames:v", "1"])
+        .arg(&png)
+        .stdin(Stdio::null())
+        .output()?;
+    if !o.status.success() || !png.is_file() {
+        bail!("{}", tr!("FFmpeg: {}", String::from_utf8_lossy(&o.stderr).trim()));
+    }
+    let o = quiet_command(&tess).arg(&png).arg("stdout").args(["-l", lang, "--psm", "11", "tsv"]).stdin(Stdio::null()).output()?;
+    Ok(parse_tsv(&String::from_utf8_lossy(&o.stdout)))
+}
+
+/// Verifică ghidul pe un ecran viu. Fără `replay` se verifică doar primul clic (pe ecranul de acum). Cu `replay`, fiecare
+/// clic cu etichetă se verifică și apoi se redă prin `click`, iar la prima abatere verificarea se oprește (ecranele
+/// următoare nu mai sunt cele așteptate). Pașii cu taste nu se redau niciodată.
+pub fn check_live(
+    ffmpeg: &Path,
+    display: &str,
+    steps: &[(Step, Option<String>)],
+    langs: &[String],
+    replay: bool,
+    wait: std::time::Duration,
+    mut click: impl FnMut(i32, i32, u8) -> Result<()>,
+) -> Result<CheckReport> {
+    let lang = if langs.is_empty() { "eng".to_string() } else { langs.join("+") };
+    let mut results = Vec::new();
+    let mut replayed = 0;
+    for (i, (s, label)) in steps.iter().enumerate() {
+        let (Some((x, y)), Some(expected)) = (s.at, label) else {
+            results.push((i, Outcome::Skipped));
+            continue;
+        };
+        let words = live_words(ffmpeg, display, &lang)?;
+        let c = compare(expected, &words, x, y);
+        let drift = matches!(c, Check::Drift { .. });
+        results.push((i, Outcome::Checked(c)));
+        if drift || !replay {
+            break;
+        }
+        let button = match s.kind {
+            Kind::RightClick => 3,
+            _ => 1,
+        };
+        click(x.round() as i32, y.round() as i32, button)?;
+        if matches!(s.kind, Kind::DoubleClick) {
+            click(x.round() as i32, y.round() as i32, button)?;
+        }
+        replayed += 1;
+        std::thread::sleep(wait);
+    }
+    Ok(CheckReport { results, replayed })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     fn word(t: &str, x: i32, y: i32, line: u32) -> Word {
         Word { text: t.into(), x, y, w: (t.chars().count() as i32) * 9, h: 14, line: (1, 1, 1, line) }
+    }
+
+    #[test]
+    fn compare_detects_drift_and_tolerates_accents_case() {
+        let ws = vec![word("Salvează", 100, 100, 1)];
+        assert_eq!(compare("salveaza", &ws, 110.0, 107.0), Check::Ok);
+        assert_eq!(compare("Anulează", &ws, 110.0, 107.0), Check::Drift { expected: "Anulează".into(), found: Some("Salvează".into()) });
+        assert_eq!(compare("Salvează", &ws, 900.0, 700.0), Check::Drift { expected: "Salvează".into(), found: None });
     }
 
     #[test]

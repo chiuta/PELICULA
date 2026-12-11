@@ -36,11 +36,11 @@ pub fn manifest_path(video: &Path) -> PathBuf {
     video.with_extension("provenienta.json")
 }
 
-fn hex(b: &[u8]) -> String {
+pub(crate) fn hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()
 }
 
-fn unhex(s: &str) -> Option<Vec<u8>> {
+pub(crate) fn unhex(s: &str) -> Option<Vec<u8>> {
     if !s.len().is_multiple_of(2) || !s.is_ascii() {
         return None;
     }
@@ -78,7 +78,7 @@ fn key_path() -> PathBuf {
     crate::config::data_dir().join("provenienta.cheie")
 }
 
-fn load_or_create_key() -> Result<SigningKey> {
+pub(crate) fn load_or_create_key() -> Result<SigningKey> {
     let p = key_path();
     if let Ok(s) = std::fs::read_to_string(&p) {
         if let Some(b) = unhex(s.trim()).and_then(|b| <[u8; 32]>::try_from(b).ok()) {

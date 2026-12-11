@@ -6,11 +6,14 @@
 //! Implementare clean-room: vezi `CLEANROOM.md` în rădăcina depozitului.
 
 pub mod annotate;
+pub mod bundle;
+pub mod chain;
 pub mod chapters;
 pub mod compact;
 pub mod config;
 pub mod control;
 pub mod crypto;
+pub mod describe;
 pub mod devices;
 pub mod effects;
 pub mod ffmpeg;
@@ -19,14 +22,17 @@ pub mod i18n;
 pub use pelicula_msg as msg;
 pub use pelicula_msg::tr;
 pub mod library;
+pub mod narrate;
 pub mod netcam;
 pub mod pair;
 pub mod perceptual;
 pub mod post;
 pub mod provenance;
 pub mod qr;
+pub mod ramp;
 pub mod recorder;
 pub mod redact;
+pub mod redactlive;
 pub mod relay;
 pub mod scene;
 pub mod screens;

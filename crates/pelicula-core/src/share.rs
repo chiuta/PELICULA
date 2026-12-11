@@ -71,6 +71,23 @@ pub struct ViewEvent {
     pub ip: String,
     pub agent: String,
     pub seconds: u32,
+    /// Intervalele de câte 10 s din media care s-au redat (numărul intervalului), pentru curba de reținere.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub watched: Vec<u32>,
+}
+
+/// Lățimea unui interval al curbei de reținere, în secunde.
+pub const BUCKET_SECS: u32 = 10;
+/// Sub atâtea vizionări curba nu se afișează: cu 1–4 privitori ea ar arăta ce a făcut fiecare în parte.
+pub const RETENTION_MIN_VIEWS: usize = 5;
+const MAX_WATCHED: usize = 400;
+
+/// Curba de reținere: pentru fiecare interval de 10 s, în câte vizionări a fost redat.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Retention {
+    /// Vizionările care au trimis măcar un interval redat.
+    pub views: usize,
+    pub counts: Vec<usize>,
 }
 
 /// O vizionare agregată (din evenimentele aceleiași sesiuni de vizionare).
@@ -295,6 +312,11 @@ impl Store {
                     Some(old) => {
                         old.seconds = old.seconds.max(ev.seconds);
                         old.at = old.at.min(ev.at);
+                        for b in ev.watched {
+                            if !old.watched.contains(&b) && old.watched.len() < MAX_WATCHED {
+                                old.watched.push(b);
+                            }
+                        }
                     }
                     None => {
                         order.push(key.clone());
@@ -338,11 +360,39 @@ impl Store {
         v
     }
 
+    /// Curba de reținere a unui link; `None` sub `RETENTION_MIN_VIEWS` vizionări (ca să nu se vadă un singur privitor).
+    pub fn retention(&self, token: &str) -> Option<Retention> {
+        let text = std::fs::read_to_string(self.views_path()).unwrap_or_default();
+        let events: Vec<ViewEvent> = text.lines().filter_map(|l| serde_json::from_str::<ViewEvent>(l).ok()).filter(|e| e.token == token).collect();
+        retention_from(&events)
+    }
+
     pub fn stats(&self, token: &str) -> Stats {
         let views = self.views(token);
         let visitors: HashSet<&str> = views.iter().map(|v| v.ip.as_str()).collect();
         Stats { views: views.len(), visitors: visitors.len(), total_seconds: views.iter().map(|v| v.seconds as u64).sum(), last: views.first().map(|v| v.at) }
     }
+}
+
+/// Partea pură a curbei: unește intervalele redate ale fiecărei vizionări și le numără pe interval.
+pub fn retention_from(events: &[ViewEvent]) -> Option<Retention> {
+    let mut per_view: HashMap<&str, HashSet<u32>> = HashMap::new();
+    for e in events {
+        if !e.watched.is_empty() {
+            per_view.entry(e.view.as_str()).or_default().extend(e.watched.iter().copied());
+        }
+    }
+    if per_view.len() < RETENTION_MIN_VIEWS {
+        return None;
+    }
+    let max = per_view.values().flatten().copied().max().unwrap_or(0) as usize;
+    let mut counts = vec![0usize; max + 1];
+    for set in per_view.values() {
+        for &b in set {
+            counts[b as usize] += 1;
+        }
+    }
+    Some(Retention { views: per_view.len(), counts })
 }
 
 /// Adresa IP locală folosită pentru ieșirea în rețea (nu se trimite niciun pachet).
@@ -633,8 +683,9 @@ fn page(link: &Link, view: &str, embed: bool, lang: &'static str) -> String {
     let script = format!(
         "var m=document.getElementById('m'),s=0,last=0,sp=document.getElementById('sp');\
 if(sp)sp.onchange=function(){{m.playbackRate=parseFloat(sp.value);}};\
-function tick(){{var playing=m.tagName==='IMG'?!document.hidden:(!m.paused&&!m.ended);if(playing)s+=1;}}\
-function send(){{if(s!==last){{last=s;var u='/b/{t}?v={view}&s='+s;\
+var w={{}},wn=0;\
+function tick(){{var playing=m.tagName==='IMG'?!document.hidden:(!m.paused&&!m.ended);if(playing){{s+=1;if(m.tagName!=='IMG'&&wn<{MAX_WATCHED}){{var b=Math.floor(m.currentTime/{BUCKET_SECS});if(!w[b]){{w[b]=1;wn+=1;}}}}}}}}\
+function send(){{if(s!==last){{last=s;var u='/b/{t}?v={view}&s='+s+'&w='+Object.keys(w).join('.');\
 if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{{method:'POST',keepalive:true}});}}}}\
 setInterval(tick,1000);setInterval(send,10000);addEventListener('pagehide',send);"
     );
@@ -803,7 +854,7 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
                 }
                 issued.insert(view.clone(), (link.token.clone(), 0));
             }
-            let _ = store.record(&ViewEvent { token: link.token.clone(), view: view.clone(), at: Local::now(), ip, agent, seconds: 0 });
+            let _ = store.record(&ViewEvent { token: link.token.clone(), view: view.clone(), at: Local::now(), ip, agent, seconds: 0, watched: Vec::new() });
             let lang = page_lang(&find_header(&req, "Accept-Language").unwrap_or_default());
             let _ = req.respond(html(page(&link, &view, route == "e", lang)));
         }
@@ -844,10 +895,12 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
         ("b", Method::Post) => {
             let mut view = "";
             let mut seconds = 0u32;
+            let mut watched: Vec<u32> = Vec::new();
             for kv in query.split('&') {
                 match kv.split_once('=') {
                     Some(("v", v)) => view = v,
                     Some(("s", s)) => seconds = s.parse().unwrap_or(0).min(86_400),
+                    Some(("w", w)) => watched = w.split('.').filter_map(|b| b.parse::<u32>().ok()).filter(|b| *b < 100_000).take(MAX_WATCHED).collect(),
                     _ => {}
                 }
             }
@@ -863,7 +916,7 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
                 })
                 .is_some();
             if accepted {
-                let _ = store.record(&ViewEvent { token: link.token.clone(), view: view.to_string(), at: Local::now(), ip, agent, seconds });
+                let _ = store.record(&ViewEvent { token: link.token.clone(), view: view.to_string(), at: Local::now(), ip, agent, seconds, watched });
             }
             let _ = req.respond(Response::empty(204));
         }
@@ -877,6 +930,27 @@ fn handle(req: Request, store: &Store, guard: &Guard) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn retention_hides_small_audiences_and_counts_buckets_once_per_view() {
+        let ev = |view: &str, w: &[u32]| ViewEvent {
+            token: "t".into(),
+            view: view.into(),
+            at: Local::now(),
+            ip: "v-1".into(),
+            agent: String::new(),
+            seconds: 1,
+            watched: w.to_vec(),
+        };
+        let mut v: Vec<ViewEvent> = (0..4).map(|i| ev(&format!("v{i}"), &[0, 1, 2])).collect();
+        assert!(retention_from(&v).is_none(), "4 vizionări: sub prag");
+        v.push(ev("v4", &[0, 1]));
+        v.push(ev("v4", &[1, 3])); // aceeași vizionare, semnal nou: se unește, nu se dublează
+        v.push(ev("v5", &[])); // fără intervale: nu se numără
+        let r = retention_from(&v).unwrap();
+        assert_eq!(r.views, 5);
+        assert_eq!(r.counts, vec![5, 5, 4, 1]);
+    }
 
     #[test]
     fn ranges() {
@@ -931,7 +1005,9 @@ mod tests {
         assert_eq!(body, &data[10..20]);
 
         ureq::post(&format!("{base}/b/{}?v={view}&s=40", open.token)).call().unwrap();
-        ureq::post(&format!("{base}/b/{}?v={view}&s=25", open.token)).call().unwrap();
+        ureq::post(&format!("{base}/b/{}?v={view}&s=25&w=0.1.2.99999999.x", open.token)).call().unwrap();
+        // un singur privitor: curba nu se afișează
+        assert!(store.retention(&open.token).is_none());
         // Un semnal pentru o sesiune pe care serverul nu a emis-o este ignorat.
         ureq::post(&format!("{base}/b/{}?v={}&s=9999", open.token, "ab".repeat(8))).call().unwrap();
         let st = store.stats(&open.token);

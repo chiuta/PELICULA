@@ -494,3 +494,64 @@ transfer încheiat	transfert terminé
 oferta a expirat fără transfer	l'offre a expiré sans transfert
 releul a refuzat oferta (id deja folosit sau releu plin)	le relais a refusé l'offre (identifiant déjà utilisé ou relais plein)
 Releu pe portul {} (Ctrl+C îl oprește).	Relais sur le port {} (Ctrl+C l'arrête).
+lipsește afișajul X11 (--display sau $DISPLAY)	afficheur X11 manquant (--display ou $DISPLAY)
+pasul {}: așteptam „{}”, am găsit „{}”	étape {} : « {} » attendu, « {} » trouvé
+nimic	rien
+ghidul nu mai corespunde interfeței ({} abatere)	le guide ne correspond plus à l'interface ({} écart)
+ghid verificat: {} pași potriviți, {} clicuri redate	guide vérifié : {} étapes conformes, {} clics rejoués
+{} porțiuni accelerate: {} s → {} s	{} parties accélérées : {} s → {} s
+nu am găsit porțiuni nemișcate de accelerat	aucune partie immobile à accélérer
+dimensiune invalidă „{}”; forma este LĂȚIMExÎNĂLȚIME	taille « {} » invalide ; la forme est LARGEURxHAUTEUR
+Înregistrez cu acoperire la sursă (întârziere de câteva secunde). Ctrl+C oprește.	Enregistrement avec masquage à la source (quelques secondes de retard). Ctrl+C arrête.
+{} cadre, {} zone acoperite, {} cadre complet negre	{} images, {} zones masquées, {} images entièrement noires
+acoperirea datelor sensibile	masquage des données sensibles
+nu s-a cerut (--redact): clipul poate conține date sensibile	non demandé (--redact) : le clip peut contenir des données sensibles
+cale invalidă	chemin invalide
+clipul	le clip
+ghid pas cu pas	guide pas à pas
+etichetele pașilor	libellés des étapes
+tesseract lipsește	tesseract est absent
+indexul textului de pe ecran	index du texte à l'écran
+descrierea (WebVTT)	description (WebVTT)
+nu am găsit nimic de descris	rien à décrire
+transcrierea	la transcription
+împachetat cu pelicula bundle	emballé avec pelicula bundle
+proveniența semnată	provenance signée
+lanțul de blocuri semnat	chaîne de blocs signée
+omis: {} ({})	omis : {} ({})
+nu am găsit nimic de descris (fără text pe ecran și fără clicuri)	rien à décrire (ni texte à l'écran ni clics)
+{} replici de descriere	{} répliques de description
+{} replici citite	{} répliques lues
+intact: {} blocuri, lanțul semnat se potrivește	intact : {} blocs, la chaîne signée correspond
+lanț rupt: primul bloc diferit este {} (de la octetul {})	chaîne rompue : le premier bloc différent est {} (à partir de l'octet {})
+lungime schimbată: sigilat {} octeți, acum {}	longueur modifiée : scellé {} octets, maintenant {}
+jurnalul înlănțuit a fost alterat sau nu este valid	le journal chaîné a été altéré ou n'est pas valide
+Curba de reținere (intervale de {} s, {} vizionări):	Courbe de rétention (intervalles de {} s, {} vues) :
+curba de reținere apare de la {} vizionări (sub prag nu se arată)	la courbe de rétention apparaît à partir de {} vues (en dessous, elle n'est pas affichée)
+Pachet PELICULA: {}	Paquet PELICULA : {}
+Nimic omis: toți pașii s-au făcut.	Rien d'omis : toutes les étapes ont été faites.
+ATENȚIE, ce NU s-a făcut:	ATTENTION, ce qui n'a PAS été fait :
+Conținut:	Contenu :
+dimensiunea blocului trebuie să fie între 4 KiB și 64 MiB	la taille du bloc doit être comprise entre 4 Kio et 64 Mio
+fișierul este gol	le fichier est vide
+nu pot citi {}: {}	impossible de lire {} : {}
+jurnalul înlănțuit nu este valid	le journal chaîné n'est pas valide
+Pe ecran: {}	À l'écran : {}
+Ecranul se schimbă complet: {}	L'écran change complètement : {}
+Text nou: {}	Nouveau texte : {}
+Clic la {}% din lățime, {}% din înălțime	Clic à {} % de la largeur, {} % de la hauteur
+Clic dreapta la {}% din lățime, {}% din înălțime	Clic droit à {} % de la largeur, {} % de la hauteur
+Se apasă {}	Appui sur {}
+verificarea cere tesseract (OCR), care nu este instalat	la vérification nécessite tesseract (OCR), qui n'est pas installé
+motorul de voce nu are voce pentru limba „{}”	le moteur vocal n'a pas de voix pour la langue « {} »
+replică goală	réplique vide
+motorul de voce a eșuat: {}	le moteur vocal a échoué : {}
+nu găsesc un motor de voce local (espeak-ng, espeak sau `say`); instalați unul	aucun moteur vocal local trouvé (espeak-ng, espeak ou `say`) ; installez-en un
+nu am nicio replică de citit	aucune réplique à lire
+factorul de accelerare trebuie să fie între 1,5 și 16	le facteur d'accélération doit être compris entre 1,5 et 16
+pauza minimă trebuie să fie între 0,5 și 600 de secunde	la pause minimale doit être comprise entre 0,5 et 600 secondes
+cadru de dimensiune greșită	image de mauvaise taille
+tesseract a eșuat	tesseract a échoué
+tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract n'est pas installé ; sans lui rien ne peut être masqué, donc je n'enregistre pas
+fps trebuie să fie între 1 și 30	fps doit être compris entre 1 et 30
+codificarea a eșuat sau nu s-a captat niciun cadru	échec de l'encodage ou aucune image capturée

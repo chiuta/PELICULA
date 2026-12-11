@@ -9,7 +9,7 @@ use anyhow::{anyhow, bail, Result};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 
-fn run(ffmpeg: &Path, args: &[String]) -> Result<()> {
+pub(crate) fn run(ffmpeg: &Path, args: &[String]) -> Result<()> {
     let out = quiet_command(ffmpeg).args(["-hide_banner", "-loglevel", "error", "-y"]).args(args).stdin(Stdio::null()).output()?;
     if !out.status.success() {
         bail!("{}", tr!("FFmpeg: {}", String::from_utf8_lossy(&out.stderr).trim()));
@@ -22,7 +22,7 @@ fn run(ffmpeg: &Path, args: &[String]) -> Result<()> {
 }
 
 /// Cale ca argument FFmpeg: mereu absolută, ca un nume care începe cu „-” să nu fie luat drept opțiune.
-fn p(path: &Path) -> String {
+pub(crate) fn p(path: &Path) -> String {
     crate::config::absolute(path).to_string_lossy().into_owned()
 }
 
@@ -396,7 +396,7 @@ pub fn probe_streams(ffmpeg: &Path, file: &Path) -> (Option<(u32, u32)>, bool) {
         .unwrap_or((None, false))
 }
 
-fn video_codec_for(ext: &str) -> Vec<String> {
+pub(crate) fn video_codec_for(ext: &str) -> Vec<String> {
     match ext {
         "webm" => ["-c:v", "libvpx-vp9", "-crf", "28", "-b:v", "0", "-row-mt", "1"].map(String::from).to_vec(),
         _ => ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"].map(String::from).to_vec(),

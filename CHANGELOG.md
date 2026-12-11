@@ -2,6 +2,16 @@
 
 ## Nepublicat
 
+- **Încă opt funcții** (din a doua recenzie comparativă):
+  - `pelicula bundle`: dosar cu clip, ghid, descriere, index, transcript, proveniență și lanț, plus `CITESTE.txt` cu **ce NU s-a făcut** în față (tesseract lipsă, whisper neconfigurat, `--redact` necerut).
+  - `pelicula ramp`: accelerează porțiunile în care ecranul stă nemișcat (`freezedetect`), revine la normal la clic/tastă, pătrat portocaliu ca indicator. Memoria crește cu clipul (graf `trim`+`concat`), maxim 40 de porțiuni.
+  - `pelicula seal` + `verify-chain`: lanț de blocuri (1 MiB) semnat Ed25519; blocul scos sau mutat se vede, cu octetul. **Se calculează după înregistrare**, nu în timpul ei (FFmpeg rescrie antetul la sfârșit); dovedește integritatea, nu autenticitatea.
+  - `pelicula guide --check [--replay]`: verifică pe ecran viu (X11) că eticheta de sub fiecare clic s-a păstrat; fără `--replay` doar primul clic, cu `--replay` redă clicurile (XTEST) și se oprește la prima abatere. Tastele nu se redau. Verificat pe Xvfb, inclusiv cazul cu abatere.
+  - `pelicula describe` (+ `--speak`): pistă WebVTT din OCR și clicuri/taste. Fără model de vedere: doar text și poziții.
+  - `pelicula narrate`: pașii ghidului citiți cu un motor de voce local (espeak-ng, espeak, `say`) și amestecați în clip; refuză limbile fără voce (rmy, crh, yi, rue). **Conducta a rulat doar cu un ciot de probă în loc de voce reală**: în mediul de test nu există niciun motor TTS.
+  - Curba de reținere în `pelicula stats` (intervale de 10 s, doar de la 5 vizionări). Serverul avea deja vizionări și vizitatori; se adaugă intervalele redate.
+  - `pelicula record-safe`: captură X11 în memorie, OCR pe eșantioane, zone sensibile înnegrite înainte de codificare; cadrele brute nu ating discul (imaginile ajung la tesseract pe stdin). Reduce riscul, nu îl elimină: text care apare între două eșantioane (~0,6 s la 5 fps) sau pe care OCR nu-l citește scapă; fără sunet; doar Linux/X11. Cu OCR rămas în urmă, cadrele ies complet negre. Verificat pe Xvfb: e-mailul nu se mai citește în clip, meniul rămâne.
+  - Mesajele noi (61) sunt traduse în română, engleză, franceză, germană, spaniolă, italiană și portugheză; **în celelalte 20 de limbi apar în engleză** până vor fi traduse.
 - **Opt funcții noi** (din recenzia comparativă):
   - `compact --score N` / `--crf N`: alege CRF-ul cel mai mare care atinge scorul pe 1–3 fragmente (căutare binară). **Verificat doar cu SSIM**: FFmpeg-ul din mediul de test nu are libvmaf, deci calea VMAF nu a rulat niciodată; fără libvmaf se folosește SSIM și se avertizează.
   - `record --deny-window TEXT` (și `deny_windows` în setări): pune înregistrarea în pauză cât fereastra activă conține textul (titlu sau clasă) și o reia singură. Verificat pe X11 (Xvfb); codul pentru Windows și macOS nu a fost rulat.
