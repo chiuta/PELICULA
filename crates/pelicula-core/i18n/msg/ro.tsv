@@ -554,3 +554,56 @@ tesseract a eșuat	tesseract a eșuat
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez
 fps trebuie să fie între 1 și 30	fps trebuie să fie între 1 și 30
 codificarea a eșuat sau nu s-a captat niciun cadru	codificarea a eșuat sau nu s-a captat niciun cadru
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	clipul nu are dimensiunea seifului ({}x{} față de {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`
+lanțul este gol	lanțul este gol
+lanțul este stricat	lanțul este stricat
+autoritatea de timp trebuie să fie o adresă https://	autoritatea de timp trebuie să fie o adresă https://
+nu pot genera nonce: {}	nu pot genera nonce: {}
+autoritatea de timp nu a răspuns: {}	autoritatea de timp nu a răspuns: {}
+autoritatea de timp a refuzat cererea	autoritatea de timp a refuzat cererea
+răspunsul autorității nu conține amprenta trimisă	răspunsul autorității nu conține amprenta trimisă
+verificarea cere `openssl`, care nu este instalat	verificarea cere `openssl`, care nu este instalat
+răspunsul autorității de timp nu poate fi citit	răspunsul autorității de timp nu poate fi citit
+nu găsesc amprenta în răspunsul autorității	nu găsesc amprenta în răspunsul autorității
+nu am găsit ancora; creați-o cu `pelicula anchor`	nu am găsit ancora; creați-o cu `pelicula anchor`
+răspunsul păstrat nu e „Granted”	răspunsul păstrat nu e „Granted”
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)
+zonă de seif invalidă	zonă de seif invalidă
+seiful este deteriorat sau trunchiat	seiful este deteriorat sau trunchiat
+fișierul nu este un seif PELICULA	fișierul nu este un seif PELICULA
+parolă greșită sau seif deteriorat	parolă greșită sau seif deteriorat
+auditul cere tesseract (OCR), care nu este instalat	auditul cere tesseract (OCR), care nu este instalat
+cereți cel puțin o limbă (--langs ro,en,fr)	cereți cel puțin o limbă (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	limba „{}” nu e între cele 27 ale aplicației
+verificator autonom (se deschide în browser, fără PELICULA)	verificator autonom (se deschide în browser, fără PELICULA)
+verificatorul autonom	verificatorul autonom
+sunt necesare cel puțin două înregistrări ale aceluiași proces	sunt necesare cel puțin două înregistrări ale aceluiași proces
+Aici procesul are mai multe variante. Alegeți una:	Aici procesul are mai multe variante. Alegeți una:
+Calea de bază	Calea de bază
+Fără acești pași	Fără acești pași
+Înainte	Înainte
+Înapoi	Înapoi
+Sfârșitul ghidului	Sfârșitul ghidului
+Pasul	Pasul
+Acest ghid interactiv cere JavaScript.	Acest ghid interactiv cere JavaScript.
+parolele nu coincid	parolele nu coincid
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă
+seif: {}	seif: {}
+{} zone readuse	{} zone readuse
+- pasul {} din ghidul vechi a dispărut: {}	- pasul {} din ghidul vechi a dispărut: {}
++ pasul {} din ghidul nou e în plus: {}	+ pasul {} din ghidul nou e în plus: {}
+ghidurile au aceiași pași	ghidurile au aceiași pași
+ghidurile diferă: {} schimbări	ghidurile diferă: {} schimbări
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	audit: {} cadre verificate, {} cu text citibil, {} găsiri
+la {} s: {} ({})	la {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	clipul mai are date vizibile care ar fi trebuit acoperite
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)
+nicio înregistrare	nicio înregistrare
+Ghid interactiv: {}	Ghid interactiv: {}
+{} înregistrări îmbinate, {} ramuri	{} înregistrări îmbinate, {} ramuri
+{}: subtitrări și voce	{}: subtitrări și voce
+{}: doar subtitrări ({})	{}: doar subtitrări ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	ancora e valabilă: lanțul exista la {}; semnătura autorității verificată
+semnătura autorității NU s-a verificat cu certificatele date	semnătura autorității NU s-a verificat cu certificatele date
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)

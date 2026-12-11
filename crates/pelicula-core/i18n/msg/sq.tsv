@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract dështoi
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract nuk është i instaluar; pa të nuk fshihet dot asgjë, ndaj nuk regjistroj
 fps trebuie să fie între 1 și 30	fps duhet të jetë mes 1 dhe 30
 codificarea a eșuat sau nu s-a captat niciun cadru	kodimi dështoi ose nuk u kap asnjë kuadër
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	klipi nuk ka madhësinë e kasafortës ({}x{} në vend të {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	zinxhiri nuk u gjet; vulosni së pari me `pelicula seal`
+lanțul este gol	zinxhiri është bosh
+lanțul este stricat	zinxhiri është i dëmtuar
+autoritatea de timp trebuie să fie o adresă https://	autoriteti i vulave kohore duhet të jetë adresë https://
+nu pot genera nonce: {}	nuk mund të krijohet nonce: {}
+autoritatea de timp nu a răspuns: {}	autoriteti i vulave kohore nuk u përgjigj: {}
+autoritatea de timp a refuzat cererea	autoriteti i vulave kohore e refuzoi kërkesën
+răspunsul autorității nu conține amprenta trimisă	përgjigjja e autoritetit nuk përmban shenjën e dërguar
+verificarea cere `openssl`, care nu este instalat	verifikimi kërkon `openssl`, që nuk është i instaluar
+răspunsul autorității de timp nu poate fi citit	përgjigjja e autoritetit të vulave kohore nuk lexohet
+nu găsesc amprenta în răspunsul autorității	shenja nuk u gjet në përgjigjen e autoritetit
+nu am găsit ancora; creați-o cu `pelicula anchor`	spiranca nuk u gjet; krijojeni me `pelicula anchor`
+răspunsul păstrat nu e „Granted”	përgjigjja e ruajtur nuk është «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	spiranca nuk përputhet me zinxhirin aktual (klipi ose zinxhiri kanë ndryshuar)
+zonă de seif invalidă	zonë e pavlefshme e kasafortës
+seiful este deteriorat sau trunchiat	kasaforta është e dëmtuar ose e cunguar
+fișierul nu este un seif PELICULA	skedari nuk është kasafortë PELICULA
+parolă greșită sau seif deteriorat	fjalëkalim i gabuar ose kasafortë e dëmtuar
+auditul cere tesseract (OCR), care nu este instalat	auditimi kërkon tesseract (OCR), që nuk është i instaluar
+cereți cel puțin o limbă (--langs ro,en,fr)	kërkoni të paktën një gjuhë (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	gjuha «{}» nuk është mes 27 gjuhëve të aplikacionit
+verificator autonom (se deschide în browser, fără PELICULA)	verifikues i pavarur (hapet në shfletues, pa PELICULA)
+verificatorul autonom	verifikuesi i pavarur
+sunt necesare cel puțin două înregistrări ale aceluiași proces	nevojiten të paktën dy regjistrime të të njëjtit proces
+Aici procesul are mai multe variante. Alegeți una:	Procesi këtu ka disa variante. Zgjidhni një:
+Calea de bază	Rruga kryesore
+Fără acești pași	Pa këto hapa
+Înainte	Para
+Înapoi	Prapa
+Sfârșitul ghidului	Fundi i udhëzuesit
+Pasul	Hapi
+Acest ghid interactiv cere JavaScript.	Ky udhëzues ndërveprues kërkon JavaScript.
+parolele nu coincid	fjalëkalimet nuk përputhen
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	KUJDES: kasaforta është kopja e dytë e të dhënave të mbuluara, e mbrojtur vetëm me fjalëkalim
+seif: {}	kasaforta: {}
+{} zone readuse	zona të rikthyera: {}
+- pasul {} din ghidul vechi a dispărut: {}	- hapi {} i udhëzuesit të vjetër ka humbur: {}
++ pasul {} din ghidul nou e în plus: {}	+ hapi {} i udhëzuesit të ri është i tepërt: {}
+ghidurile au aceiași pași	udhëzuesit kanë të njëjtët hapa
+ghidurile diferă: {} schimbări	udhëzuesit ndryshojnë: {} ndryshime
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	auditim: {} kuadro të kontrolluara, {} me tekst të lexueshëm, {} gjetje
+la {} s: {} ({})	në {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	klipi ka ende të dhëna të dukshme që duhej të ishin mbuluar
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nuk u gjet asgjë; kjo nuk provon se nuk ka mbetur asgjë (OCR mund të humbasë tekst të vogël ose të stilizuar)
+nicio înregistrare	asnjë regjistrim
+Ghid interactiv: {}	Udhëzues ndërveprues: {}
+{} înregistrări îmbinate, {} ramuri	regjistrime të bashkuara {}, degë {}
+{}: subtitrări și voce	{}: titra dhe zë
+{}: doar subtitrări ({})	{}: vetëm titra ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	spiranca është e vlefshme: zinxhiri ekzistonte në {}; nënshkrimi i autoritetit u verifikua
+semnătura autorității NU s-a verificat cu certificatele date	nënshkrimi i autoritetit NUK u verifikua me certifikatat e dhëna
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	shenja përputhet, koha në përgjigje: {}; nënshkrimi i autoritetit NUK u verifikua (jepni --ca)

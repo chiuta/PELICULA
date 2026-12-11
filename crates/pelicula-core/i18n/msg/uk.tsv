@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract зазнав збою
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract не встановлено; без нього нічого не можна приховати, тому я не записую
 fps trebuie să fie între 1 și 30	fps має бути від 1 до 30
 codificarea a eșuat sau nu s-a captat niciun cadru	кодування не вдалося або жодного кадру не захоплено
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	кліп не має розміру сховища ({}x{} замість {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	ланцюг не знайдено; спершу запечатайте його командою `pelicula seal`
+lanțul este gol	ланцюг порожній
+lanțul este stricat	ланцюг пошкоджено
+autoritatea de timp trebuie să fie o adresă https://	орган часових міток має бути адресою https://
+nu pot genera nonce: {}	не вдалося створити nonce: {}
+autoritatea de timp nu a răspuns: {}	орган часових міток не відповів: {}
+autoritatea de timp a refuzat cererea	орган часових міток відхилив запит
+răspunsul autorității nu conține amprenta trimisă	відповідь органу не містить надісланого відбитка
+verificarea cere `openssl`, care nu este instalat	для перевірки потрібен `openssl`, який не встановлено
+răspunsul autorității de timp nu poate fi citit	відповідь органу часових міток неможливо прочитати
+nu găsesc amprenta în răspunsul autorității	відбиток у відповіді органу не знайдено
+nu am găsit ancora; creați-o cu `pelicula anchor`	якір не знайдено; створіть його командою `pelicula anchor`
+răspunsul păstrat nu e „Granted”	збережена відповідь не є «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	якір не відповідає поточному ланцюгу (кліп або ланцюг змінилися)
+zonă de seif invalidă	недійсна ділянка сховища
+seiful este deteriorat sau trunchiat	сховище пошкоджене або обрізане
+fișierul nu este un seif PELICULA	файл не є сховищем PELICULA
+parolă greșită sau seif deteriorat	невірний пароль або пошкоджене сховище
+auditul cere tesseract (OCR), care nu este instalat	для аудиту потрібен tesseract (OCR), який не встановлено
+cereți cel puțin o limbă (--langs ro,en,fr)	вкажіть принаймні одну мову (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	мови «{}» немає серед 27 мов застосунку
+verificator autonom (se deschide în browser, fără PELICULA)	автономний верифікатор (відкривається в браузері, без PELICULA)
+verificatorul autonom	автономний верифікатор
+sunt necesare cel puțin două înregistrări ale aceluiași proces	потрібно щонайменше два записи того самого процесу
+Aici procesul are mai multe variante. Alegeți una:	Тут процес має кілька варіантів. Оберіть один:
+Calea de bază	Основний шлях
+Fără acești pași	Без цих кроків
+Înainte	Далі
+Înapoi	Назад
+Sfârșitul ghidului	Кінець посібника
+Pasul	Крок
+Acest ghid interactiv cere JavaScript.	Цей інтерактивний посібник потребує JavaScript.
+parolele nu coincid	паролі не збігаються
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	УВАГА: сховище — це друга копія закритих даних, захищена лише паролем
+seif: {}	сховище: {}
+{} zone readuse	відновлено ділянок: {}
+- pasul {} din ghidul vechi a dispărut: {}	- крок {} старого посібника зник: {}
++ pasul {} din ghidul nou e în plus: {}	+ крок {} нового посібника зайвий: {}
+ghidurile au aceiași pași	посібники мають однакові кроки
+ghidurile diferă: {} schimbări	посібники відрізняються: змін {}
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	аудит: перевірено кадрів {}, з читабельним текстом {}, знахідок {}
+la {} s: {} ({})	на {} с: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	у кліпі ще є видимі дані, які слід було закрити
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	нічого не знайдено; це не доводить, що нічого не лишилося (OCR може пропустити дрібний чи стилізований текст)
+nicio înregistrare	жодного запису
+Ghid interactiv: {}	Інтерактивний посібник: {}
+{} înregistrări îmbinate, {} ramuri	об'єднано записів {}, гілок {}
+{}: subtitrări și voce	{}: субтитри та голос
+{}: doar subtitrări ({})	{}: лише субтитри ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	якір дійсний: ланцюг існував о {}; підпис органу перевірено
+semnătura autorității NU s-a verificat cu certificatele date	підпис органу НЕ перевірено наданими сертифікатами
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	відбиток збігається, час у відповіді: {}; підпис органу НЕ перевірено (вкажіть --ca)

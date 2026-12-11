@@ -50,11 +50,36 @@ pub struct Pipeline {
     cap: usize,
     frames: VecDeque<(u64, Vec<u8>)>,
     samples: BTreeMap<u64, Vec<Rect>>,
+    keep: bool,
+    crops: Vec<crate::vault::Crop>,
 }
 
 impl Pipeline {
     pub fn new(w: usize, h: usize, cap: usize) -> Pipeline {
-        Pipeline { w, h, cap: cap.max(1), frames: VecDeque::new(), samples: BTreeMap::new() }
+        Pipeline { w, h, cap: cap.max(1), frames: VecDeque::new(), samples: BTreeMap::new(), keep: false, crops: Vec::new() }
+    }
+
+    /// Păstrează bucățile acoperite (pentru seif); se iau cu `take_crops`.
+    pub fn keep_crops(&mut self) {
+        self.keep = true;
+    }
+
+    pub fn take_crops(&mut self) -> Vec<crate::vault::Crop> {
+        std::mem::take(&mut self.crops)
+    }
+
+    fn save_crop(&mut self, frame: u64, f: &[u8], r: &Rect) {
+        let (x0, y0) = (r.x.max(0), r.y.max(0));
+        let (x1, y1) = ((r.x + r.w).min(self.w as i32), (r.y + r.h).min(self.h as i32));
+        if x0 >= x1 || y0 >= y1 {
+            return;
+        }
+        let (cw, ch) = ((x1 - x0) as usize, (y1 - y0) as usize);
+        let mut rgb = Vec::with_capacity(cw * ch * 3);
+        for y in y0 as usize..y1 as usize {
+            rgb.extend_from_slice(&f[(y * self.w + x0 as usize) * 3..(y * self.w + x0 as usize + cw) * 3]);
+        }
+        self.crops.push(crate::vault::Crop { frame, x: x0, y: y0, w: cw as i32, h: ch as i32, rgb });
     }
 
     pub fn push(&mut self, idx: u64, frame: Vec<u8>) {
@@ -84,10 +109,18 @@ impl Pipeline {
             let (_, mut f) = self.frames.pop_front().unwrap();
             if after.is_none() && before.is_none() || (!ready && overflow && after.is_none()) {
                 // nicio analiză care să acopere cadrul: ieșire complet neagră
+                if self.keep {
+                    self.save_crop(idx, &f.clone(), &Rect { x: 0, y: 0, w: self.w as i32, h: self.h as i32 });
+                }
                 f.fill(0);
             } else {
                 let mut rects = before.unwrap_or_default();
                 rects.extend(after.unwrap_or_default());
+                if self.keep {
+                    for r in &rects {
+                        self.save_crop(idx, &f.clone(), r);
+                    }
+                }
                 blackout(&mut f, self.w, self.h, &rects);
             }
             out.push(f);
@@ -134,6 +167,8 @@ pub struct Options {
     /// Un eșantion OCR la atâtea cadre.
     pub sample_every: u64,
     pub langs: Vec<String>,
+    /// Seif criptat cu zonele acoperite (cale, parolă); `None` = acoperire definitivă.
+    pub vault: Option<(PathBuf, String)>,
 }
 
 pub struct Report {
@@ -141,6 +176,7 @@ pub struct Report {
     pub frames: u64,
     pub zones: u64,
     pub blacked_frames: u64,
+    pub vault: Option<PathBuf>,
 }
 
 fn screen_size(ffmpeg: &Path, display: &str) -> Result<(u32, u32)> {
@@ -226,6 +262,13 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
     let fsize = (w * h * 3) as usize;
     let cap = (o.fps as usize * 12).max(8);
     let mut pipe = Pipeline::new(w as usize, h as usize, cap);
+    let mut vault = match &o.vault {
+        Some((p, pass)) => {
+            pipe.keep_crops();
+            Some(crate::vault::Writer::create(p, pass, w, h, o.fps)?)
+        }
+        None => None,
+    };
     let (mut idx, mut zones, mut written, mut blacked) = (0u64, 0u64, 0u64, 0u64);
     let mut last_frame: Option<(u64, Vec<u8>)> = None;
     let write_all = |frames: Vec<Vec<u8>>, written: &mut u64, blacked: &mut u64, enc_in: &mut std::process::ChildStdin| -> Result<()> {
@@ -259,6 +302,11 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
         }
         let out = pipe.drain(false);
         write_all(out, &mut written, &mut blacked, &mut enc_in)?;
+        if let Some(v) = vault.as_mut() {
+            for c in pipe.take_crops() {
+                v.add(&c)?;
+            }
+        }
         idx += 1;
     }
     // ultimul cadru trebuie analizat, altfel coada tamponului ar ieși neagră sau neacoperită
@@ -273,6 +321,11 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
     }
     let out = pipe.drain(true);
     write_all(out, &mut written, &mut blacked, &mut enc_in)?;
+    if let Some(v) = vault.as_mut() {
+        for c in pipe.take_crops() {
+            v.add(&c)?;
+        }
+    }
     drop(enc_in);
     let _ = grab.wait();
     let st = enc.wait()?;
@@ -281,7 +334,79 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
         bail!("{}", tr!("codificarea a eșuat sau nu s-a captat niciun cadru"));
     }
     crate::config::restrict(dst);
-    Ok(Report { dst: dst.to_path_buf(), frames: written, zones, blacked_frames: blacked })
+    let vault = match vault {
+        Some(v) => Some(v.finish()?),
+        None => None,
+    };
+    Ok(Report { dst: dst.to_path_buf(), frames: written, zones, blacked_frames: blacked, vault })
+}
+
+/// Readuce în clip zonele din seif. Cadrul `n` al clipului se potrivește cu zonele marcate `n`; clipul se recodifică
+/// (x264), deci imaginea readusă nu e identică bit cu bit cu originalul.
+pub fn restore(ffmpeg: &Path, clip: &Path, vault_path: &Path, pass: &str, dst: &Path) -> Result<u64> {
+    let mut rd = crate::vault::Reader::open(vault_path, pass)?;
+    let (w, h, fps) = (rd.w as usize, rd.h as usize, rd.fps.max(1));
+    if let (Some((cw, ch)), _) = crate::post::probe_streams(ffmpeg, clip) {
+        if cw as usize != w || ch as usize != h {
+            bail!("{}", tr!("clipul nu are dimensiunea seifului ({}x{} față de {}x{})", cw, ch, w, h));
+        }
+    }
+    let size = format!("{w}x{h}");
+    let mut dec = quiet_command(ffmpeg)
+        .args(["-hide_banner", "-loglevel", "error", "-i"])
+        .arg(crate::config::absolute(clip))
+        .args(["-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::inherit())
+        .spawn()?;
+    let mut enc = quiet_command(ffmpeg)
+        .args([
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-video_size",
+            &size,
+            "-framerate",
+            &fps.to_string(),
+            "-i",
+            "-",
+        ])
+        .args(["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"])
+        .arg(dst)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .stderr(Stdio::inherit())
+        .spawn()?;
+    let mut src = dec.stdout.take().ok_or_else(|| anyhow!("stdout"))?;
+    let mut sink = enc.stdin.take().ok_or_else(|| anyhow!("stdin"))?;
+    let mut pending = rd.next_crop()?;
+    let (mut n, mut pasted) = (0u64, 0u64);
+    let mut buf = vec![0u8; w * h * 3];
+    while src.read_exact(&mut buf).is_ok() {
+        while let Some(c) = pending.as_ref().filter(|c| c.frame <= n) {
+            if c.frame == n {
+                crate::vault::paste(&mut buf, w, h, c);
+                pasted += 1;
+            }
+            pending = rd.next_crop()?;
+        }
+        sink.write_all(&buf)?;
+        n += 1;
+    }
+    drop(sink);
+    let _ = dec.wait();
+    if !enc.wait()?.success() || n == 0 {
+        let _ = std::fs::remove_file(dst);
+        bail!("{}", tr!("codificarea a eșuat sau nu s-a captat niciun cadru"));
+    }
+    crate::config::restrict(dst);
+    Ok(pasted)
 }
 
 #[cfg(test)]
@@ -290,6 +415,25 @@ mod tests {
 
     fn frame(v: u8) -> Vec<u8> {
         vec![v; 4 * 4 * 3]
+    }
+
+    #[test]
+    fn kept_crops_hold_the_original_pixels() {
+        let mut p = Pipeline::new(4, 2, 100);
+        p.keep_crops();
+        let f: Vec<u8> = (0..24).map(|i| i as u8 + 1).collect();
+        p.push(0, f.clone());
+        p.add_sample(0, vec![Rect { x: 1, y: 0, w: 2, h: 1 }]);
+        let out = p.drain(true);
+        assert!(out[0][3..9].iter().all(|b| *b == 0));
+        let crops = p.take_crops();
+        assert!(!crops.is_empty() && crops.iter().all(|c| c.frame == 0 && c.rgb == f[3..9]));
+        // fără keep_crops nu se păstrează nimic
+        let mut q = Pipeline::new(4, 2, 100);
+        q.push(0, f);
+        q.add_sample(0, vec![Rect { x: 1, y: 0, w: 2, h: 1 }]);
+        q.drain(true);
+        assert!(q.take_crops().is_empty());
     }
 
     #[test]

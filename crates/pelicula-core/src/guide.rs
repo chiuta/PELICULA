@@ -254,8 +254,14 @@ fn grab(ffmpeg: &Path, src: &Path, t: f64, out: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Construiește ghidul. `origin` = colțul zonei capturate în coordonatele ecranului (ca la `zoom`).
-pub fn build(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: (f64, f64), langs: &[String], fmt: Format) -> Result<Report> {
+pub struct RenderedSet {
+    pub steps: Vec<(Step, Option<String>)>,
+    pub rendered: Vec<Rendered>,
+    pub ocr: bool,
+}
+
+/// Pașii unui clip, cu eticheta, textul și imaginea fiecăruia (date sensibile acoperite).
+pub fn render_steps(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: (f64, f64), langs: &[String]) -> Result<RenderedSet> {
     let mut steps = plan(clicks, keys);
     if steps.is_empty() {
         bail!("{}", tr!("nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks"));
@@ -265,6 +271,7 @@ pub fn build(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: 
     let lang = if langs.is_empty() { "eng".to_string() } else { langs.join("+") };
     let tmp = PrivateDir::new("guide")?;
     let mut rendered = Vec::new();
+    let mut labelled = Vec::new();
     for (i, s) in steps.iter().enumerate() {
         let png = tmp.path().join(format!("s{i}.png"));
         let at = s.at.map(|(x, y)| (x - origin.0, y - origin.1));
@@ -285,7 +292,14 @@ pub fn build(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: 
         }
         let label = at.and_then(|(x, y)| label_at(&words, x, y));
         rendered.push(Rendered { text: step_text(s, label.as_deref()), image });
+        labelled.push((s.clone(), label));
     }
+    Ok(RenderedSet { steps: labelled, rendered, ocr: tess.is_some() })
+}
+
+/// Construiește ghidul. `origin` = colțul zonei capturate în coordonatele ecranului (ca la `zoom`).
+pub fn build(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: (f64, f64), langs: &[String], fmt: Format) -> Result<Report> {
+    let RenderedSet { rendered, ocr, .. } = render_steps(ffmpeg, src, clicks, keys, origin, langs)?;
     let title = src.file_stem().and_then(|s| s.to_str()).map(|s| tr!("Ghid: {}", s)).unwrap_or_else(|| tr!("Ghid pas cu pas"));
     let dst = match fmt {
         Format::Html => {
@@ -308,7 +322,7 @@ pub fn build(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: 
         }
     };
     crate::config::restrict(&dst);
-    Ok(Report { dst, steps: rendered.len(), ocr: tess.is_some() })
+    Ok(Report { dst, steps: rendered.len(), ocr })
 }
 
 /// Pașii cu eticheta citită din clipul înregistrat (fără imagini).
@@ -434,6 +448,89 @@ pub fn check_live(
     Ok(CheckReport { results, replayed })
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Change {
+    Same(usize, usize),
+    Removed(usize, String),
+    Added(usize, String),
+}
+
+fn same_step(a: &(Step, Option<String>), b: &(Step, Option<String>)) -> bool {
+    if std::mem::discriminant(&a.0.kind) != std::mem::discriminant(&b.0.kind) {
+        return false;
+    }
+    match (&a.1, &b.1) {
+        (Some(x), Some(y)) => same_label(x, y),
+        (None, None) => a.0.keys == b.0.keys,
+        _ => false,
+    }
+}
+
+/// Diferențele dintre doi pași de ghid, prin cel mai lung subșir comun: pașii păstrați, dispăruți și apăruți.
+pub fn diff(old: &[(Step, Option<String>)], new: &[(Step, Option<String>)]) -> Vec<Change> {
+    let (n, m) = (old.len(), new.len());
+    let mut l = vec![vec![0u32; m + 1]; n + 1];
+    for i in (0..n).rev() {
+        for j in (0..m).rev() {
+            l[i][j] = if same_step(&old[i], &new[j]) { l[i + 1][j + 1] + 1 } else { l[i + 1][j].max(l[i][j + 1]) };
+        }
+    }
+    let (mut i, mut j, mut out) = (0, 0, Vec::new());
+    while i < n || j < m {
+        if i < n && j < m && same_step(&old[i], &new[j]) {
+            out.push(Change::Same(i, j));
+            i += 1;
+            j += 1;
+        } else if i < n && (j == m || l[i + 1][j] >= l[i][j + 1]) {
+            out.push(Change::Removed(i, step_text(&old[i].0, old[i].1.as_deref())));
+            i += 1;
+        } else {
+            out.push(Change::Added(j, step_text(&new[j].0, new[j].1.as_deref())));
+            j += 1;
+        }
+    }
+    out
+}
+
+fn xml_esc(s: &str) -> String {
+    s.chars()
+        .filter(|c| !c.is_control() || matches!(c, '\n' | '\t'))
+        .map(|c| match c {
+            '&' => "&amp;".to_string(),
+            '<' => "&lt;".to_string(),
+            '>' => "&gt;".to_string(),
+            '"' => "&quot;".to_string(),
+            c => c.to_string(),
+        })
+        .collect()
+}
+
+/// Raport JUnit XML pentru o verificare de ghid: un caz de test per pas; abaterea e eșec, pasul nevăzut sau neverificat e sărit.
+pub fn junit(steps: &[(Step, Option<String>)], results: &[(usize, Outcome)]) -> String {
+    let mut fails = 0;
+    let mut skips = 0;
+    let mut cases = String::new();
+    for (i, s) in steps.iter().enumerate() {
+        let name = xml_esc(&format!("{}. {}", i + 1, step_text(&s.0, s.1.as_deref())));
+        match results.iter().find(|(j, _)| *j == i).map(|(_, o)| o) {
+            Some(Outcome::Checked(Check::Ok)) => cases.push_str(&format!("    <testcase classname=\"guide\" name=\"{name}\"/>\n")),
+            Some(Outcome::Checked(Check::Drift { expected, found })) => {
+                fails += 1;
+                let m = xml_esc(&format!("expected: {expected}; found: {}", found.clone().unwrap_or_default()));
+                cases.push_str(&format!("    <testcase classname=\"guide\" name=\"{name}\"><failure message=\"{m}\"/></testcase>\n"));
+            }
+            _ => {
+                skips += 1;
+                cases.push_str(&format!("    <testcase classname=\"guide\" name=\"{name}\"><skipped/></testcase>\n"));
+            }
+        }
+    }
+    format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites>\n  <testsuite name=\"pelicula-guide\" tests=\"{}\" failures=\"{fails}\" skipped=\"{skips}\">\n{cases}  </testsuite>\n</testsuites>\n",
+        steps.len()
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -533,5 +630,34 @@ mod tests {
         assert!(page.contains("Clic pe „Salveaz") || page.contains("Clic pe „Salve"), "{}", &page[..page.len().min(900)]);
         assert!(page.contains("Ctrl+S"));
         assert!(!page.contains("example.com"));
+    }
+
+    #[test]
+    fn junit_marks_failures_and_skips() {
+        let st = |k, at| Step { kind: k, frame_t: 1.0, at, keys: String::new() };
+        let steps = vec![
+            (st(Kind::Click, Some((1.0, 1.0))), Some("A<b".to_string())),
+            (st(Kind::Click, Some((2.0, 2.0))), Some("B".to_string())),
+            (st(Kind::Click, None), None),
+        ];
+        let res = vec![
+            (0, Outcome::Checked(Check::Ok)),
+            (1, Outcome::Checked(Check::Drift { expected: "B".into(), found: Some("C&".into()) })),
+            (2, Outcome::Skipped),
+        ];
+        let x = junit(&steps, &res);
+        assert!(x.contains("tests=\"3\" failures=\"1\" skipped=\"1\""));
+        assert!(x.contains("A&lt;b") && x.contains("C&amp;"));
+    }
+
+    #[test]
+    fn diff_finds_removed_and_added_steps() {
+        let st = |l: &str| (Step { kind: Kind::Click, frame_t: 0.0, at: Some((1.0, 1.0)), keys: String::new() }, Some(l.to_string()));
+        let old = vec![st("Fișier"), st("Salvează"), st("Închide")];
+        let new = vec![st("Fisier"), st("Exportă"), st("Închide")];
+        let d = diff(&old, &new);
+        assert_eq!(d.iter().filter(|c| matches!(c, Change::Same(..))).count(), 2);
+        assert!(d.iter().any(|c| matches!(c, Change::Removed(1, t) if t.contains("Salvează"))));
+        assert!(d.iter().any(|c| matches!(c, Change::Added(1, t) if t.contains("Exportă"))));
     }
 }

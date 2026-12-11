@@ -777,8 +777,16 @@ impl App {
                             .map_err(|_| anyhow::anyhow!("{}", pelicula_core::tr!("lipsește afișajul X11 (--display sau $DISPLAY)")))?;
                         std::fs::create_dir_all(&s.output_dir)?;
                         let dst = s.output_dir.join(format!("ecran-acoperit-{}.mp4", chrono::Local::now().format("%Y%m%d-%H%M%S")));
-                        let o =
-                            pelicula_core::redactlive::Options { display, origin: (0, 0), size: None, fps: 5, seconds: 3600, sample_every: 3, langs: vec![] };
+                        let o = pelicula_core::redactlive::Options {
+                            display,
+                            origin: (0, 0),
+                            size: None,
+                            fps: 5,
+                            seconds: 3600,
+                            sample_every: 3,
+                            langs: vec![],
+                            vault: None,
+                        };
                         let r = pelicula_core::redactlive::record(&ffmpeg::locate(&s)?, &dst, &o, &flag)?;
                         finish_job(&s, r.dst)
                     });

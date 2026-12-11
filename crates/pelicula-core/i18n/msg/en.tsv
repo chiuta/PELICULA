@@ -554,3 +554,56 @@ tesseract a eșuat	tesseract failed
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract is not installed; without it nothing can be covered, so I am not recording
 fps trebuie să fie între 1 și 30	fps must be between 1 and 30
 codificarea a eșuat sau nu s-a captat niciun cadru	encoding failed or no frame was captured
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	the clip does not have the vault's size ({}x{} versus {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	chain not found; seal it first with `pelicula seal`
+lanțul este gol	the chain is empty
+lanțul este stricat	the chain is corrupted
+autoritatea de timp trebuie să fie o adresă https://	the time authority must be an https:// address
+nu pot genera nonce: {}	cannot generate a nonce: {}
+autoritatea de timp nu a răspuns: {}	the time authority did not answer: {}
+autoritatea de timp a refuzat cererea	the time authority refused the request
+răspunsul autorității nu conține amprenta trimisă	the authority's reply does not contain the digest that was sent
+verificarea cere `openssl`, care nu este instalat	verification needs `openssl`, which is not installed
+răspunsul autorității de timp nu poate fi citit	the time authority's reply cannot be read
+nu găsesc amprenta în răspunsul autorității	cannot find the digest in the authority's reply
+nu am găsit ancora; creați-o cu `pelicula anchor`	anchor not found; create it with `pelicula anchor`
+răspunsul păstrat nu e „Granted”	the stored reply is not "Granted"
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	the anchor does not match the current chain (the clip or the chain changed)
+zonă de seif invalidă	invalid vault area
+seiful este deteriorat sau trunchiat	the vault is damaged or truncated
+fișierul nu este un seif PELICULA	the file is not a PELICULA vault
+parolă greșită sau seif deteriorat	wrong password or damaged vault
+auditul cere tesseract (OCR), care nu este instalat	the audit needs tesseract (OCR), which is not installed
+cereți cel puțin o limbă (--langs ro,en,fr)	ask for at least one language (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	language "{}" is not among the application's 27
+verificator autonom (se deschide în browser, fără PELICULA)	standalone verifier (opens in a browser, without PELICULA)
+verificatorul autonom	the standalone verifier
+sunt necesare cel puțin două înregistrări ale aceluiași proces	at least two recordings of the same process are needed
+Aici procesul are mai multe variante. Alegeți una:	The process has several variants here. Choose one:
+Calea de bază	Main path
+Fără acești pași	Without these steps
+Înainte	Next
+Înapoi	Back
+Sfârșitul ghidului	End of the guide
+Pasul	Step
+Acest ghid interactiv cere JavaScript.	This interactive guide needs JavaScript.
+parolele nu coincid	the passwords do not match
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	WARNING: the vault is a second copy of the covered data, protected only by a password
+seif: {}	vault: {}
+{} zone readuse	{} areas restored
+- pasul {} din ghidul vechi a dispărut: {}	- step {} of the old guide is gone: {}
++ pasul {} din ghidul nou e în plus: {}	+ step {} of the new guide is extra: {}
+ghidurile au aceiași pași	the guides have the same steps
+ghidurile diferă: {} schimbări	the guides differ: {} changes
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	audit: {} frames checked, {} with readable text, {} findings
+la {} s: {} ({})	at {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	the clip still has visible data that should have been covered
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nothing found; this does not prove nothing is left (OCR may miss small or stylized text)
+nicio înregistrare	no recording
+Ghid interactiv: {}	Interactive guide: {}
+{} înregistrări îmbinate, {} ramuri	{} recordings merged, {} branches
+{}: subtitrări și voce	{}: subtitles and voice
+{}: doar subtitrări ({})	{}: subtitles only ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	the anchor is valid: the chain existed at {}; the authority's signature was verified
+semnătura autorității NU s-a verificat cu certificatele date	the authority's signature was NOT verified with the given certificates
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	the digest matches, time in the reply: {}; the authority's signature was NOT verified (give --ca)

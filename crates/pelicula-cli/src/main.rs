@@ -340,6 +340,9 @@ enum Cmd {
         /// Pauza după fiecare clic redat, în secunde
         #[arg(long, default_value_t = 1.5)]
         wait: f64,
+        /// Cu --check: scrie și un raport JUnit XML (pentru integrare continuă)
+        #[arg(long, requires = "check")]
+        junit: Option<PathBuf>,
     },
     /// Viteză adaptivă: accelerează automat porțiunile în care ecranul stă nemișcat; la clic/tastă revine la normal
     Ramp {
@@ -350,6 +353,27 @@ enum Cmd {
         /// Cât trebuie să stea ecranul nemișcat ca să fie accelerat, în secunde
         #[arg(long, default_value_t = 2.0)]
         min_idle: f64,
+    },
+    /// Diferențe între două ghiduri (două înregistrări ale aceluiași proces): ce pași au dispărut sau au apărut
+    GuideDiff {
+        vechi: String,
+        nou: String,
+        /// Colțul zonei capturate (X,Y), dacă clipurile nu sunt tot ecranul
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        /// Limbi tesseract (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Audit de redactare: caută cu OCR, în clipul final, date care ar fi trebuit acoperite (e-mail, IBAN, CNP, telefon, token)
+    AuditRedact {
+        item: String,
+        /// Interval între cadrele verificate, în secunde
+        #[arg(long, default_value_t = 2.0)]
+        every: f64,
+        /// Limbi tesseract (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
     },
     /// Descriere pentru cine nu vede ecranul: pistă WebVTT din OCR + clicuri/taste (cu --speak și voce locală)
     Describe {
@@ -371,6 +395,28 @@ enum Cmd {
         origin: String,
         #[arg(long = "lang")]
         langs: Vec<String>,
+    },
+    /// Ghid interactiv cu ramificare dintr-un singur HTML: dați două sau mai multe înregistrări ale aceluiași proces (prima e calea de bază)
+    GuideBranch {
+        #[arg(required = true, num_args = 2..)]
+        items: Vec<String>,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        /// Limbi tesseract (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Pachet multilingv: subtitrări WebVTT și, unde există voce locală, clipul narat, pentru fiecare limbă cerută
+    Dub {
+        item: String,
+        /// Limbile aplicației, separate prin virgulă (ex. ro,en,fr)
+        #[arg(long, value_delimiter = ',')]
+        langs: Vec<String>,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        /// Limbi tesseract pentru etichetele de pe ecran (se poate repeta)
+        #[arg(long = "ocr")]
+        ocr: Vec<String>,
     },
     /// Pachet de publicare: clip + ghid + descriere + index + transcript + proveniență + lanț, cu lista a ce nu s-a putut face
     Bundle {
@@ -409,6 +455,16 @@ enum Cmd {
         /// Limbi tesseract (se poate repeta)
         #[arg(long = "lang")]
         langs: Vec<String>,
+        /// Păstrează zonele acoperite într-un seif criptat cu parolă (a doua copie a datelor sensibile!), ca să se poată readuce cu restore-safe
+        #[arg(long)]
+        seif: bool,
+    },
+    /// Readuce, cu parola seifului, imaginea originală în zonele acoperite de record-safe --seif
+    RestoreSafe {
+        item: String,
+        /// Seiful (implicit lângă clip, cu extensia .seif)
+        #[arg(long)]
+        seif: Option<PathBuf>,
     },
     /// Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)
     Convert { item: String, format: String },
@@ -466,6 +522,20 @@ enum Cmd {
         /// Dimensiunea blocului în KiB
         #[arg(long, default_value_t = 1024)]
         block_kib: u64,
+    },
+    /// Ancorează lanțul sigilat la o autoritate externă de marcare a timpului (RFC 3161); trimite doar o amprentă de 32 de octeți
+    Anchor {
+        item: String,
+        /// Adresa autorității de timp (https)
+        #[arg(long, default_value = pelicula_core::anchor::DEFAULT_TSA)]
+        tsa: String,
+    },
+    /// Verifică ancora de timp a unui clip; cu --ca verifică și semnătura autorității
+    VerifyAnchor {
+        item: String,
+        /// Fișier PEM cu certificatele autorității
+        #[arg(long)]
+        ca: Option<PathBuf>,
     },
     /// Verifică lanțul de blocuri al unui clip sigilat cu `seal`
     VerifyChain { item: String },
@@ -1348,7 +1418,7 @@ fn run() -> Result<()> {
             eprintln!("{}", tr!("zone acoperite: {}", r.zones));
             finish(r.dst, &settings)?
         }
-        Cmd::Guide { item, origin, langs, markdown, check, replay, display, wait } => {
+        Cmd::Guide { item, origin, langs, markdown, check, replay, display, wait, junit } => {
             let src = resolve_item(&item)?;
             let (ox, oy) = origin
                 .split_once(',')
@@ -1364,6 +1434,9 @@ fn run() -> Result<()> {
                 let wait = Duration::from_secs_f64(wait.clamp(0.0, 30.0));
                 let rep =
                     pelicula_core::guide::check_live(&ff, &display, &steps, &langs, replay, wait, |x, y, b| pelicula_input::replay::click(&display, x, y, b))?;
+                if let Some(j) = &junit {
+                    std::fs::write(j, pelicula_core::guide::junit(&steps, &rep.results))?;
+                }
                 let mut drift = 0;
                 for (i, o) in &rep.results {
                     if let Outcome::Checked(Check::Drift { expected, found }) = o {
@@ -1400,7 +1473,7 @@ fn run() -> Result<()> {
                 None => eprintln!("{}", tr!("nu am găsit porțiuni nemișcate de accelerat")),
             }
         }
-        Cmd::RecordSafe { seconds, fps, display, size, at, sample_every, langs } => {
+        Cmd::RecordSafe { seconds, fps, display, size, at, sample_every, langs, seif } => {
             let display =
                 display.or_else(|| std::env::var("DISPLAY").ok()).ok_or_else(|| anyhow!("{}", tr!("lipsește afișajul X11 (--display sau $DISPLAY)")))?;
             let pair = |s: &str, sep: char| -> Option<(u32, u32)> {
@@ -1418,10 +1491,31 @@ fn run() -> Result<()> {
             let flag = stop.clone();
             ctrlc::set_handler(move || flag.store(true, Ordering::SeqCst)).ok();
             eprintln!("{}", tr!("Înregistrez cu acoperire la sursă (întârziere de câteva secunde). Ctrl+C oprește."));
-            let o = pelicula_core::redactlive::Options { display, origin, size, fps, seconds, sample_every, langs };
+            let vault = if seif {
+                let pass = password("")?;
+                if password("")? != pass {
+                    bail!("{}", tr!("parolele nu coincid"));
+                }
+                eprintln!("{}", tr!("ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă"));
+                Some((pelicula_core::vault::path_for(&dst), pass))
+            } else {
+                None
+            };
+            let o = pelicula_core::redactlive::Options { display, origin, size, fps, seconds, sample_every, langs, vault };
             let r = pelicula_core::redactlive::record(&ffmpeg::locate(&settings)?, &dst, &o, &stop)?;
             eprintln!("{}", tr!("{} cadre, {} zone acoperite, {} cadre complet negre", r.frames, r.zones, r.blacked_frames));
+            if let Some(v) = &r.vault {
+                eprintln!("{}", tr!("seif: {}", v.display()));
+            }
             finish(r.dst, &settings)?
+        }
+        Cmd::RestoreSafe { item, seif } => {
+            let clip = resolve_item(&item)?;
+            let v = seif.unwrap_or_else(|| pelicula_core::vault::path_for(&clip));
+            let dst = pelicula_core::post::derived(&clip, "restaurat", "mp4");
+            let n = pelicula_core::redactlive::restore(&ffmpeg::locate(&settings)?, &clip, &v, &password("")?, &dst)?;
+            eprintln!("{}", tr!("{} zone readuse", n));
+            finish(dst, &settings)?
         }
         Cmd::Bundle { item, redact, origin, langs, language } => {
             let orig = resolve_item(&item)?;
@@ -1441,6 +1535,52 @@ fn run() -> Result<()> {
                 eprintln!("{}", tr!("omis: {} ({})", o.what, o.why));
             }
             println!("{}", r.dir.display());
+        }
+        Cmd::GuideDiff { vechi, nou, origin, langs } => {
+            use pelicula_core::guide::Change;
+            let (ox, oy) = origin
+                .split_once(',')
+                .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+                .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
+            let ff = ffmpeg::locate(&settings)?;
+            let load = |item: &str| -> Result<Vec<(pelicula_core::guide::Step, Option<String>)>> {
+                let src = resolve_item(item)?;
+                let (c, k) = guide_events(&src)?;
+                pelicula_core::guide::step_labels(&ff, &src, &c, &k, (ox, oy), &langs)
+            };
+            let (a, b) = (load(&vechi)?, load(&nou)?);
+            let d = pelicula_core::guide::diff(&a, &b);
+            let mut changed = 0;
+            for c in &d {
+                match c {
+                    Change::Removed(i, t) => {
+                        changed += 1;
+                        println!("{}", tr!("- pasul {} din ghidul vechi a dispărut: {}", i + 1, t));
+                    }
+                    Change::Added(j, t) => {
+                        changed += 1;
+                        println!("{}", tr!("+ pasul {} din ghidul nou e în plus: {}", j + 1, t));
+                    }
+                    Change::Same(..) => {}
+                }
+            }
+            if changed == 0 {
+                println!("{}", tr!("ghidurile au aceiași pași"));
+            } else {
+                bail!("{}", tr!("ghidurile diferă: {} schimbări", changed));
+            }
+        }
+        Cmd::AuditRedact { item, every, langs } => {
+            let src = resolve_item(&item)?;
+            let r = pelicula_core::audit::audit(&ffmpeg::locate(&settings)?, &src, every, &langs)?;
+            println!("{}", tr!("audit: {} cadre verificate, {} cu text citibil, {} găsiri", r.frames, r.readable, r.findings.len()));
+            for f in &r.findings {
+                println!("{}", tr!("la {} s: {} ({})", f.t.round() as u64, f.kind, f.hint));
+            }
+            if !r.findings.is_empty() {
+                bail!("{}", tr!("clipul mai are date vizibile care ar fi trebuit acoperite"));
+            }
+            eprintln!("{}", tr!("nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)"));
         }
         Cmd::Describe { item, speak, every, langs } => {
             let src = resolve_item(&item)?;
@@ -1498,6 +1638,56 @@ fn run() -> Result<()> {
             let r = pelicula_core::narrate::narrate(&ff, &src, &c, pelicula_core::msg::language())?;
             eprintln!("{}", tr!("{} replici citite", r.cues));
             finish(r.dst, &settings)?
+        }
+        Cmd::GuideBranch { items, origin, langs } => {
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = origin
+                .split_once(',')
+                .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+                .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
+            let mut recs = Vec::new();
+            let mut first = None;
+            let mut ocr = true;
+            for it in &items {
+                let src = resolve_item(it)?;
+                let (c, k) = guide_events(&src)?;
+                let r = pelicula_core::guide::render_steps(&ff, &src, &c, &k, (ox, oy), &langs)?;
+                ocr &= r.ocr;
+                recs.push(pelicula_core::branch::Recording {
+                    name: src.file_stem().and_then(|s| s.to_str()).unwrap_or("?").to_string(),
+                    steps: r.steps,
+                    rendered: r.rendered,
+                });
+                first.get_or_insert(src);
+            }
+            if !ocr {
+                eprintln!("{}", tr!("tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite"));
+            }
+            let first = first.ok_or_else(|| anyhow!("{}", tr!("nicio înregistrare")))?;
+            let b = pelicula_core::branch::build(&tr!("Ghid interactiv: {}", recs[0].name), &recs)?;
+            let dst = pelicula_core::post::derived(&first, "ghid-ramuri", "html");
+            pelicula_core::config::write_atomic(&dst, b.html.as_bytes())?;
+            pelicula_core::config::restrict(&dst);
+            eprintln!("{}", tr!("{} înregistrări îmbinate, {} ramuri", recs.len(), b.forks));
+            finish(dst, &settings)?
+        }
+        Cmd::Dub { item, langs, origin, ocr } => {
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = origin
+                .split_once(',')
+                .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+                .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
+            let (clicks, keys) = guide_events(&src)?;
+            let steps = pelicula_core::guide::step_labels(&ff, &src, &clicks, &keys, (ox, oy), &ocr)?;
+            let r = pelicula_core::dub::pack(&ff, &src, &steps, &langs)?;
+            for m in &r.made {
+                match (&m.video, &m.no_voice) {
+                    (Some(_), _) => println!("{}", tr!("{}: subtitrări și voce", m.lang)),
+                    (None, why) => println!("{}", tr!("{}: doar subtitrări ({})", m.lang, why.clone().unwrap_or_default())),
+                }
+            }
+            println!("{}", r.dir.display());
         }
         Cmd::Zoom { item, zoom, hold, origin, voice } => {
             let src = resolve_item(&item)?;
@@ -1674,6 +1864,17 @@ fn run() -> Result<()> {
         Cmd::Seal { item, block_kib } => {
             let src = resolve_item(&item)?;
             println!("{}", pelicula_core::chain::seal(&src, block_kib.saturating_mul(1024))?.display());
+        }
+        Cmd::Anchor { item, tsa } => {
+            println!("{}", pelicula_core::anchor::anchor(&resolve_item(&item)?, &tsa)?.display());
+        }
+        Cmd::VerifyAnchor { item, ca } => {
+            let r = pelicula_core::anchor::check(&resolve_item(&item)?, ca.as_deref())?;
+            match r.signature {
+                Some(true) => println!("{}", tr!("ancora e valabilă: lanțul exista la {}; semnătura autorității verificată", r.time)),
+                Some(false) => bail!("{}", tr!("semnătura autorității NU s-a verificat cu certificatele date")),
+                None => println!("{}", tr!("amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)", r.time)),
+            }
         }
         Cmd::VerifyChain { item } => {
             use pelicula_core::chain::Verdict;

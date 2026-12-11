@@ -555,3 +555,56 @@ tesseract a eșuat	a tesseract hibázott
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	a tesseract nincs telepítve; nélküle semmi sem takarható el, ezért nem rögzítek
 fps trebuie să fie între 1 și 30	az fps 1 és 30 között legyen
 codificarea a eșuat sau nu s-a captat niciun cadru	a kódolás sikertelen, vagy nem készült képkocka
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	a klip nem akkora, mint a páncélszekrény ({}x{} helyett {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	a lánc nem található; először pecsételje le a `pelicula seal` paranccsal
+lanțul este gol	a lánc üres
+lanțul este stricat	a lánc sérült
+autoritatea de timp trebuie să fie o adresă https://	az időbélyegző hatóságnak https:// címnek kell lennie
+nu pot genera nonce: {}	nem hozható létre nonce: {}
+autoritatea de timp nu a răspuns: {}	az időbélyegző hatóság nem válaszolt: {}
+autoritatea de timp a refuzat cererea	az időbélyegző hatóság elutasította a kérést
+răspunsul autorității nu conține amprenta trimisă	a hatóság válasza nem tartalmazza az elküldött ujjlenyomatot
+verificarea cere `openssl`, care nu este instalat	az ellenőrzéshez `openssl` kell, de nincs telepítve
+răspunsul autorității de timp nu poate fi citit	az időbélyegző hatóság válasza nem olvasható
+nu găsesc amprenta în răspunsul autorității	az ujjlenyomat nem található a hatóság válaszában
+nu am găsit ancora; creați-o cu `pelicula anchor`	a horgony nem található; hozza létre a `pelicula anchor` paranccsal
+răspunsul păstrat nu e „Granted”	a megőrzött válasz nem „Granted”
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	a horgony nem egyezik a jelenlegi lánccal (a klip vagy a lánc megváltozott)
+zonă de seif invalidă	érvénytelen páncélszekrény-terület
+seiful este deteriorat sau trunchiat	a páncélszekrény sérült vagy csonka
+fișierul nu este un seif PELICULA	a fájl nem PELICULA páncélszekrény
+parolă greșită sau seif deteriorat	rossz jelszó vagy sérült páncélszekrény
+auditul cere tesseract (OCR), care nu este instalat	az auditáláshoz tesseract (OCR) kell, de nincs telepítve
+cereți cel puțin o limbă (--langs ro,en,fr)	adjon meg legalább egy nyelvet (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	a(z) „{}” nyelv nincs az alkalmazás 27 nyelve között
+verificator autonom (se deschide în browser, fără PELICULA)	önálló ellenőrző (böngészőben nyílik meg, PELICULA nélkül)
+verificatorul autonom	az önálló ellenőrző
+sunt necesare cel puțin două înregistrări ale aceluiași proces	legalább két felvétel kell ugyanarról a folyamatról
+Aici procesul are mai multe variante. Alegeți una:	A folyamatnak itt több változata van. Válasszon egyet:
+Calea de bază	Fő út
+Fără acești pași	E lépések nélkül
+Înainte	Tovább
+Înapoi	Vissza
+Sfârșitul ghidului	Az útmutató vége
+Pasul	Lépés
+Acest ghid interactiv cere JavaScript.	Ehhez az interaktív útmutatóhoz JavaScript kell.
+parolele nu coincid	a jelszavak nem egyeznek
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	FIGYELEM: a páncélszekrény a letakart adatok második másolata, csak jelszó védi
+seif: {}	páncélszekrény: {}
+{} zone readuse	{} terület visszaállítva
+- pasul {} din ghidul vechi a dispărut: {}	- a régi útmutató {}. lépése eltűnt: {}
++ pasul {} din ghidul nou e în plus: {}	+ az új útmutató {}. lépése felesleges: {}
+ghidurile au aceiași pași	az útmutatóknak ugyanazok a lépései
+ghidurile diferă: {} schimbări	az útmutatók eltérnek: {} változás
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	audit: {} képkocka ellenőrizve, {} olvasható szöveggel, {} találat
+la {} s: {} ({})	{} mp-nél: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	a klipben még látható adatok vannak, amelyeket le kellett volna takarni
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nincs találat; ez nem bizonyítja, hogy nem maradt semmi (az OCR kihagyhat kis vagy stilizált szöveget)
+nicio înregistrare	nincs felvétel
+Ghid interactiv: {}	Interaktív útmutató: {}
+{} înregistrări îmbinate, {} ramuri	{} felvétel egyesítve, {} ág
+{}: subtitrări și voce	{}: felirat és hang
+{}: doar subtitrări ({})	{}: csak felirat ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	a horgony érvényes: a lánc létezett ekkor: {}; a hatóság aláírása ellenőrizve
+semnătura autorității NU s-a verificat cu certificatele date	a hatóság aláírását NEM sikerült ellenőrizni a megadott tanúsítványokkal
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	az ujjlenyomat egyezik, a válasz ideje: {}; a hatóság aláírását NEM ellenőrizték (adja meg a --ca-t)

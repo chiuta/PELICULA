@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract zawiódł
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract nie jest zainstalowany; bez niego nic nie da się zakryć, więc nie nagrywam
 fps trebuie să fie între 1 și 30	fps musi mieścić się między 1 a 30
 codificarea a eșuat sau nu s-a captat niciun cadru	kodowanie nie powiodło się lub nie przechwycono żadnej klatki
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	klip nie ma rozmiaru sejfu ({}x{} zamiast {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	nie znaleziono łańcucha; najpierw zapieczętuj go poleceniem `pelicula seal`
+lanțul este gol	łańcuch jest pusty
+lanțul este stricat	łańcuch jest uszkodzony
+autoritatea de timp trebuie să fie o adresă https://	urząd znacznika czasu musi być adresem https://
+nu pot genera nonce: {}	nie można wygenerować nonce: {}
+autoritatea de timp nu a răspuns: {}	urząd znacznika czasu nie odpowiedział: {}
+autoritatea de timp a refuzat cererea	urząd znacznika czasu odrzucił żądanie
+răspunsul autorității nu conține amprenta trimisă	odpowiedź urzędu nie zawiera wysłanego skrótu
+verificarea cere `openssl`, care nu este instalat	weryfikacja wymaga `openssl`, który nie jest zainstalowany
+răspunsul autorității de timp nu poate fi citit	odpowiedzi urzędu znacznika czasu nie można odczytać
+nu găsesc amprenta în răspunsul autorității	nie znajduję skrótu w odpowiedzi urzędu
+nu am găsit ancora; creați-o cu `pelicula anchor`	nie znaleziono kotwicy; utwórz ją poleceniem `pelicula anchor`
+răspunsul păstrat nu e „Granted”	zapisana odpowiedź nie jest „Granted”
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	kotwica nie pasuje do bieżącego łańcucha (klip lub łańcuch się zmieniły)
+zonă de seif invalidă	nieprawidłowy obszar sejfu
+seiful este deteriorat sau trunchiat	sejf jest uszkodzony lub obcięty
+fișierul nu este un seif PELICULA	plik nie jest sejfem PELICULA
+parolă greșită sau seif deteriorat	błędne hasło lub uszkodzony sejf
+auditul cere tesseract (OCR), care nu este instalat	audyt wymaga tesseract (OCR), który nie jest zainstalowany
+cereți cel puțin o limbă (--langs ro,en,fr)	podaj co najmniej jeden język (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	języka „{}” nie ma wśród 27 języków aplikacji
+verificator autonom (se deschide în browser, fără PELICULA)	samodzielny weryfikator (otwiera się w przeglądarce, bez PELICULA)
+verificatorul autonom	samodzielny weryfikator
+sunt necesare cel puțin două înregistrări ale aceluiași proces	potrzebne są co najmniej dwa nagrania tego samego procesu
+Aici procesul are mai multe variante. Alegeți una:	Proces ma tu kilka wariantów. Wybierz jeden:
+Calea de bază	Ścieżka główna
+Fără acești pași	Bez tych kroków
+Înainte	Dalej
+Înapoi	Wstecz
+Sfârșitul ghidului	Koniec przewodnika
+Pasul	Krok
+Acest ghid interactiv cere JavaScript.	Ten interaktywny przewodnik wymaga JavaScriptu.
+parolele nu coincid	hasła nie są zgodne
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	UWAGA: sejf to druga kopia zakrytych danych, chroniona tylko hasłem
+seif: {}	sejf: {}
+{} zone readuse	przywrócone obszary: {}
+- pasul {} din ghidul vechi a dispărut: {}	- krok {} starego przewodnika zniknął: {}
++ pasul {} din ghidul nou e în plus: {}	+ krok {} nowego przewodnika jest dodatkowy: {}
+ghidurile au aceiași pași	przewodniki mają te same kroki
+ghidurile diferă: {} schimbări	przewodniki się różnią: {} zmian
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	audyt: sprawdzone klatki {}, z czytelnym tekstem {}, znalezisk {}
+la {} s: {} ({})	w {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	w klipie nadal są widoczne dane, które należało zakryć
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nic nie znaleziono; to nie dowodzi, że nic nie zostało (OCR może pominąć mały lub stylizowany tekst)
+nicio înregistrare	brak nagrania
+Ghid interactiv: {}	Interaktywny przewodnik: {}
+{} înregistrări îmbinate, {} ramuri	połączone nagrania {}, gałęzi {}
+{}: subtitrări și voce	{}: napisy i głos
+{}: doar subtitrări ({})	{}: tylko napisy ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	kotwica jest ważna: łańcuch istniał o {}; podpis urzędu zweryfikowany
+semnătura autorității NU s-a verificat cu certificatele date	podpisu urzędu NIE zweryfikowano podanymi certyfikatami
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	skrót się zgadza, czas w odpowiedzi: {}; podpisu urzędu NIE zweryfikowano (podaj --ca)

@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract selhal
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract není nainstalován; bez něj nelze nic zakrýt, proto nenahrávám
 fps trebuie să fie între 1 și 30	fps musí být mezi 1 a 30
 codificarea a eșuat sau nu s-a captat niciun cadru	kódování selhalo nebo nebyl zachycen žádný snímek
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	klip nemá velikost trezoru ({}x{} místo {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	řetězec nebyl nalezen; nejprve ho zapečeťte příkazem `pelicula seal`
+lanțul este gol	řetězec je prázdný
+lanțul este stricat	řetězec je poškozený
+autoritatea de timp trebuie să fie o adresă https://	úřad časových razítek musí být adresa https://
+nu pot genera nonce: {}	nonce se nepodařilo vytvořit: {}
+autoritatea de timp nu a răspuns: {}	úřad časových razítek neodpověděl: {}
+autoritatea de timp a refuzat cererea	úřad časových razítek žádost odmítl
+răspunsul autorității nu conține amprenta trimisă	odpověď úřadu neobsahuje odeslaný otisk
+verificarea cere `openssl`, care nu este instalat	k ověření je potřeba `openssl`, který není nainstalován
+răspunsul autorității de timp nu poate fi citit	odpověď úřadu časových razítek nelze přečíst
+nu găsesc amprenta în răspunsul autorității	otisk v odpovědi úřadu nebyl nalezen
+nu am găsit ancora; creați-o cu `pelicula anchor`	kotva nebyla nalezena; vytvořte ji příkazem `pelicula anchor`
+răspunsul păstrat nu e „Granted”	uložená odpověď není „Granted“
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	kotva neodpovídá aktuálnímu řetězci (klip nebo řetězec se změnily)
+zonă de seif invalidă	neplatná oblast trezoru
+seiful este deteriorat sau trunchiat	trezor je poškozený nebo zkrácený
+fișierul nu este un seif PELICULA	soubor není trezor PELICULA
+parolă greșită sau seif deteriorat	nesprávné heslo nebo poškozený trezor
+auditul cere tesseract (OCR), care nu este instalat	audit vyžaduje tesseract (OCR), který není nainstalován
+cereți cel puțin o limbă (--langs ro,en,fr)	zadejte alespoň jeden jazyk (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	jazyk „{}“ není mezi 27 jazyky aplikace
+verificator autonom (se deschide în browser, fără PELICULA)	samostatný ověřovač (otevře se v prohlížeči, bez PELICULA)
+verificatorul autonom	samostatný ověřovač
+sunt necesare cel puțin două înregistrări ale aceluiași proces	jsou potřeba alespoň dva záznamy téhož procesu
+Aici procesul are mai multe variante. Alegeți una:	Proces zde má více variant. Vyberte jednu:
+Calea de bază	Hlavní cesta
+Fără acești pași	Bez těchto kroků
+Înainte	Další
+Înapoi	Zpět
+Sfârșitul ghidului	Konec návodu
+Pasul	Krok
+Acest ghid interactiv cere JavaScript.	Tento interaktivní návod vyžaduje JavaScript.
+parolele nu coincid	hesla se neshodují
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	POZOR: trezor je druhá kopie zakrytých dat chráněná pouze heslem
+seif: {}	trezor: {}
+{} zone readuse	obnovené oblasti: {}
+- pasul {} din ghidul vechi a dispărut: {}	- krok {} starého návodu zmizel: {}
++ pasul {} din ghidul nou e în plus: {}	+ krok {} nového návodu je navíc: {}
+ghidurile au aceiași pași	návody mají stejné kroky
+ghidurile diferă: {} schimbări	návody se liší: {} změn
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	audit: zkontrolováno snímků {}, s čitelným textem {}, nálezů {}
+la {} s: {} ({})	v {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	klip stále obsahuje viditelná data, která měla být zakryta
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nic nenalezeno; to nedokazuje, že nic nezůstalo (OCR může přehlédnout malý nebo stylizovaný text)
+nicio înregistrare	žádný záznam
+Ghid interactiv: {}	Interaktivní návod: {}
+{} înregistrări îmbinate, {} ramuri	sloučených záznamů {}, větví {}
+{}: subtitrări și voce	{}: titulky a hlas
+{}: doar subtitrări ({})	{}: pouze titulky ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	kotva je platná: řetězec existoval v {}; podpis úřadu ověřen
+semnătura autorității NU s-a verificat cu certificatele date	podpis úřadu se NEPODAŘILO ověřit zadanými certifikáty
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	otisk odpovídá, čas v odpovědi: {}; podpis úřadu NEBYL ověřen (zadejte --ca)

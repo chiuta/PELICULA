@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract malsukcesis
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract ne estas instalita; sen ĝi nenio povas esti kaŝita, tial mi ne registras
 fps trebuie să fie între 1 și 30	fps devas esti inter 1 kaj 30
 codificarea a eșuat sau nu s-a captat niciun cadru	la kodado malsukcesis aŭ neniu kadro estis kaptita
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	la klipo ne havas la grandon de la trezorejo ({}x{} anstataŭ {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	la ĉeno ne troviĝis; unue sigelu ĝin per `pelicula seal`
+lanțul este gol	la ĉeno estas malplena
+lanțul este stricat	la ĉeno estas difektita
+autoritatea de timp trebuie să fie o adresă https://	la tempostampa aŭtoritato devas esti adreso https://
+nu pot genera nonce: {}	ne eblas krei nonce: {}
+autoritatea de timp nu a răspuns: {}	la tempostampa aŭtoritato ne respondis: {}
+autoritatea de timp a refuzat cererea	la tempostampa aŭtoritato rifuzis la peton
+răspunsul autorității nu conține amprenta trimisă	la respondo de la aŭtoritato ne enhavas la senditan fingrospuron
+verificarea cere `openssl`, care nu este instalat	la kontrolo bezonas `openssl`, kiu ne estas instalita
+răspunsul autorității de timp nu poate fi citit	la respondo de la tempostampa aŭtoritato ne legeblas
+nu găsesc amprenta în răspunsul autorității	la fingrospuro ne troviĝas en la respondo de la aŭtoritato
+nu am găsit ancora; creați-o cu `pelicula anchor`	la ankro ne troviĝis; kreu ĝin per `pelicula anchor`
+răspunsul păstrat nu e „Granted”	la konservita respondo ne estas «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	la ankro ne kongruas kun la nuna ĉeno (la klipo aŭ la ĉeno ŝanĝiĝis)
+zonă de seif invalidă	nevalida zono de la trezorejo
+seiful este deteriorat sau trunchiat	la trezorejo estas difektita aŭ detranĉita
+fișierul nu este un seif PELICULA	la dosiero ne estas trezorejo de PELICULA
+parolă greșită sau seif deteriorat	malĝusta pasvorto aŭ difektita trezorejo
+auditul cere tesseract (OCR), care nu este instalat	la revizio bezonas tesseract (OCR), kiu ne estas instalita
+cereți cel puțin o limbă (--langs ro,en,fr)	petu almenaŭ unu lingvon (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	la lingvo «{}» ne estas inter la 27 de la aplikaĵo
+verificator autonom (se deschide în browser, fără PELICULA)	memstara kontrolilo (malfermiĝas en retumilo, sen PELICULA)
+verificatorul autonom	la memstara kontrolilo
+sunt necesare cel puțin două înregistrări ale aceluiași proces	necesas almenaŭ du registraĵoj de la sama procezo
+Aici procesul are mai multe variante. Alegeți una:	Ĉi tie la procezo havas plurajn variantojn. Elektu unu:
+Calea de bază	Ĉefa vojo
+Fără acești pași	Sen ĉi tiuj paŝoj
+Înainte	Antaŭen
+Înapoi	Reen
+Sfârșitul ghidului	Fino de la gvido
+Pasul	Paŝo
+Acest ghid interactiv cere JavaScript.	Ĉi tiu interaga gvido bezonas JavaScript.
+parolele nu coincid	la pasvortoj ne kongruas
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ATENTU: la trezorejo estas dua kopio de la kovritaj datumoj, protektita nur per pasvorto
+seif: {}	trezorejo: {}
+{} zone readuse	restarigitaj zonoj: {}
+- pasul {} din ghidul vechi a dispărut: {}	- la paŝo {} de la malnova gvido malaperis: {}
++ pasul {} din ghidul nou e în plus: {}	+ la paŝo {} de la nova gvido estas troa: {}
+ghidurile au aceiași pași	la gvidoj havas la samajn paŝojn
+ghidurile diferă: {} schimbări	la gvidoj malsamas: {} ŝanĝoj
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	revizio: kontrolitaj {} kadroj, {} kun legebla teksto, {} trovoj
+la {} s: {} ({})	je {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	la klipo ankoraŭ havas videblajn datumojn, kiuj devis esti kovritaj
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nenio trovita; tio ne pruvas, ke nenio restis (OCR povas preterlasi malgrandan aŭ stiligitan tekston)
+nicio înregistrare	neniu registraĵo
+Ghid interactiv: {}	Interaga gvido: {}
+{} înregistrări îmbinate, {} ramuri	kunfanditaj {} registraĵoj, {} branĉoj
+{}: subtitrări și voce	{}: subtekstoj kaj voĉo
+{}: doar subtitrări ({})	{}: nur subtekstoj ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	la ankro validas: la ĉeno ekzistis je {}; la subskribo de la aŭtoritato kontrolita
+semnătura autorității NU s-a verificat cu certificatele date	la subskribo de la aŭtoritato NE kontroliĝis per la donitaj atestiloj
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	la fingrospuro kongruas, tempo en la respondo: {}; la subskribo de la aŭtoritato NE kontroliĝis (donu --ca)

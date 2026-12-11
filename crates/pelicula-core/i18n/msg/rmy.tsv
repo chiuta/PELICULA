@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract na kerdja
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract nane instalirimen; bi leste ništa na šaj garavel, vaš odova na zapisinav
 fps trebuie să fie între 1 și 30	fps si maškar 1 thaj 30
 codificarea a eșuat sau nu s-a captat niciun cadru	o kodipe na kerdja vaj ni jekh kadro na lino
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	o klip naj ela o baripen le seifosko ({}x{} thaj na {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	o lanco naj arakhlo; pecetuin les angleder le `pelicula seal`
+lanțul este gol	o lanco si sasto
+lanțul este stricat	o lanco si phagerdo
+autoritatea de timp trebuie să fie o adresă https://	e autoriteta le vaktosko pecetengi mora te avel https:// adresa
+nu pot genera nonce: {}	naj šaj te kerel nonce: {}
+autoritatea de timp nu a răspuns: {}	e autoriteta le vaktosko pecetengi či phendia: {}
+autoritatea de timp a refuzat cererea	e autoriteta le vaktosko pecetengi na lija e rodipen
+răspunsul autorității nu conține amprenta trimisă	o phendipen le autoritetosko naj ela o bichhaldo ango
+verificarea cere `openssl`, care nu este instalat	e verifikacia kamel `openssl`, savo naj instalime
+răspunsul autorității de timp nu poate fi citit	o phendipen le autoritetosko le vaktosko pecetengi naj šaj te genel pe
+nu găsesc amprenta în răspunsul autorității	o ango naj arakhlo ando phendipen le autoritetosko
+nu am găsit ancora; creați-o cu `pelicula anchor`	e ankora naj arakhli; kher la le `pelicula anchor`
+răspunsul păstrat nu e „Granted”	o ašardo phendipen naj «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	e ankora na ejlo le akanutne lancosa (o klip vaj o lanco ensarde)
+zonă de seif invalidă	nalačho than le seifosko
+seiful este deteriorat sau trunchiat	o seifo si phagerdo vaj kherdo xarni
+fișierul nu este un seif PELICULA	o fajlo naj seifo PELICULA
+parolă greșită sau seif deteriorat	bilačhi parola vaj phagerdo seifo
+auditul cere tesseract (OCR), care nu este instalat	o audito kamel tesseract (OCR), savo naj instalime
+cereți cel puțin o limbă (--langs ro,en,fr)	rode e xarni jek čhib (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	e čhib «{}» naj maškar le 27 čhiba la aplikaciakere
+verificator autonom (se deschide în browser, fără PELICULA)	korkoro verifikatoris (putrel ando browseri, bi PELICULA)
+verificatorul autonom	o korkoro verifikatoris
+sunt necesare cel puțin două înregistrări ale aceluiași proces	trubul xarni duj zapisi le jekhe procesoskere
+Aici procesul are mai multe variante. Alegeți una:	Akate o proceso si but varianti. Alosar jekh:
+Calea de bază	Bari dromori
+Fără acești pași	Bi akala keripa
+Înainte	Anglal
+Înapoi	Palpale
+Sfârșitul ghidului	O agor le ghidoskoro
+Pasul	Kerdipen
+Acest ghid interactiv cere JavaScript.	Akava interaktivo ghido kamel JavaScript.
+parolele nu coincid	e paroli na kerena jekh
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	DIKH: o seifo si dujto kopia le garavde datenge, arakhlo samo e parolasa
+seif: {}	seifo: {}
+{} zone readuse	palpale anele thana: {}
+- pasul {} din ghidul vechi a dispărut: {}	- o keripen {} le purane ghidoskoro naj: {}
++ pasul {} din ghidul nou e în plus: {}	+ o keripen {} le neve ghidoskoro si buteder: {}
+ghidurile au aceiași pași	e ghidia si le jekhe keripa
+ghidurile diferă: {} schimbări	e ghidia si alavne: {} ensaripa
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	audito: dikhle {} kadrura, {} le genibnaskere lilvarea, {} arakhle
+la {} s: {} ({})	ko {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	ando klip si hari dikhle dati save trebuine te garavel
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	ništo naj arakhlo; kava na sikavel kaj ništo naj ačhilo (OCR šaj te našavel cikno vaj stilizime lilvari)
+nicio înregistrare	naj zapis
+Ghid interactiv: {}	Interaktivo ghido: {}
+{} înregistrări îmbinate, {} ramuri	jekhetane {} zapisi, {} brancha
+{}: subtitrări și voce	{}: subtitlura thaj glaso
+{}: doar subtitrări ({})	{}: samo subtitlura ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	e ankora si čačiphen: o lanco sas ko {}; o dastur le autoritetosko si dikhlo
+semnătura autorității NU s-a verificat cu certificatele date	o dastur le autoritetosko NA si dikhlo le dine certifikatenca
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	o ango si jekh, o vakti ando phendipen: {}; o dastur le autoritetosko NA si dikhlo (de --ca)

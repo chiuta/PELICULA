@@ -50,7 +50,7 @@ pub fn parse_tsv(tsv: &str) -> Vec<Word> {
         .collect()
 }
 
-fn is_email(t: &str) -> bool {
+pub(crate) fn is_email(t: &str) -> bool {
     let t = t.trim_matches(|c: char| !c.is_alphanumeric());
     match t.split_once('@') {
         Some((a, b)) => !a.is_empty() && b.contains('.') && !b.starts_with('.') && !b.ends_with('.'),
@@ -58,21 +58,21 @@ fn is_email(t: &str) -> bool {
     }
 }
 
-fn digits(t: &str) -> usize {
+pub(crate) fn digits(t: &str) -> usize {
     t.chars().filter(|c| c.is_ascii_digit()).count()
 }
 
-fn is_iban(t: &str) -> bool {
+pub(crate) fn is_iban(t: &str) -> bool {
     let t: String = t.chars().filter(|c| c.is_ascii_alphanumeric()).collect();
     t.len() >= 15 && t.len() <= 34 && t[..2].chars().all(|c| c.is_ascii_uppercase()) && t[2..4].chars().all(|c| c.is_ascii_digit())
 }
 
-fn is_token(t: &str) -> bool {
+pub(crate) fn is_token(t: &str) -> bool {
     let t: String = t.chars().filter(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-')).collect();
     t.len() >= 24 && t.chars().any(|c| c.is_ascii_digit()) && t.chars().any(|c| c.is_ascii_alphabetic())
 }
 
-fn is_label(t: &str) -> bool {
+pub(crate) fn is_label(t: &str) -> bool {
     let l = t.trim_matches(|c: char| !c.is_alphanumeric()).to_lowercase();
     matches!(l.as_str(), "password" | "parola" | "parolă" | "pass" | "passwd" | "secret" | "token" | "pin") && t.ends_with([':', '='])
 }

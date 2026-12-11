@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract başarısız oldu
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract kurulu değil; o olmadan hiçbir şey gizlenemez, bu yüzden kayıt yapmıyorum
 fps trebuie să fie între 1 și 30	fps 1 ile 30 arasında olmalıdır
 codificarea a eșuat sau nu s-a captat niciun cadru	kodlama başarısız oldu veya hiç kare yakalanmadı
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	klip kasanın boyutunda değil ({}x{}, beklenen {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	zincir bulunamadı; önce `pelicula seal` ile mühürleyin
+lanțul este gol	zincir boş
+lanțul este stricat	zincir bozuk
+autoritatea de timp trebuie să fie o adresă https://	zaman damgası makamı bir https:// adresi olmalı
+nu pot genera nonce: {}	nonce üretilemedi: {}
+autoritatea de timp nu a răspuns: {}	zaman damgası makamı yanıt vermedi: {}
+autoritatea de timp a refuzat cererea	zaman damgası makamı isteği reddetti
+răspunsul autorității nu conține amprenta trimisă	makamın yanıtı gönderilen özeti içermiyor
+verificarea cere `openssl`, care nu este instalat	doğrulama için kurulu olmayan `openssl` gerekli
+răspunsul autorității de timp nu poate fi citit	zaman damgası makamının yanıtı okunamıyor
+nu găsesc amprenta în răspunsul autorității	makamın yanıtında özet bulunamadı
+nu am găsit ancora; creați-o cu `pelicula anchor`	çapa bulunamadı; `pelicula anchor` ile oluşturun
+răspunsul păstrat nu e „Granted”	saklanan yanıt «Granted» değil
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	çapa mevcut zincirle uyuşmuyor (klip veya zincir değişti)
+zonă de seif invalidă	geçersiz kasa alanı
+seiful este deteriorat sau trunchiat	kasa bozuk veya kesilmiş
+fișierul nu este un seif PELICULA	dosya bir PELICULA kasası değil
+parolă greșită sau seif deteriorat	yanlış parola veya bozuk kasa
+auditul cere tesseract (OCR), care nu este instalat	denetim için kurulu olmayan tesseract (OCR) gerekli
+cereți cel puțin o limbă (--langs ro,en,fr)	en az bir dil isteyin (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	«{}» dili uygulamanın 27 dili arasında değil
+verificator autonom (se deschide în browser, fără PELICULA)	bağımsız doğrulayıcı (tarayıcıda açılır, PELICULA olmadan)
+verificatorul autonom	bağımsız doğrulayıcı
+sunt necesare cel puțin două înregistrări ale aceluiași proces	aynı sürecin en az iki kaydı gerekli
+Aici procesul are mai multe variante. Alegeți una:	Süreç burada birkaç varyanta ayrılıyor. Birini seçin:
+Calea de bază	Ana yol
+Fără acești pași	Bu adımlar olmadan
+Înainte	İleri
+Înapoi	Geri
+Sfârșitul ghidului	Kılavuzun sonu
+Pasul	Adım
+Acest ghid interactiv cere JavaScript.	Bu etkileşimli kılavuz JavaScript gerektirir.
+parolele nu coincid	parolalar eşleşmiyor
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	DİKKAT: kasa, kapatılan verilerin yalnızca parolayla korunan ikinci bir kopyasıdır
+seif: {}	kasa: {}
+{} zone readuse	{} alan geri getirildi
+- pasul {} din ghidul vechi a dispărut: {}	- eski kılavuzun {}. adımı kayboldu: {}
++ pasul {} din ghidul nou e în plus: {}	+ yeni kılavuzun {}. adımı fazladan: {}
+ghidurile au aceiași pași	kılavuzların adımları aynı
+ghidurile diferă: {} schimbări	kılavuzlar farklı: {} değişiklik
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	denetim: {} kare denetlendi, {} karede okunabilir metin var, {} bulgu
+la {} s: {} ({})	{} sn'de: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	klipte kapatılması gereken görünür veriler hâlâ var
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	bulgu yok; bu, hiçbir şeyin kalmadığını kanıtlamaz (OCR küçük veya biçimli metni kaçırabilir)
+nicio înregistrare	kayıt yok
+Ghid interactiv: {}	Etkileşimli kılavuz: {}
+{} înregistrări îmbinate, {} ramuri	{} kayıt birleştirildi, {} dal
+{}: subtitrări și voce	{}: altyazı ve ses
+{}: doar subtitrări ({})	{}: yalnızca altyazı ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	çapa geçerli: zincir {} anında vardı; makamın imzası doğrulandı
+semnătura autorității NU s-a verificat cu certificatele date	makamın imzası verilen sertifikalarla DOĞRULANMADI
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	özet uyuşuyor, yanıttaki zaman: {}; makamın imzası DOĞRULANMADI (--ca verin)

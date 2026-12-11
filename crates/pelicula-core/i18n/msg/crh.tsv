@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract muvafaqiyetsiz oldı
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract qurulmağan; onsız hiç bir şey yaşırılamaz, onıñ içün yazmaym
 fps trebuie să fie între 1 și 30	fps 1 ile 30 arasında olmalı
 codificarea a eșuat sau nu s-a captat niciun cadru	kodlav muvafaqiyetsiz oldı yaki hiç bir kadr alınmadı
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	klip kasanıñ ölçüsinde degil ({}x{}, {}x{} yerine)
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	zincir tapılmadı; evel onı `pelicula seal` ile mühürleñiz
+lanțul este gol	zincir boş
+lanțul este stricat	zincir bozuq
+autoritatea de timp trebuie să fie o adresă https://	vaqıt damğası idaresi https:// adresi olmalı
+nu pot genera nonce: {}	nonce yaratılamadı: {}
+autoritatea de timp nu a răspuns: {}	vaqıt damğası idaresi cevap bermedi: {}
+autoritatea de timp a refuzat cererea	vaqıt damğası idaresi rica etüvni ret etti
+răspunsul autorității nu conține amprenta trimisă	idarenin cevabında yollanğan ögünçi yoq
+verificarea cere `openssl`, care nu este instalat	tekşerüv içün qurulmağan `openssl` kerek
+răspunsul autorității de timp nu poate fi citit	vaqıt damğası idaresiniñ cevabı oqulamay
+nu găsesc amprenta în răspunsul autorității	idarenin cevabında ögünçi tapılmadı
+nu am găsit ancora; creați-o cu `pelicula anchor`	lenger tapılmadı; onı `pelicula anchor` ile yaratıñız
+răspunsul păstrat nu e „Granted”	saqlanğan cevap «Granted» degil
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	lenger şimdiki zincirge uymay (klip yaki zincir deñişti)
+zonă de seif invalidă	yañlış kasa saası
+seiful este deteriorat sau trunchiat	kasa bozuq yaki kesilgen
+fișierul nu este un seif PELICULA	fayl PELICULA kasası degil
+parolă greșită sau seif deteriorat	yañlış parol yaki bozuq kasa
+auditul cere tesseract (OCR), care nu este instalat	denetleme içün qurulmağan tesseract (OCR) kerek
+cereți cel puțin o limbă (--langs ro,en,fr)	az-azdan bir til sorañız (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	«{}» tili ilovanıñ 27 tili arasında degil
+verificator autonom (se deschide în browser, fără PELICULA)	musteqil tasdıqlayıcı (brauzerde açıla, PELICULAsız)
+verificatorul autonom	musteqil tasdıqlayıcı
+sunt necesare cel puțin două înregistrări ale aceluiași proces	bir procesniñ az-azdan eki yazısı kerek
+Aici procesul are mai multe variante. Alegeți una:	Mında procesniñ bir qaç çeşidi bar. Birini saylañız:
+Calea de bază	Baş yol
+Fără acești pași	Bu adımlarsız
+Înainte	Ileri
+Înapoi	Kerige
+Sfârșitul ghidului	Qılavuznıñ soñu
+Pasul	Adım
+Acest ghid interactiv cere JavaScript.	Bu interaktiv qılavuz JavaScript tapşıra.
+parolele nu coincid	parollar kelişmey
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	DIQQAT: kasa, örtülgen malümatnıñ yalıñız parol ile qorçalanğan ekinci nusxasıdır
+seif: {}	kasa: {}
+{} zone readuse	tiklengen saalar: {}
+- pasul {} din ghidul vechi a dispărut: {}	- eski qılavuznıñ {}. adımı yoq oldı: {}
++ pasul {} din ghidul nou e în plus: {}	+ yañı qılavuznıñ {}. adımı artıq: {}
+ghidurile au aceiași pași	qılavuzlarnıñ adımları bir
+ghidurile diferă: {} schimbări	qılavuzlar farqlı: {} deñişiklik
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	denetleme: {} kadr tekşerildi, {} kadrda oqulğan metin bar, {} tapıntı
+la {} s: {} ({})	{} san.: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	klipte yañı da örtülmesi kerek körünür malümat bar
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	bir şey tapılmadı; bu bir şey qalmağanını isbat etmey (OCR kiçik yaki stilize metinni közden qaçırıp bile)
+nicio înregistrare	yazı yoq
+Ghid interactiv: {}	Interaktiv qılavuz: {}
+{} înregistrări îmbinate, {} ramuri	{} yazı birleştirildi, {} dal
+{}: subtitrări și voce	{}: altyazı ve ses
+{}: doar subtitrări ({})	{}: yalıñız altyazı ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	lenger yaraqlı: zincir {} vaqtında bar edi; idarenin imzası tekşerildi
+semnătura autorității NU s-a verificat cu certificatele date	idarenin imzası berilgen şahadetnamelerle tekşerilmedi
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	ögünçi uyuya, cevaptaki vaqıt: {}; idarenin imzası tekşerilmedi (--ca beriñiz)

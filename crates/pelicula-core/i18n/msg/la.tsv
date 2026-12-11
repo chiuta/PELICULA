@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract defecit
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract non est institutum; sine eo nihil occultari potest, itaque non recordor
 fps trebuie să fie între 1 și 30	fps inter 1 et 30 esse debet
 codificarea a eșuat sau nu s-a captat niciun cadru	codificatio defecit aut nulla tabula capta est
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	clipeus magnitudinem armarii non habet ({}x{} pro {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	catena non inventa est; primum eam signa per `pelicula seal`
+lanțul este gol	catena vacua est
+lanțul este stricat	catena corrupta est
+autoritatea de timp trebuie să fie o adresă https://	auctoritas notarum temporis esse debet inscriptio https://
+nu pot genera nonce: {}	nonce creari non potest: {}
+autoritatea de timp nu a răspuns: {}	auctoritas notarum temporis non respondit: {}
+autoritatea de timp a refuzat cererea	auctoritas notarum temporis petitionem recusavit
+răspunsul autorității nu conține amprenta trimisă	responsum auctoritatis digitum missum non continet
+verificarea cere `openssl`, care nu este instalat	verificatio `openssl` requirit, quod non est institutum
+răspunsul autorității de timp nu poate fi citit	responsum auctoritatis notarum temporis legi non potest
+nu găsesc amprenta în răspunsul autorității	digitus in responso auctoritatis non invenitur
+nu am găsit ancora; creați-o cu `pelicula anchor`	ancora non inventa est; crea eam per `pelicula anchor`
+răspunsul păstrat nu e „Granted”	responsum servatum non est «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	ancora cum catena praesenti non congruit (clipeus vel catena mutata sunt)
+zonă de seif invalidă	area armarii invalida
+seiful este deteriorat sau trunchiat	armarium laesum vel truncatum est
+fișierul nu este un seif PELICULA	fasciculus non est armarium PELICULA
+parolă greșită sau seif deteriorat	tessera falsa vel armarium laesum
+auditul cere tesseract (OCR), care nu este instalat	recensio tesseract (OCR) requirit, quod non est institutum
+cereți cel puțin o limbă (--langs ro,en,fr)	pete saltem unam linguam (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	lingua «{}» non est inter septem et viginti linguas applicationis
+verificator autonom (se deschide în browser, fără PELICULA)	verificator per se stans (in navigatro aperitur, sine PELICULA)
+verificatorul autonom	verificator per se stans
+sunt necesare cel puțin două înregistrări ale aceluiași proces	saltem duae recordationes eiusdem processus necessariae sunt
+Aici procesul are mai multe variante. Alegeți una:	Hic processus plures varietates habet. Elige unam:
+Calea de bază	Via principalis
+Fără acești pași	Sine his gradibus
+Înainte	Porro
+Înapoi	Retro
+Sfârșitul ghidului	Finis ducis
+Pasul	Gradus
+Acest ghid interactiv cere JavaScript.	Hic dux interactivus JavaScript requirit.
+parolele nu coincid	tesserae non congruunt
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	CAVE: armarium est secunda copia datorum tectorum, sola tessera custodita
+seif: {}	armarium: {}
+{} zone readuse	areae restitutae: {}
+- pasul {} din ghidul vechi a dispărut: {}	- gradus {} ducis veteris abest: {}
++ pasul {} din ghidul nou e în plus: {}	+ gradus {} ducis novi superfluus est: {}
+ghidurile au aceiași pași	duces eosdem gradus habent
+ghidurile diferă: {} schimbări	duces differunt: {} mutationes
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	recensio: {} tabulae inspectae, {} cum textu legibili, {} inventa
+la {} s: {} ({})	ad {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	in clipeo adhuc data visibilia sunt quae tegi debuerant
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nihil inventum; hoc non probat nihil remansisse (OCR textum parvum vel stilizatum praeterire potest)
+nicio înregistrare	nulla recordatio
+Ghid interactiv: {}	Dux interactivus: {}
+{} înregistrări îmbinate, {} ramuri	{} recordationes coniunctae, {} rami
+{}: subtitrări și voce	{}: subtitulae et vox
+{}: doar subtitrări ({})	{}: subtitulae tantum ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	ancora valida est: catena ad {} exstabat; subscriptio auctoritatis verificata
+semnătura autorității NU s-a verificat cu certificatele date	subscriptio auctoritatis cum testimoniis datis NON verificata est
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	digitus congruit, tempus in responso: {}; subscriptio auctoritatis NON verificata est (da --ca)

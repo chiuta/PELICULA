@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract nije uspio
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract nije instaliran; bez njega se ništa ne može prekriti, zato ne snimam
 fps trebuie să fie între 1 și 30	fps mora biti između 1 i 30
 codificarea a eșuat sau nu s-a captat niciun cadru	kodiranje nije uspjelo ili nijedan okvir nije snimljen
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	isječak nema veličinu sefa ({}x{} umjesto {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	lanac nije pronađen; prvo ga zapečatite naredbom `pelicula seal`
+lanțul este gol	lanac je prazan
+lanțul este stricat	lanac je oštećen
+autoritatea de timp trebuie să fie o adresă https://	tijelo za vremenske žigove mora biti adresa https://
+nu pot genera nonce: {}	nije moguće stvoriti nonce: {}
+autoritatea de timp nu a răspuns: {}	tijelo za vremenske žigove nije odgovorilo: {}
+autoritatea de timp a refuzat cererea	tijelo za vremenske žigove odbilo je zahtjev
+răspunsul autorității nu conține amprenta trimisă	odgovor tijela ne sadrži poslani otisak
+verificarea cere `openssl`, care nu este instalat	za provjeru je potreban `openssl`, koji nije instaliran
+răspunsul autorității de timp nu poate fi citit	odgovor tijela za vremenske žigove nije moguće pročitati
+nu găsesc amprenta în răspunsul autorității	otisak u odgovoru tijela nije pronađen
+nu am găsit ancora; creați-o cu `pelicula anchor`	sidro nije pronađeno; stvorite ga naredbom `pelicula anchor`
+răspunsul păstrat nu e „Granted”	spremljeni odgovor nije „Granted”
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	sidro ne odgovara trenutnom lancu (isječak ili lanac su promijenjeni)
+zonă de seif invalidă	neispravno područje sefa
+seiful este deteriorat sau trunchiat	sef je oštećen ili skraćen
+fișierul nu este un seif PELICULA	datoteka nije PELICULA sef
+parolă greșită sau seif deteriorat	pogrešna lozinka ili oštećen sef
+auditul cere tesseract (OCR), care nu este instalat	revizija zahtijeva tesseract (OCR), koji nije instaliran
+cereți cel puțin o limbă (--langs ro,en,fr)	navedite barem jedan jezik (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	jezika „{}” nema među 27 jezika aplikacije
+verificator autonom (se deschide în browser, fără PELICULA)	samostalni provjeravatelj (otvara se u pregledniku, bez PELICULA)
+verificatorul autonom	samostalni provjeravatelj
+sunt necesare cel puțin două înregistrări ale aceluiași proces	potrebne su najmanje dvije snimke istog procesa
+Aici procesul are mai multe variante. Alegeți una:	Proces ovdje ima više varijanti. Odaberite jednu:
+Calea de bază	Glavni put
+Fără acești pași	Bez ovih koraka
+Înainte	Dalje
+Înapoi	Natrag
+Sfârșitul ghidului	Kraj vodiča
+Pasul	Korak
+Acest ghid interactiv cere JavaScript.	Ovaj interaktivni vodič zahtijeva JavaScript.
+parolele nu coincid	lozinke se ne podudaraju
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	PAŽNJA: sef je druga kopija prekrivenih podataka, zaštićena samo lozinkom
+seif: {}	sef: {}
+{} zone readuse	vraćeno područja: {}
+- pasul {} din ghidul vechi a dispărut: {}	- korak {} starog vodiča nestao je: {}
++ pasul {} din ghidul nou e în plus: {}	+ korak {} novog vodiča je suvišan: {}
+ghidurile au aceiași pași	vodiči imaju iste korake
+ghidurile diferă: {} schimbări	vodiči se razlikuju: {} promjena
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	revizija: provjereno kadrova {}, s čitljivim tekstom {}, nalaza {}
+la {} s: {} ({})	na {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	isječak još ima vidljive podatke koje je trebalo prekriti
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	ništa nije pronađeno; to ne dokazuje da ništa nije ostalo (OCR može propustiti sitan ili stiliziran tekst)
+nicio înregistrare	nema snimke
+Ghid interactiv: {}	Interaktivni vodič: {}
+{} înregistrări îmbinate, {} ramuri	spojeno snimaka {}, grana {}
+{}: subtitrări și voce	{}: titlovi i glas
+{}: doar subtitrări ({})	{}: samo titlovi ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	sidro je valjano: lanac je postojao u {}; potpis tijela provjeren
+semnătura autorității NU s-a verificat cu certificatele date	potpis tijela NIJE provjeren danim certifikatima
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	otisak se podudara, vrijeme u odgovoru: {}; potpis tijela NIJE provjeren (navedite --ca)

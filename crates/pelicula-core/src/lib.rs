@@ -5,7 +5,10 @@
 //!
 //! Implementare clean-room: vezi `CLEANROOM.md` în rădăcina depozitului.
 
+pub mod anchor;
 pub mod annotate;
+pub mod audit;
+pub mod branch;
 pub mod bundle;
 pub mod chain;
 pub mod chapters;
@@ -15,6 +18,7 @@ pub mod control;
 pub mod crypto;
 pub mod describe;
 pub mod devices;
+pub mod dub;
 pub mod effects;
 pub mod ffmpeg;
 pub mod guide;
@@ -42,6 +46,7 @@ pub mod share;
 pub mod textedit;
 pub mod ticket;
 pub mod upload;
+pub mod vault;
 pub mod zoom;
 
 pub const APP_NAME: &str = "PELICULA";

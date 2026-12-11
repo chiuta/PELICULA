@@ -555,3 +555,56 @@ tesseract a eșuat	o tesseract falhou
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	o tesseract não está instalado; sem ele nada pode ser ocultado, por isso não gravo
 fps trebuie să fie între 1 și 30	fps deve estar entre 1 e 30
 codificarea a eșuat sau nu s-a captat niciun cadru	falha na codificação ou nenhum fotograma capturado
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	o clipe não tem o tamanho do cofre ({}x{} em vez de {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	cadeia não encontrada; sele-a primeiro com `pelicula seal`
+lanțul este gol	a cadeia está vazia
+lanțul este stricat	a cadeia está danificada
+autoritatea de timp trebuie să fie o adresă https://	a autoridade de carimbo de tempo tem de ser um endereço https://
+nu pot genera nonce: {}	não é possível gerar um nonce: {}
+autoritatea de timp nu a răspuns: {}	a autoridade de carimbo de tempo não respondeu: {}
+autoritatea de timp a refuzat cererea	a autoridade de carimbo de tempo recusou o pedido
+răspunsul autorității nu conține amprenta trimisă	a resposta da autoridade não contém a impressão enviada
+verificarea cere `openssl`, care nu este instalat	a verificação precisa de `openssl`, que não está instalado
+răspunsul autorității de timp nu poate fi citit	a resposta da autoridade de carimbo de tempo não pode ser lida
+nu găsesc amprenta în răspunsul autorității	não encontro a impressão na resposta da autoridade
+nu am găsit ancora; creați-o cu `pelicula anchor`	âncora não encontrada; crie-a com `pelicula anchor`
+răspunsul păstrat nu e „Granted”	a resposta guardada não é «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	a âncora não corresponde à cadeia atual (o clipe ou a cadeia mudaram)
+zonă de seif invalidă	área do cofre inválida
+seiful este deteriorat sau trunchiat	o cofre está danificado ou truncado
+fișierul nu este un seif PELICULA	o ficheiro não é um cofre PELICULA
+parolă greșită sau seif deteriorat	palavra-passe errada ou cofre danificado
+auditul cere tesseract (OCR), care nu este instalat	a auditoria precisa de tesseract (OCR), que não está instalado
+cereți cel puțin o limbă (--langs ro,en,fr)	peça pelo menos um idioma (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	o idioma «{}» não está entre os 27 da aplicação
+verificator autonom (se deschide în browser, fără PELICULA)	verificador autónomo (abre no navegador, sem PELICULA)
+verificatorul autonom	o verificador autónomo
+sunt necesare cel puțin două înregistrări ale aceluiași proces	são precisas pelo menos duas gravações do mesmo processo
+Aici procesul are mai multe variante. Alegeți una:	Aqui o processo tem várias variantes. Escolha uma:
+Calea de bază	Caminho principal
+Fără acești pași	Sem estes passos
+Înainte	Seguinte
+Înapoi	Voltar
+Sfârșitul ghidului	Fim do guia
+Pasul	Passo
+Acest ghid interactiv cere JavaScript.	Este guia interativo precisa de JavaScript.
+parolele nu coincid	as palavras-passe não coincidem
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ATENÇÃO: o cofre é uma segunda cópia dos dados cobertos, protegida apenas por palavra-passe
+seif: {}	cofre: {}
+{} zone readuse	{} áreas restauradas
+- pasul {} din ghidul vechi a dispărut: {}	- o passo {} do guia antigo desapareceu: {}
++ pasul {} din ghidul nou e în plus: {}	+ o passo {} do guia novo está a mais: {}
+ghidurile au aceiași pași	os guias têm os mesmos passos
+ghidurile diferă: {} schimbări	os guias diferem: {} alterações
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	auditoria: {} fotogramas verificados, {} com texto legível, {} resultados
+la {} s: {} ({})	a {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	o clipe ainda tem dados visíveis que deviam ter sido cobertos
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nada encontrado; isto não prova que não restou nada (o OCR pode falhar texto pequeno ou estilizado)
+nicio înregistrare	nenhuma gravação
+Ghid interactiv: {}	Guia interativo: {}
+{} înregistrări îmbinate, {} ramuri	{} gravações unidas, {} ramos
+{}: subtitrări și voce	{}: legendas e voz
+{}: doar subtitrări ({})	{}: só legendas ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	a âncora é válida: a cadeia existia às {}; assinatura da autoridade verificada
+semnătura autorității NU s-a verificat cu certificatele date	a assinatura da autoridade NÃO foi verificada com os certificados dados
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	a impressão coincide, hora na resposta: {}; a assinatura da autoridade NÃO foi verificada (indique --ca)

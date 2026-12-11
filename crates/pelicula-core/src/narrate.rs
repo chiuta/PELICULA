@@ -129,6 +129,12 @@ pub struct Report {
 
 /// Amestecă vocea peste clip. Fiecare replică devine un WAV într-un dosar privat.
 pub fn narrate(ffmpeg: &Path, src: &Path, cues: &[Cue], lang: &str) -> Result<Report> {
+    let ext = src.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
+    narrate_to(ffmpeg, src, cues, lang, &crate::post::derived(src, "narat", ext))
+}
+
+/// Ca `narrate`, dar scrie în `dst` (pentru pachetul multilingv, unde fiecare limbă are fișierul ei).
+pub fn narrate_to(ffmpeg: &Path, src: &Path, cues: &[Cue], lang: &str, dst: &Path) -> Result<Report> {
     let (engine, bin) = detect().ok_or_else(|| anyhow!("{}", tr!("nu găsesc un motor de voce local (espeak-ng, espeak sau `say`); instalați unul")))?;
     if voice_for(engine, lang).is_none() {
         bail!("{}", tr!("motorul de voce nu are voce pentru limba „{}”", lang));
@@ -149,16 +155,15 @@ pub fn narrate(ffmpeg: &Path, src: &Path, cues: &[Cue], lang: &str) -> Result<Re
     let starts = schedule(&durs, 0.25);
     let (_, has_audio) = crate::post::probe_streams(ffmpeg, src);
     let ext = src.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
-    let dst = crate::post::derived(src, "narat", ext);
     let mut a: Vec<String> = vec!["-i".into(), crate::post::p(src)];
     for w in &wavs {
         a.extend(["-i".into(), crate::post::p(w)]);
     }
     a.extend(crate::post::filter_complex_args(ffmpeg, &mix_graph(&starts, has_audio), tmp.path())?);
     a.extend(["-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", if ext == "webm" { "libopus" } else { "aac" }].map(String::from));
-    a.push(crate::post::p(&dst));
+    a.push(crate::post::p(dst));
     crate::post::run(ffmpeg, &a)?;
-    Ok(Report { dst, cues: cues.len() })
+    Ok(Report { dst: dst.to_path_buf(), cues: cues.len() })
 }
 
 #[cfg(test)]

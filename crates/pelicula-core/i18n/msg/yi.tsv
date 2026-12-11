@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract איז דורכגעפֿאַלן
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract איז נישט אינסטאַלירט; אָן אים קען מען גאָרנישט פֿאַרשטעלן, דעריבער נעם איך נישט אויף
 fps trebuie să fie între 1 și 30	fps מוז זײַן צווישן 1 און 30
 codificarea a eșuat sau nu s-a captat niciun cadru	די קאָדירונג איז דורכגעפֿאַלן אָדער קיין קאַדער איז נישט געכאַפּט געוואָרן
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	דער קליפּ האָט נישט די גרײסקײט פֿון דעם סייף ({}x{} אַנשטאָט {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	די קייט איז נישט געפֿונען; פֿאַרזיגל זי ערשט מיט `pelicula seal`
+lanțul este gol	די קייט איז ליידיק
+lanțul este stricat	די קייט איז באַשעדיקט
+autoritatea de timp trebuie să fie o adresă https://	די צײַט־שטעמפּל־אויטאָריטעט מוז זײַן אַן https://‎ אַדרעס
+nu pot genera nonce: {}	קען נישט שאַפֿן קײן nonce: {}
+autoritatea de timp nu a răspuns: {}	די צײַט־שטעמפּל־אויטאָריטעט האָט נישט געענטפֿערט: {}
+autoritatea de timp a refuzat cererea	די צײַט־שטעמפּל־אויטאָריטעט האָט אָפּגעוואָרפֿן די בקשה
+răspunsul autorității nu conține amprenta trimisă	דער ענטפֿער פֿון דער אויטאָריטעט האַלט נישט דעם געשיקטן פֿינגערפּרינט
+verificarea cere `openssl`, care nu este instalat	די באַשטעטיקונג דאַרף `openssl`, וואָס איז נישט אינסטאַלירט
+răspunsul autorității de timp nu poate fi citit	דער ענטפֿער פֿון דער צײַט־שטעמפּל־אויטאָריטעט קען נישט געלייענט ווערן
+nu găsesc amprenta în răspunsul autorității	דער פֿינגערפּרינט איז נישט געפֿונען אין דעם ענטפֿער פֿון דער אויטאָריטעט
+nu am găsit ancora; creați-o cu `pelicula anchor`	דער אַנקער איז נישט געפֿונען; שאַף אים מיט `pelicula anchor`
+răspunsul păstrat nu e „Granted”	דער געהיטענער ענטפֿער איז נישט «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	דער אַנקער פּאַסט נישט צו דער איצטיקער קייט (דער קליפּ אָדער די קייט האָבן זיך געביטן)
+zonă de seif invalidă	אומגילטיקער געגנט פֿון סייף
+seiful este deteriorat sau trunchiat	דער סייף איז באַשעדיקט אָדער אָפּגעשניטן
+fișierul nu este un seif PELICULA	די טעקע איז נישט קײן PELICULA־סייף
+parolă greșită sau seif deteriorat	פֿאַלשער פּאַראָל אָדער באַשעדיקטער סייף
+auditul cere tesseract (OCR), care nu este instalat	די רעוויזיע דאַרף tesseract (OCR), וואָס איז נישט אינסטאַלירט
+cereți cel puțin o limbă (--langs ro,en,fr)	פֿאָדער בכל־הפּחות איין שפּראַך (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	די שפּראַך «{}» איז נישט צווישן די 27 פֿון דער אַפּליקאַציע
+verificator autonom (se deschide în browser, fără PELICULA)	אומאָפּהענגיקער פֿאַרעפֿענטלעכער (עפֿנט זיך אין בראַוזער, אָן PELICULA)
+verificatorul autonom	דער אומאָפּהענגיקער פֿאַרעפֿענטלעכער
+sunt necesare cel puțin două înregistrări ale aceluiași proces	מע דאַרף בכל־הפּחות צוויי רעקאָרדירונגען פֿון דעם זעלבן פּראָצעס
+Aici procesul are mai multe variante. Alegeți una:	דער פּראָצעס האָט דאָ עטלעכע וואַריאַנטן. קלײַבט אויס איינעם:
+Calea de bază	הויפּט־וועג
+Fără acești pași	אָן די שריט
+Înainte	ווײַטער
+Înapoi	צוריק
+Sfârșitul ghidului	סוף פֿון דער דרך־ווײַזונג
+Pasul	שריט
+Acest ghid interactiv cere JavaScript.	די אינטעראַקטיווע דרך־ווײַזונג דאַרף JavaScript.
+parolele nu coincid	די פּאַראָלן שטימען נישט
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ופּמערקזאַם: דער סייף איז אַ צווייטע קאָפּיע פֿון די באַדעקטע דאַטן, באַשיצט נאָר מיט אַ פּאַראָל
+seif: {}	סייף: {}
+{} zone readuse	צוריקגעשטעלטע געגנטן: {}
+- pasul {} din ghidul vechi a dispărut: {}	- שריט {} פֿון דער אַלטער דרך־ווײַזונג איז פֿאַרשוווּנדן: {}
++ pasul {} din ghidul nou e în plus: {}	+ שריט {} פֿון דער נײַער דרך־ווײַזונג איז איבעריק: {}
+ghidurile au aceiași pași	די דרך־ווײַזונגען האָבן די זעלבע שריט
+ghidurile diferă: {} schimbări	די דרך־ווײַזונגען אונטערשיידן זיך: {} ענדערונגען
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	רעוויזיע: {} קאַדערס געקוקט, {} מיט לייענבאַרן טעקסט, {} געפֿינוסן
+la {} s: {} ({})	ביי {} ס: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	אין קליפּ זײַנען נאָך דאָ זעבאַרע דאַטן וואָס מען האָט געדאַרפֿט באַדעקן
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	גאָרנישט געפֿונען; דאָס באַווײַזט נישט אַז גאָרנישט איז געבליבן (OCR קען פֿאַרפֿעלן קליינעם אָדער סטיליזירטן טעקסט)
+nicio înregistrare	קײן רעקאָרדירונג
+Ghid interactiv: {}	אינטעראַקטיווע דרך־ווײַזונג: {}
+{} înregistrări îmbinate, {} ramuri	{} רעקאָרדירונגען פֿאַראייניקט, {} צווײַגן
+{}: subtitrări și voce	{}: אונטערטיטלען און קול
+{}: doar subtitrări ({})	{}: נאָר אונטערטיטלען ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	דער אַנקער איז גילטיק: די קייט האָט עקזיסטירט ביי {}; די אונטערשריפֿט פֿון דער אויטאָריטעט באַשטעטיקט
+semnătura autorității NU s-a verificat cu certificatele date	די אונטערשריפֿט פֿון דער אויטאָריטעט איז נישט באַשטעטיקט מיט די געגעבענע סערטיפֿיקאַטן
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	דער פֿינגערפּרינט שטימט, צײַט אין ענטפֿער: {}; די אונטערשריפֿט פֿון דער אויטאָריטעט איז נישט באַשטעטיקט (גיט --ca)

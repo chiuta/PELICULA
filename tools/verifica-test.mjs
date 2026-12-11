@@ -1,0 +1,11 @@
+import fs from 'fs';
+const html=fs.readFileSync('/home/claude/PELICULA/crates/pelicula-core/src/verifica.html','utf8');
+const js=html.split('/*VERIFICA-START*/')[1].split('/*VERIFICA-END*/')[0];
+const f=new Function('crypto','TextEncoder',js+';return verifyAll;');
+const verifyAll=f(globalThis.crypto,TextEncoder);
+const m=JSON.parse(fs.readFileSync(process.argv[2]+'.provenienta.json','utf8')),c=JSON.parse(fs.readFileSync(process.argv[2]+'.lant.json','utf8'));
+const run=async b=>(await verifyAll(b,m,c)).map(x=>x.state+':'+x.what).join(' | ');
+const buf=fs.readFileSync(process.argv[2]);
+console.log('OK  ',await run(new Blob([buf])));
+const t=Buffer.from(buf);t[1500000]^=1;
+console.log('TAMP',await run(new Blob([t])));

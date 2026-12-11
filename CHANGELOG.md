@@ -2,6 +2,16 @@
 
 ## Nepublicat
 
+- **Încă opt funcții** (din a treia recenzie comparativă):
+  - `guide --check --junit raport.xml`: raport JUnit (pas = caz de test; abaterea e eșec) pentru integrare continuă.
+  - `bundle` adaugă `verifica.html`: verificator autonom (SHA-256 și Ed25519 cu WebCrypto, fără rețea) cu manifestul și lanțul încorporate. Verificat cu un cod JS independent, pe clip intact și modificat. Unde browserul nu are Ed25519, spune „nu pot verifica”, nu tace.
+  - `pelicula audit-redact`: OCR pe clipul FINAL; caută e-mail, IBAN, token, **CNP cu cifră de control**, telefon românesc, numere lungi. Raportul arată doar tipul, momentul și două litere. Pe un clip de probă: 4 găsiri în original, 0 după `redact`. **Zero găsiri nu dovedește că nu a rămas nimic** (OCR ratează text mic sau stilizat).
+  - `pelicula guide-diff VECHI NOU`: pașii dispăruți și apăruți între două înregistrări (cel mai lung subșir comun, etichete tolerante la diacritice); iese cu eroare dacă diferă. Fără capturi alăturate.
+  - `pelicula anchor` + `verify-anchor [--ca]`: ancorare externă RFC 3161; se trimite doar capătul lanțului (32 de octeți). Verificat cu o autoritate locală făcută cu openssl: amprentă, semnătura autorității (cu `--ca`) și cazul în care lanțul s-a schimbat. **Nu am putut încerca autoritatea implicită (freetsa.org)**: mediul nu are acces la ea. Fără `--ca` semnătura autorității NU se verifică și comanda spune asta.
+  - `pelicula dub --langs ro,en,fr`: subtitrări WebVTT și clip narat pentru fiecare limbă; limbile fără voce locală primesc doar subtitrări. Se traduce formularea pașilor, **nu etichetele din interfața clipului**. Rulat cu ciot de voce (nu există motor TTS în mediul de test).
+  - `record-safe --seif` + `restore-safe`: zonele acoperite se păstrează într-un seif criptat cu parolă (XChaCha20-Poly1305, Argon2id) și se pot readuce. **Seiful e o a doua copie a datelor sensibile**, oprită implicit; imaginea readusă trece printr-o a doua codificare cu pierderi. Verificat pe Xvfb: în clip nu se citește e-mailul și CNP-ul, după `restore-safe` se citesc; parolă greșită refuzată; seif trunchiat detectat.
+  - `pelicula guide-branch A B…`: ghid interactiv dintr-un HTML, cu alegere de variantă unde înregistrările diferă și revenire pe calea comună. Verificat într-un Chrome real (Playwright): alegere, ramură, revenire, sfârșit, fără erori. Îmbinarea se bazează pe etichete OCR; etichete diferite pentru același buton dau ramuri false.
+  - 53 de mesaje noi, traduse în toate cele 27 de limbi (automat; cele mai slabe: rmy, crh, yi, rue, eo, la). Nu am adăugat butoane în interfața grafică pentru aceste opt funcții.
 - **Încă opt funcții** (din a doua recenzie comparativă):
   - `pelicula bundle`: dosar cu clip, ghid, descriere, index, transcript, proveniență și lanț, plus `CITESTE.txt` cu **ce NU s-a făcut** în față (tesseract lipsă, whisper neconfigurat, `--redact` necerut).
   - `pelicula ramp`: accelerează porțiunile în care ecranul stă nemișcat (`freezedetect`), revine la normal la clic/tastă, pătrat portocaliu ca indicator. Memoria crește cu clipul (graf `trim`+`concat`), maxim 40 de porțiuni.

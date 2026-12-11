@@ -555,3 +555,56 @@ tesseract a eșuat	το tesseract απέτυχε
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	το tesseract δεν είναι εγκατεστημένο· χωρίς αυτό δεν μπορεί να καλυφθεί τίποτα, γι' αυτό δεν εγγράφω
 fps trebuie să fie între 1 și 30	τα fps πρέπει να είναι από 1 έως 30
 codificarea a eșuat sau nu s-a captat niciun cadru	η κωδικοποίηση απέτυχε ή δεν καταγράφηκε κανένα καρέ
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	το κλιπ δεν έχει το μέγεθος του θησαυροφυλακίου ({}x{} αντί για {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	η αλυσίδα δεν βρέθηκε· σφραγίστε την πρώτα με `pelicula seal`
+lanțul este gol	η αλυσίδα είναι κενή
+lanțul este stricat	η αλυσίδα είναι κατεστραμμένη
+autoritatea de timp trebuie să fie o adresă https://	η αρχή χρονοσήμανσης πρέπει να είναι διεύθυνση https://
+nu pot genera nonce: {}	δεν είναι δυνατή η δημιουργία nonce: {}
+autoritatea de timp nu a răspuns: {}	η αρχή χρονοσήμανσης δεν απάντησε: {}
+autoritatea de timp a refuzat cererea	η αρχή χρονοσήμανσης απέρριψε το αίτημα
+răspunsul autorității nu conține amprenta trimisă	η απάντηση της αρχής δεν περιέχει το αποτύπωμα που στάλθηκε
+verificarea cere `openssl`, care nu este instalat	ο έλεγχος απαιτεί το `openssl`, που δεν είναι εγκατεστημένο
+răspunsul autorității de timp nu poate fi citit	η απάντηση της αρχής χρονοσήμανσης δεν μπορεί να διαβαστεί
+nu găsesc amprenta în răspunsul autorității	δεν βρίσκω το αποτύπωμα στην απάντηση της αρχής
+nu am găsit ancora; creați-o cu `pelicula anchor`	η άγκυρα δεν βρέθηκε· δημιουργήστε την με `pelicula anchor`
+răspunsul păstrat nu e „Granted”	η αποθηκευμένη απάντηση δεν είναι «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	η άγκυρα δεν ταιριάζει με την τρέχουσα αλυσίδα (το κλιπ ή η αλυσίδα άλλαξαν)
+zonă de seif invalidă	μη έγκυρη περιοχή θησαυροφυλακίου
+seiful este deteriorat sau trunchiat	το θησαυροφυλάκιο είναι κατεστραμμένο ή κομμένο
+fișierul nu este un seif PELICULA	το αρχείο δεν είναι θησαυροφυλάκιο PELICULA
+parolă greșită sau seif deteriorat	λάθος κωδικός ή κατεστραμμένο θησαυροφυλάκιο
+auditul cere tesseract (OCR), care nu este instalat	ο έλεγχος απαιτεί tesseract (OCR), που δεν είναι εγκατεστημένο
+cereți cel puțin o limbă (--langs ro,en,fr)	ζητήστε τουλάχιστον μία γλώσσα (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	η γλώσσα «{}» δεν είναι ανάμεσα στις 27 της εφαρμογής
+verificator autonom (se deschide în browser, fără PELICULA)	αυτόνομος επαληθευτής (ανοίγει σε πρόγραμμα περιήγησης, χωρίς PELICULA)
+verificatorul autonom	ο αυτόνομος επαληθευτής
+sunt necesare cel puțin două înregistrări ale aceluiași proces	χρειάζονται τουλάχιστον δύο εγγραφές της ίδιας διαδικασίας
+Aici procesul are mai multe variante. Alegeți una:	Εδώ η διαδικασία έχει πολλές παραλλαγές. Επιλέξτε μία:
+Calea de bază	Κύρια διαδρομή
+Fără acești pași	Χωρίς αυτά τα βήματα
+Înainte	Επόμενο
+Înapoi	Πίσω
+Sfârșitul ghidului	Τέλος του οδηγού
+Pasul	Βήμα
+Acest ghid interactiv cere JavaScript.	Αυτός ο διαδραστικός οδηγός απαιτεί JavaScript.
+parolele nu coincid	οι κωδικοί δεν ταιριάζουν
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ΠΡΟΣΟΧΗ: το θησαυροφυλάκιο είναι δεύτερο αντίγραφο των καλυμμένων δεδομένων, προστατευμένο μόνο με κωδικό
+seif: {}	θησαυροφυλάκιο: {}
+{} zone readuse	επαναφέρθηκαν περιοχές: {}
+- pasul {} din ghidul vechi a dispărut: {}	- το βήμα {} του παλιού οδηγού λείπει: {}
++ pasul {} din ghidul nou e în plus: {}	+ το βήμα {} του νέου οδηγού είναι επιπλέον: {}
+ghidurile au aceiași pași	οι οδηγοί έχουν τα ίδια βήματα
+ghidurile diferă: {} schimbări	οι οδηγοί διαφέρουν: {} αλλαγές
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	έλεγχος: ελέγχθηκαν {} καρέ, {} με ευανάγνωστο κείμενο, {} ευρήματα
+la {} s: {} ({})	στα {} δ: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	το κλιπ έχει ακόμη ορατά δεδομένα που έπρεπε να είχαν καλυφθεί
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	δεν βρέθηκε τίποτα· αυτό δεν αποδεικνύει ότι δεν έμεινε τίποτα (το OCR μπορεί να χάσει μικρό ή στυλιζαρισμένο κείμενο)
+nicio înregistrare	καμία εγγραφή
+Ghid interactiv: {}	Διαδραστικός οδηγός: {}
+{} înregistrări îmbinate, {} ramuri	συγχωνεύθηκαν {} εγγραφές, {} κλάδοι
+{}: subtitrări și voce	{}: υπότιτλοι και φωνή
+{}: doar subtitrări ({})	{}: μόνο υπότιτλοι ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	η άγκυρα είναι έγκυρη: η αλυσίδα υπήρχε στις {}· η υπογραφή της αρχής επαληθεύτηκε
+semnătura autorității NU s-a verificat cu certificatele date	η υπογραφή της αρχής ΔΕΝ επαληθεύτηκε με τα δοθέντα πιστοποιητικά
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	το αποτύπωμα ταιριάζει, ώρα στην απάντηση: {}· η υπογραφή της αρχής ΔΕΝ επαληθεύτηκε (δώστε --ca)

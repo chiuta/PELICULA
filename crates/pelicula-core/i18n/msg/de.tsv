@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract ist fehlgeschlagen
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract ist nicht installiert; ohne es kann nichts abgedeckt werden, deshalb nehme ich nicht auf
 fps trebuie să fie între 1 și 30	fps muss zwischen 1 und 30 liegen
 codificarea a eșuat sau nu s-a captat niciun cadru	Kodierung fehlgeschlagen oder kein Bild aufgenommen
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	der Clip hat nicht die Größe des Tresors ({}x{} statt {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	Kette nicht gefunden; zuerst mit `pelicula seal` versiegeln
+lanțul este gol	die Kette ist leer
+lanțul este stricat	die Kette ist beschädigt
+autoritatea de timp trebuie să fie o adresă https://	die Zeitstempelstelle muss eine https://-Adresse sein
+nu pot genera nonce: {}	Nonce kann nicht erzeugt werden: {}
+autoritatea de timp nu a răspuns: {}	die Zeitstempelstelle hat nicht geantwortet: {}
+autoritatea de timp a refuzat cererea	die Zeitstempelstelle hat die Anfrage abgelehnt
+răspunsul autorității nu conține amprenta trimisă	die Antwort der Stelle enthält nicht den gesendeten Fingerabdruck
+verificarea cere `openssl`, care nu este instalat	die Prüfung braucht `openssl`, das nicht installiert ist
+răspunsul autorității de timp nu poate fi citit	die Antwort der Zeitstempelstelle ist nicht lesbar
+nu găsesc amprenta în răspunsul autorității	Fingerabdruck in der Antwort der Stelle nicht gefunden
+nu am găsit ancora; creați-o cu `pelicula anchor`	Anker nicht gefunden; mit `pelicula anchor` erstellen
+răspunsul păstrat nu e „Granted”	die gespeicherte Antwort ist nicht „Granted“
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	der Anker passt nicht zur aktuellen Kette (Clip oder Kette wurden geändert)
+zonă de seif invalidă	ungültiger Tresorbereich
+seiful este deteriorat sau trunchiat	der Tresor ist beschädigt oder abgeschnitten
+fișierul nu este un seif PELICULA	die Datei ist kein PELICULA-Tresor
+parolă greșită sau seif deteriorat	falsches Passwort oder beschädigter Tresor
+auditul cere tesseract (OCR), care nu este instalat	die Prüfung braucht tesseract (OCR), das nicht installiert ist
+cereți cel puțin o limbă (--langs ro,en,fr)	mindestens eine Sprache angeben (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	die Sprache „{}“ gehört nicht zu den 27 der Anwendung
+verificator autonom (se deschide în browser, fără PELICULA)	eigenständiger Prüfer (öffnet im Browser, ohne PELICULA)
+verificatorul autonom	der eigenständige Prüfer
+sunt necesare cel puțin două înregistrări ale aceluiași proces	es werden mindestens zwei Aufnahmen desselben Vorgangs benötigt
+Aici procesul are mai multe variante. Alegeți una:	Der Ablauf hat hier mehrere Varianten. Wählen Sie eine:
+Calea de bază	Hauptweg
+Fără acești pași	Ohne diese Schritte
+Înainte	Weiter
+Înapoi	Zurück
+Sfârșitul ghidului	Ende der Anleitung
+Pasul	Schritt
+Acest ghid interactiv cere JavaScript.	Diese interaktive Anleitung braucht JavaScript.
+parolele nu coincid	die Passwörter stimmen nicht überein
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ACHTUNG: Der Tresor ist eine zweite Kopie der abgedeckten Daten und nur durch ein Passwort geschützt
+seif: {}	Tresor: {}
+{} zone readuse	{} Bereiche wiederhergestellt
+- pasul {} din ghidul vechi a dispărut: {}	- Schritt {} der alten Anleitung fehlt: {}
++ pasul {} din ghidul nou e în plus: {}	+ Schritt {} der neuen Anleitung ist zusätzlich: {}
+ghidurile au aceiași pași	die Anleitungen haben dieselben Schritte
+ghidurile diferă: {} schimbări	die Anleitungen unterscheiden sich: {} Änderungen
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	Prüfung: {} Bilder geprüft, {} mit lesbarem Text, {} Funde
+la {} s: {} ({})	bei {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	der Clip enthält noch sichtbare Daten, die hätten abgedeckt werden müssen
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nichts gefunden; das beweist nicht, dass nichts übrig ist (OCR kann kleinen oder stilisierten Text übersehen)
+nicio înregistrare	keine Aufnahme
+Ghid interactiv: {}	Interaktive Anleitung: {}
+{} înregistrări îmbinate, {} ramuri	{} Aufnahmen zusammengeführt, {} Zweige
+{}: subtitrări și voce	{}: Untertitel und Stimme
+{}: doar subtitrări ({})	{}: nur Untertitel ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	der Anker ist gültig: die Kette existierte um {}; Signatur der Stelle geprüft
+semnătura autorității NU s-a verificat cu certificatele date	die Signatur der Stelle wurde mit den angegebenen Zertifikaten NICHT bestätigt
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	der Fingerabdruck passt, Zeit in der Antwort: {}; die Signatur der Stelle wurde NICHT geprüft (--ca angeben)

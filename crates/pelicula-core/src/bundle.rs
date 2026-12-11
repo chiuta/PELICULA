@@ -42,6 +42,24 @@ pub fn readme(title: &str, parts: &[Part], omitted: &[Omitted]) -> String {
     s
 }
 
+const VERIFIER: &str = include_str!("verifica.html");
+
+/// Pagina `verifica.html` cu manifestul și lanțul încorporate; se face DUPĂ `sign` și `seal`.
+pub fn verifier_page_html(manifest: &str, chain: &str) -> String {
+    let esc = |s: &str| s.replace('<', "\\u003c");
+    let date = format!("{{\"manifest\":{},\"lant\":{}}}", esc(manifest), esc(chain));
+    VERIFIER.replace("__DATE__", &date)
+}
+
+fn verifier_page(video: &Path) -> Result<String> {
+    let m = std::fs::read_to_string(crate::provenance::manifest_path(video))?;
+    let c = std::fs::read_to_string(crate::chain::chain_path(video))?;
+    let dst = video.parent().unwrap_or(Path::new(".")).join("verifica.html");
+    crate::config::write_atomic(&dst, verifier_page_html(&m, &c).as_bytes())?;
+    crate::config::restrict(&dst);
+    Ok("verifica.html".into())
+}
+
 pub struct Request {
     pub redact: bool,
     pub origin: (f64, f64),
@@ -136,6 +154,10 @@ pub fn make(settings: &Settings, ff: &Path, orig: &Path, req: &Request) -> Resul
     parts.push(Part { file: name_of(&provenance::manifest_path(&video)), what: tr!("proveniența semnată") });
     chain::seal(&video, chain::DEFAULT_BLOCK)?;
     parts.push(Part { file: name_of(&chain::chain_path(&video)), what: tr!("lanțul de blocuri semnat") });
+    match verifier_page(&video) {
+        Ok(f) => parts.push(Part { file: f, what: tr!("verificator autonom (se deschide în browser, fără PELICULA)") }),
+        Err(e) => omitted.push(Omitted { what: tr!("verificatorul autonom"), why: e.to_string() }),
+    }
     let title = video.file_stem().and_then(|s| s.to_str()).unwrap_or("clip").to_string();
     let txt = dir.join("CITESTE.txt");
     crate::config::write_atomic(&txt, readme(&title, &parts, &omitted).as_bytes())?;
@@ -146,6 +168,13 @@ pub fn make(settings: &Settings, ff: &Path, orig: &Path, req: &Request) -> Resul
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn verifier_embeds_data_without_closing_script() {
+        let h = verifier_page_html("{\"a\":\"</script>\"}", "{}");
+        assert!(!h.contains("</script>\"}"));
+        assert!(h.contains("\\u003c/script>") && !h.contains("__DATE__"));
+    }
 
     #[test]
     fn omissions_come_before_contents() {

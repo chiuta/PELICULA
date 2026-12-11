@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract завершился с ошибкой
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract не установлен; без него ничего нельзя скрыть, поэтому я не записываю
 fps trebuie să fie între 1 și 30	fps должен быть от 1 до 30
 codificarea a eșuat sau nu s-a captat niciun cadru	кодирование не удалось или ни один кадр не захвачен
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	клип не соответствует размеру хранилища ({}x{} вместо {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	цепочка не найдена; сначала запечатайте её командой `pelicula seal`
+lanțul este gol	цепочка пуста
+lanțul este stricat	цепочка повреждена
+autoritatea de timp trebuie să fie o adresă https://	служба меток времени должна быть адресом https://
+nu pot genera nonce: {}	не удалось создать nonce: {}
+autoritatea de timp nu a răspuns: {}	служба меток времени не ответила: {}
+autoritatea de timp a refuzat cererea	служба меток времени отклонила запрос
+răspunsul autorității nu conține amprenta trimisă	ответ службы не содержит отправленного отпечатка
+verificarea cere `openssl`, care nu este instalat	для проверки нужен `openssl`, он не установлен
+răspunsul autorității de timp nu poate fi citit	ответ службы меток времени не читается
+nu găsesc amprenta în răspunsul autorității	отпечаток в ответе службы не найден
+nu am găsit ancora; creați-o cu `pelicula anchor`	якорь не найден; создайте его командой `pelicula anchor`
+răspunsul păstrat nu e „Granted”	сохранённый ответ не «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	якорь не соответствует текущей цепочке (клип или цепочка изменились)
+zonă de seif invalidă	недопустимая область хранилища
+seiful este deteriorat sau trunchiat	хранилище повреждено или обрезано
+fișierul nu este un seif PELICULA	файл не является хранилищем PELICULA
+parolă greșită sau seif deteriorat	неверный пароль или повреждённое хранилище
+auditul cere tesseract (OCR), care nu este instalat	для аудита нужен tesseract (OCR), он не установлен
+cereți cel puțin o limbă (--langs ro,en,fr)	укажите хотя бы один язык (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	языка «{}» нет среди 27 языков приложения
+verificator autonom (se deschide în browser, fără PELICULA)	автономный проверяющий (открывается в браузере, без PELICULA)
+verificatorul autonom	автономный проверяющий
+sunt necesare cel puțin două înregistrări ale aceluiași proces	нужно минимум две записи одного и того же процесса
+Aici procesul are mai multe variante. Alegeți una:	Здесь у процесса несколько вариантов. Выберите один:
+Calea de bază	Основной путь
+Fără acești pași	Без этих шагов
+Înainte	Далее
+Înapoi	Назад
+Sfârșitul ghidului	Конец руководства
+Pasul	Шаг
+Acest ghid interactiv cere JavaScript.	Для этого интерактивного руководства нужен JavaScript.
+parolele nu coincid	пароли не совпадают
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ВНИМАНИЕ: хранилище — вторая копия закрытых данных, защищённая только паролем
+seif: {}	хранилище: {}
+{} zone readuse	восстановлено областей: {}
+- pasul {} din ghidul vechi a dispărut: {}	- шаг {} старого руководства исчез: {}
++ pasul {} din ghidul nou e în plus: {}	+ шаг {} нового руководства лишний: {}
+ghidurile au aceiași pași	у руководств одинаковые шаги
+ghidurile diferă: {} schimbări	руководства различаются: изменений {}
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	аудит: проверено кадров {}, с читаемым текстом {}, находок {}
+la {} s: {} ({})	на {} с: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	в клипе ещё есть видимые данные, которые следовало закрыть
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	ничего не найдено; это не доказывает, что ничего не осталось (OCR может пропустить мелкий или стилизованный текст)
+nicio înregistrare	нет записи
+Ghid interactiv: {}	Интерактивное руководство: {}
+{} înregistrări îmbinate, {} ramuri	объединено записей {}, ветвей {}
+{}: subtitrări și voce	{}: субтитры и голос
+{}: doar subtitrări ({})	{}: только субтитры ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	якорь действителен: цепочка существовала в {}; подпись службы проверена
+semnătura autorității NU s-a verificat cu certificatele date	подпись службы НЕ проверена с указанными сертификатами
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	отпечаток совпадает, время в ответе: {}; подпись службы НЕ проверена (укажите --ca)

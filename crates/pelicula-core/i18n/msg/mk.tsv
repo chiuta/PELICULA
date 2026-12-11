@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract не успеа
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract не е инсталиран; без него ништо не може да се сокрие, затоа не снимам
 fps trebuie să fie între 1 și 30	fps мора да биде помеѓу 1 и 30
 codificarea a eșuat sau nu s-a captat niciun cadru	кодирањето не успеа или не е снимен ниеден кадар
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	клипот нема големина на сефот ({}x{} наместо {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	синџирот не е пронајден; прво запечатете го со `pelicula seal`
+lanțul este gol	синџирот е празен
+lanțul este stricat	синџирот е оштетен
+autoritatea de timp trebuie să fie o adresă https://	органот за временски печати мора да биде адреса https://
+nu pot genera nonce: {}	не може да се создаде nonce: {}
+autoritatea de timp nu a răspuns: {}	органот за временски печати не одговори: {}
+autoritatea de timp a refuzat cererea	органот за временски печати го одби барањето
+răspunsul autorității nu conține amprenta trimisă	одговорот на органот не го содржи испратениот отпечаток
+verificarea cere `openssl`, care nu este instalat	за проверката е потребен `openssl`, кој не е инсталиран
+răspunsul autorității de timp nu poate fi citit	одговорот на органот за временски печати не може да се прочита
+nu găsesc amprenta în răspunsul autorității	отпечатокот во одговорот на органот не е пронајден
+nu am găsit ancora; creați-o cu `pelicula anchor`	сидрото не е пронајдено; создајте го со `pelicula anchor`
+răspunsul păstrat nu e „Granted”	зачуваниот одговор не е „Granted“
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	сидрото не одговара на сегашниот синџир (клипот или синџирот се променети)
+zonă de seif invalidă	неважечка област на сефот
+seiful este deteriorat sau trunchiat	сефот е оштетен или скратен
+fișierul nu este un seif PELICULA	датотеката не е сеф на PELICULA
+parolă greșită sau seif deteriorat	погрешна лозинка или оштетен сеф
+auditul cere tesseract (OCR), care nu este instalat	ревизијата бара tesseract (OCR), кој не е инсталиран
+cereți cel puțin o limbă (--langs ro,en,fr)	наведете барем еден јазик (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	јазикот „{}“ не е меѓу 27-те на апликацијата
+verificator autonom (se deschide în browser, fără PELICULA)	самостоен проверувач (се отвора во прелистувач, без PELICULA)
+verificatorul autonom	самостојниот проверувач
+sunt necesare cel puțin două înregistrări ale aceluiași proces	потребни се барем два снимки на истиот процес
+Aici procesul are mai multe variante. Alegeți una:	Овде процесот има повеќе варијанти. Изберете една:
+Calea de bază	Главен пат
+Fără acești pași	Без овие чекори
+Înainte	Напред
+Înapoi	Назад
+Sfârșitul ghidului	Крај на водичот
+Pasul	Чекор
+Acest ghid interactiv cere JavaScript.	Овој интерактивен водич бара JavaScript.
+parolele nu coincid	лозинките не се совпаѓаат
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ВНИМАНИЕ: сефот е втора копија на покриените податоци, заштитена само со лозинка
+seif: {}	сеф: {}
+{} zone readuse	вратени области: {}
+- pasul {} din ghidul vechi a dispărut: {}	- чекорот {} од стариот водич исчезна: {}
++ pasul {} din ghidul nou e în plus: {}	+ чекорот {} од новиот водич е вишок: {}
+ghidurile au aceiași pași	водичите ги имаат истите чекори
+ghidurile diferă: {} schimbări	водичите се разликуваат: {} промени
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	ревизија: проверени кадри {}, со читлив текст {}, наоди {}
+la {} s: {} ({})	на {} с: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	клипот сè уште има видливи податоци што требаше да се покријат
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	ништо не е пронајдено; тоа не докажува дека ништо не останало (OCR може да пропушти ситен или стилизиран текст)
+nicio înregistrare	нема снимка
+Ghid interactiv: {}	Интерактивен водич: {}
+{} înregistrări îmbinate, {} ramuri	споени снимки {}, гранки {}
+{}: subtitrări și voce	{}: титлови и глас
+{}: doar subtitrări ({})	{}: само титлови ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	сидрото е важечко: синџирот постоел во {}; потписот на органот е проверен
+semnătura autorității NU s-a verificat cu certificatele date	потписот на органот НЕ е проверен со дадените сертификати
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	отпечатокот се совпаѓа, време во одговорот: {}; потписот на органот НЕ е проверен (наведете --ca)

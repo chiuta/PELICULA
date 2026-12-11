@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract-ը ձախողվեց
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract-ը տեղադրված չէ. առանց դրա ոչինչ չի կարելի թաքցնել, ուստի չեմ ձայնագրում
 fps trebuie să fie între 1 și 30	fps-ը պետք է լինի 1-ից 30
 codificarea a eșuat sau nu s-a captat niciun cadru	կոդավորումը ձախողվեց կամ կադր չի գրավվել
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	կլիպը չունի պահոցի չափը ({}x{}՝ {}x{}-ի փոխարեն)
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	շղթան չի գտնվել. նախ կնքեք այն `pelicula seal` հրամանով
+lanțul este gol	շղթան դատարկ է
+lanțul este stricat	շղթան վնասված է
+autoritatea de timp trebuie să fie o adresă https://	ժամանակի դրոշմի մարմինը պետք է լինի https:// հասցե
+nu pot genera nonce: {}	հնարավոր չէ ստեղծել nonce. {}
+autoritatea de timp nu a răspuns: {}	ժամանակի դրոշմի մարմինը չպատասխանեց. {}
+autoritatea de timp a refuzat cererea	ժամանակի դրոշմի մարմինը մերժեց հարցումը
+răspunsul autorității nu conține amprenta trimisă	մարմնի պատասխանը չի պարունակում ուղարկված մատնահետքը
+verificarea cere `openssl`, care nu este instalat	ստուգման համար պետք է `openssl`, որը տեղադրված չէ
+răspunsul autorității de timp nu poate fi citit	ժամանակի դրոշմի մարմնի պատասխանը հնարավոր չէ կարդալ
+nu găsesc amprenta în răspunsul autorității	մատնահետքը մարմնի պատասխանում չի գտնվել
+nu am găsit ancora; creați-o cu `pelicula anchor`	խարիսխը չի գտնվել. ստեղծեք այն `pelicula anchor` հրամանով
+răspunsul păstrat nu e „Granted”	պահված պատասխանը «Granted» չէ
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	խարիսխը չի համապատասխանում ընթացիկ շղթային (կլիպը կամ շղթան փոխվել են)
+zonă de seif invalidă	պահոցի անվավեր տիրույթ
+seiful este deteriorat sau trunchiat	պահոցը վնասված է կամ կտրված
+fișierul nu este un seif PELICULA	ֆայլը PELICULA պահոց չէ
+parolă greșită sau seif deteriorat	սխալ գաղտնաբառ կամ վնասված պահոց
+auditul cere tesseract (OCR), care nu este instalat	աուդիտի համար պետք է tesseract (OCR), որը տեղադրված չէ
+cereți cel puțin o limbă (--langs ro,en,fr)	նշեք առնվազն մեկ լեզու (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	«{}» լեզուն հավելվածի 27 լեզուների մեջ չէ
+verificator autonom (se deschide în browser, fără PELICULA)	ինքնուրույն ստուգիչ (բացվում է զննարկչում, առանց PELICULA-ի)
+verificatorul autonom	ինքնուրույն ստուգիչը
+sunt necesare cel puțin două înregistrări ale aceluiași proces	պետք է նույն գործընթացի առնվազն երկու ձայնագրություն
+Aici procesul are mai multe variante. Alegeți una:	Գործընթացն այստեղ ունի մի քանի տարբերակ։ Ընտրեք մեկը՝
+Calea de bază	Հիմնական ճանապարհ
+Fără acești pași	Առանց այս քայլերի
+Înainte	Առաջ
+Înapoi	Հետ
+Sfârșitul ghidului	Ուղեցույցի ավարտ
+Pasul	Քայլ
+Acest ghid interactiv cere JavaScript.	Այս ինտերակտիվ ուղեցույցը պահանջում է JavaScript։
+parolele nu coincid	գաղտնաբառերը չեն համընկնում
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ՈՒՇԱԴՐՈՒԹՅՈՒՆ. պահոցը ծածկված տվյալների երկրորդ պատճենն է, պաշտպանված է միայն գաղտնաբառով
+seif: {}	պահոց. {}
+{} zone readuse	վերականգնվել է տիրույթներ. {}
+- pasul {} din ghidul vechi a dispărut: {}	- հին ուղեցույցի {}-րդ քայլը անհետացել է. {}
++ pasul {} din ghidul nou e în plus: {}	+ նոր ուղեցույցի {}-րդ քայլը ավելորդ է. {}
+ghidurile au aceiași pași	ուղեցույցներն ունեն նույն քայլերը
+ghidurile diferă: {} schimbări	ուղեցույցները տարբերվում են. {} փոփոխություն
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	աուդիտ. ստուգվել է {} կադր, {} ընթեռնելի տեքստով, {} գտածո
+la {} s: {} ({})	{} վ-ում. {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	կլիպում դեռ կան տեսանելի տվյալներ, որոնք պետք է ծածկված լինեին
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	ոչինչ չի գտնվել. սա չի ապացուցում, որ ոչինչ չի մնացել (OCR-ը կարող է բաց թողնել փոքր կամ ոճավորված տեքստ)
+nicio înregistrare	ձայնագրություն չկա
+Ghid interactiv: {}	Ինտերակտիվ ուղեցույց. {}
+{} înregistrări îmbinate, {} ramuri	միավորվել է {} ձայնագրություն, {} ճյուղ
+{}: subtitrări și voce	{}. ենթագրեր և ձայն
+{}: doar subtitrări ({})	{}. միայն ենթագրեր ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	խարիսխը վավեր է. շղթան գոյություն ուներ {}-ին. մարմնի ստորագրությունը ստուգված է
+semnătura autorității NU s-a verificat cu certificatele date	մարմնի ստորագրությունը ՉՍՏՈՒԳՎԵՑ տրված վկայագրերով
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	մատնահետքը համընկնում է, ժամանակը պատասխանում. {}. մարմնի ստորագրությունը ՉՍՏՈՒԳՎԵՑ (նշեք --ca)

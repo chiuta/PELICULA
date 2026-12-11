@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PELICULA — verificare</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}
+.ok{color:#0a6b2d}.bad{color:#b00020}.warn{color:#8a5a00}li{margin:.4rem 0}</style></head>
+<body>
+<h1>PELICULA — verificare</h1>
+<p>Alegeți clipul din acest pachet. Verificarea se face în browser, fără rețea; clipul nu pleacă nicăieri.</p>
+<input type="file" id="f" aria-label="clipul">
+<ul id="out" aria-live="polite"></ul>
+<p>Limite: dovada arată că fișierul e neschimbat de la sigilare și că semnătura se potrivește cu cheia din pachet. Nu dovedește cine a făcut clipul, nici când (ora e a calculatorului care a semnat), decât dacă există o ancoră de timp.</p>
+<script id="date" type="application/json">__DATE__</script>
+<script>
+/*VERIFICA-START*/
+function sha256Init(){return{h:new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]),buf:new Uint8Array(64),n:0,len:0}}
+const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const W=new Uint32Array(64);
+function block(s,b,o){for(let i=0;i<16;i++)W[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+for(let i=16;i<64;i++){const a=W[i-15],c=W[i-2];const s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3);const s1=((c>>>17)|(c<<15))^((c>>>19)|(c<<13))^(c>>>10);W[i]=(W[i-16]+s0+W[i-7]+s1)|0}
+let[a,b2,c,d,e,f,g,h]=s.h;for(let i=0;i<64;i++){const S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7));const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[i]+W[i])|0;const S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));const mj=(a&b2)^(a&c)^(b2&c);const t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b2;b2=a;a=(t1+t2)|0}
+s.h[0]=(s.h[0]+a)|0;s.h[1]=(s.h[1]+b2)|0;s.h[2]=(s.h[2]+c)|0;s.h[3]=(s.h[3]+d)|0;s.h[4]=(s.h[4]+e)|0;s.h[5]=(s.h[5]+f)|0;s.h[6]=(s.h[6]+g)|0;s.h[7]=(s.h[7]+h)|0}
+function sha256Update(s,d){s.len+=d.length;let i=0;if(s.n){while(i<d.length&&s.n<64)s.buf[s.n++]=d[i++];if(s.n===64){block(s,s.buf,0);s.n=0}}
+for(;i+64<=d.length;i+=64)block(s,d,i);while(i<d.length)s.buf[s.n++]=d[i++]}
+function sha256Final(s){const bits=s.len*8;const pad=new Uint8Array(((s.n<56)?64:128)-s.n);pad[0]=0x80;const l=pad.length;const hi=Math.floor(bits/4294967296),lo=bits>>>0;
+pad[l-8]=hi>>>24;pad[l-7]=hi>>>16;pad[l-6]=hi>>>8;pad[l-5]=hi;pad[l-4]=lo>>>24;pad[l-3]=lo>>>16;pad[l-2]=lo>>>8;pad[l-1]=lo;
+const keep=s.len;sha256Update(s,pad);s.len=keep;const out=new Uint8Array(32);for(let i=0;i<8;i++){out[4*i]=s.h[i]>>>24;out[4*i+1]=s.h[i]>>>16;out[4*i+2]=s.h[i]>>>8;out[4*i+3]=s.h[i]}return out}
+function sha256(d){const s=sha256Init();sha256Update(s,d);return sha256Final(s)}
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=h=>{const o=new Uint8Array(h.length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(h.substr(2*i,2),16);return o};
+const enc=new TextEncoder();
+async function edVerify(pk,sig,msg){try{const k=await crypto.subtle.importKey('raw',unhex(pk),{name:'Ed25519'},false,['verify']);return await crypto.subtle.verify({name:'Ed25519'},k,unhex(sig),msg)}catch(e){return null}}
+async function readSlice(blob,a,b){return new Uint8Array(await blob.slice(a,b).arrayBuffer())}
+async function verifyAll(blob,m,c){const r=[];
+if(m){const s=sha256Init();const CH=4<<20;for(let o=0;o<blob.size;o+=CH)sha256Update(s,await readSlice(blob,o,Math.min(o+CH,blob.size)));
+const dig=hex(sha256Final(s));
+let t=[m.format,m.instrument,m.sha256,m.dimensiune,m.creat,m.cheie_publica].join('\n')+'\n';for(const p of m.pasi)t+=hex(enc.encode(p))+'\n';
+const sg=await edVerify(m.cheie_publica,m.semnatura,enc.encode(t));
+r.push({what:'proveniență: semnătură',state:sg===null?'unknown':sg?'ok':'bad'});
+r.push({what:'proveniență: amprenta fișierului',state:(dig===m.sha256&&blob.size===m.dimensiune)?'ok':'bad'})}
+if(c){let prev=sha256(enc.encode('pelicula-lant-v1'));let bad=-1;const n=c.lant.length;
+for(let i=0;i<n;i++){const d=await readSlice(blob,i*c.bloc,Math.min((i+1)*c.bloc,blob.size));const ix=new Uint8Array(8);new DataView(ix.buffer).setBigUint64(0,BigInt(i),true);
+const all=new Uint8Array(32+8+d.length);all.set(prev,0);all.set(ix,32);all.set(d,40);prev=sha256(all);if(hex(prev)!==c.lant[i]){bad=i;break}}
+const t=[c.format,c.bloc,c.dimensiune,c.creat,n,c.lant[n-1]||'',c.cheie_publica].join('\n')+'\n';
+const sg=await edVerify(c.cheie_publica,c.semnatura,enc.encode(t));
+r.push({what:'lanț: semnătura capului',state:sg===null?'unknown':sg?'ok':'bad'});
+r.push({what:bad<0?'lanț: toate blocurile':'lanț: primul bloc stricat este '+(bad+1)+' (octetul '+(bad*c.bloc)+')',state:bad<0?'ok':'bad'});
+r.push({what:'lanț: lungimea fișierului',state:blob.size===c.dimensiune?'ok':'bad'})}
+return r}
+/*VERIFICA-END*/
+const L={ok:'în regulă',bad:'NU se potrivește',unknown:'nu pot verifica în acest browser (lipsește Ed25519)'};
+if(typeof document!=='undefined'&&document.getElementById){document.getElementById('f').addEventListener('change',async e=>{
+const o=document.getElementById('out');o.textContent='';const f=e.target.files[0];if(!f)return;
+const d=JSON.parse(document.getElementById('date').textContent);const r=await verifyAll(f,d.manifest,d.lant);
+for(const x of r){const li=document.createElement('li');li.className=x.state==='ok'?'ok':x.state==='bad'?'bad':'warn';li.textContent=x.what+': '+L[x.state];o.appendChild(li)}})}
+</script></body></html>

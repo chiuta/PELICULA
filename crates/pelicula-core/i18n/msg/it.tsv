@@ -555,3 +555,56 @@ tesseract a eșuat	tesseract è fallito
 tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract non è installato; senza non si può oscurare nulla, quindi non registro
 fps trebuie să fie între 1 și 30	fps deve essere tra 1 e 30
 codificarea a eșuat sau nu s-a captat niciun cadru	codifica fallita o nessun fotogramma catturato
+clipul nu are dimensiunea seifului ({}x{} față de {}x{})	la clip non ha le dimensioni della cassaforte ({}x{} invece di {}x{})
+nu am găsit lanțul; sigilați mai întâi cu `pelicula seal`	catena non trovata; sigillatela prima con `pelicula seal`
+lanțul este gol	la catena è vuota
+lanțul este stricat	la catena è danneggiata
+autoritatea de timp trebuie să fie o adresă https://	l'autorità di marcatura temporale deve essere un indirizzo https://
+nu pot genera nonce: {}	impossibile generare un nonce: {}
+autoritatea de timp nu a răspuns: {}	l'autorità di marcatura temporale non ha risposto: {}
+autoritatea de timp a refuzat cererea	l'autorità di marcatura temporale ha rifiutato la richiesta
+răspunsul autorității nu conține amprenta trimisă	la risposta dell'autorità non contiene l'impronta inviata
+verificarea cere `openssl`, care nu este instalat	la verifica richiede `openssl`, che non è installato
+răspunsul autorității de timp nu poate fi citit	la risposta dell'autorità di marcatura temporale non è leggibile
+nu găsesc amprenta în răspunsul autorității	impronta non trovata nella risposta dell'autorità
+nu am găsit ancora; creați-o cu `pelicula anchor`	àncora non trovata; createla con `pelicula anchor`
+răspunsul păstrat nu e „Granted”	la risposta conservata non è «Granted»
+ancora nu corespunde lanțului de acum (clipul sau lanțul s-au schimbat)	l'àncora non corrisponde alla catena attuale (la clip o la catena sono cambiate)
+zonă de seif invalidă	area della cassaforte non valida
+seiful este deteriorat sau trunchiat	la cassaforte è danneggiata o troncata
+fișierul nu este un seif PELICULA	il file non è una cassaforte PELICULA
+parolă greșită sau seif deteriorat	password errata o cassaforte danneggiata
+auditul cere tesseract (OCR), care nu este instalat	l'audit richiede tesseract (OCR), che non è installato
+cereți cel puțin o limbă (--langs ro,en,fr)	richiedete almeno una lingua (--langs ro,en,fr)
+limba „{}” nu e între cele 27 ale aplicației	la lingua «{}» non è tra le 27 dell'applicazione
+verificator autonom (se deschide în browser, fără PELICULA)	verificatore autonomo (si apre nel browser, senza PELICULA)
+verificatorul autonom	il verificatore autonomo
+sunt necesare cel puțin două înregistrări ale aceluiași proces	servono almeno due registrazioni dello stesso processo
+Aici procesul are mai multe variante. Alegeți una:	Qui il processo ha più varianti. Sceglietene una:
+Calea de bază	Percorso principale
+Fără acești pași	Senza questi passaggi
+Înainte	Avanti
+Înapoi	Indietro
+Sfârșitul ghidului	Fine della guida
+Pasul	Passaggio
+Acest ghid interactiv cere JavaScript.	Questa guida interattiva richiede JavaScript.
+parolele nu coincid	le password non coincidono
+ATENȚIE: seiful este o a doua copie a datelor acoperite, protejată doar de parolă	ATTENZIONE: la cassaforte è una seconda copia dei dati coperti, protetta solo da una password
+seif: {}	cassaforte: {}
+{} zone readuse	{} aree ripristinate
+- pasul {} din ghidul vechi a dispărut: {}	- il passaggio {} della vecchia guida è sparito: {}
++ pasul {} din ghidul nou e în plus: {}	+ il passaggio {} della nuova guida è in più: {}
+ghidurile au aceiași pași	le guide hanno gli stessi passaggi
+ghidurile diferă: {} schimbări	le guide differiscono: {} modifiche
+audit: {} cadre verificate, {} cu text citibil, {} găsiri	audit: {} fotogrammi verificati, {} con testo leggibile, {} risultati
+la {} s: {} ({})	a {} s: {} ({})
+clipul mai are date vizibile care ar fi trebuit acoperite	la clip contiene ancora dati visibili che avrebbero dovuto essere coperti
+nicio găsire; asta nu dovedește că nu a rămas nimic (OCR-ul poate rata text mic sau stilizat)	nessun risultato; questo non prova che non sia rimasto nulla (l'OCR può non vedere testo piccolo o stilizzato)
+nicio înregistrare	nessuna registrazione
+Ghid interactiv: {}	Guida interattiva: {}
+{} înregistrări îmbinate, {} ramuri	{} registrazioni unite, {} rami
+{}: subtitrări și voce	{}: sottotitoli e voce
+{}: doar subtitrări ({})	{}: solo sottotitoli ({})
+ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	l'àncora è valida: la catena esisteva alle {}; firma dell'autorità verificata
+semnătura autorității NU s-a verificat cu certificatele date	la firma dell'autorità NON è stata verificata con i certificati dati
+amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	l'impronta corrisponde, ora nella risposta: {}; la firma dell'autorità NON è stata verificata (indicate --ca)
