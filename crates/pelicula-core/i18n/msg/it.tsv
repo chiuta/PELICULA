@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	non ho trovato dove dividere i
 capitole create: {}	capitoli creati: {}
 capitolele merg doar în mp4, mkv, mov sau webm	i capitoli funzionano solo in mp4, mkv, mov o webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	il risultato sarebbe più grande dell’originale ({} → {} byte); il clip è già compatto
+Apăsați {}	Premere {}
+Clic pe „{}”	Clic su «{}»
+Clic dreapta pe „{}”	Clic destro su «{}»
+Dublu clic pe „{}”	Doppio clic su «{}»
+Clic în zona încadrată	Clic nell'area evidenziata
+Clic dreapta în zona încadrată	Clic destro nell'area evidenziata
+Dublu clic în zona încadrată	Doppio clic nell'area evidenziata
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	L'area del clic è cerchiata in rosso; i dati sensibili trovati sono oscurati. Controlla la guida prima di condividerla.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	nessun clic o tasto da trasformare in passaggi; registra con --clicks
+Ghid: {}	Guida: {}
+Ghid pas cu pas	Guida passo passo
+nu am putut măsura calitatea (FFmpeg: {})	impossibile misurare la qualità (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	il punteggio percettivo richiede un codificatore software (x264, x265 o av1)
+scorul cerut trebuie să fie între 1 și 100	il punteggio richiesto deve essere compreso tra 1 e 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg non ha libvmaf: uso SSIM, e il punteggio richiesto va letto come percentuale SSIM (ad esempio 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	l'intervallo deve essere compreso tra 0,5 e 3600 secondi
+indexarea cere tesseract (OCR), care nu este instalat	l'indicizzazione richiede tesseract (OCR), che non è installato
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	la chiave di firma {} è danneggiata; eliminala per crearne un'altra (i vecchi manifesti restano verificabili)
+nu pot genera cheia: {}	impossibile generare la chiave: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	nessun manifesto di provenienza trovato; firma prima con `pelicula sign`
+manifestul de proveniență nu poate fi citit	il manifesto di provenienza non è leggibile
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	il testo modificato contiene parole non presenti nell'originale (dopo «{}»); sono possibili solo cancellazioni
+nu am găsit cuvinte în clip	nessuna parola trovata nel clip
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	le parole del clip non sono state trovate; esegui prima `pelicula words`
+nu am găsit nimic de șters	non è stato trovato nulla da eliminare
+nu a rămas nimic din clip: nu pot crea un clip gol	del clip non resterebbe nulla: non posso creare un clip vuoto
+nu pot găsi un nume liber pentru fișier	impossibile trovare un nome libero per il file
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	biglietto non valido; la forma è pelicula://indirizzo:porta/token#impronta
+nu mă pot conecta la {}: {}	impossibile connettersi a {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	l'offerta ha rifiutato il biglietto (token errato o già usato)
+transferul s-a întrerupt după {} din {} octeți	il trasferimento si è interrotto dopo {} byte su {}
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	l'impronta del file ricevuto non corrisponde al biglietto; il file è stato eliminato
+nu am găsit {}	{} non trovato
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window non ha effetto in questa modalità: la registrazione non può essere messa in pausa
+Paza ferestrelor nu este disponibilă: {}	Guardia delle finestre non disponibile: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} sui segmenti{}
+ (ținta nu a fost atinsă)	 (obiettivo non raggiunto)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract manca: i passaggi non hanno etichette e i dati sensibili sui fotogrammi NON sono oscurati
+ghid creat: {} pași	guida creata: {} passaggi
+semnale vocale cu poziția cursorului: {}	segnali vocali con posizione del cursore: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} parole; modifica il file ed esegui `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	{} parole rimosse; {} segmenti mantenuti
+indexate {} cadre cu text	indicizzati {} fotogrammi con testo
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nessuna corrispondenza (i clip vanno prima indicizzati con `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	valido: il file è identico a quello firmato dalla chiave {}…
+fișierul s-a schimbat după semnare	il file è cambiato dopo la firma
+manifestul a fost alterat sau nu este valid	il manifesto è stato alterato o non è valido
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Offerta aperta per {} min, per un solo download. Il trasferimento non è cifrato. Ctrl+C la chiude.
+transfer încheiat	trasferimento completato
+oferta a expirat fără transfer	l'offerta è scaduta senza trasferimento

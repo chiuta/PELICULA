@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	איך האָב נישט גע�
 capitole create: {}	קאַפּיטלען באַשאַפֿן: {}
 capitolele merg doar în mp4, mkv, mov sau webm	קאַפּיטלען אַרבעטן נאָר אין mp4, mkv, mov אָדער webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	דער רעזולטאַט וואָלט געווען גרעסער פֿון דעם אָריגינאַל ({} → {} בײַטן); דער קליפּ איז שוין קאָמפּאַקט
+Apăsați {}	דריקט {}
+Clic pe „{}”	גיט אַ קליק אויף „{}“
+Clic dreapta pe „{}”	גיט אַ רעכטן קליק אויף „{}“
+Dublu clic pe „{}”	גיט אַ דאָפּלטן קליק אויף „{}“
+Clic în zona încadrată	קליקט אין דער אַרומגערייפטער געגנט
+Clic dreapta în zona încadrată	גיט אַ רעכטן קליק אין דער אַרומגערייפטער געגנט
+Dublu clic în zona încadrată	גיט אַ דאָפּלטן קליק אין דער אַרומגערייפטער געגנט
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	די קליק־געגנט איז אַרומגערייפט מיט רויט; געפֿונענע שפּירעוודיקע דאַטן זענען פֿאַרדעקט. קוקט איבער דעם גייד איידער איר טיילט אים.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	קיין קליקס אָדער טאַסטן זענען נישט געפֿונען געוואָרן צו מאַכן שריט; רעקאָרדירט מיט --clicks
+Ghid: {}	גייד: {}
+Ghid pas cu pas	שריט־בײַ־שריט גייד
+nu am putut măsura calitatea (FFmpeg: {})	האָט נישט געקענט מעסטן די קוואַליטעט (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	די פּערצעפּטועלע אָפּשאַצונג פֿאָדערט אַ סאָפֿטוואַרן־קאָדירער (x264, x265 אָדער av1)
+scorul cerut trebuie să fie între 1 și 100	די געבעטענע אָפּשאַצונג מוז זײַן צווישן 1 און 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg האָט נישט קיין libvmaf: איך נוץ SSIM, און די געבעטענע אָפּשאַצונג ווערט געלייענט ווי SSIM־פּראָצענט (למשל 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	דער אינטערוואַל מוז זײַן צווישן 0,5 און 3600 סעקונדעס
+indexarea cere tesseract (OCR), care nu este instalat	אינדעקסירן פֿאָדערט tesseract (OCR), וואָס איז נישט אינסטאַלירט
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	דער אונטערשריפֿט־שליסל {} איז בײַשעדיקט; מעקט אים כּדי צו שאַפֿן אַן אַנדערן (אַלטע מאַניפֿעסטן בלײַבן פֿאַרשטעלבאַר)
+nu pot genera cheia: {}	קען נישט שאַפֿן דעם שליסל: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	קיין אָפּשטאַם־מאַניפֿעסט איז נישט געפֿונען; אונטערשרײַבט פֿריִער מיט `pelicula sign`
+manifestul de proveniență nu poate fi citit	דער אָפּשטאַם־מאַניפֿעסט קען נישט געלייענט ווערן
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	דער רעדאַקטירטער טעקסט אַנטהאַלט ווערטער וואָס זענען נישטאָ אין דעם אָריגינאַל (נאָך „{}“); נאָר אויסמעקן איז מעגלעך
+nu am găsit cuvinte în clip	קיין ווערטער זענען נישט געפֿונען אין דעם קליפּ
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	די ווערטער פֿון קליפּ זענען נישט געפֿונען; לויפֿט פֿריִער `pelicula words`
+nu am găsit nimic de șters	גאָרנישט צו מעקן איז נישט געפֿונען
+nu a rămas nimic din clip: nu pot crea un clip gol	פֿון קליפּ וואָלט גאָרנישט פֿאַרבליבן: קען נישט שאַפֿן אַ ליידיקן קליפּ
+nu pot găsi un nume liber pentru fișier	קען נישט געפֿינען אַ פֿרײַען נאָמען פֿאַר דער טעקע
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	אומגילטיק בילעט; די פֿאָרעם איז pelicula://אַדרעס:פּאָרט/טאָקען#פֿינגערפּרינט
+nu mă pot conecta la {}: {}	קען זיך נישט פֿאַרבינדן מיט {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	דער פֿאָרשלאָג האָט אָפּגעוואָרפֿן דאָס בילעט (פֿאַלשער אָדער שוין גענוצטער טאָקען)
+transferul s-a întrerupt după {} din {} octeți	די איבערגאַבע איז איבערגעריסן נאָך {} פֿון {} בײַט
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	דער פֿינגערפּרינט פֿון דער באַקומענער טעקע שטימט נישט מיטן בילעט; די טעקע איז געמעקט געוואָרן
+nu am găsit {}	{} איז נישט געפֿונען
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window האָט קיין ווירקונג נישט אין דעם מאָדוס: די רעקאָרדירונג קען נישט אָפּגעשטעלט ווערן
+Paza ferestrelor nu este disponibilă: {}	פֿענצטער־היטער איז נישט בנימצא: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} אויף שטיקער{}
+ (ținta nu a fost atinsă)	 (דאָס ציל איז נישט דערגרייכט)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract פֿעלט: די שריט האָבן נישט קיין עטיקעטן, און שפּירעוודיקע דאַטן אויף פֿריימס ווערן נישט פֿאַרדעקט
+ghid creat: {} pași	גייד געשאַפֿן: {} שריט
+semnale vocale cu poziția cursorului: {}	שטימע־סיגנאַלן מיט דער פּאָזיציע פֿון קורסאָר: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} ווערטער; רעדאַקטירט די טעקע און לויפֿט `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	{} ווערטער אַראָפּגענומען; {} שטיקער געהאַלטן
+indexate {} cadre cu text	{} פֿריימס מיט טעקסט אינדעקסירט
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	קיין צוגעפּאַסטקייט נישט (קליפּס מוזן פֿריִער אינדעקסירט ווערן מיט `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	גילטיק: די טעקע איז אידענטיש מיט דער אונטערגעשריבענער מיטן שליסל {}…
+fișierul s-a schimbat după semnare	די טעקע האָט זיך געביטן נאָך דער אונטערשריפֿט
+manifestul a fost alterat sau nu este valid	דער מאַניפֿעסט איז געביטן געוואָרן אָדער איז נישט גילטיק
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	דער פֿאָרשלאָג איז אָפֿן {} מינוט, פֿאַר איין אַראָפּלאָד. די איבערגאַבע איז נישט פֿאַרשלײַערט. Ctrl+C פֿאַרמאַכט אים.
+transfer încheiat	איבערגאַבע פֿאַרענדיקט
+oferta a expirat fără transfer	דער פֿאָרשלאָג איז אָפּגעלאָפֿן אָן אַן איבערגאַבע

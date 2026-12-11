@@ -441,3 +441,53 @@ nu am găsit unde să împart clipul în capitole	could not find where to split 
 capitole create: {}	chapters created: {}
 capitolele merg doar în mp4, mkv, mov sau webm	chapters work only in mp4, mkv, mov or webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	the result would be larger than the original ({} → {} bytes); the clip is already compact
+Apăsați {}	Press {}
+Clic pe „{}”	Click “{}”
+Clic dreapta pe „{}”	Right-click “{}”
+Dublu clic pe „{}”	Double-click “{}”
+Clic în zona încadrată	Click in the outlined area
+Clic dreapta în zona încadrată	Right-click in the outlined area
+Dublu clic în zona încadrată	Double-click in the outlined area
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	The click area is outlined in red; sensitive data found is covered. Check the guide before sharing it.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	no clicks or keys found to turn into steps; record with --clicks
+Ghid: {}	Guide: {}
+Ghid pas cu pas	Step-by-step guide
+nu am putut măsura calitatea (FFmpeg: {})	could not measure quality (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	the perceptual score needs a software encoder (x264, x265 or av1)
+scorul cerut trebuie să fie între 1 și 100	the requested score must be between 1 and 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg has no libvmaf: using SSIM, and the requested score is read as an SSIM percentage (for example 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	the interval must be between 0.5 and 3600 seconds
+indexarea cere tesseract (OCR), care nu este instalat	indexing needs tesseract (OCR), which is not installed
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	the signing key {} is corrupt; delete it to create another (old manifests stay verifiable)
+nu pot genera cheia: {}	cannot generate the key: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	no provenance manifest found; sign first with `pelicula sign`
+manifestul de proveniență nu poate fi citit	the provenance manifest cannot be read
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	the edited text contains words that are not in the original (after “{}”); only deletions are possible
+nu am găsit cuvinte în clip	no words found in the clip
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	the clip's words were not found; run `pelicula words` first
+nu am găsit nimic de șters	nothing to delete was found
+nu a rămas nimic din clip: nu pot crea un clip gol	nothing of the clip would remain: I cannot create an empty clip
+nu pot găsi un nume liber pentru fișier	cannot find a free name for the file
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	invalid ticket; the form is pelicula://address:port/token#fingerprint
+nu mă pot conecta la {}: {}	cannot connect to {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	the offer refused the ticket (wrong or already used token)
+transferul s-a întrerupt după {} din {} octeți	the transfer was interrupted after {} of {} bytes
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	the received file's fingerprint does not match the ticket; the file was deleted
+nu am găsit {}	{} not found
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window has no effect in this mode: the recording cannot be paused
+Paza ferestrelor nu este disponibilă: {}	Window guard unavailable: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} on segments{}
+ (ținta nu a fost atinsă)	 (target not reached)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract is missing: steps have no labels, and sensitive data on frames is NOT covered
+ghid creat: {} pași	guide created: {} steps
+semnale vocale cu poziția cursorului: {}	voice cues with cursor position: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} words; edit the file and run `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	{} words removed; {} segments kept
+indexate {} cadre cu text	indexed {} frames with text
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	no match (clips must be indexed first with `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	valid: the file is identical to the one signed by key {}…
+fișierul s-a schimbat după semnare	the file changed after signing
+manifestul a fost alterat sau nu este valid	the manifest was altered or is not valid
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Offer open for {} min, for a single download. The transfer is not encrypted. Ctrl+C closes it.
+transfer încheiat	transfer complete
+oferta a expirat fără transfer	the offer expired without a transfer

@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	nem találtam, hol bontható f
 capitole create: {}	létrehozott fejezetek: {}
 capitolele merg doar în mp4, mkv, mov sau webm	a fejezetek csak mp4, mkv, mov vagy webm formátumban működnek
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	az eredmény nagyobb lenne az eredetinél ({} → {} bájt); a klip már tömör
+Apăsați {}	Nyomja meg: {}
+Clic pe „{}”	Kattintás: „{}”
+Clic dreapta pe „{}”	Jobb kattintás: „{}”
+Dublu clic pe „{}”	Dupla kattintás: „{}”
+Clic în zona încadrată	Kattintás a bekeretezett területen
+Clic dreapta în zona încadrată	Jobb kattintás a bekeretezett területen
+Dublu clic în zona încadrată	Dupla kattintás a bekeretezett területen
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	A kattintás helyét piros keret jelöli; a talált érzékeny adatok el vannak takarva. Megosztás előtt ellenőrizze az útmutatót.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	nincs lépéssé alakítható kattintás vagy billentyű; rögzítsen a --clicks kapcsolóval
+Ghid: {}	Útmutató: {}
+Ghid pas cu pas	Lépésről lépésre útmutató
+nu am putut măsura calitatea (FFmpeg: {})	nem sikerült megmérni a minőséget (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	az észlelési pontszámhoz szoftveres kódoló kell (x264, x265 vagy av1)
+scorul cerut trebuie să fie între 1 și 100	a kért pontszámnak 1 és 100 között kell lennie
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	Az FFmpeg nem tartalmaz libvmaf-ot: SSIM-et használok, és a kért pontszámot SSIM-százaléknak veszem (például 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	az intervallumnak 0,5 és 3600 másodperc között kell lennie
+indexarea cere tesseract (OCR), care nu este instalat	az indexeléshez tesseract (OCR) kell, de nincs telepítve
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	a(z) {} aláíró kulcs sérült; törölje, hogy újat hozzon létre (a régi jegyzékek ellenőrizhetők maradnak)
+nu pot genera cheia: {}	nem sikerült kulcsot generálni: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	nincs eredetiségi jegyzék; előbb írja alá a `pelicula sign` paranccsal
+manifestul de proveniență nu poate fi citit	az eredetiségi jegyzék nem olvasható
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	a szerkesztett szöveg olyan szavakat tartalmaz, amelyek nincsenek az eredetiben („{}” után); csak törlés lehetséges
+nu am găsit cuvinte în clip	nem találtam szavakat a klipben
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	a klip szavai nem találhatók; előbb futtassa a `pelicula words` parancsot
+nu am găsit nimic de șters	nem találtam törölnivalót
+nu a rămas nimic din clip: nu pot crea un clip gol	a klipből semmi nem maradna: üres klipet nem hozhatok létre
+nu pot găsi un nume liber pentru fișier	nem találok szabad fájlnevet
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	érvénytelen jegy; a forma: pelicula://cím:port/token#ujjlenyomat
+nu mă pot conecta la {}: {}	nem tudok csatlakozni ide: {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	az ajánlat elutasította a jegyet (hibás vagy már felhasznált token)
+transferul s-a întrerupt după {} din {} octeți	az átvitel megszakadt {} / {} bájt után
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	a kapott fájl ujjlenyomata nem egyezik a jeggyel; a fájlt töröltem
+nu am găsit {}	{} nem található
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	a --deny-window ebben a módban hatástalan: a felvétel nem szüneteltethető
+Paza ferestrelor nu este disponibilă: {}	Az ablakőr nem érhető el: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} a szakaszokon{}
+ (ținta nu a fost atinsă)	 (a cél nem teljesült)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	hiányzik a tesseract: a lépéseknek nincs feliratuk, és a képkockák érzékeny adatai NINCSENEK eltakarva
+ghid creat: {} pași	útmutató elkészült: {} lépés
+semnale vocale cu poziția cursorului: {}	hangjelzések a kurzor helyével: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} szó; szerkessze a fájlt, majd futtassa a `pelicula edit-text` parancsot
+{} cuvinte scoase; {} segmente păstrate	{} szó eltávolítva; {} szakasz megtartva
+indexate {} cadre cu text	{} szöveges képkocka indexelve
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nincs találat (a klipeket előbb indexelni kell a `pelicula index` paranccsal)
+valid: fișierul este identic cu cel semnat de cheia {}…	érvényes: a fájl megegyezik a(z) {} kulccsal aláírttal…
+fișierul s-a schimbat după semnare	a fájl az aláírás után megváltozott
+manifestul a fost alterat sau nu este valid	a jegyzéket módosították, vagy érvénytelen
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Az ajánlat {} percig nyitva áll, egyetlen letöltésre. Az átvitel nincs titkosítva. A Ctrl+C bezárja.
+transfer încheiat	az átvitel befejeződött
+oferta a expirat fără transfer	az ajánlat átvitel nélkül lejárt

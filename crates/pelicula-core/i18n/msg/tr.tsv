@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	klibi bölümlere ayıracak ye
 capitole create: {}	oluşturulan bölüm: {}
 capitolele merg doar în mp4, mkv, mov sau webm	bölümler yalnızca mp4, mkv, mov veya webm içinde çalışır
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	sonuç özgünden büyük olurdu ({} → {} bayt); klip zaten kompakt
+Apăsați {}	{} tuşuna basın
+Clic pe „{}”	„{}” üzerine tıklayın
+Clic dreapta pe „{}”	„{}” üzerine sağ tıklayın
+Dublu clic pe „{}”	„{}” üzerine çift tıklayın
+Clic în zona încadrată	Çerçeveli alana tıklayın
+Clic dreapta în zona încadrată	Çerçeveli alana sağ tıklayın
+Dublu clic în zona încadrată	Çerçeveli alana çift tıklayın
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Tıklama alanı kırmızıyla çerçevelenir; bulunan hassas veriler örtülür. Paylaşmadan önce kılavuzu kontrol edin.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	adıma çevrilecek tıklama veya tuş bulunamadı; --clicks ile kaydedin
+Ghid: {}	Kılavuz: {}
+Ghid pas cu pas	Adım adım kılavuz
+nu am putut măsura calitatea (FFmpeg: {})	kalite ölçülemedi (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	algısal puan yazılım kodlayıcı gerektirir (x264, x265 veya av1)
+scorul cerut trebuie să fie între 1 și 100	istenen puan 1 ile 100 arasında olmalıdır
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg'de libvmaf yok: SSIM kullanıyorum ve istenen puan SSIM yüzdesi olarak okunur (örneğin 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	aralık 0,5 ile 3600 saniye arasında olmalıdır
+indexarea cere tesseract (OCR), care nu este instalat	dizinleme için kurulu olmayan tesseract (OCR) gerekir
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	{} imza anahtarı bozuk; yenisini oluşturmak için silin (eski bildirimler doğrulanabilir kalır)
+nu pot genera cheia: {}	anahtar üretilemiyor: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	köken bildirimi bulunamadı; önce `pelicula sign` ile imzalayın
+manifestul de proveniență nu poate fi citit	köken bildirimi okunamıyor
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	düzenlenen metinde orijinalde olmayan sözcükler var („{}” sonrasında); yalnızca silme yapılabilir
+nu am găsit cuvinte în clip	klipte sözcük bulunamadı
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	klibin sözcükleri bulunamadı; önce `pelicula words` çalıştırın
+nu am găsit nimic de șters	silinecek bir şey bulunamadı
+nu a rămas nimic din clip: nu pot crea un clip gol	klipten hiçbir şey kalmayacak: boş klip oluşturamam
+nu pot găsi un nume liber pentru fișier	dosya için boş bir ad bulunamıyor
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	geçersiz bilet; biçim pelicula://adres:bağlantınoktası/jeton#parmakizi
+nu mă pot conecta la {}: {}	{} adresine bağlanılamıyor: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	teklif bileti reddetti (yanlış veya zaten kullanılmış jeton)
+transferul s-a întrerupt după {} din {} octeți	aktarım {} / {} bayttan sonra kesildi
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	alınan dosyanın parmak izi biletle uyuşmuyor; dosya silindi
+nu am găsit {}	{} bulunamadı
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window bu kipte etkisizdir: kayıt duraklatılamaz
+Paza ferestrelor nu este disponibilă: {}	Pencere bekçisi kullanılamıyor: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} parçalarda{}
+ (ținta nu a fost atinsă)	 (hedefe ulaşılamadı)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract eksik: adımların etiketi yok ve karelerdeki hassas veriler ÖRTÜLMEZ
+ghid creat: {} pași	kılavuz oluşturuldu: {} adım
+semnale vocale cu poziția cursorului: {}	imleç konumlu sesli işaretler: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} sözcük; dosyayı düzenleyin ve `pelicula edit-text` çalıştırın
+{} cuvinte scoase; {} segmente păstrate	{} sözcük çıkarıldı; {} parça korundu
+indexate {} cadre cu text	metinli {} kare dizinlendi
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	eşleşme yok (klipler önce `pelicula index` ile dizinlenmelidir)
+valid: fișierul este identic cu cel semnat de cheia {}…	geçerli: dosya {} anahtarıyla imzalananla aynı…
+fișierul s-a schimbat după semnare	dosya imzadan sonra değişti
+manifestul a fost alterat sau nu este valid	bildirim değiştirilmiş veya geçerli değil
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Teklif {} dk açık, tek indirme için. Aktarım şifreli değildir. Ctrl+C kapatır.
+transfer încheiat	aktarım tamamlandı
+oferta a expirat fără transfer	teklif aktarım olmadan zaman aşımına uğradı

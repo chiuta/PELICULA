@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	klipni bölüklerge ayırmaq i
 capitole create: {}	yaratılğan bölükler: {}
 capitolele merg doar în mp4, mkv, mov sau webm	bölükler yalñız mp4, mkv, mov yaki webm içinde çalışa
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	netice asılından büyük olur edi ({} → {} bayt); klip endi de kompakt
+Apăsați {}	{} tuşuna basıñız
+Clic pe „{}”	„{}” üzerine çertiñiz
+Clic dreapta pe „{}”	„{}” üzerine oñ çertiñiz
+Dublu clic pe „{}”	„{}” üzerine eki kere çertiñiz
+Clic în zona încadrată	Çerçevelengen yerge çertiñiz
+Clic dreapta în zona încadrată	Çerçevelengen yerge oñ çertiñiz
+Dublu clic în zona încadrată	Çerçevelengen yerge eki kere çertiñiz
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Çertüv yeri qırmızı çerçevelengen; tapılğan hassas malümat örtülgen. Bölüşmezden evel qılavuznı teşkeriñiz.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	adımğa çevirilecek çertüv yaki tuş tapılmadı; --clicks ile yazıñız
+Ghid: {}	Qılavuz: {}
+Ghid pas cu pas	Adım-adım qılavuz
+nu am putut măsura calitatea (FFmpeg: {})	sıfat ölçülmedi (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	algılav balı yazılım kodlayıcısını talap etä (x264, x265 yaki av1)
+scorul cerut trebuie să fie între 1 și 100	soralğan bal 1 ile 100 arasında olmalı
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg-te libvmaf yoq: SSIM qullanam, soralğan bal SSIM yüzdesi olaraq oqulır (meselâ 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	aralıq 0,5 ile 3600 saniye arasında olmalı
+indexarea cere tesseract (OCR), care nu este instalat	indekslev kurulmağan tesseract-nı (OCR) talap etä
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	{} imza açarı bozuq; yenisini yaratmaq içün silmeñiz (eski manifestler tekşerilebilir qalır)
+nu pot genera cheia: {}	açar yaratılamay: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	kelip çıqışı manifesti tapılmadı; evel `pelicula sign` ile imzalañız
+manifestul de proveniență nu poate fi citit	kelip çıqışı manifesti oqulamay
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	tüzetilgen metinde aslında olmağan sözler bar („{}” soñra); faqat silmek mümkün
+nu am găsit cuvinte în clip	klipte söz tapılmadı
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	klipniñ sözleri tapılmadı; evel `pelicula words` çalıştırıñız
+nu am găsit nimic de șters	silinecek bir şey tapılmadı
+nu a rămas nimic din clip: nu pot crea un clip gol	klipten bir şey qalmaz edi: boş klip yaratılamay
+nu pot găsi un nume liber pentru fișier	fayl içün serbest at tapılamay
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	yaramaz bilet; şekil pelicula://adres:port/jeton#barmaqizi
+nu mă pot conecta la {}: {}	{} adresine bağlanılamay: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	teklif biletni qabul etmedi (yañlış yaki evelden qullanılğan jeton)
+transferul s-a întrerupt după {} din {} octeți	aktarım {} / {} baytnen soñ üzüldi
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	alınğan faylnıñ barmaq izi biletke uymay; fayl silindi
+nu am găsit {}	{} tapılmadı
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window bu rejimde tesirsiz: yazma toqtatılamay
+Paza ferestrelor nu este disponibilă: {}	Penceler közetçisi mevcut degil: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} parçalarda{}
+ (ținta nu a fost atinsă)	 (maqsat yetilmedi)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract yoq: adımlarnıñ etiketleri yoq, kadrlardaki hassas malümat ÖRTÜLMEY
+ghid creat: {} pași	qılavuz yaratıldı: {} adım
+semnale vocale cu poziția cursorului: {}	imleç yerli ses işaretleri: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} söz; faylnı tüzetiñiz ve `pelicula edit-text` çalıştırıñız
+{} cuvinte scoase; {} segmente păstrate	{} söz çıqarıldı; {} parça saqlandı
+indexate {} cadre cu text	metinli {} kadr indekslendi
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	oluş yoq (kliplerni evel `pelicula index` ile indekslemek kerek)
+valid: fișierul este identic cu cel semnat de cheia {}…	yaramlı: fayl {} açarı ile imzalanğanı ile bir…
+fișierul s-a schimbat după semnare	fayl imzadan soñ deñişti
+manifestul a fost alterat sau nu este valid	manifest deñiştirilgen yaki yaramaz
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Teklif {} daqiqa açıq, bir yüklemek içün. Aktarım şifrelenmegen. Ctrl+C onı qapatır.
+transfer încheiat	aktarım tamamlandı
+oferta a expirat fără transfer	teklif aktarımsız vaqtı keçti

@@ -441,3 +441,53 @@ nu am găsit unde să împart clipul în capitole	nu am găsit unde să împart 
 capitole create: {}	capitole create: {}
 capitolele merg doar în mp4, mkv, mov sau webm	capitolele merg doar în mp4, mkv, mov sau webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact
+Apăsați {}	Apăsați {}
+Clic pe „{}”	Clic pe „{}”
+Clic dreapta pe „{}”	Clic dreapta pe „{}”
+Dublu clic pe „{}”	Dublu clic pe „{}”
+Clic în zona încadrată	Clic în zona încadrată
+Clic dreapta în zona încadrată	Clic dreapta în zona încadrată
+Dublu clic în zona încadrată	Dublu clic în zona încadrată
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks
+Ghid: {}	Ghid: {}
+Ghid pas cu pas	Ghid pas cu pas
+nu am putut măsura calitatea (FFmpeg: {})	nu am putut măsura calitatea (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	scorul perceptual cere un codificator software (x264, x265 sau av1)
+scorul cerut trebuie să fie între 1 și 100	scorul cerut trebuie să fie între 1 și 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	intervalul trebuie să fie între 0,5 și 3600 de secunde
+indexarea cere tesseract (OCR), care nu este instalat	indexarea cere tesseract (OCR), care nu este instalat
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)
+nu pot genera cheia: {}	nu pot genera cheia: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`
+manifestul de proveniență nu poate fi citit	manifestul de proveniență nu poate fi citit
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri
+nu am găsit cuvinte în clip	nu am găsit cuvinte în clip
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`
+nu am găsit nimic de șters	nu am găsit nimic de șters
+nu a rămas nimic din clip: nu pot crea un clip gol	nu a rămas nimic din clip: nu pot crea un clip gol
+nu pot găsi un nume liber pentru fișier	nu pot găsi un nume liber pentru fișier
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	bilet invalid; forma este pelicula://adresă:port/jeton#amprentă
+nu mă pot conecta la {}: {}	nu mă pot conecta la {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	oferta a refuzat biletul (jeton greșit sau deja folosit)
+transferul s-a întrerupt după {} din {} octeți	transferul s-a întrerupt după {} din {} octeți
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	amprenta fișierului primit nu corespunde biletului; fișierul a fost șters
+nu am găsit {}	nu am găsit {}
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză
+Paza ferestrelor nu este disponibilă: {}	Paza ferestrelor nu este disponibilă: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} pe fragmente{}
+ (ținta nu a fost atinsă)	 (ținta nu a fost atinsă)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite
+ghid creat: {} pași	ghid creat: {} pași
+semnale vocale cu poziția cursorului: {}	semnale vocale cu poziția cursorului: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} cuvinte; editați fișierul și rulați `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	{} cuvinte scoase; {} segmente păstrate
+indexate {} cadre cu text	indexate {} cadre cu text
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	valid: fișierul este identic cu cel semnat de cheia {}…
+fișierul s-a schimbat după semnare	fișierul s-a schimbat după semnare
+manifestul a fost alterat sau nu este valid	manifestul a fost alterat sau nu este valid
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.
+transfer încheiat	transfer încheiat
+oferta a expirat fără transfer	oferta a expirat fără transfer

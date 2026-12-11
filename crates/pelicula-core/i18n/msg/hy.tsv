@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	չգտա, թե որտեղ բա
 capitole create: {}	ստեղծված գլուխներ՝ {}
 capitolele merg doar în mp4, mkv, mov sau webm	գլուխները աշխատում են միայն mp4, mkv, mov կամ webm ձևաչափով
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	արդյունքը կլիներ սկզբնականից մեծ ({} → {} բայթ), կլիպն արդեն կոմպակտ է
+Apăsați {}	Սեղմեք {}
+Clic pe „{}”	Սեղմեք «{}»-ի վրա
+Clic dreapta pe „{}”	Աջ սեղմեք «{}»-ի վրա
+Dublu clic pe „{}”	Կրկնակի սեղմեք «{}»-ի վրա
+Clic în zona încadrată	Սեղմեք շրջանակված տարածքում
+Clic dreapta în zona încadrată	Աջ սեղմեք շրջանակված տարածքում
+Dublu clic în zona încadrată	Կրկնակի սեղմեք շրջանակված տարածքում
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Սեղմման տարածքը շրջանակված է կարմիրով, գտնված զգայուն տվյալները ծածկված են։ Ստուգեք ուղեցույցը՝ նախքան կիսվելը։
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	քայլերի վերածելու համար սեղմումներ կամ ստեղներ չեն գտնվել. ձայնագրեք --clicks-ով
+Ghid: {}	Ուղեցույց՝ {}
+Ghid pas cu pas	Քայլ առ քայլ ուղեցույց
+nu am putut măsura calitatea (FFmpeg: {})	չհաջողվեց չափել որակը (FFmpeg՝ {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	ընկալման գնահատականը պահանջում է ծրագրային կոդավորիչ (x264, x265 կամ av1)
+scorul cerut trebuie să fie între 1 și 100	պահանջվող գնահատականը պետք է լինի 1-ից 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg-ում libvmaf չկա. օգտագործում եմ SSIM, իսկ պահանջվող գնահատականը կարդացվում է որպես SSIM տոկոս (օրինակ՝ 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	միջակայքը պետք է լինի 0,5-ից 3600 վայրկյան
+indexarea cere tesseract (OCR), care nu este instalat	ինդեքսավորումը պահանջում է tesseract (OCR), որը տեղադրված չէ
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	{} ստորագրման բանալին վնասված է. ջնջեք այն՝ նորը ստեղծելու համար (հին մանիֆեստները մնում են ստուգելի)
+nu pot genera cheia: {}	հնարավոր չէ ստեղծել բանալի՝ {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	ծագման մանիֆեստը չի գտնվել. նախ ստորագրեք `pelicula sign`-ով
+manifestul de proveniență nu poate fi citit	ծագման մանիֆեստը հնարավոր չէ կարդալ
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	խմբագրված տեքստում կան բառեր, որոնք բնօրինակում չկան («{}»-ից հետո). հնարավոր է միայն ջնջել
+nu am găsit cuvinte în clip	կլիպում բառեր չեն գտնվել
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	կլիպի բառերը չեն գտնվել. նախ գործարկեք `pelicula words`
+nu am găsit nimic de șters	ջնջելու բան չի գտնվել
+nu a rămas nimic din clip: nu pot crea un clip gol	կլիպից ոչինչ չէր մնա. դատարկ կլիպ ստեղծել չեմ կարող
+nu pot găsi un nume liber pentru fișier	ֆայլի համար ազատ անուն չի գտնվում
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	անվավեր տոմս. ձևաչափը pelicula://հասցե:պորտ/նշան#մատնահետք է
+nu mă pot conecta la {}: {}	հնարավոր չէ միանալ {}-ին՝ {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	առաջարկը մերժեց տոմսը (սխալ կամ արդեն օգտագործված նշան)
+transferul s-a întrerupt după {} din {} octeți	փոխանցումը ընդհատվեց {} բայթից {}-ից հետո
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	ստացված ֆայլի մատնահետքը չի համապատասխանում տոմսին. ֆայլը ջնջվեց
+nu am găsit {}	{}-ը չի գտնվել
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window-ը այս ռեժիմում ազդեցություն չունի. ձայնագրությունը հնարավոր չէ դադարեցնել
+Paza ferestrelor nu este disponibilă: {}	Պատուհանների պահապանը հասանելի չէ՝ {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} հատվածների վրա{}
+ (ținta nu a fost atinsă)	 (նպատակին չհասավ)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract-ը բացակայում է. քայլերն առանց պիտակների են, իսկ կադրերի զգայուն տվյալները ՉԵՆ ծածկվում
+ghid creat: {} pași	ուղեցույցը ստեղծվեց՝ {} քայլ
+semnale vocale cu poziția cursorului: {}	ձայնային ազդանշաններ կուրսորի դիրքով՝ {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} բառ. խմբագրեք ֆայլը և գործարկեք `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	հեռացվեց {} բառ. պահպանվեց {} հատված
+indexate {} cadre cu text	ինդեքսավորվեց {} կադր տեքստով
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	համընկնում չկա (կլիպերը նախ պետք է ինդեքսավորել `pelicula index`-ով)
+valid: fișierul este identic cu cel semnat de cheia {}…	վավեր. ֆայլը նույնն է, ինչ {} բանալիով ստորագրվածը…
+fișierul s-a schimbat după semnare	ֆայլը փոխվել է ստորագրումից հետո
+manifestul a fost alterat sau nu este valid	մանիֆեստը փոփոխվել է կամ վավեր չէ
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Առաջարկը բաց է {} րոպե, մեկ ներբեռնման համար։ Փոխանցումը գաղտնագրված չէ։ Ctrl+C-ն փակում է այն։
+transfer încheiat	փոխանցումն ավարտվեց
+oferta a expirat fără transfer	առաջարկը ժամկետանց եղավ առանց փոխանցման

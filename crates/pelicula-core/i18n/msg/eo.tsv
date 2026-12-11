@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	mi ne trovis kie dividi la fil
 capitole create: {}	kreitaj ĉapitroj: {}
 capitolele merg doar în mp4, mkv, mov sau webm	ĉapitroj funkcias nur en mp4, mkv, mov aŭ webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	la rezulto estus pli granda ol la originalo ({} → {} bajtoj); la filmeto jam estas kompakta
+Apăsați {}	Premu {}
+Clic pe „{}”	Alklaku „{}”
+Clic dreapta pe „{}”	Dekstre alklaku „{}”
+Dublu clic pe „{}”	Duoble alklaku „{}”
+Clic în zona încadrată	Alklaku en la enkadrigita zono
+Clic dreapta în zona încadrată	Dekstre alklaku en la enkadrigita zono
+Dublu clic în zona încadrată	Duoble alklaku en la enkadrigita zono
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	La klakzono estas enkadrigita ruĝe; trovitaj sentemaj datumoj estas kovritaj. Kontrolu la gvidilon antaŭ ol dividi ĝin.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	neniuj klakoj aŭ klavoj trovitaj por fari paŝojn; registru per --clicks
+Ghid: {}	Gvidilo: {}
+Ghid pas cu pas	Paŝo post paŝo gvidilo
+nu am putut măsura calitatea (FFmpeg: {})	ne eblis mezuri la kvaliton (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	la perceptiva poentaro postulas programaran kodilon (x264, x265 aŭ av1)
+scorul cerut trebuie să fie între 1 și 100	la petita poentaro devas esti inter 1 kaj 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg ne havas libvmaf: mi uzas SSIM, kaj la petita poentaro legiĝas kiel SSIM-procento (ekzemple 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	la intervalo devas esti inter 0,5 kaj 3600 sekundoj
+indexarea cere tesseract (OCR), care nu este instalat	indeksado postulas tesseract (OCR), kiu ne estas instalita
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	la subskriba ŝlosilo {} estas difektita; forigu ĝin por krei alian (malnovaj manifestoj restas kontroleblaj)
+nu pot genera cheia: {}	ne eblas generi la ŝlosilon: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	neniu deveno-manifesto trovita; unue subskribu per `pelicula sign`
+manifestul de proveniență nu poate fi citit	la deveno-manifesto ne legeblas
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	la redaktita teksto enhavas vortojn, kiuj ne estas en la originalo (post „{}”); eblas nur forigoj
+nu am găsit cuvinte în clip	neniuj vortoj trovitaj en la videbleto
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	la vortoj de la videbleto ne troviĝis; unue rulu `pelicula words`
+nu am găsit nimic de șters	nenio forigenda troviĝis
+nu a rămas nimic din clip: nu pot crea un clip gol	nenio restus el la videbleto: mi ne povas krei malplenan videbleton
+nu pot găsi un nume liber pentru fișier	ne eblas trovi liberan nomon por la dosiero
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	nevalida bileto; la formo estas pelicula://adreso:pordo/ĵetono#fingrospuro
+nu mă pot conecta la {}: {}	ne eblas konekti al {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	la oferto rifuzis la bileton (malĝusta aŭ jam uzita ĵetono)
+transferul s-a întrerupt după {} din {} octeți	la transigo ĉesis post {} el {} bajtoj
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	la fingrospuro de la ricevita dosiero ne kongruas kun la bileto; la dosiero estis forigita
+nu am găsit {}	{} ne troviĝis
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window ne efikas en ĉi tiu reĝimo: la registrado ne povas esti paŭzigita
+Paza ferestrelor nu este disponibilă: {}	Fenestra gardisto ne disponeblas: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} sur segmentoj{}
+ (ținta nu a fost atinsă)	 (celo ne atingita)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract mankas: la paŝoj ne havas etikedojn, kaj sentemaj datumoj sur kadroj NE estas kovritaj
+ghid creat: {} pași	gvidilo kreita: {} paŝoj
+semnale vocale cu poziția cursorului: {}	voĉaj signaloj kun la pozicio de la kursoro: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} vortoj; redaktu la dosieron kaj rulu `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	{} vortoj forigitaj; {} segmentoj konservitaj
+indexate {} cadre cu text	{} kadroj kun teksto indeksitaj
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	neniu kongruo (videbletoj unue indeksendas per `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	valida: la dosiero estas identa al tiu subskribita de ŝlosilo {}…
+fișierul s-a schimbat după semnare	la dosiero ŝanĝiĝis post la subskribo
+manifestul a fost alterat sau nu este valid	la manifesto estis ŝanĝita aŭ ne estas valida
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Oferto malfermita {} min, por unu elŝuto. La transigo ne estas ĉifrita. Ctrl+C fermas ĝin.
+transfer încheiat	transigo finita
+oferta a expirat fără transfer	la oferto eksvalidiĝis sen transigo

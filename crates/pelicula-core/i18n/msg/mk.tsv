@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	не најдов каде д�
 capitole create: {}	создадени поглавја: {}
 capitolele merg doar în mp4, mkv, mov sau webm	поглавјата работат само во mp4, mkv, mov или webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	резултатот би бил поголем од оригиналот ({} → {} бајти); клипот е веќе компактен
+Apăsați {}	Притиснете {}
+Clic pe „{}”	Кликнете на „{}“
+Clic dreapta pe „{}”	Кликнете со десното копче на „{}“
+Dublu clic pe „{}”	Кликнете двапати на „{}“
+Clic în zona încadrată	Кликнете во означената област
+Clic dreapta în zona încadrată	Кликнете со десното копче во означената област
+Dublu clic în zona încadrată	Кликнете двапати во означената област
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Областа на кликот е означена со црвено; пронајдените чувствителни податоци се покриени. Проверете го водичот пред да го споделите.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	не се пронајдени кликови или копчиња за претворање во чекори; снимајте со --clicks
+Ghid: {}	Водич: {}
+Ghid pas cu pas	Водич чекор по чекор
+nu am putut măsura calitatea (FFmpeg: {})	не успеав да го измерам квалитетот (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	перцептивната оцена бара софтверски кодер (x264, x265 или av1)
+scorul cerut trebuie să fie între 1 și 100	бараната оцена мора да биде меѓу 1 и 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg нема libvmaf: користам SSIM, а бараната оцена се чита како процент SSIM (на пример 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	интервалот мора да биде меѓу 0,5 и 3600 секунди
+indexarea cere tesseract (OCR), care nu este instalat	индексирањето бара tesseract (OCR), кој не е инсталиран
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	клучот за потпишување {} е оштетен; избришете го за да создадете друг (старите манифести остануваат проверливи)
+nu pot genera cheia: {}	не можам да создадам клуч: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	не е пронајден манифест за потекло; прво потпишете со `pelicula sign`
+manifestul de proveniență nu poate fi citit	манифестот за потекло не може да се прочита
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	уредениот текст содржи зборови што ги нема во оригиналот (по „{}“); можно е само бришење
+nu am găsit cuvinte în clip	во клипот не се пронајдени зборови
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	зборовите на клипот не се пронајдени; прво извршете `pelicula words`
+nu am găsit nimic de șters	нема што да се избрише
+nu a rămas nimic din clip: nu pot crea un clip gol	од клипот ништо не би останало: не можам да создадам празен клип
+nu pot găsi un nume liber pentru fișier	не можам да најдам слободно име за датотеката
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	неважечки билет; формата е pelicula://адреса:порта/токен#отпечаток
+nu mă pot conecta la {}: {}	не можам да се поврзам со {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	понудата го одби билетот (погрешен или веќе искористен токен)
+transferul s-a întrerupt după {} din {} octeți	префрлањето е прекинато по {} од {} бајти
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	отпечатокот на примената датотека не се совпаѓа со билетот; датотеката е избришана
+nu am găsit {}	{} не е пронајдено
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window нема ефект во овој режим: снимањето не може да се паузира
+Paza ferestrelor nu este disponibilă: {}	Чуварот на прозорци не е достапен: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} по фрагментите{}
+ (ținta nu a fost atinsă)	 (целта не е постигната)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	недостасува tesseract: чекорите немаат ознаки, а чувствителните податоци на кадрите НЕ се покриваат
+ghid creat: {} pași	водичот е создаден: {} чекори
+semnale vocale cu poziția cursorului: {}	гласовни сигнали со позиција на курсорот: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} зборови; уредете ја датотеката и извршете `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	отстранети {} зборови; задржани {} фрагменти
+indexate {} cadre cu text	индексирани {} кадри со текст
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	нема совпаѓања (клиповите прво треба да се индексираат со `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	важечки: датотеката е идентична со потпишаната со клучот {}…
+fișierul s-a schimbat după semnare	датотеката се променила по потпишувањето
+manifestul a fost alterat sau nu este valid	манифестот е изменет или не е важечки
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Понудата е отворена {} мин, за едно преземање. Префрлањето не е шифрирано. Ctrl+C ја затвора.
+transfer încheiat	префрлањето е завршено
+oferta a expirat fără transfer	понудата истече без префрлање

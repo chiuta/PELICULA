@@ -65,6 +65,8 @@ struct Shared {
     low_disk: bool,
     /// Datele necesare evidențierii, lăsate de firul de supraveghere la oprire: (origine, pauze).
     capture_info: Option<((i32, i32), u32)>,
+    /// Paza ferestrelor interzise: urmărește fereastra activă și pune înregistrarea în pauză.
+    window_guard: Option<(pelicula_input::window::WindowWatcher, pelicula_input::window::Guard, Vec<String>)>,
     grab: Option<(Result<image::RgbaImage, String>, Option<Purpose>)>,
 }
 
@@ -322,6 +324,12 @@ impl App {
                         let display = screens::effective_display(&self.s.display);
                         if let Ok(l) = pelicula_input::EventLogger::start(&display, pelicula_input::LogOptions { all_keys: false, track_moves: false }) {
                             self.logger = Some((l, rec.since_capture_start().as_millis() as u64));
+                        }
+                    }
+                    g.window_guard = None;
+                    if rec.can_pause() && self.s.deny_windows.iter().any(|r| !r.trim().is_empty()) {
+                        if let Ok(w) = pelicula_input::window::WindowWatcher::connect(&screens::effective_display(&self.s.display)) {
+                            g.window_guard = Some((w, pelicula_input::window::Guard::default(), self.s.deny_windows.clone()));
                         }
                     }
                     g.rec = Some(rec);
@@ -1573,6 +1581,20 @@ fn spawn_watcher(shared: Arc<Mutex<Shared>>, ctx: egui::Context, hot_ids: [u32; 
         let Some(rec) = g.rec.as_mut() else { continue };
         let mut cancel = false;
         let mut err = None;
+        let paused_now = rec.state() == State::Paused;
+        let action = match g.window_guard.as_mut() {
+            Some((w, guard, deny)) if cfg!(all(unix, not(target_os = "macos"))) || ticks.is_multiple_of(7) => {
+                let blocked = w.active().is_some_and(|i| pelicula_input::window::matches(deny, &i));
+                guard.decide(blocked, paused_now)
+            }
+            _ => None,
+        };
+        let Some(rec) = g.rec.as_mut() else { continue };
+        match action {
+            Some(pelicula_input::window::Action::Pause) => err = rec.pause().err(),
+            Some(pelicula_input::window::Action::Resume) => err = rec.resume().err(),
+            None => {}
+        }
         match control::take() {
             Some(control::Command::Stop) => finish = true,
             Some(control::Command::Cancel) => cancel = true,

@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	нисам нашао где �
 capitole create: {}	направљено поглавља: {}
 capitolele merg doar în mp4, mkv, mov sau webm	поглавља раде само у mp4, mkv, mov или webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	резултат би био већи од оригинала ({} → {} бајтова); клип је већ компактан
+Apăsați {}	Притисните {}
+Clic pe „{}”	Кликните на „{}“
+Clic dreapta pe „{}”	Кликните десним тастером на „{}“
+Dublu clic pe „{}”	Двапут кликните на „{}“
+Clic în zona încadrată	Кликните у уоквирену област
+Clic dreapta în zona încadrată	Кликните десним тастером у уоквирену област
+Dublu clic în zona încadrată	Двапут кликните у уоквирену област
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Област клика је уоквирена црвено; пронађени осетљиви подаци су прекривени. Проверите водич пре дељења.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	нема кликова ни тастера за претварање у кораке; снимајте са --clicks
+Ghid: {}	Водич: {}
+Ghid pas cu pas	Водич корак по корак
+nu am putut măsura calitatea (FFmpeg: {})	није могуће измерити квалитет (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	перцептивна оцена тражи софтверски кодер (x264, x265 или av1)
+scorul cerut trebuie să fie între 1 și 100	тражена оцена мора бити између 1 и 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg нема libvmaf: користим SSIM, а тражена оцена се чита као проценат SSIM-а (на пример 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	интервал мора бити између 0,5 и 3600 секунди
+indexarea cere tesseract (OCR), care nu este instalat	индексирање тражи tesseract (OCR), који није инсталиран
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	кључ за потписивање {} је оштећен; обришите га да бисте направили други (стари манифести остају проверљиви)
+nu pot genera cheia: {}	није могуће генерисати кључ: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	манифест порекла није пронађен; прво потпишите командом `pelicula sign`
+manifestul de proveniență nu poate fi citit	манифест порекла није могуће прочитати
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	уређени текст садржи речи којих нема у оригиналу (после „{}“); могуће је само брисање
+nu am găsit cuvinte în clip	у клипу нису пронађене речи
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	речи клипа нису пронађене; прво покрените `pelicula words`
+nu am găsit nimic de șters	није пронађено ништа за брисање
+nu a rămas nimic din clip: nu pot crea un clip gol	од клипа не би остало ништа: не могу да направим празан клип
+nu pot găsi un nume liber pentru fișier	није могуће наћи слободан назив датотеке
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	неважећа карта; облик је pelicula://адреса:порт/токен#отисак
+nu mă pot conecta la {}: {}	није могуће повезати се на {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	понуда је одбила карту (погрешан или већ употребљен токен)
+transferul s-a întrerupt după {} din {} octeți	пренос је прекинут после {} од {} бајтова
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	отисак примљене датотеке не одговара карти; датотека је обрисана
+nu am găsit {}	{} није пронађено
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window нема ефекта у овом режиму: снимање се не може паузирати
+Paza ferestrelor nu este disponibilă: {}	Чувар прозора није доступан: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} на одсечцима{}
+ (ținta nu a fost atinsă)	 (циљ није постигнут)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	недостаје tesseract: кораци немају ознаке, а осетљиви подаци на кадровима НИСУ прекривени
+ghid creat: {} pași	водич направљен: {} корака
+semnale vocale cu poziția cursorului: {}	гласовни сигнали са положајем курсора: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} речи; уредите датотеку и покрените `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	уклоњено {} речи; задржано {} одсечака
+indexate {} cadre cu text	индексирано {} кадрова са текстом
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	нема поклапања (клипове прво треба индексирати командом `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	важеће: датотека је идентична оној потписаној кључем {}…
+fișierul s-a schimbat după semnare	датотека се променила после потписивања
+manifestul a fost alterat sau nu este valid	манифест је измењен или није важећи
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Понуда је отворена {} мин, за једно преузимање. Пренос није шифрован. Ctrl+C је затвара.
+transfer încheiat	пренос завршен
+oferta a expirat fără transfer	понуда је истекла без преноса

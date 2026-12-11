@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	не нашёл, где раз
 capitole create: {}	создано глав: {}
 capitolele merg doar în mp4, mkv, mov sau webm	главы работают только в mp4, mkv, mov или webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	результат получился бы больше оригинала ({} → {} байт); клип уже компактен
+Apăsați {}	Нажмите {}
+Clic pe „{}”	Щёлкните «{}»
+Clic dreapta pe „{}”	Щёлкните правой кнопкой «{}»
+Dublu clic pe „{}”	Дважды щёлкните «{}»
+Clic în zona încadrată	Щёлкните в обведённой области
+Clic dreapta în zona încadrată	Щёлкните правой кнопкой в обведённой области
+Dublu clic în zona încadrată	Дважды щёлкните в обведённой области
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Область щелчка обведена красным; найденные конфиденциальные данные закрыты. Проверьте руководство, прежде чем делиться им.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	не найдено щелчков и клавиш для превращения в шаги; записывайте с --clicks
+Ghid: {}	Руководство: {}
+Ghid pas cu pas	Пошаговое руководство
+nu am putut măsura calitatea (FFmpeg: {})	не удалось измерить качество (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	перцептивная оценка требует программного кодировщика (x264, x265 или av1)
+scorul cerut trebuie să fie între 1 și 100	запрошенная оценка должна быть от 1 до 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	В FFmpeg нет libvmaf: использую SSIM, а запрошенная оценка читается как процент SSIM (например, 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	интервал должен быть от 0,5 до 3600 секунд
+indexarea cere tesseract (OCR), care nu este instalat	для индексации нужен tesseract (OCR), который не установлен
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	ключ подписи {} повреждён; удалите его, чтобы создать другой (старые манифесты остаются проверяемыми)
+nu pot genera cheia: {}	не удаётся создать ключ: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	манифест происхождения не найден; сначала подпишите командой `pelicula sign`
+manifestul de proveniență nu poate fi citit	манифест происхождения не читается
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	в изменённом тексте есть слова, которых нет в оригинале (после «{}»); возможно только удаление
+nu am găsit cuvinte în clip	в ролике не найдено слов
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	слова ролика не найдены; сначала выполните `pelicula words`
+nu am găsit nimic de șters	нечего удалять
+nu a rămas nimic din clip: nu pot crea un clip gol	от ролика ничего не осталось бы: пустой ролик создать нельзя
+nu pot găsi un nume liber pentru fișier	не удаётся найти свободное имя файла
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	недействительный билет; формат pelicula://адрес:порт/токен#отпечаток
+nu mă pot conecta la {}: {}	не удаётся подключиться к {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	предложение отклонило билет (неверный или уже использованный токен)
+transferul s-a întrerupt după {} din {} octeți	передача прервана после {} из {} байт
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	отпечаток полученного файла не совпадает с билетом; файл удалён
+nu am găsit {}	{} не найдено
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window не действует в этом режиме: запись нельзя приостановить
+Paza ferestrelor nu este disponibilă: {}	Страж окон недоступен: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} на фрагментах{}
+ (ținta nu a fost atinsă)	 (цель не достигнута)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract отсутствует: у шагов нет подписей, а конфиденциальные данные на кадрах НЕ закрываются
+ghid creat: {} pași	руководство создано: {} шагов
+semnale vocale cu poziția cursorului: {}	голосовые сигналы с позицией курсора: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} слов; отредактируйте файл и выполните `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	удалено слов: {}; сохранено фрагментов: {}
+indexate {} cadre cu text	проиндексировано кадров с текстом: {}
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	совпадений нет (ролики сначала нужно проиндексировать командой `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	верно: файл совпадает с подписанным ключом {}…
+fișierul s-a schimbat după semnare	файл изменился после подписи
+manifestul a fost alterat sau nu este valid	манифест изменён или недействителен
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Предложение открыто {} мин, для одной загрузки. Передача не шифруется. Ctrl+C закрывает его.
+transfer încheiat	передача завершена
+oferta a expirat fără transfer	предложение истекло без передачи

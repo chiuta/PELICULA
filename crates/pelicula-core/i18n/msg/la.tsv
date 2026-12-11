@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	non inveni ubi cinema in capit
 capitole create: {}	capita creata: {}
 capitolele merg doar în mp4, mkv, mov sau webm	capita tantum in mp4, mkv, mov vel webm operantur
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	eventus maior esset quam exemplar ({} → {} octeti); cinema iam compactum est
+Apăsați {}	Preme {}
+Clic pe „{}”	Clicca „{}”
+Clic dreapta pe „{}”	Clicca dextra „{}”
+Dublu clic pe „{}”	Bis clicca „{}”
+Clic în zona încadrată	Clicca in area circumscripta
+Clic dreapta în zona încadrată	Clicca dextra in area circumscripta
+Dublu clic în zona încadrată	Bis clicca in area circumscripta
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Area clicandi rubro circumscripta est; data sensibilia inventa velantur. Duc inspice antequam communices.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	nulli clicci aut claves inventi ad gradus faciendos; cum --clicks inscribe
+Ghid: {}	Dux: {}
+Ghid pas cu pas	Dux gradatim
+nu am putut măsura calitatea (FFmpeg: {})	qualitas metiri non potuit (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	aestimatio perceptualis codificatorem programmaticum requirit (x264, x265 aut av1)
+scorul cerut trebuie să fie între 1 și 100	aestimatio postulata inter 1 et 100 esse debet
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg libvmaf non habet: SSIM adhibeo, et aestimatio postulata ut centesima SSIM legitur (exempli gratia 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	intervallum inter 0,5 et 3600 secunda esse debet
+indexarea cere tesseract (OCR), care nu este instalat	indicatio tesseract (OCR) requirit, quod non installatum est
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	clavis subscriptionis {} corrupta est; dele eam ut aliam crees (manifesta vetera verificabilia manent)
+nu pot genera cheia: {}	clavis generari non potest: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	manifestum originis non inventum est; prius subscribe per `pelicula sign`
+manifestul de proveniență nu poate fi citit	manifestum originis legi non potest
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	textus emendatus verba continet quae in exemplari non sunt (post „{}”); solae deletiones possibiles sunt
+nu am găsit cuvinte în clip	nulla verba in segmento inventa
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	verba segmenti non inventa; prius `pelicula words` curre
+nu am găsit nimic de șters	nihil delendum inventum est
+nu a rămas nimic din clip: nu pot crea un clip gol	nihil de segmento remaneret: segmentum vacuum creare non possum
+nu pot găsi un nume liber pentru fișier	nomen liberum pro plica inveniri non potest
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	tessera invalida; forma est pelicula://inscriptio:porta/signum#vestigium
+nu mă pot conecta la {}: {}	cum {} coniungi non potest: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	oblatio tesseram recusavit (signum falsum aut iam usum)
+transferul s-a întrerupt după {} din {} octeți	translatio post {} ex {} octetis interrupta est
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	vestigium plicae acceptae cum tessera non congruit; plica deleta est
+nu am găsit {}	{} non inventum
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window in hoc modo nihil efficit: inscriptio intermitti non potest
+Paza ferestrelor nu este disponibilă: {}	Custos fenestrarum non praesto est: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} in partibus{}
+ (ținta nu a fost atinsă)	 (meta non attingitur)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract deest: gradus titulos non habent et data sensibilia in tabulis NON velantur
+ghid creat: {} pași	dux creatus: {} gradus
+semnale vocale cu poziția cursorului: {}	signa vocalia cum positione cursoris: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} verba; plicam emenda et `pelicula edit-text` curre
+{} cuvinte scoase; {} segmente păstrate	{} verba remota; {} partes servatae
+indexate {} cadre cu text	{} tabulae cum textu indicatae
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nulla congruentia (segmenta prius per `pelicula index` indicanda sunt)
+valid: fișierul este identic cu cel semnat de cheia {}…	validum: plica eadem est ac illa clave {} subscripta…
+fișierul s-a schimbat după semnare	plica post subscriptionem mutata est
+manifestul a fost alterat sau nu este valid	manifestum mutatum est aut validum non est
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Oblatio {} min aperta, ad unam tantum descarcationem. Translatio non est cryptata. Ctrl+C eam claudit.
+transfer încheiat	translatio perfecta
+oferta a expirat fără transfer	oblatio sine translatione exspiravit

@@ -2,6 +2,17 @@
 
 ## Nepublicat
 
+- **Opt funcții noi** (din recenzia comparativă):
+  - `compact --score N` / `--crf N`: alege CRF-ul cel mai mare care atinge scorul pe 1–3 fragmente (căutare binară). **Verificat doar cu SSIM**: FFmpeg-ul din mediul de test nu are libvmaf, deci calea VMAF nu a rulat niciodată; fără libvmaf se folosește SSIM și se avertizează.
+  - `record --deny-window TEXT` (și `deny_windows` în setări): pune înregistrarea în pauză cât fereastra activă conține textul (titlu sau clasă) și o reia singură. Verificat pe X11 (Xvfb); codul pentru Windows și macOS nu a fost rulat.
+  - `pelicula guide`: ghid pas cu pas (HTML autonom sau `--markdown`) din clicurile și tastele înregistrate, cu cadre, zona clicului încadrată, etichete prin OCR și date sensibile acoperite. Tastele tipărite nu intră niciodată.
+  - `pelicula words` + `edit-text`: transcriere cu timpi pe cuvânt (whisper.cpp), editare ștergând cuvinte din text sau `--fillers`; nedistructiv, doar ștergeri.
+  - `pelicula index` + `find`: căutare în textul de pe ecran al clipurilor (OCR); cuvintele sensibile nu intră în index.
+  - `zoom --voice`: apropie și la „aici”, „look here” etc. din narațiune.
+  - `pelicula sign` / `verify`: amprentă SHA-256 și pași declarați, semnate Ed25519 cu o cheie locală. **Nu este C2PA** și nu dovedește autorul.
+  - `pelicula ticket` / `fetch`: transfer direct, o singură descărcare, cu amprentă verificată. Fără NAT traversal, fără criptare.
+  Mesajele noi sunt traduse în toate cele 27 de limbi (AI-asistat, fără verificare nativă).
+
 - **Audit adversarial, reparații**: montajul și scoaterea pauzelor se fac acum într-o singură trecere (500 de segmente în 129 MB; înainte, 60 de segmente dintr-un clip de 20 de minute în 160×120 foloseau 1,9 GB), cu intervale semideschise și marcaje de timp deplasate exact (audio și video rămân sincrone); grafurile lungi merg printr-un fișier script, nu ca argument. `redact` analizează tot clipul (înainte, doar primele 30 de minute, fără avertisment) și ține cadrele într-un director privat 0700. `pair`: cota se scade atomic (două încărcări simultane o puteau depăși), încărcările cu același nume nu mai împart un fișier, fișierele se creează direct cu 0600, textele din pagină sunt escapate, jetonul se compară în timp constant. Nume de fișier care încep cu „-” merg în `compact`, `chapters`, `redact` și `zoom`. `compact` refuză un rezultat mai mare decât originalul și nu mai rupe parametrii x265 cu o cale Windows. Buton „Capitole” în interfață.
 
 - **`pelicula chapters`**: împarte un clip în capitole după schimbările de scenă (euristic, titluri „Capitolul N”), fără recodificare; scrie capitolele în fișier și un `.vtt` alăturat. Funcționează în mp4, mkv, mov și webm. Verificat pe un clip cu 3 scene.

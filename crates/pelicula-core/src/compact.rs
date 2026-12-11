@@ -42,11 +42,15 @@ pub struct Options {
     pub target_mib: Option<u32>,
     /// Reduce zgomotul (utilă pentru cameră); degradează textul fin, deci nu e implicită.
     pub denoise: bool,
+    /// Calitate constantă (CRF) impusă; are prioritate față de profilul ales automat. Ignorată când există o dimensiune țintă.
+    pub crf: Option<u8>,
+    /// Scor perceptual cerut (VMAF 0–100; cu SSIM de rezervă, procent SSIM): programul caută cea mai mare compresie care îl păstrează.
+    pub score: Option<f64>,
 }
 
 impl Default for Options {
     fn default() -> Options {
-        Options { codec: Codec::Auto, target_mib: None, denoise: false }
+        Options { codec: Codec::Auto, target_mib: None, denoise: false, crf: None, score: None }
     }
 }
 
@@ -122,9 +126,9 @@ fn profile(activity: f64) -> (&'static str, u8) {
     }
 }
 
-/// Alege codecul, profilul și parametrii. Funcție pură: se testează fără FFmpeg.
-pub fn plan(a: &Analysis, o: &Options, caps: &Caps, passlog: &str) -> Result<Plan> {
-    let codec = match o.codec {
+/// Rezolvă `Auto` și verifică disponibilitatea codecului cerut.
+pub fn pick_codec(want: Codec, caps: &Caps) -> Result<Codec> {
+    Ok(match want {
         Codec::Auto => {
             if caps.x265 {
                 Codec::X265
@@ -141,7 +145,12 @@ pub fn plan(a: &Analysis, o: &Options, caps: &Caps, passlog: &str) -> Result<Pla
         Codec::Av1 if caps.av1 => Codec::Av1,
         Codec::Hw if caps.hw.is_some() => Codec::Hw,
         _ => bail!("{}", tr!("codificatorul cerut nu este disponibil în FFmpeg")),
-    };
+    })
+}
+
+/// Alege codecul, profilul și parametrii. Funcție pură: se testează fără FFmpeg.
+pub fn plan(a: &Analysis, o: &Options, caps: &Caps, passlog: &str) -> Result<Plan> {
+    let codec = pick_codec(o.codec, caps)?;
     let (name, level) = profile(a.activity);
     let level = level as usize;
     let fps = a.fps.clamp(1.0, 120.0);
@@ -181,7 +190,7 @@ pub fn plan(a: &Analysis, o: &Options, caps: &Caps, passlog: &str) -> Result<Pla
         let mut v = common.clone();
         match codec {
             Codec::X265 => {
-                let crf = [27, 25, 23][level];
+                let crf = o.crf.unwrap_or([27, 25, 23][level]);
                 let preset = ["slow", "slow", "medium"][level];
                 let psy = ["1.0", "1.5", "2.0"][level];
                 let mut params = format!("aq-mode=3:psy-rd={psy}:rc-lookahead=60:keyint={gop}:min-keyint=1:bframes=6:no-sao=0");
@@ -196,7 +205,7 @@ pub fn plan(a: &Analysis, o: &Options, caps: &Caps, passlog: &str) -> Result<Pla
                 v.extend([s("-x265-params"), params]);
             }
             Codec::X264 => {
-                let crf = [23, 21, 19][level];
+                let crf = o.crf.unwrap_or([23, 21, 19][level]);
                 let tune = ["stillimage", "film", "film"][level];
                 v.extend([s("-c:v"), s("libx264"), s("-preset"), s("slower"), s("-tune"), s(tune), s("-g"), s(gop), s("-bf"), s(5)]);
                 match video_kbps {
@@ -208,7 +217,7 @@ pub fn plan(a: &Analysis, o: &Options, caps: &Caps, passlog: &str) -> Result<Pla
                 }
             }
             Codec::Av1 => {
-                let crf = [36, 34, 31][level];
+                let crf = o.crf.unwrap_or([36, 34, 31][level]);
                 v.extend([s("-c:v"), s("libsvtav1"), s("-preset"), s(5), s("-g"), s(gop)]);
                 match video_kbps {
                     Some(k) => v.extend([s("-b:v"), format!("{k}k")]),
@@ -302,6 +311,8 @@ pub struct Report {
     pub profile: &'static str,
     pub before: u64,
     pub after: u64,
+    /// CRF folosit și scorul perceptual măsurat pe fragmente, când s-a cerut `score`.
+    pub chosen: Option<crate::perceptual::Choice>,
 }
 
 fn run_pass(ffmpeg: &Path, input: &Path, args: &[String], out: &str, cwd: &Path) -> Result<()> {
@@ -331,6 +342,17 @@ pub fn compact(ffmpeg: &Path, src: &Path, o: &Options) -> Result<Report> {
 fn compact_once(ffmpeg: &Path, src: &Path, o: &Options) -> Result<Report> {
     let a = analyze(ffmpeg, src)?;
     let caps = detect_caps(ffmpeg);
+    let mut o = o.clone();
+    let mut chosen = None;
+    if let Some(target) = o.score {
+        if o.target_mib.is_none() {
+            let codec = pick_codec(o.codec, &caps)?;
+            let c = crate::perceptual::choose_crf(ffmpeg, src, &a, codec, target)?;
+            o.crf = Some(c.crf);
+            chosen = Some(c);
+        }
+    }
+    let o = &o;
     // Statisticile celor două treceri stau într-un director privat, sub un nume relativ simplu: o cale Windows (`C:\...`)
     // ar rupe parametrul x265, care separă valorile cu „:”. Intrarea și ieșirea sunt căi absolute, deci schimbarea
     // directorului de lucru nu le atinge.
@@ -362,7 +384,7 @@ fn compact_once(ffmpeg: &Path, src: &Path, o: &Options) -> Result<Report> {
         bail!("{}", tr!("rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact", before, after));
     }
     crate::config::restrict(&dst);
-    Ok(Report { dst, codec: plan.codec, profile: plan.profile, before, after })
+    Ok(Report { dst, codec: plan.codec, profile: plan.profile, before, after, chosen })
 }
 
 #[cfg(test)]

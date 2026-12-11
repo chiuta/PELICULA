@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	δεν βρήκα πού να 
 capitole create: {}	δημιουργήθηκαν κεφάλαια: {}
 capitolele merg doar în mp4, mkv, mov sau webm	τα κεφάλαια λειτουργούν μόνο σε mp4, mkv, mov ή webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	το αποτέλεσμα θα ήταν μεγαλύτερο από το πρωτότυπο ({} → {} byte)· το κλιπ είναι ήδη συμπαγές
+Apăsați {}	Πατήστε {}
+Clic pe „{}”	Κλικ στο «{}»
+Clic dreapta pe „{}”	Δεξί κλικ στο «{}»
+Dublu clic pe „{}”	Διπλό κλικ στο «{}»
+Clic în zona încadrată	Κλικ στην πλαισιωμένη περιοχή
+Clic dreapta în zona încadrată	Δεξί κλικ στην πλαισιωμένη περιοχή
+Dublu clic în zona încadrată	Διπλό κλικ στην πλαισιωμένη περιοχή
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Η περιοχή του κλικ πλαισιώνεται με κόκκινο· τα ευαίσθητα δεδομένα που βρέθηκαν καλύπτονται. Ελέγξτε τον οδηγό πριν τον μοιραστείτε.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	δεν βρέθηκαν κλικ ή πλήκτρα για μετατροπή σε βήματα· ηχογραφήστε με --clicks
+Ghid: {}	Οδηγός: {}
+Ghid pas cu pas	Οδηγός βήμα προς βήμα
+nu am putut măsura calitatea (FFmpeg: {})	δεν μετρήθηκε η ποιότητα (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	η αντιληπτική βαθμολογία απαιτεί κωδικοποιητή λογισμικού (x264, x265 ή av1)
+scorul cerut trebuie să fie între 1 și 100	η ζητούμενη βαθμολογία πρέπει να είναι από 1 έως 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	Το FFmpeg δεν έχει libvmaf: χρησιμοποιώ SSIM και η ζητούμενη βαθμολογία διαβάζεται ως ποσοστό SSIM (π.χ. 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	το διάστημα πρέπει να είναι από 0,5 έως 3600 δευτερόλεπτα
+indexarea cere tesseract (OCR), care nu este instalat	η ευρετηρίαση απαιτεί tesseract (OCR), που δεν είναι εγκατεστημένο
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	το κλειδί υπογραφής {} είναι κατεστραμμένο· διαγράψτε το για να δημιουργηθεί άλλο (τα παλιά μανιφέστα παραμένουν επαληθεύσιμα)
+nu pot genera cheia: {}	δεν είναι δυνατή η δημιουργία κλειδιού: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	δεν βρέθηκε μανιφέστο προέλευσης· υπογράψτε πρώτα με `pelicula sign`
+manifestul de proveniență nu poate fi citit	το μανιφέστο προέλευσης δεν διαβάζεται
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	το επεξεργασμένο κείμενο περιέχει λέξεις που δεν υπάρχουν στο πρωτότυπο (μετά το «{}»)· επιτρέπονται μόνο διαγραφές
+nu am găsit cuvinte în clip	δεν βρέθηκαν λέξεις στο κλιπ
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	οι λέξεις του κλιπ δεν βρέθηκαν· τρέξτε πρώτα `pelicula words`
+nu am găsit nimic de șters	δεν βρέθηκε τίποτα προς διαγραφή
+nu a rămas nimic din clip: nu pot crea un clip gol	από το κλιπ δεν θα έμενε τίποτα: δεν μπορώ να δημιουργήσω κενό κλιπ
+nu pot găsi un nume liber pentru fișier	δεν βρίσκω ελεύθερο όνομα για το αρχείο
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	μη έγκυρο εισιτήριο· η μορφή είναι pelicula://διεύθυνση:θύρα/διακριτικό#δακτυλικό
+nu mă pot conecta la {}: {}	δεν είναι δυνατή η σύνδεση με {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	η προσφορά απέρριψε το εισιτήριο (λάθος ή ήδη χρησιμοποιημένο διακριτικό)
+transferul s-a întrerupt după {} din {} octeți	η μεταφορά διακόπηκε μετά από {} από {} byte
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	το δακτυλικό αποτύπωμα του αρχείου δεν ταιριάζει με το εισιτήριο· το αρχείο διαγράφηκε
+nu am găsit {}	δεν βρέθηκε το {}
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	το --deny-window δεν έχει αποτέλεσμα σε αυτή τη λειτουργία: η εγγραφή δεν μπορεί να τεθεί σε παύση
+Paza ferestrelor nu este disponibilă: {}	Ο φρουρός παραθύρων δεν είναι διαθέσιμος: {}
+CRF {}; {} {} pe fragmente{}	CRF {}· {} {} σε τμήματα{}
+ (ținta nu a fost atinsă)	 (ο στόχος δεν επιτεύχθηκε)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	λείπει το tesseract: τα βήματα δεν έχουν ετικέτες και τα ευαίσθητα δεδομένα στα καρέ ΔΕΝ καλύπτονται
+ghid creat: {} pași	ο οδηγός δημιουργήθηκε: {} βήματα
+semnale vocale cu poziția cursorului: {}	φωνητικά σήματα με θέση δρομέα: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} λέξεις· επεξεργαστείτε το αρχείο και τρέξτε `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	αφαιρέθηκαν {} λέξεις· κρατήθηκαν {} τμήματα
+indexate {} cadre cu text	ευρετηριάστηκαν {} καρέ με κείμενο
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	καμία αντιστοιχία (τα κλιπ πρέπει πρώτα να ευρετηριαστούν με `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	έγκυρο: το αρχείο είναι ίδιο με αυτό που υπέγραψε το κλειδί {}…
+fișierul s-a schimbat după semnare	το αρχείο άλλαξε μετά την υπογραφή
+manifestul a fost alterat sau nu este valid	το μανιφέστο τροποποιήθηκε ή δεν είναι έγκυρο
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Η προσφορά είναι ανοιχτή {} λεπτά, για μία λήψη. Η μεταφορά δεν είναι κρυπτογραφημένη. Το Ctrl+C την κλείνει.
+transfer încheiat	η μεταφορά ολοκληρώθηκε
+oferta a expirat fără transfer	η προσφορά έληξε χωρίς μεταφορά

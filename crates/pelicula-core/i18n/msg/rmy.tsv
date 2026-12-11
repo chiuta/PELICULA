@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	na arakhlem kaj te del o klipo
 capitole create: {}	kerde kapitolurja: {}
 capitolele merg doar în mp4, mkv, mov sau webm	e kapitolurja kerena buti numa ano mp4, mkv, mov vaj webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	o rezultato avela buteder sar o originalo ({} → {} bajturi); o klipo si kompakto
+Apăsați {}	Ladin {}
+Clic pe „{}”	Klik pe „{}”
+Clic dreapta pe „{}”	Dźesno klik pe „{}”
+Dublu clic pe „{}”	Duvar klik pe „{}”
+Clic în zona încadrată	Klik ando phandlo than
+Clic dreapta în zona încadrată	Dźesno klik ando phandlo than
+Dublu clic în zona încadrată	Duvar klik ando phandlo than
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	O than le klikoske si phandlo ando lolo; le dukhale datenca so sas arakhle si garade. Dikh o ghid angl-o te ćhutes les.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	nisi arakhle klikuri vaj tasturi te keras lendar pasura; zapisin le --clicks
+Ghid: {}	Ghid: {}
+Ghid pas cu pas	Ghid pasuro po pasuro
+nu am putut măsura calitatea (FFmpeg: {})	na šaj ma mislo i kvalitata (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	o perceptivno punkto manglol programakero kodator (x264, x265 vaj av1)
+scorul cerut trebuie să fie între 1 și 100	o mangle punkto trebul te avel maškar 1 thaj 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg nane les libvmaf: pherdav SSIM, thaj o mangle punkto sikhlol sar procento SSIM (sar 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	o interval trebul te avel maškar 0,5 thaj 3600 sekundi
+indexarea cere tesseract (OCR), care nu este instalat	o indexo manglol tesseract (OCR), savo nane instalimo
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	i cheia le semnaturăkiri {} si phagli; sikav la te kerel aver (e purane manifestura ačhen verificime)
+nu pot genera cheia: {}	na šaj kerav i cheia: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	nisi arakhlo o manifesto le avrimaskoro; semnin angleder le `pelicula sign`
+manifestul de proveniență nu poate fi citit	o manifesto le avrimaskoro na šaj te genel
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	o editimo lil si lav save nane ando originalo (palal „{}”); šaj samo te čhinen
+nu am găsit cuvinte în clip	nisi arakhle lava ando klip
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	o lava le kliposke nisi arakhle; cẽr angleder `pelicula words`
+nu am găsit nimic de șters	nisi arakhlo khanči te čhinel
+nu a rămas nimic din clip: nu pot crea un clip gol	le klipostar khanči na ačhelas: na šaj kerav ćućo klip
+nu pot găsi un nume liber pentru fișier	na arakhav ni free nav le fišieroske
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	bilieto na lačho; i forma si pelicula://adresa:porta/token#amprenta
+nu mă pot conecta la {}: {}	na šaj te phandav me {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	i ofertă na lija o bilieto (nalačho vaj phandlo token)
+transferul s-a întrerupt după {} din {} octeți	o transfer atunći ačhilo palal {} andar {} bajtura
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	i amprenta le fišierosko so lija na kerel jek le bilietosa; o fišieri sas čhindo
+nu am găsit {}	{} nisi arakhlo
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window nane efekto ande ada mod: o zapis na šaj te ačhel
+Paza ferestrelor nu este disponibilă: {}	O ghardo le prozorenđo nane: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} pe fragmenturi{}
+ (ținta nu a fost atinsă)	 (o skopo na sas ispalino)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	tesseract naj: le pasura nane etiketi, thaj le dukhale daten pe frame-uri NA si garade
+ghid creat: {} pași	ghid kerdo: {} pasura
+semnale vocale cu poziția cursorului: {}	glasune semnale le pozicijasa le kursoroskiri: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} lava; editin o fišieri thaj cẽr `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	{} lava skoldine; {} fragmenturi ačhile
+indexate {} cadre cu text	indeksime {} frame-uri le lilesa
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nane potrivire (le klipuri trebun angleder te indeksin le `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	lačho: o fišieri si jekh le semnuime le cheiasa {}…
+fișierul s-a schimbat după semnare	o fišieri paruvdo palal i semnatura
+manifestul a fost alterat sau nu este valid	o manifesto si paruvdo vaj na lačho
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	I oferta si putardi {} minute, pala jekh descărcare. O transfer nane šifrimo. Ctrl+C phandel la.
+transfer încheiat	transfer agorisardo
+oferta a expirat fără transfer	i oferta agorisardas bi transfer

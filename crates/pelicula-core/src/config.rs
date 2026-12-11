@@ -126,6 +126,8 @@ pub struct Settings {
     pub pip: Pip,
     /// Afișajul X11 (gol = variabila DISPLAY).
     pub display: String,
+    /// Reguli (text din titlul sau clasa ferestrei) pentru ferestrele care nu trebuie înregistrate: înregistrarea stă în pauză cât timp una e activă.
+    pub deny_windows: Vec<String>,
     pub share_port: u16,
     pub share_lan: bool,
     /// Servește linkurile și camera de rețea prin HTTPS, cu un certificat propriu autosemnat.
@@ -189,6 +191,7 @@ impl Default for Settings {
             cam_effects: Vec::new(),
             pip: Pip::default(),
             display: String::new(),
+            deny_windows: Vec::new(),
             share_port: 7878,
             share_lan: true,
             share_tls: false,

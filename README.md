@@ -63,6 +63,7 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Control din alt proces**: `pelicula stop|pause|resume|toggle|cancel` — se leagă la scurtăturile globale ale sistemului.
 - **Rezistență la întreruperi**: se înregistrează în Matroska și se mută în MP4 abia la final; dacă finalizarea eșuează, segmentul brut rămâne pe disc.
 - **Mod portabil**: un dosar `Data/` lângă executabil ține setările și biblioteca.
+- **Ghid, transcript, căutare, proveniență, bilet** (CLI): `guide` (pași cu cadre din clicurile înregistrate), `words` + `edit-text` (montaj prin ștergerea cuvintelor), `index` + `find` (căutare în textul de pe ecran), `zoom --voice`, `compact --score`, `record --deny-window`, `sign` + `verify` (semnătură Ed25519 locală, **nu C2PA**), `ticket` + `fetch` (transfer direct, o descărcare, **necriptat**, fără NAT traversal). Detalii și limite în CHANGELOG.
 
 ### Limbi (alpha.5)
 
@@ -164,6 +165,7 @@ criptarea — este cod Rust propriu.
 - **Wayland**: captura obișnuită folosește X11. Există o cale prin portalul sistemului (`pelicula record --wayland`, doar în construcția cu `--features wayland`, cere GStreamer), dar **nu a fost rulată niciodată**; până la confirmare, folosiți o sesiune Xorg.
 - **Sunetul calculatorului**: pe Linux merge direct (monitorul PulseAudio/PipeWire). Pe Windows se ia nativ prin WASAPI când nu există „Stereo Mix” (cod neverificat la rulare). Pe macOS cere un dispozitiv de buclă precum BlackHole.
 - **Camerele reale, microfonul, sunetul de sistem, camera virtuală și transcrierea** nu au putut fi verificate în mediul de construcție (fără dispozitive); căile lor sunt acoperite doar de teste pe comenzile generate. Efectele și imaginea-în-imagine au fost verificate cu un fișier folosit drept cameră, iar RTMP cu un server local.
+- **Scorul perceptual** (`compact --score`) a fost verificat doar cu SSIM; calea VMAF nu a rulat (FFmpeg-ul de test nu are libvmaf). **Paza ferestrelor** a fost verificată pe X11; pe Windows și macOS nu a rulat. Ghidul, indexul și căutarea depind de tesseract, iar editarea prin transcript de whisper.cpp (neverificat aici cu un model real; testele folosesc timpi dați).
 - Lista completă a problemelor cunoscute este în [AUDIT.md](AUDIT.md).
 - **Scurtăturile globale** din interfață sunt înregistrate la sistem, dar declanșarea lor nu a putut fi verificată în mediul de construcție; ca rezervă, legați `pelicula toggle` și `pelicula stop` în setările sistemului.
 - Minimizarea ferestrei la înregistrare depinde de administratorul de ferestre.

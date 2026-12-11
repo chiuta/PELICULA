@@ -442,3 +442,53 @@ nu am găsit unde să împart clipul în capitole	nenašel jsem, kde klip rozdě
 capitole create: {}	vytvořené kapitoly: {}
 capitolele merg doar în mp4, mkv, mov sau webm	kapitoly fungují jen v mp4, mkv, mov nebo webm
 rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	výsledek by byl větší než originál ({} → {} bajtů); klip je již kompaktní
+Apăsați {}	Stiskněte {}
+Clic pe „{}”	Klepnutí na „{}“
+Clic dreapta pe „{}”	Klepnutí pravým tlačítkem na „{}“
+Dublu clic pe „{}”	Dvojklik na „{}“
+Clic în zona încadrată	Klepnutí v orámované oblasti
+Clic dreapta în zona încadrată	Klepnutí pravým tlačítkem v orámované oblasti
+Dublu clic în zona încadrată	Dvojklik v orámované oblasti
+Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja.	Oblast kliknutí je orámována červeně; nalezená citlivá data jsou zakryta. Před sdílením průvodce zkontrolujte.
+nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks	nenalezeny žádné kliky ani klávesy k převedení na kroky; nahrávejte s --clicks
+Ghid: {}	Průvodce: {}
+Ghid pas cu pas	Průvodce krok za krokem
+nu am putut măsura calitatea (FFmpeg: {})	nepodařilo se změřit kvalitu (FFmpeg: {})
+scorul perceptual cere un codificator software (x264, x265 sau av1)	percepční skóre vyžaduje softwarový kodér (x264, x265 nebo av1)
+scorul cerut trebuie să fie între 1 și 100	požadované skóre musí být mezi 1 a 100
+FFmpeg nu are libvmaf: folosesc SSIM, iar scorul cerut se citește ca procent SSIM (de exemplu 98)	FFmpeg nemá libvmaf: používám SSIM a požadované skóre se čte jako procento SSIM (například 98)
+intervalul trebuie să fie între 0,5 și 3600 de secunde	interval musí být mezi 0,5 a 3600 sekundami
+indexarea cere tesseract (OCR), care nu este instalat	indexování vyžaduje tesseract (OCR), který není nainstalován
+cheia de semnare {} este stricată; ștergeți-o pentru a crea alta (manifestele vechi rămân verificabile)	podpisový klíč {} je poškozen; smažte jej a vytvořte nový (staré manifesty zůstanou ověřitelné)
+nu pot genera cheia: {}	klíč nelze vygenerovat: {}
+nu am găsit manifestul de proveniență; semnați mai întâi cu `pelicula sign`	manifest původu nenalezen; nejprve podepište příkazem `pelicula sign`
+manifestul de proveniență nu poate fi citit	manifest původu nelze přečíst
+textul editat conține cuvinte care nu există în original (după „{}”); sunt posibile doar ștergeri	upravený text obsahuje slova, která v originálu nejsou (po „{}“); možné je jen mazání
+nu am găsit cuvinte în clip	v klipu nebyla nalezena žádná slova
+nu am găsit cuvintele clipului; rulați mai întâi `pelicula words`	slova klipu nenalezena; nejprve spusťte `pelicula words`
+nu am găsit nimic de șters	nebylo nalezeno nic ke smazání
+nu a rămas nimic din clip: nu pot crea un clip gol	z klipu by nic nezbylo: prázdný klip nelze vytvořit
+nu pot găsi un nume liber pentru fișier	nelze najít volný název souboru
+bilet invalid; forma este pelicula://adresă:port/jeton#amprentă	neplatná jízdenka; tvar je pelicula://adresa:port/token#otisk
+nu mă pot conecta la {}: {}	nelze se připojit k {}: {}
+oferta a refuzat biletul (jeton greșit sau deja folosit)	nabídka jízdenku odmítla (špatný nebo již použitý token)
+transferul s-a întrerupt după {} din {} octeți	přenos byl přerušen po {} z {} bajtů
+amprenta fișierului primit nu corespunde biletului; fișierul a fost șters	otisk přijatého souboru neodpovídá jízdence; soubor byl smazán
+nu am găsit {}	{} nenalezeno
+--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză	--deny-window v tomto režimu nemá účinek: nahrávání nelze pozastavit
+Paza ferestrelor nu este disponibilă: {}	Hlídač oken není dostupný: {}
+CRF {}; {} {} pe fragmente{}	CRF {}; {} {} na úsecích{}
+ (ținta nu a fost atinsă)	 (cíl nebyl dosažen)
+tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite	chybí tesseract: kroky nemají popisky a citlivá data na snímcích NEJSOU zakryta
+ghid creat: {} pași	průvodce vytvořen: {} kroků
+semnale vocale cu poziția cursorului: {}	hlasové signály s polohou kurzoru: {}
+{} cuvinte; editați fișierul și rulați `pelicula edit-text`	{} slov; upravte soubor a spusťte `pelicula edit-text`
+{} cuvinte scoase; {} segmente păstrate	{} slov odstraněno; {} úseků zachováno
+indexate {} cadre cu text	zaindexováno {} snímků s textem
+nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	žádná shoda (klipy je nutné nejprve zaindexovat příkazem `pelicula index`)
+valid: fișierul este identic cu cel semnat de cheia {}…	platné: soubor je shodný se souborem podepsaným klíčem {}…
+fișierul s-a schimbat după semnare	soubor se po podpisu změnil
+manifestul a fost alterat sau nu este valid	manifest byl změněn nebo není platný
+Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Nabídka je otevřená {} min, pro jediné stažení. Přenos není šifrovaný. Ctrl+C ji zavře.
+transfer încheiat	přenos dokončen
+oferta a expirat fără transfer	nabídka vypršela bez přenosu

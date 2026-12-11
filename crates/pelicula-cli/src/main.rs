@@ -54,6 +54,9 @@ struct RecordArgs {
     /// Durata în secunde (implicit: până la oprire)
     #[arg(long)]
     duration: Option<u32>,
+    /// Pune înregistrarea în pauză cât timp fereastra activă conține acest text în titlu sau clasă (repetabil; ex. keepass)
+    #[arg(long = "deny-window")]
+    deny_window: Vec<String>,
     /// Microfon: off, default sau numele dispozitivului
     #[arg(long)]
     mic: Option<String>,
@@ -283,6 +286,12 @@ enum Cmd {
         /// Reduce zgomotul (pentru cameră; degradează textul fin)
         #[arg(long)]
         denoise: bool,
+        /// Calitate cerută în loc de dimensiune: VMAF 0–100 (ex. 93); fără libvmaf, procent SSIM (ex. 98)
+        #[arg(long)]
+        score: Option<f64>,
+        /// CRF impus (ocolește alegerea automată)
+        #[arg(long)]
+        crf: Option<u8>,
     },
     /// Acoperă automat datele sensibile (e-mail, carduri, IBAN, chei, parole) cu OCR; verificați rezultatul
     Redact {
@@ -303,6 +312,22 @@ enum Cmd {
         /// Colțul zonei capturate (X,Y), dacă clipul nu e tot ecranul
         #[arg(long, default_value = "0,0")]
         origin: String,
+        /// Apropie și când narațiunea cere atenția („aici”, „look here”); cere `pelicula words` rulat înainte
+        #[arg(long)]
+        voice: bool,
+    },
+    /// Ghid pas cu pas din clicurile și tastele înregistrate (cere --clicks la înregistrare; OCR pentru etichete)
+    Guide {
+        item: String,
+        /// Colțul zonei capturate (X,Y), dacă clipul nu e tot ecranul
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        /// Limbi tesseract, de exemplu ron sau eng (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+        /// Scrie Markdown cu un dosar de imagini în loc de un singur fișier HTML
+        #[arg(long)]
+        markdown: bool,
     },
     /// Convertește în mp4, webm, mkv, apng sau webp (ultimele două: animații fără sunet)
     Convert { item: String, format: String },
@@ -315,6 +340,68 @@ enum Cmd {
         item: String,
         #[arg(long, default_value = "")]
         language: String,
+    },
+    /// Transcrie cu timpi pe cuvânt (nume.cuvinte.json și nume.transcript.txt) pentru editare prin text
+    Words {
+        item: String,
+        #[arg(long, default_value = "")]
+        language: String,
+    },
+    /// Taie clipul după un transcript editat (doar ștergeri de cuvinte) sau fără cuvinte de umplutură
+    EditText {
+        item: String,
+        /// Fișierul text editat (implicit nume.transcript.txt)
+        #[arg(long)]
+        text: Option<PathBuf>,
+        /// Scoate și „ăă”, „um”, „uh” etc.
+        #[arg(long)]
+        fillers: bool,
+    },
+    /// Indexează textul de pe ecran al unui clip (OCR), ca să poată fi căutat cu `find`
+    Index {
+        item: String,
+        /// Un cadru la câte secunde
+        #[arg(long, default_value_t = 5.0)]
+        every: f64,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Caută un cuvânt sau o „expresie” în indexurile din dosar (implicit dosarul de înregistrări)
+    Find {
+        query: String,
+        #[arg(long)]
+        dir: Option<PathBuf>,
+    },
+    /// Semnează proveniența: amprentă SHA-256 + pași declarați, semnat Ed25519 cu o cheie locală (nu e C2PA)
+    Sign {
+        item: String,
+        /// Un pas de prelucrare de declarat (se poate repeta), de exemplu „redact”
+        #[arg(long = "step")]
+        steps: Vec<String>,
+    },
+    /// Verifică manifestul de proveniență al unui clip
+    Verify { item: String },
+    /// Bilet de transfer direct, o singură descărcare, fără server (nu e criptat și nu trece de NAT)
+    Ticket {
+        item: String,
+        /// Minute cât așteaptă oferta
+        #[arg(long, default_value_t = 15)]
+        minutes: u64,
+        /// Adresa de pus în bilet, dacă cea găsită automat nu e bună
+        #[arg(long)]
+        host: Option<std::net::IpAddr>,
+        #[arg(long, default_value_t = 0)]
+        port: u16,
+    },
+    /// Descarcă un fișier cu un bilet primit de la `pelicula ticket`
+    Fetch {
+        ticket: String,
+        /// Dosarul (sau fișierul) de destinație
+        #[arg(long, default_value = ".")]
+        dest: PathBuf,
+        /// Numele fișierului primit
+        #[arg(long, default_value = "primit.mp4")]
+        name: String,
     },
     /// Criptează un fișier cu parolă (PELICULA_PASSWORD sau întrebare)
     Encrypt {
@@ -702,6 +789,18 @@ fn record(a: RecordArgs) -> Result<()> {
     eprintln!("{}", tr!("Se înregistrează. Ctrl+C sau `pelicula stop` oprește; `pelicula toggle` pune pauză/reia."));
     let mut cancelled = false;
     let mut ticks = 0u32;
+    let deny: Vec<String> = settings.deny_windows.iter().chain(a.deny_window.iter()).cloned().collect();
+    let mut window_guard = None;
+    if deny.iter().any(|r| !r.trim().is_empty()) {
+        if !rec.can_pause() {
+            eprintln!("{}", tr!("--deny-window nu are efect în acest mod: înregistrarea nu poate fi pusă în pauză"));
+        } else {
+            match pelicula_input::window::WindowWatcher::connect(&screens::effective_display(&settings.display)) {
+                Ok(w) => window_guard = Some((w, pelicula_input::window::Guard::default())),
+                Err(e) => eprintln!("{}", tr!("Paza ferestrelor nu este disponibilă: {}", e)),
+            }
+        }
+    }
     loop {
         std::thread::sleep(Duration::from_millis(150));
         if interrupted.load(Ordering::SeqCst) {
@@ -714,6 +813,17 @@ fn record(a: RecordArgs) -> Result<()> {
         if ticks.is_multiple_of(30) && rec.low_disk() {
             eprintln!("{}", tr!("\nDisc aproape plin: opresc și salvez înregistrarea."));
             break;
+        }
+        if let Some((w, g)) = window_guard.as_mut() {
+            // Pe Windows și macOS fereastra activă se află printr-o comandă a sistemului: se întreabă mai rar.
+            if cfg!(all(unix, not(target_os = "macos"))) || ticks.is_multiple_of(7) {
+                let blocked = w.active().is_some_and(|i| pelicula_input::window::matches(&deny, &i));
+                match g.decide(blocked, rec.state() == State::Paused) {
+                    Some(pelicula_input::window::Action::Pause) => rec.pause()?,
+                    Some(pelicula_input::window::Action::Resume) => rec.resume()?,
+                    None => {}
+                }
+            }
         }
         match control::take() {
             Some(control::Command::Stop) => break,
@@ -1098,12 +1208,25 @@ fn run() -> Result<()> {
             }
         }
         Cmd::Trim { item, start, end, fast } => finish(post::trim(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, start, end, fast)?, &settings)?,
-        Cmd::Compact { item, codec, target_mib, denoise } => {
+        Cmd::Compact { item, codec, target_mib, denoise, score, crf } => {
             let Some(codec) = pelicula_core::compact::Codec::parse(&codec) else { bail!("{}", tr!("codec necunoscut: {}", codec)) };
-            let o = pelicula_core::compact::Options { codec, target_mib, denoise };
+            let o = pelicula_core::compact::Options { codec, target_mib, denoise, crf, score };
             let r = pelicula_core::compact::compact(&ffmpeg::locate(&settings)?, &resolve_item(&item)?, &o)?;
             let pct = if r.before > 0 { 100.0 - r.after as f64 * 100.0 / r.before as f64 } else { 0.0 };
             eprintln!("{}", tr!("profil: {}; {} → {} octeți (−{}%)", r.profile, r.before, r.after, format!("{pct:.0}")));
+            if let Some(c) = r.chosen {
+                let m = if c.metric == pelicula_core::perceptual::Metric::Vmaf { "VMAF" } else { "SSIM" };
+                eprintln!(
+                    "{}",
+                    tr!(
+                        "CRF {}; {} {} pe fragmente{}",
+                        c.crf,
+                        m,
+                        format!("{:.1}", c.score),
+                        if c.reached { String::new() } else { tr!(" (ținta nu a fost atinsă)") }
+                    )
+                );
+            }
             finish(r.dst, &settings)?
         }
         Cmd::Redact { item, langs } => {
@@ -1111,7 +1234,34 @@ fn run() -> Result<()> {
             eprintln!("{}", tr!("zone acoperite: {}", r.zones));
             finish(r.dst, &settings)?
         }
-        Cmd::Zoom { item, zoom, hold, origin } => {
+        Cmd::Guide { item, origin, langs, markdown } => {
+            let src = resolve_item(&item)?;
+            let (ox, oy) = origin
+                .split_once(',')
+                .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+                .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
+            let events = pelicula_input::load(&events_path(&src))?;
+            let mut clicks = Vec::new();
+            let mut keys = Vec::new();
+            for e in &events {
+                let t = e.t_ms as f64 / 1000.0;
+                match &e.kind {
+                    pelicula_input::InputKind::Click { x, y, button } => {
+                        clicks.push(pelicula_core::guide::Click { t, x: f64::from(*x), y: f64::from(*y), button: *button })
+                    }
+                    pelicula_input::InputKind::Key { label } => keys.push(pelicula_core::guide::Key { t, label: label.clone() }),
+                    pelicula_input::InputKind::Move { .. } => {}
+                }
+            }
+            let fmt = if markdown { pelicula_core::guide::Format::Markdown } else { pelicula_core::guide::Format::Html };
+            let r = pelicula_core::guide::build(&ffmpeg::locate(&settings)?, &src, &clicks, &keys, (ox, oy), &langs, fmt)?;
+            if !r.ocr {
+                eprintln!("{}", tr!("tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite"));
+            }
+            eprintln!("{}", tr!("ghid creat: {} pași", r.steps));
+            finish(r.dst, &settings)?
+        }
+        Cmd::Zoom { item, zoom, hold, origin, voice } => {
             let src = resolve_item(&item)?;
             let (ox, oy) = origin
                 .split_once(',')
@@ -1132,7 +1282,18 @@ fn run() -> Result<()> {
                     })
                     .collect()
             };
-            let (clicks, moves) = (pick(false), pick(true));
+            let (mut clicks, moves) = (pick(false), pick(true));
+            if voice {
+                // Pentru fiecare „aici” rostit: ultima poziție cunoscută a cursorului până atunci.
+                let cues = pelicula_core::textedit::cue_times(&pelicula_core::textedit::load_words(&src)?);
+                let mut pos: Vec<&pelicula_core::zoom::Click> = clicks.iter().chain(moves.iter()).collect();
+                pos.sort_by(|a, b| a.t.total_cmp(&b.t));
+                let extra: Vec<pelicula_core::zoom::Click> =
+                    cues.iter().filter_map(|&t| pos.iter().rev().find(|p| p.t <= t).map(|p| pelicula_core::zoom::Click { t, x: p.x, y: p.y })).collect();
+                eprintln!("{}", tr!("semnale vocale cu poziția cursorului: {}", extra.len()));
+                clicks.extend(extra);
+                clicks.sort_by(|a, b| a.t.total_cmp(&b.t));
+            }
             let o = pelicula_core::zoom::Options { zoom: zoom.clamp(1.2, 4.0), hold: hold.clamp(0.5, 10.0), ..Default::default() };
             let r = pelicula_core::zoom::apply(&ffmpeg::locate(&settings)?, &src, &clicks, &moves, &o)?;
             eprintln!("{}", tr!("clicuri urmărite: {}", r.clicks));
@@ -1227,6 +1388,77 @@ fn run() -> Result<()> {
         Cmd::Transcribe { item, language } => {
             let vtt = post::transcribe(&settings, &ffmpeg::locate(&settings)?, &resolve_item(&item)?, &language)?;
             println!("{}", vtt.display());
+        }
+        Cmd::Words { item, language } => {
+            let src = resolve_item(&item)?;
+            let w = pelicula_core::textedit::transcribe_words(&settings, &ffmpeg::locate(&settings)?, &src, &language)?;
+            eprintln!("{}", tr!("{} cuvinte; editați fișierul și rulați `pelicula edit-text`", w.len()));
+            println!("{}", pelicula_core::textedit::text_path(&src).display());
+        }
+        Cmd::EditText { item, text, fillers } => {
+            use pelicula_core::textedit as te;
+            let src = resolve_item(&item)?;
+            let words = te::load_words(&src)?;
+            let mut removed = vec![false; words.len()];
+            if let Some(path) = text.or_else(|| Some(te::text_path(&src)).filter(|p| p.is_file() && !fillers)) {
+                let edited = std::fs::read_to_string(&path)?;
+                removed = te::removed_from_edit(&words, &edited)?;
+            }
+            if fillers {
+                for (r, f) in removed.iter_mut().zip(te::fillers(&words)) {
+                    *r |= f;
+                }
+            }
+            let r = te::apply(&ffmpeg::locate(&settings)?, &src, &words, &removed)?;
+            eprintln!("{}", tr!("{} cuvinte scoase; {} segmente păstrate", r.removed_words, r.kept.len()));
+            finish(r.dst, &settings)?
+        }
+        Cmd::Index { item, every, langs } => {
+            let src = resolve_item(&item)?;
+            let idx = pelicula_core::search::build(&ffmpeg::locate(&settings)?, &src, every, &langs)?;
+            eprintln!("{}", tr!("indexate {} cadre cu text", idx.frames.len()));
+            println!("{}", pelicula_core::search::index_path(&src).display());
+        }
+        Cmd::Find { query, dir } => {
+            let dir = dir.unwrap_or_else(|| settings.output_dir.clone());
+            let hits = pelicula_core::search::find(&dir, &query)?;
+            if hits.is_empty() {
+                eprintln!("{}", tr!("nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)"));
+            }
+            for h in hits {
+                println!("{}  {}  {}", h.video, pelicula_core::search::stamp(h.t), h.context);
+            }
+        }
+        Cmd::Sign { item, steps } => {
+            let src = resolve_item(&item)?;
+            println!("{}", pelicula_core::provenance::sign(&src, &steps)?.display());
+        }
+        Cmd::Verify { item } => {
+            use pelicula_core::provenance::Verdict;
+            let (v, m) = pelicula_core::provenance::verify(&resolve_item(&item)?)?;
+            match v {
+                Verdict::Valid => {
+                    println!("{}", tr!("valid: fișierul este identic cu cel semnat de cheia {}…", &m.cheie_publica[..16.min(m.cheie_publica.len())]))
+                }
+                Verdict::Modified => bail!("{}", tr!("fișierul s-a schimbat după semnare")),
+                Verdict::BadManifest => bail!("{}", tr!("manifestul a fost alterat sau nu este valid")),
+            }
+        }
+        Cmd::Ticket { item, minutes, host, port } => {
+            let src = resolve_item(&item)?;
+            let o = pelicula_core::ticket::offer(&src, host, port)?;
+            println!("{}", o.ticket.render());
+            eprintln!("{}", tr!("Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.", minutes.clamp(1, 240)));
+            if o.serve(std::time::Duration::from_secs(minutes.clamp(1, 240) * 60))? {
+                eprintln!("{}", tr!("transfer încheiat"));
+            } else {
+                eprintln!("{}", tr!("oferta a expirat fără transfer"));
+            }
+        }
+        Cmd::Fetch { ticket, dest, name } => {
+            let t = pelicula_core::ticket::Ticket::parse(&ticket)?;
+            let p = pelicula_core::ticket::fetch(&t, &dest, &name)?;
+            println!("{}", p.display());
         }
         Cmd::Encrypt { item, keep } => {
             let src = resolve_item(&item)?;

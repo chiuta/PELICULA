@@ -150,7 +150,7 @@ pub fn filter_graph(boxes: &[Box], vw: i32, vh: i32) -> String {
     g
 }
 
-fn which_tesseract() -> Option<PathBuf> {
+pub(crate) fn which_tesseract() -> Option<PathBuf> {
     let exe = if cfg!(windows) { "tesseract.exe" } else { "tesseract" };
     std::env::var_os("PATH").and_then(|p| std::env::split_paths(&p).map(|d| d.join(exe)).find(|c| c.is_file()))
 }
