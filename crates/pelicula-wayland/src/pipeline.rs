@@ -103,7 +103,8 @@ pub fn recorder_command(spec: &RecordSpec, backend: CaptureBackend) -> Result<(&
     }
 }
 
-#[cfg(test)]
+// Wayland există doar pe Linux; testele folosesc căi POSIX, deci rulează doar pe Unix.
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
 
