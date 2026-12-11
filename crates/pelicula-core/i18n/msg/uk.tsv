@@ -441,3 +441,4 @@ Capitolul {}	Розділ {}
 nu am găsit unde să împart clipul în capitole	не знайшов, де поділити кліп на розділи
 capitole create: {}	створено розділів: {}
 capitolele merg doar în mp4, mkv, mov sau webm	розділи працюють лише в mp4, mkv, mov або webm
+rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	результат був би більшим за оригінал ({} → {} байтів); кліп уже компактний

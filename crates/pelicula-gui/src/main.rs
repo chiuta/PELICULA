@@ -1113,6 +1113,13 @@ impl App {
                                 finish_job(&s, r.dst)
                             });
                         }
+                        if item.kind == ItemKind::Video && ui.button(t("chapters_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || match pelicula_core::chapters::apply(&ffmpeg::locate(&s)?, &p, 0.3, 20.0, 12)? {
+                                Some(c) => finish_job(&s, c.dst),
+                                None => anyhow::bail!("{}", pelicula_core::tr!("nu am găsit unde să împart clipul în capitole")),
+                            });
+                        }
                         if item.kind == ItemKind::Video && ui.button(t("redact_btn")).clicked() {
                             let (s, p) = (self.s.clone(), path.clone());
                             self.run_job(ctx, move || finish_job(&s, pelicula_core::redact::redact(&ffmpeg::locate(&s)?, &p, &[])?.dst));

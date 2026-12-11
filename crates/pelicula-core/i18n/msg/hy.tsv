@@ -441,3 +441,4 @@ Capitolul {}	Գլուխ {}
 nu am găsit unde să împart clipul în capitole	չգտա, թե որտեղ բաժանել կլիպը գլուխների
 capitole create: {}	ստեղծված գլուխներ՝ {}
 capitolele merg doar în mp4, mkv, mov sau webm	գլուխները աշխատում են միայն mp4, mkv, mov կամ webm ձևաչափով
+rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	արդյունքը կլիներ սկզբնականից մեծ ({} → {} բայթ), կլիպն արդեն կոմպակտ է

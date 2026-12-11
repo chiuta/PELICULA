@@ -304,8 +304,9 @@ pub struct Report {
     pub after: u64,
 }
 
-fn run_pass(ffmpeg: &Path, input: &Path, args: &[String], out: &str) -> Result<()> {
+fn run_pass(ffmpeg: &Path, input: &Path, args: &[String], out: &str, cwd: &Path) -> Result<()> {
     let o = quiet_command(ffmpeg)
+        .current_dir(cwd)
         .args(["-hide_banner", "-loglevel", "error", "-y", "-i"])
         .arg(crate::config::absolute(input))
         .args(args)
@@ -330,10 +331,11 @@ pub fn compact(ffmpeg: &Path, src: &Path, o: &Options) -> Result<Report> {
 fn compact_once(ffmpeg: &Path, src: &Path, o: &Options) -> Result<Report> {
     let a = analyze(ffmpeg, src)?;
     let caps = detect_caps(ffmpeg);
-    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
-    let passlog = std::env::temp_dir().join(format!("pelicula-pass-{}-{stamp}", std::process::id()));
-    let passlog_s = passlog.to_string_lossy().into_owned();
-    let plan = plan(&a, o, &caps, &passlog_s)?;
+    // Statisticile celor două treceri stau într-un director privat, sub un nume relativ simplu: o cale Windows (`C:\...`)
+    // ar rupe parametrul x265, care separă valorile cu „:”. Intrarea și ieșirea sunt căi absolute, deci schimbarea
+    // directorului de lucru nu le atinge.
+    let tmp = crate::PrivateDir::new("pass")?;
+    let plan = plan(&a, o, &caps, "pass")?;
     let dst = crate::post::derived(src, "compact", "mp4");
     let last = plan.passes.len() - 1;
     let mut result = Ok(());
@@ -343,29 +345,23 @@ fn compact_once(ffmpeg: &Path, src: &Path, o: &Options) -> Result<Report> {
         if i != last {
             full.extend([s("-f"), s("null")]);
         }
-        if let Err(e) = run_pass(ffmpeg, src, &full, &out) {
+        if let Err(e) = run_pass(ffmpeg, src, &full, &out, tmp.path()) {
             result = Err(e);
             break;
-        }
-    }
-    // curăță fișierele de statistici ale celor două treceri
-    if let Some(dir) = passlog.parent() {
-        if let Ok(rd) = std::fs::read_dir(dir) {
-            let prefix = passlog.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-            for e in rd.flatten() {
-                if e.file_name().to_string_lossy().starts_with(&prefix) {
-                    let _ = std::fs::remove_file(e.path());
-                }
-            }
         }
     }
     if let Err(e) = result {
         let _ = std::fs::remove_file(&dst);
         return Err(e);
     }
-    crate::config::restrict(&dst);
     let before = std::fs::metadata(src).map(|m| m.len()).unwrap_or(0);
     let after = std::fs::metadata(&dst).map(|m| m.len()).unwrap_or(0);
+    // O țintă mai mare decât originalul sau un clip deja foarte comprimat nu trebuie să producă un fișier mai mare.
+    if after == 0 || (before > 0 && after >= before) {
+        let _ = std::fs::remove_file(&dst);
+        bail!("{}", tr!("rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact", before, after));
+    }
+    crate::config::restrict(&dst);
     Ok(Report { dst, codec: plan.codec, profile: plan.profile, before, after })
 }
 

@@ -65,6 +65,43 @@ fn percent_decode(s: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
+/// Comparație în timp constant: un client din rețea nu poate deduce jetonul după cât de repede primește „404”.
+fn ct_eq(a: &str, b: &str) -> bool {
+    a.len() == b.len() && a.bytes().zip(b.bytes()).fold(0u8, |d, (x, y)| d | (x ^ y)) == 0
+}
+
+fn html_escape(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\'', "&#39;")
+}
+
+/// Text ca literal JavaScript între ghilimele duble; `</` și separatorii de linie Unicode nu pot închide scriptul.
+fn js_string(s: &str) -> String {
+    serde_json::to_string(s).unwrap_or_else(|_| "\"\"".into()).replace("</", "<\\/").replace('\u{2028}', "\\u2028").replace('\u{2029}', "\\u2029")
+}
+
+/// Rezervă exclusiv fișierul `.part` al unei destinații noi (permisiuni 0600 încă de la creare); două încărcări simultane
+/// cu același nume primesc destinații diferite, nu își scriu una peste alta.
+fn reserve(settings: &Settings, stem: &str, ext: &str) -> Result<(PathBuf, PathBuf, std::fs::File)> {
+    for k in 0..64 {
+        let prefix = if k == 0 { format!("telefon_{stem}") } else { format!("telefon_{stem}_{k}") };
+        let dst = settings.new_output_path(&prefix, ext)?;
+        let part = dst.with_extension(format!("{ext}.part"));
+        let mut o = std::fs::OpenOptions::new();
+        o.write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            o.mode(0o600);
+        }
+        match o.open(&part) {
+            Ok(f) => return Ok((dst, part, f)),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e.into()),
+        }
+    }
+    Err(anyhow!("{}", tr!("nu pot găsi un nume liber pentru fișier")))
+}
+
 fn hdr(n: &str, v: &str) -> Header {
     Header::from_bytes(n.as_bytes(), v.as_bytes()).expect("antet valid")
 }
@@ -75,12 +112,13 @@ fn plain(code: u16, msg: &str) -> Response<std::io::Cursor<Vec<u8>>> {
 
 fn page(lang: &str, token: &str) -> String {
     let t = |k: &'static str| crate::i18n::t(lang, k);
-    let (title, pick, done) = (t("pair_title"), t("pair_pick"), t("pair_done"));
+    let (title, pick, done) = (html_escape(t("pair_title")), html_escape(t("pair_pick")), js_string(t("pair_done")));
+    let tok = js_string(token);
     format!(
         "<!doctype html><html lang=\"{lang}\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>PELICULA</title>\
 <style>body{{font:18px system-ui;margin:0;padding:24px;background:#0b0b12;color:#eee}}h1{{font-size:22px}}label{{display:block;padding:18px;border-radius:14px;background:#e5484d;color:#fff;text-align:center;font-weight:600}}input{{display:none}}li{{margin:8px 0}}progress{{width:100%}}</style>\
 <h1>{title}</h1><label>{pick}<input id=\"f\" type=\"file\" multiple accept=\"video/*,image/*,audio/*\"></label><ul id=\"l\"></ul>\
-<script>const T='{token}',D='{done}';document.getElementById('f').onchange=e=>{{for(const f of e.target.files){{const li=document.createElement('li');li.textContent=f.name+' ';const p=document.createElement('progress');p.max=1;p.value=0;li.append(p);document.getElementById('l').append(li);const x=new XMLHttpRequest();x.open('POST','/u/'+T+'?name='+encodeURIComponent(f.name));x.upload.onprogress=ev=>{{if(ev.lengthComputable)p.value=ev.loaded/ev.total}};x.onload=()=>{{li.textContent=f.name+' — '+(x.status==200?D:x.responseText)}};x.onerror=()=>{{li.textContent=f.name+' — ✗'}};x.send(f)}}}}</script></html>"
+<script>const T={tok},D={done};document.getElementById('f').onchange=e=>{{for(const f of e.target.files){{const li=document.createElement('li');li.textContent=f.name+' ';const p=document.createElement('progress');p.max=1;p.value=0;li.append(p);document.getElementById('l').append(li);const x=new XMLHttpRequest();x.open('POST','/u/'+encodeURIComponent(T)+'?name='+encodeURIComponent(f.name));x.upload.onprogress=ev=>{{if(ev.lengthComputable)p.value=ev.loaded/ev.total}};x.onload=()=>{{li.textContent=f.name+' — '+(x.status==200?D:x.responseText)}};x.onerror=()=>{{li.textContent=f.name+' — ✗'}};x.send(f)}}}}</script></html>"
     )
 }
 
@@ -145,7 +183,7 @@ fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64,
     let (path, query) = url.split_once('?').unwrap_or((&url, ""));
     let mut seg = path.trim_start_matches('/').splitn(2, '/');
     let (route, tok) = (seg.next().unwrap_or(""), seg.next().unwrap_or(""));
-    if tok != token {
+    if !ct_eq(tok, token) {
         let _ = req.respond(plain(404, "not found"));
         return;
     }
@@ -156,7 +194,13 @@ fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64,
             let _ = req.respond(
                 Response::from_string(page(lang, token))
                     .with_header(hdr("Content-Type", "text/html; charset=utf-8"))
-                    .with_header(hdr("Cache-Control", "no-store")),
+                    .with_header(hdr("Cache-Control", "no-store"))
+                    .with_header(hdr("X-Content-Type-Options", "nosniff"))
+                    .with_header(hdr("Referrer-Policy", "no-referrer"))
+                    .with_header(hdr(
+                        "Content-Security-Policy",
+                        "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'",
+                    )),
             );
         }
         ("u", Method::Post) => {
@@ -166,24 +210,18 @@ fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64,
                 return;
             };
             let declared = req.body_length().unwrap_or(0) as u64;
-            let left = quota.load(Ordering::SeqCst);
-            if declared == 0 || declared > left {
+            // Scădere atomică: două încărcări simultane nu pot depăși împreună limita.
+            if declared == 0 || quota.fetch_update(Ordering::SeqCst, Ordering::SeqCst, |l| l.checked_sub(declared)).is_err() {
                 let _ = req.respond(plain(413, "too large"));
                 return;
             }
-            quota.fetch_sub(declared, Ordering::SeqCst);
-            let dst = match settings.new_output_path(&format!("telefon_{stem}"), &ext) {
-                Ok(d) => d,
-                Err(_) => {
-                    let _ = req.respond(plain(500, "cannot save"));
-                    return;
-                }
+            let Ok((dst, part, mut file)) = reserve(settings, &stem, &ext) else {
+                quota.fetch_add(declared, Ordering::SeqCst);
+                let _ = req.respond(plain(500, "cannot save"));
+                return;
             };
-            let part = dst.with_extension(format!("{ext}.part"));
-            let ok = (|| -> std::io::Result<u64> {
-                let mut f = std::fs::File::create(&part)?;
-                std::io::copy(&mut req.as_reader().take(declared), &mut f)
-            })();
+            let ok = std::io::copy(&mut req.as_reader().take(declared), &mut file).and_then(|n| file.sync_all().map(|()| n));
+            drop(file);
             match ok {
                 Ok(n) if n == declared && std::fs::rename(&part, &dst).is_ok() => {
                     crate::config::restrict(&dst);
@@ -230,6 +268,47 @@ mod tests {
         assert_eq!(percent_decode("a%20b%2Fc+d"), "a b/c d");
         assert_eq!(percent_decode("ș%"), "ș%", "fără panică la UTF-8 sau % la capăt");
         assert_eq!(percent_decode("%é9"), "%é9");
+    }
+
+    #[test]
+    fn page_strings_cannot_break_out_of_html_or_script() {
+        assert_eq!(html_escape("<b>\"x\"&'"), "&lt;b&gt;&quot;x&quot;&amp;&#39;");
+        let j = js_string("a'b\"c</script>\u{2028}");
+        assert!(!j.contains("</script>") && !j.contains('\u{2028}') && j.starts_with('"') && j.ends_with('"'));
+        assert!(ct_eq("abc", "abc") && !ct_eq("abc", "abd") && !ct_eq("abc", "abcd") && !ct_eq("", "a"));
+    }
+
+    #[test]
+    fn concurrent_uploads_cannot_exceed_quota_nor_share_a_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let s = Settings { output_dir: dir.path().to_path_buf(), ..Settings::default() };
+        let p = Pair::start(&s, false, 0, 5, 1).unwrap();
+        let addr = p.url.trim_start_matches("http://").split('/').next().unwrap().to_string();
+        let tok = p.token.clone();
+        let send = |name: &'static str, byte: u8, len: usize| {
+            let (addr, tok) = (addr.clone(), tok.clone());
+            std::thread::spawn(move || {
+                let mut r = format!("POST /u/{tok}?name={name} HTTP/1.1\r\nHost: x\r\nContent-Length: {len}\r\nConnection: close\r\n\r\n").into_bytes();
+                r.extend(std::iter::repeat_n(byte, len));
+                http(&addr, &r)
+            })
+        };
+        // 4 × 700 KiB față de o limită de 1 MiB: cel mult una trece.
+        let res: Vec<String> = (0..4).map(|i| send("big.mp4", i as u8, 700 * 1024)).collect::<Vec<_>>().into_iter().map(|h| h.join().unwrap()).collect();
+        assert!(res.iter().filter(|r| r.starts_with("HTTP/1.1 200")).count() <= 1, "limita nu poate fi depășită: {res:?}");
+        // același nume, aceeași secundă: fișiere diferite, conținut intact
+        let res: Vec<String> = (0..3).map(|i| send("same.mp4", 10 + i as u8, 50)).collect::<Vec<_>>().into_iter().map(|h| h.join().unwrap()).collect();
+        let got = p.stop();
+        let ok = res.iter().filter(|r| r.starts_with("HTTP/1.1 200")).count();
+        assert!(ok >= 1);
+        let uniq: std::collections::HashSet<_> = got.iter().collect();
+        assert_eq!(uniq.len(), got.len(), "două încărcări au primit aceeași destinație");
+        for f in got.iter().filter(|f| f.to_string_lossy().contains("same")) {
+            let b = std::fs::read(f).unwrap();
+            assert_eq!(b.len(), 50);
+            assert!(b.iter().all(|x| *x == b[0]), "conținut amestecat");
+        }
+        assert!(std::fs::read_dir(dir.path()).unwrap().flatten().all(|e| e.path().extension().is_none_or(|x| x != "part")), "fără resturi .part");
     }
 
     #[test]

@@ -96,6 +96,12 @@ pub fn sendcmd(frames: &[Frame], w: f64, h: f64) -> String {
     s
 }
 
+/// Calea unui fișier așezată într-un filtru FFmpeg, între ghilimele simple: '\\' devine '/', ':' se scapă,
+/// iar un apostrof din cale (ex. `TMPDIR` ciudat) închide ghilimelele, se scapă și le redeschide.
+pub fn filter_path(p: &Path) -> String {
+    p.to_string_lossy().replace('\\', "/").replace(':', "\\:").replace('\'', "'\\''")
+}
+
 pub struct Report {
     pub dst: PathBuf,
     pub clicks: usize,
@@ -113,13 +119,12 @@ pub fn apply(ffmpeg: &Path, src: &Path, clicks: &[Click], moves: &[Click], o: &O
     }
     let (fw, fh) = (vw as f64, vh as f64);
     let frames = path(clicks, moves, duration, fw, fh, o);
-    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
-    let cmd = std::env::temp_dir().join(format!("pelicula-zoom-{}-{stamp}.txt", std::process::id()));
+    let tmp = crate::PrivateDir::new("zoom")?;
+    let cmd = tmp.path().join("comenzi.txt");
     std::fs::write(&cmd, sendcmd(&frames, fw, fh))?;
     let ext = src.extension().and_then(|e| e.to_str()).unwrap_or("mp4");
     let dst = crate::post::derived(src, "zoom", ext);
-    // calea fișierului de comenzi intră într-un filtru: se scapă ':' și '\' (Windows)
-    let cmd_s = cmd.to_string_lossy().replace('\\', "/").replace(':', "\\:");
+    let cmd_s = filter_path(&cmd);
     let vf = format!("sendcmd=f='{cmd_s}',crop=w=iw:h=ih:x=0:y=0:exact=1,scale={vw}:{vh}:flags=bicubic,setsar=1");
     let mut a: Vec<String> = vec![
         "-hide_banner".into(),
@@ -141,9 +146,7 @@ pub fn apply(ffmpeg: &Path, src: &Path, clicks: &[Click], moves: &[Click], o: &O
         a.extend(["-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p"].map(String::from));
     }
     a.extend(["-c:a".to_string(), "copy".to_string(), dst.to_string_lossy().into_owned()]);
-    let o = quiet_command(ffmpeg).args(&a).stdin(Stdio::null()).output();
-    let _ = std::fs::remove_file(&cmd);
-    let o = o?;
+    let o = quiet_command(ffmpeg).args(&a).stdin(Stdio::null()).output()?;
     if !o.status.success() {
         let _ = std::fs::remove_file(&dst);
         bail!("{}", tr!("FFmpeg: {}", String::from_utf8_lossy(&o.stderr).trim()));
@@ -187,6 +190,12 @@ mod tests {
         assert!(w % 2 == 0 && h % 2 == 0);
         assert!(x >= 0 && y >= 0 && x + w <= 1920 && y + h <= 1080);
         assert_eq!(crop_of(&Frame { t: 0.0, cx: 960.0, cy: 540.0, z: 1.0 }, 1920.0, 1080.0), (0, 0, 1920, 1080));
+    }
+
+    #[test]
+    fn filter_paths_are_escaped_for_windows_colons_and_quotes() {
+        assert_eq!(filter_path(Path::new("C:\\Temp\\a b\\c.txt")), "C\\:/Temp/a b/c.txt");
+        assert_eq!(filter_path(Path::new("/tmp/it's/c.txt")), "/tmp/it'\\''s/c.txt");
     }
 
     #[test]

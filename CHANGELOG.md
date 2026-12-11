@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- **Audit adversarial, reparații**: montajul și scoaterea pauzelor se fac acum într-o singură trecere (500 de segmente în 129 MB; înainte, 60 de segmente dintr-un clip de 20 de minute în 160×120 foloseau 1,9 GB), cu intervale semideschise și marcaje de timp deplasate exact (audio și video rămân sincrone); grafurile lungi merg printr-un fișier script, nu ca argument. `redact` analizează tot clipul (înainte, doar primele 30 de minute, fără avertisment) și ține cadrele într-un director privat 0700. `pair`: cota se scade atomic (două încărcări simultane o puteau depăși), încărcările cu același nume nu mai împart un fișier, fișierele se creează direct cu 0600, textele din pagină sunt escapate, jetonul se compară în timp constant. Nume de fișier care încep cu „-” merg în `compact`, `chapters`, `redact` și `zoom`. `compact` refuză un rezultat mai mare decât originalul și nu mai rupe parametrii x265 cu o cale Windows. Buton „Capitole” în interfață.
+
 - **`pelicula chapters`**: împarte un clip în capitole după schimbările de scenă (euristic, titluri „Capitolul N”), fără recodificare; scrie capitolele în fișier și un `.vtt` alăturat. Funcționează în mp4, mkv, mov și webm. Verificat pe un clip cu 3 scene.
 
 - Butonul de zoom din GUI urmărește acum și mișcarea cursorului, când înregistrarea a fost făcută cu `--cursor-track`. Blocarea fișierelor nu mai șterge o blocare proaspătă a altui proces. Avertizarea `pair` e tradusă în toate limbile.

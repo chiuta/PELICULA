@@ -135,8 +135,8 @@ pub fn filter_graph(boxes: &[Box], vw: i32, vh: i32) -> String {
     let mut g = String::new();
     let mut cur = "0:v".to_string();
     for (i, b) in boxes.iter().enumerate() {
-        let x = b.x.clamp(0, vw - 4);
-        let y = b.y.clamp(0, vh - 4);
+        let x = b.x.min(vw - 4).max(0);
+        let y = b.y.min(vh - 4).max(0);
         let w = (b.w.min(vw - x)).max(4) & !1;
         let h = (b.h.min(vh - y)).max(4) & !1;
         let next = format!("v{i}");
@@ -155,12 +155,8 @@ fn which_tesseract() -> Option<PathBuf> {
     std::env::var_os("PATH").and_then(|p| std::env::split_paths(&p).map(|d| d.join(exe)).find(|c| c.is_file()))
 }
 
-struct Cleanup(PathBuf);
-impl Drop for Cleanup {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
-}
+/// Secunde de clip analizate odată (un cadru pe secundă).
+const CHUNK_SECS: u32 = 600;
 
 pub struct Report {
     pub dst: PathBuf,
@@ -169,38 +165,55 @@ pub struct Report {
 
 /// Acoperă datele sensibile din `src`. `langs` = limbi tesseract (ex. `eng`, `ron`).
 pub fn redact(ffmpeg: &Path, src: &Path, langs: &[String]) -> Result<Report> {
+    redact_chunked(ffmpeg, src, langs, CHUNK_SECS)
+}
+
+fn redact_chunked(ffmpeg: &Path, src: &Path, langs: &[String], chunk_secs: u32) -> Result<Report> {
     let Some(tess) = which_tesseract() else { bail!("{}", tr!("tesseract nu este instalat; este necesar pentru a găsi datele sensibile")) };
     let (Some((vw, vh)), _) = crate::post::probe_streams(ffmpeg, src) else { bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
-    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
-    let dir = std::env::temp_dir().join(format!("pelicula-redact-{}-{stamp}", std::process::id()));
-    std::fs::create_dir_all(&dir)?;
-    let _guard = Cleanup(dir.clone());
+    let tmp = crate::PrivateDir::new("redact")?;
+    let dir = tmp.path().to_path_buf();
+    let duration = crate::ffmpeg::probe_duration(ffmpeg, src).unwrap_or(0.0);
     let pat = dir.join("f%05d.png");
-    let o = quiet_command(ffmpeg)
-        .args(["-hide_banner", "-loglevel", "error", "-y", "-t", "1800", "-i"])
-        .arg(crate::config::absolute(src))
-        .args(["-vf", "fps=1", "-frames:v", "1800"])
-        .arg(&pat)
-        .stdin(Stdio::null())
-        .output()?;
-    if !o.status.success() {
-        bail!("{}", tr!("FFmpeg: {}", String::from_utf8_lossy(&o.stderr).trim()));
-    }
-    let mut frames: Vec<PathBuf> = std::fs::read_dir(&dir)?.flatten().map(|e| e.path()).collect();
-    frames.sort();
-    let mut raw: Vec<Box> = Vec::new();
     let lang = if langs.is_empty() { "eng".to_string() } else { langs.join("+") };
-    for (i, f) in frames.iter().enumerate() {
-        let out = quiet_command(&tess).arg(f).arg("stdout").args(["-l", &lang, "--psm", "11", "tsv"]).stdin(Stdio::null()).output()?;
-        if !out.status.success() {
-            continue;
+    let mut raw: Vec<Box> = Vec::new();
+    // Tot clipul, în bucăți de 10 minute, ca să nu rămână nicio parte neanalizată și să nu umplem discul cu cadre.
+    let mut start = 0.0_f64;
+    loop {
+        let o = quiet_command(ffmpeg)
+            .args(["-hide_banner", "-loglevel", "error", "-y", "-ss"])
+            .arg(format!("{start}"))
+            .args(["-t", &chunk_secs.to_string(), "-i"])
+            .arg(crate::config::absolute(src))
+            .args(["-vf", "fps=1", "-frames:v", &chunk_secs.to_string()])
+            .arg(&pat)
+            .stdin(Stdio::null())
+            .output()?;
+        if !o.status.success() {
+            bail!("{}", tr!("FFmpeg: {}", String::from_utf8_lossy(&o.stderr).trim()));
         }
-        let words = parse_tsv(&String::from_utf8_lossy(&out.stdout));
-        let t = i as f64;
-        for k in sensitive(&words) {
-            let w = &words[k];
-            let pad = 6;
-            raw.push(Box { x: w.x - pad, y: w.y - pad, w: w.w + 2 * pad, h: w.h + 2 * pad, t0: (t - 0.5).max(0.0), t1: t + 1.5 });
+        let mut frames: Vec<PathBuf> = std::fs::read_dir(&dir)?.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|e| e == "png")).collect();
+        frames.sort();
+        if frames.is_empty() {
+            break;
+        }
+        for (i, f) in frames.iter().enumerate() {
+            let out = quiet_command(&tess).arg(f).arg("stdout").args(["-l", &lang, "--psm", "11", "tsv"]).stdin(Stdio::null()).output()?;
+            let _ = std::fs::remove_file(f);
+            if !out.status.success() {
+                continue;
+            }
+            let words = parse_tsv(&String::from_utf8_lossy(&out.stdout));
+            let t = start + i as f64;
+            for k in sensitive(&words) {
+                let w = &words[k];
+                let pad = 6;
+                raw.push(Box { x: w.x - pad, y: w.y - pad, w: w.w + 2 * pad, h: w.h + 2 * pad, t0: (t - 0.5).max(0.0), t1: t + 1.5 });
+            }
+        }
+        start += f64::from(chunk_secs);
+        if duration > 0.0 && start >= duration {
+            break;
         }
     }
     let boxes = merge(raw);
@@ -211,14 +224,8 @@ pub fn redact(ffmpeg: &Path, src: &Path, langs: &[String]) -> Result<Report> {
     let dst = crate::post::derived(src, "redactat", ext);
     let mut a: Vec<String> =
         vec!["-hide_banner".into(), "-loglevel".into(), "error".into(), "-y".into(), "-i".into(), crate::config::absolute(src).to_string_lossy().into_owned()];
-    a.extend([
-        "-filter_complex".into(),
-        filter_graph(&boxes, vw as i32, vh as i32),
-        "-map".into(),
-        format!("[v{}]", boxes.len() - 1),
-        "-map".into(),
-        "0:a?".into(),
-    ]);
+    a.extend(crate::post::filter_complex_args(ffmpeg, &filter_graph(&boxes, vw as i32, vh as i32), &dir)?);
+    a.extend(["-map".into(), format!("[v{}]", boxes.len() - 1), "-map".into(), "0:a?".into()]);
     if ext == "webm" {
         a.extend(["-c:v", "libvpx-vp9", "-crf", "28", "-b:v", "0"].map(String::from));
     } else {
@@ -277,6 +284,13 @@ mod tests {
     }
 
     #[test]
+    fn tiny_frames_do_not_panic() {
+        let b = Box { x: 50, y: 50, w: 10, h: 10, t0: 0.0, t1: 1.0 };
+        let g = filter_graph(&[b], 2, 2);
+        assert!(g.contains("[0:v]split"));
+    }
+
+    #[test]
     fn same_area_in_consecutive_seconds_merges_and_filter_is_chained() {
         let b = |t0, t1| Box { x: 100, y: 100, w: 200, h: 20, t0, t1 };
         let m = merge(vec![b(0.0, 2.0), b(1.0, 3.0), Box { x: 900, y: 500, w: 100, h: 20, t0: 1.0, t1: 3.0 }]);
@@ -285,5 +299,36 @@ mod tests {
         let g = filter_graph(&m, 1280, 720);
         assert!(g.contains("[0:v]split") && g.contains("[v0]split") && g.ends_with("[v1]"));
         assert!(g.contains("enable='between(t,0.00,3.00)'"));
+    }
+
+    fn have(cmd: &str) -> Option<PathBuf> {
+        std::env::var_os("PATH").and_then(|p| std::env::split_paths(&p).map(|d| d.join(cmd)).find(|c| c.is_file()))
+    }
+
+    /// Text sensibil care apare abia după prima bucată analizată trebuie acoperit și el (clipul nu e analizat parțial).
+    #[test]
+    fn text_after_the_first_chunk_is_redacted_too() {
+        let (Some(ff), Some(tess)) = (have("ffmpeg"), have("tesseract")) else { return };
+        let font = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
+        if !Path::new(font).is_file() {
+            return;
+        }
+        let dir = crate::PrivateDir::new("test-redact").unwrap();
+        let src = dir.path().join("t.mp4");
+        let vf = format!("drawtext=fontfile={font}:text='ana.pop@example.com':fontsize=60:fontcolor=white:x=60:y=200:enable='between(t,8,13)'");
+        let ok = quiet_command(&ff)
+            .args(["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=960x540:r=10:d=14", "-vf", &vf, "-pix_fmt", "yuv420p"])
+            .arg(&src)
+            .status()
+            .map(|s| s.success())
+            .unwrap_or(false);
+        assert!(ok, "nu am putut genera clipul de probă");
+        // bucăți de 5 s: textul (8–13 s) cade în a doua și a treia bucată
+        let r = redact_chunked(&ff, &src, &["eng".to_string()], 5).expect("redactare");
+        assert!(r.zones >= 1);
+        let frame = dir.path().join("f.png");
+        assert!(quiet_command(&ff).args(["-v", "error", "-y", "-ss", "11", "-i"]).arg(&r.dst).args(["-frames:v", "1"]).arg(&frame).status().unwrap().success());
+        let out = quiet_command(&tess).arg(&frame).arg("stdout").args(["--psm", "11"]).output().unwrap();
+        assert!(!String::from_utf8_lossy(&out.stdout).contains("example.com"), "adresa a rămas lizibilă");
     }
 }

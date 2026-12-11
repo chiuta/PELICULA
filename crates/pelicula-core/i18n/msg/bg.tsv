@@ -441,3 +441,4 @@ Capitolul {}	Глава {}
 nu am găsit unde să împart clipul în capitole	не намерих къде да разделя клипа на глави
 capitole create: {}	създадени глави: {}
 capitolele merg doar în mp4, mkv, mov sau webm	главите работят само в mp4, mkv, mov или webm
+rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	резултатът щеше да е по-голям от оригинала ({} → {} байта); клипът вече е компактен

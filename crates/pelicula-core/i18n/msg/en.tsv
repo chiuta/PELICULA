@@ -440,3 +440,4 @@ Capitolul {}	Chapter {}
 nu am găsit unde să împart clipul în capitole	could not find where to split the clip into chapters
 capitole create: {}	chapters created: {}
 capitolele merg doar în mp4, mkv, mov sau webm	chapters work only in mp4, mkv, mov or webm
+rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	the result would be larger than the original ({} → {} bytes); the clip is already compact

@@ -441,3 +441,4 @@ Capitolul {}	{}. fejezet
 nu am găsit unde să împart clipul în capitole	nem találtam, hol bontható fejezetekre a klip
 capitole create: {}	létrehozott fejezetek: {}
 capitolele merg doar în mp4, mkv, mov sau webm	a fejezetek csak mp4, mkv, mov vagy webm formátumban működnek
+rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	az eredmény nagyobb lenne az eredetinél ({} → {} bájt); a klip már tömör

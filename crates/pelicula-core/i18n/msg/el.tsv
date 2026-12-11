@@ -441,3 +441,4 @@ Capitolul {}	Κεφάλαιο {}
 nu am găsit unde să împart clipul în capitole	δεν βρήκα πού να χωρίσω το κλιπ σε κεφάλαια
 capitole create: {}	δημιουργήθηκαν κεφάλαια: {}
 capitolele merg doar în mp4, mkv, mov sau webm	τα κεφάλαια λειτουργούν μόνο σε mp4, mkv, mov ή webm
+rezultatul ar ieși mai mare decât originalul ({} → {} octeți); clipul e deja compact	το αποτέλεσμα θα ήταν μεγαλύτερο από το πρωτότυπο ({} → {} byte)· το κλιπ είναι ήδη συμπαγές

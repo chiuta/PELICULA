@@ -61,6 +61,40 @@ pub fn random_hex(n: usize) -> String {
     buf.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+/// Director temporar privat: creat exclusiv (nu urmează un link pus dinainte), cu permisiuni 0700 pe Unix și șters la ieșire.
+/// Aici stau fișierele intermediare care pot conține imagini sau sunet din înregistrare.
+pub struct PrivateDir(std::path::PathBuf);
+
+impl PrivateDir {
+    pub fn new(tag: &str) -> std::io::Result<PrivateDir> {
+        for _ in 0..16 {
+            let p = std::env::temp_dir().join(format!("pelicula-{tag}-{}-{}", std::process::id(), random_hex(8)));
+            let mut b = std::fs::DirBuilder::new();
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::DirBuilderExt;
+                b.mode(0o700);
+            }
+            match b.create(&p) {
+                Ok(()) => return Ok(PrivateDir(p)),
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                Err(e) => return Err(e),
+            }
+        }
+        Err(std::io::ErrorKind::AlreadyExists.into())
+    }
+
+    pub fn path(&self) -> &std::path::Path {
+        &self.0
+    }
+}
+
+impl Drop for PrivateDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
 /// Rulează un proces fără fereastră de consolă pe Windows.
 pub fn quiet_command(program: impl AsRef<std::ffi::OsStr>) -> std::process::Command {
     #[allow(unused_mut)]

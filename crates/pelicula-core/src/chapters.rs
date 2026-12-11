@@ -80,13 +80,6 @@ pub fn vtt(starts: &[f64], duration: f64) -> String {
     s
 }
 
-struct Cleanup(PathBuf);
-impl Drop for Cleanup {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_file(&self.0);
-    }
-}
-
 /// Împarte clipul în capitole. `None` dacă nu găsește unde (clip scurt sau fără schimbări).
 pub fn apply(ffmpeg: &Path, src: &Path, threshold: f64, min_gap: f64, max: usize) -> Result<Option<Chapters>> {
     let Some(duration) = crate::ffmpeg::probe_duration(ffmpeg, src) else { bail!("{}", tr!("nu pot determina durata clipului")) };
@@ -104,13 +97,9 @@ pub fn apply(ffmpeg: &Path, src: &Path, threshold: f64, min_gap: f64, max: usize
     if starts.len() < 2 {
         return Ok(None);
     }
-    let meta = std::env::temp_dir().join(format!(
-        "pelicula-cap-{}-{}.txt",
-        std::process::id(),
-        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0)
-    ));
+    let tmp = crate::PrivateDir::new("cap")?;
+    let meta = tmp.path().join("capitole.txt");
     std::fs::write(&meta, ffmetadata(&starts, duration))?;
-    let _guard = Cleanup(meta.clone());
     let dst = derived(src, "capitole", &ext);
     let out = crate::quiet_command(ffmpeg)
         .args(["-hide_banner", "-nostats", "-y", "-i"])

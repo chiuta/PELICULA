@@ -26,10 +26,36 @@ fn p(path: &Path) -> String {
     crate::config::absolute(path).to_string_lossy().into_owned()
 }
 
+/// Peste această lungime graful nu mai merge ca argument (limita liniei de comandă: ~32 000 de caractere pe Windows).
+const INLINE_GRAPH_MAX: usize = 20_000;
+
+/// Versiunea majoră FFmpeg; la compilări din git (fără număr) se presupune una recentă.
+fn ffmpeg_major(ffmpeg: &Path) -> u32 {
+    let out = quiet_command(ffmpeg).arg("-version").stdin(Stdio::null()).output().ok();
+    let text = out.map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default();
+    let v = text.lines().next().unwrap_or("").split("version ").nth(1).unwrap_or("").trim_start_matches(['n', 'N']);
+    let digits: String = v.chars().take_while(|c| c.is_ascii_digit()).collect();
+    digits.parse().unwrap_or(99)
+}
+
+/// Argumentele pentru un graf complex: în linia de comandă dacă e scurt, altfel într-un fișier din `dir`
+/// (`-/filter_complex` de la FFmpeg 7, `-filter_complex_script` înainte). Fără asta, un montaj cu sute de segmente nu pornește.
+pub(crate) fn filter_complex_args(ffmpeg: &Path, graph: &str, dir: &Path) -> Result<Vec<String>> {
+    if graph.len() <= INLINE_GRAPH_MAX {
+        return Ok(vec!["-filter_complex".into(), graph.into()]);
+    }
+    let file = dir.join("graf.txt");
+    std::fs::write(&file, graph)?;
+    let flag = if ffmpeg_major(ffmpeg) >= 7 { "-/filter_complex" } else { "-filter_complex_script" };
+    Ok(vec![flag.into(), file.to_string_lossy().into_owned()])
+}
+
 /// Nume derivat lângă sursă: `nume.sufix.ext`, fără a suprascrie.
 pub fn derived(src: &Path, suffix: &str, ext: &str) -> PathBuf {
     let stem = src.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "fisier".into());
-    let dir = src.parent().unwrap_or_else(|| Path::new("."));
+    // Cale absolută: un nume relativ care începe cu „-” ar fi luat de FFmpeg drept opțiune.
+    let abs = crate::config::absolute(src);
+    let dir = abs.parent().unwrap_or_else(|| Path::new("."));
     let mut out = dir.join(format!("{stem}.{suffix}.{ext}"));
     let mut n = 2;
     while out.exists() {
@@ -67,8 +93,47 @@ pub fn trim(ffmpeg: &Path, src: &Path, start: f64, end: f64, fast: bool) -> Resu
     Ok(dst)
 }
 
-/// Filtrul care păstrează doar intervalele date (secunde) și le lipește în ordine; `audio` adaugă și pista audio.
+/// Intervale în ordine cronologică, fără suprapuneri: se pot tăia dintr-o singură trecere.
+fn chronological(keep: &[(f64, f64)]) -> bool {
+    keep.windows(2).all(|w| w[1].0 >= w[0].1)
+}
+
+/// Filtrul care păstrează doar intervalele date (secunde) și le lipește; `audio` adaugă și pista audio.
+///
+/// Intervalele cronologice se taie dintr-o singură trecere (`select` + marcaje de timp deplasate): memorie constantă.
+/// Varianta `trim` + `concat` pe fiecare interval ține în memorie tot clipul decodat (măsurat: 1,9 GB pentru 60 de
+/// segmente dintr-un clip de 20 de minute în 160×120), deci rămâne doar pentru ordine sau suprapuneri cerute explicit.
 pub fn cut_graph(keep: &[(f64, f64)], audio: bool) -> String {
+    if chronological(keep) {
+        select_graph(keep, audio)
+    } else {
+        concat_graph(keep, audio)
+    }
+}
+
+/// Trecere unică: păstrează cadrele din `[început, sfârșit)` (interval semideschis, ca să nu apară un cadru în plus la
+/// fiecare margine) și scade din marcajul de timp suma pauzelor scoase până acolo; merge și pe clipuri cu cadre variabile.
+fn select_graph(keep: &[(f64, f64)], audio: bool) -> String {
+    let ms = |x: f64| (x * 1000.0).round() / 1000.0;
+    let sel = keep.iter().map(|(a, b)| format!("gte(t,{:.3})*lt(t,{:.3})", ms(*a), ms(*b))).collect::<Vec<_>>().join("+");
+    let mut prev = 0.0;
+    let mut gaps = Vec::new();
+    for (a, b) in keep {
+        let (a, b) = (ms(*a), ms(*b));
+        gaps.push(format!("gte(T,{a:.3})*{:.3}", a - prev));
+        prev = b;
+    }
+    let off = gaps.join("+");
+    let mut g = format!("[0:v]select='{sel}',setpts='PTS-({off})/TB'[v]");
+    if audio {
+        // cadre audio mici: tăierea cade la ~6 ms de moment, nu la o jumătate de cadru AAC
+        g.push_str(&format!(";[0:a]asetnsamples=n=256:p=0,aselect='{sel}',asetpts='PTS-({off})/TB'[a]"));
+    }
+    g
+}
+
+/// Varianta pe intervale separate, cu orice ordine; costă memorie proporțională cu clipul.
+fn concat_graph(keep: &[(f64, f64)], audio: bool) -> String {
     let mut g = String::new();
     for (i, (a, b)) in keep.iter().enumerate() {
         g.push_str(&format!("[0:v]trim=start={a:.3}:end={b:.3},setpts=PTS-STARTPTS[v{i}];"));
@@ -98,7 +163,10 @@ pub fn cut(ffmpeg: &Path, src: &Path, keep: &[(f64, f64)]) -> Result<PathBuf> {
     let (_, audio) = probe_streams(ffmpeg, src);
     let ext = ext_of(src);
     let dst = derived(src, "montat", ext);
-    let mut a: Vec<String> = vec!["-i".into(), p(src), "-filter_complex".into(), cut_graph(keep, audio), "-map".into(), "[v]".into()];
+    let tmp = crate::PrivateDir::new("cut")?;
+    let mut a: Vec<String> = vec!["-i".into(), p(src)];
+    a.extend(filter_complex_args(ffmpeg, &cut_graph(keep, audio), tmp.path())?);
+    a.extend(["-map".to_string(), "[v]".to_string()]);
     if audio {
         a.extend(["-map".to_string(), "[a]".to_string()]);
     }
@@ -491,13 +559,42 @@ pub fn join(ffmpeg: &Path, parts: &[PathBuf]) -> Result<PathBuf> {
 mod tests {
     #[test]
     fn cut_graph_concatenates_the_kept_ranges() {
-        let g = super::cut_graph(&[(1.0, 2.5), (10.0, 12.0)], true);
+        // ordine explicită (inversată) sau suprapunere: varianta pe intervale separate
+        let g = super::cut_graph(&[(10.0, 12.0), (1.0, 2.5)], true);
+        assert!(g.contains("trim=start=10.000:end=12.000") && g.contains("atrim=start=1.000:end=2.500"));
+        let g = super::concat_graph(&[(1.0, 2.5), (10.0, 12.0)], true);
         assert!(g.contains("trim=start=1.000:end=2.500") && g.contains("atrim=start=10.000:end=12.000"));
         assert!(g.ends_with("concat=n=2:v=1:a=1[v][a]"));
-        assert!(super::cut_graph(&[(0.0, 1.0)], false).ends_with("[v0]concat=n=1:v=1:a=0[v]"));
+        assert!(super::concat_graph(&[(0.0, 1.0)], false).ends_with("[v0]concat=n=1:v=1:a=0[v]"));
+    }
+
+    #[test]
+    fn chronological_ranges_use_one_pass_with_half_open_intervals_and_exact_offsets() {
+        assert!(super::chronological(&[(1.0, 2.0), (2.0, 3.0), (5.0, 6.0)]));
+        assert!(!super::chronological(&[(5.0, 6.0), (1.0, 2.0)]) && !super::chronological(&[(1.0, 3.0), (2.0, 4.0)]));
+        let g = super::cut_graph(&[(1.0, 2.5), (10.0, 12.0)], true);
+        assert!(!g.contains("concat") && !g.contains("trim"));
+        assert!(g.contains("gte(t,1.000)*lt(t,2.500)+gte(t,10.000)*lt(t,12.000)"), "{g}");
+        // pauze: 1 s înainte de primul interval, apoi 10 − 2,5 = 7,5 s între intervale
+        assert!(g.contains("gte(T,1.000)*1.000+gte(T,10.000)*7.500"), "{g}");
+        assert!(g.contains("[0:a]asetnsamples") && g.ends_with("[a]"));
+        assert!(!super::cut_graph(&[(0.0, 1.0)], false).contains("aselect"));
     }
 
     use super::*;
+
+    #[test]
+    fn long_graphs_go_to_a_script_file() {
+        let dir = crate::PrivateDir::new("test").unwrap();
+        let short = filter_complex_args(Path::new("ffmpeg-inexistent"), "[0:v]null[v]", dir.path()).unwrap();
+        assert_eq!(short, vec!["-filter_complex".to_string(), "[0:v]null[v]".to_string()]);
+        let keep: Vec<(f64, f64)> = (0..500).map(|i| (i as f64 * 2.0, i as f64 * 2.0 + 1.0)).collect();
+        let g = cut_graph(&keep, true);
+        assert!(g.len() > INLINE_GRAPH_MAX);
+        let a = filter_complex_args(Path::new("ffmpeg-inexistent"), &g, dir.path()).unwrap();
+        assert!(a[0] == "-/filter_complex" || a[0] == "-filter_complex_script");
+        assert_eq!(std::fs::read_to_string(&a[1]).unwrap(), g);
+    }
 
     #[test]
     fn derived_names_do_not_overwrite() {
@@ -507,6 +604,13 @@ mod tests {
         assert_eq!(a.file_name().unwrap(), "clip.anim.gif");
         std::fs::write(&a, b"").unwrap();
         assert_eq!(derived(&src, "anim", "gif").file_name().unwrap(), "clip.anim2.gif");
+    }
+
+    #[test]
+    fn derived_paths_are_absolute_so_a_leading_dash_is_never_an_option() {
+        let d = derived(Path::new("-clip.mp4"), "zoom", "mp4");
+        assert!(d.is_absolute(), "{d:?}");
+        assert!(d.file_name().unwrap().to_string_lossy().starts_with("-clip.zoom"));
     }
 
     #[test]
@@ -551,5 +655,49 @@ mod silence_tests {
         assert_eq!(ratio_size("3:2"), None);
         let g = reframe_graph(1080, 1920);
         assert!(g.contains("crop=1080:1920") && g.ends_with("[v]"));
+    }
+
+    /// Cu FFmpeg real: durata totală și sincronul audio/video după un montaj cronologic cu pauze scoase.
+    #[test]
+    fn real_cut_keeps_exact_durations_and_audio_video_sync() {
+        let find = |n: &str| std::env::var_os("PATH").and_then(|p| std::env::split_paths(&p).map(|d| d.join(n)).find(|c| c.is_file()));
+        let (Some(ff), Some(fp)) = (find("ffmpeg"), find("ffprobe")) else { return };
+        let dir = crate::PrivateDir::new("test-cut").unwrap();
+        let src = dir.path().join("t.mp4");
+        let ok = quiet_command(&ff)
+            .args([
+                "-v",
+                "error",
+                "-y",
+                "-f",
+                "lavfi",
+                "-i",
+                "testsrc=s=160x120:r=10:d=20",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=f=300:d=20",
+                "-shortest",
+                "-pix_fmt",
+                "yuv420p",
+            ])
+            .arg(&src)
+            .status()
+            .map(|s| s.success())
+            .unwrap_or(false);
+        assert!(ok);
+        let dst = cut(&ff, &src, &[(1.0, 3.0), (5.0, 6.0), (10.0, 12.0)]).expect("montaj");
+        let dur = |s: &str| {
+            let o = quiet_command(&fp)
+                .args(["-v", "error", "-select_streams", s, "-show_entries", "stream=duration", "-of", "csv=p=0"])
+                .arg(&dst)
+                .output()
+                .unwrap();
+            String::from_utf8_lossy(&o.stdout).trim().parse::<f64>().unwrap_or(-1.0)
+        };
+        let (v, a) = (dur("v:0"), dur("a:0"));
+        assert!((v - 5.0).abs() < 0.12, "video {v}");
+        assert!((a - 5.0).abs() < 0.12, "audio {a}");
+        assert!((v - a).abs() < 0.12, "desincronizare {v} vs {a}");
     }
 }
