@@ -106,6 +106,7 @@ mod tests {
         let p = d.path().join("a.zip");
         std::fs::write(&p, &z).unwrap();
         let Ok(o) = std::process::Command::new("python3")
+            .env("PYTHONUTF8", "1")
             .args(["-c", "import sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;print(','.join(sorted(z.namelist())));print(z.read('quiz.html').decode())", p.to_str().unwrap()])
             .output()
         else {

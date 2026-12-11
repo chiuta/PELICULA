@@ -524,7 +524,8 @@ mod tests {
         let screen = i.find("-f x11grab -draw_mouse 1 -framerate 30 -i :99").expect("ecran");
         let url = i.find("-i rtsp://cam.local/a").expect("flux");
         let dev = i.find("-f v4l2 -i /dev/video0").expect("cameră");
-        let img = i.find("-loop 1 -framerate 30 -i /tmp/sigla.png").expect("imagine");
+        let img = i.find("-loop 1 -framerate 30 -i ").expect("imagine");
+        assert!(i.contains("/tmp/sigla.png"), "{i}");
         assert!(screen < url && url < dev && dev < img, "{i}");
         let f = g.filters.join(";");
         assert!(f.starts_with("color=c=0x1e293b:s=1280x720:r=30[sb0];"), "{f}");

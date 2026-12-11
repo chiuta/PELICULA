@@ -769,7 +769,9 @@ mod tests {
         assert!(build_record_args(&p).is_err());
         p.cam_size.clear();
         p.cam = Some("/tmp/demo.MP4".into());
-        assert!(joined(&p).contains("-re -stream_loop -1 -i /tmp/demo.MP4"));
+        // pe Windows calea se face absolută (D:/tmp/…), de aceea nu se compară prefixul
+        let j = joined(&p);
+        assert!(j.contains("-re -stream_loop -1 -i ") && j.contains("/tmp/demo.MP4"), "{j}");
         p.cam = Some("rtsp://cam.local/stream".into());
         assert!(joined(&p).contains("-i rtsp://cam.local/stream"));
         assert_eq!(cam_source_kind("Integrated Camera"), CamSource::Device);
@@ -802,7 +804,7 @@ mod tests {
         p.system_audio = Some("/tmp/muzica.MP3".into());
         p.mic_denoise = true;
         let j = joined(&p);
-        assert!(j.contains("-re -stream_loop -1 -i /tmp/muzica.MP3"), "{j}");
+        assert!(j.contains("-re -stream_loop -1 -i ") && j.contains("/tmp/muzica.MP3"), "{j}");
         assert!(j.contains("[1:a]highpass=f=80,afftdn=nf=-25[mic];[mic][2:a]amix=inputs=2"), "{j}");
         assert!(j.contains("-map [vout] -map [aout] "), "{j}");
         p.separate_audio = true;

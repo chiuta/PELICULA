@@ -983,7 +983,8 @@ mod tests {
     #[test]
     fn end_to_end_share_password_expiry_and_stats() {
         let dir = tempfile::tempdir().unwrap();
-        let file = dir.path().join("clip <1>.mp4");
+        // `<` și `>` nu sunt permise în nume de fișier pe Windows
+        let file = dir.path().join(if cfg!(windows) { "clip (1).mp4" } else { "clip <1>.mp4" });
         let data: Vec<u8> = (0..5000u32).map(|i| (i % 251) as u8).collect();
         std::fs::write(&file, &data).unwrap();
         let store = Store::open(&dir.path().join("share"));
