@@ -28,7 +28,7 @@ base64 = "0.22"
 sha2 = "0.10"
 ed25519-dalek = "2"
 fs4 = "0.13"
-qrcode = { version = "0.14", default-features = false }
+qrcode = { version = "0.15", default-features = false }
 ab_glyph = "0.2"
 fontdb = "0.23"
 
