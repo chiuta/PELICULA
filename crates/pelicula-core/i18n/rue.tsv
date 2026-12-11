@@ -211,3 +211,7 @@ deny_windows	Заказаны окна (одділены чарков)
 ramp_btn	Адаптівна скорость
 seal_btn	Запечатати
 describe_btn	Описаня
+bundle_btn	Пакет
+narrate_btn	Озвучіти
+safe_rec_btn	Запис з укрываныма
+safe_stop_btn	Затримати запис з укрываныма

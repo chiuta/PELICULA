@@ -211,3 +211,7 @@ deny_windows	Ferestre interzise (separate prin virgulă)
 ramp_btn	Viteză adaptivă
 seal_btn	Sigilează
 describe_btn	Descriere
+bundle_btn	Pachet
+narrate_btn	Narează
+safe_rec_btn	Înregistrare cu acoperire
+safe_stop_btn	Oprește înregistrarea acoperită

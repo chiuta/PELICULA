@@ -211,3 +211,7 @@ deny_windows	Запрещённые окна (через запятую)
 ramp_btn	Адаптивная скорость
 seal_btn	Запечатать
 describe_btn	Описание
+bundle_btn	Пакет
+narrate_btn	Озвучить
+safe_rec_btn	Запись со скрытием
+safe_stop_btn	Остановить запись со скрытием

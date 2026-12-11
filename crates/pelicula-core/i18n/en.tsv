@@ -211,3 +211,7 @@ deny_windows	Blocked windows (comma-separated)
 ramp_btn	Adaptive speed
 seal_btn	Seal
 describe_btn	Describe
+bundle_btn	Bundle
+narrate_btn	Narrate
+safe_rec_btn	Record with redaction
+safe_stop_btn	Stop redacted recording

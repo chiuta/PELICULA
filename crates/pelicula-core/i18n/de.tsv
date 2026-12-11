@@ -211,3 +211,7 @@ deny_windows	Gesperrte Fenster (durch Kommas getrennt)
 ramp_btn	Adaptive Geschwindigkeit
 seal_btn	Versiegeln
 describe_btn	Beschreiben
+bundle_btn	Paket
+narrate_btn	Vorlesen
+safe_rec_btn	Mit Schwärzung aufnehmen
+safe_stop_btn	Geschwärzte Aufnahme beenden

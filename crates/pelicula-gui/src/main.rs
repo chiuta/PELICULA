@@ -127,6 +127,8 @@ struct App {
     server: Option<share::Server>,
     open_link: Option<String>,
     job: Option<Receiver<Result<String, String>>>,
+    /// Înregistrarea cu acoperire la sursă în curs (steagul de oprire).
+    safe_stop: Option<Arc<std::sync::atomic::AtomicBool>>,
 }
 
 fn load_texture(ctx: &egui::Context, name: &str, img: &image::RgbaImage) -> egui::TextureHandle {
@@ -257,6 +259,7 @@ impl App {
             server: None,
             open_link: None,
             job: None,
+            safe_stop: None,
             s,
         }
     }
@@ -504,6 +507,7 @@ impl App {
         if let Some(rx) = &self.job {
             if let Ok(res) = rx.try_recv() {
                 self.job = None;
+                self.safe_stop = None;
                 self.lib = Library::open_default();
                 match res {
                     Ok(msg) => self.ok(msg),
@@ -754,6 +758,33 @@ impl App {
         if start_clicked {
             self.request_start(Kind::File);
         }
+        ui.add_space(6.0);
+        ui.vertical_centered(|ui| match self.safe_stop.clone() {
+            Some(flag) => {
+                if ui.button(t("safe_stop_btn")).clicked() {
+                    flag.store(true, std::sync::atomic::Ordering::SeqCst);
+                    self.safe_stop = None;
+                }
+            }
+            None => {
+                if ui.button(t("safe_rec_btn")).clicked() {
+                    let flag = Arc::new(std::sync::atomic::AtomicBool::new(false));
+                    self.safe_stop = Some(flag.clone());
+                    let s = self.s.clone();
+                    let ctx = ui.ctx().clone();
+                    self.run_job(&ctx, move || {
+                        let display = std::env::var("DISPLAY")
+                            .map_err(|_| anyhow::anyhow!("{}", pelicula_core::tr!("lipsește afișajul X11 (--display sau $DISPLAY)")))?;
+                        std::fs::create_dir_all(&s.output_dir)?;
+                        let dst = s.output_dir.join(format!("ecran-acoperit-{}.mp4", chrono::Local::now().format("%Y%m%d-%H%M%S")));
+                        let o =
+                            pelicula_core::redactlive::Options { display, origin: (0, 0), size: None, fps: 5, seconds: 3600, sample_every: 3, langs: vec![] };
+                        let r = pelicula_core::redactlive::record(&ffmpeg::locate(&s)?, &dst, &o, &flag)?;
+                        finish_job(&s, r.dst)
+                    });
+                }
+            }
+        });
         ui.add_space(6.0);
         ui.horizontal(|ui| {
             if ui.button(t("replay_start")).clicked() {
@@ -1153,6 +1184,27 @@ impl App {
                             self.run_job(ctx, move || {
                                 pelicula_core::search::build(&ffmpeg::locate(&s)?, &p, 5.0, &[])?;
                                 finish_job(&s, pelicula_core::search::index_path(&p))
+                            });
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("bundle_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                let (clicks, keys) = guide_events(&p).unwrap_or_default();
+                                let req =
+                                    pelicula_core::bundle::Request { redact: false, origin: (0.0, 0.0), langs: vec![], language: String::new(), clicks, keys };
+                                let m = pelicula_core::bundle::make(&s, &ffmpeg::locate(&s)?, &p, &req)?;
+                                Ok(m.dir.display().to_string())
+                            });
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("narrate_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                let ff = ffmpeg::locate(&s)?;
+                                let (clicks, keys) = guide_events(&p)?;
+                                let texts = pelicula_core::guide::step_texts(&ff, &p, &clicks, &keys, (0.0, 0.0), &[])?;
+                                let cues: Vec<_> = texts.into_iter().map(|(t, text)| pelicula_core::narrate::Cue { t, text }).collect();
+                                let r = pelicula_core::narrate::narrate(&ff, &p, &cues, pelicula_core::msg::language())?;
+                                finish_job(&s, r.dst)
                             });
                         }
                         if item.kind == ItemKind::Video && ui.button(t("ramp_btn")).clicked() {
@@ -1609,6 +1661,22 @@ fn parse_region(s: &str) -> Option<Rect> {
 /// Cheia de traducere a unui efect („fx_<cheie>”), ca text static.
 fn fx_key(key: &str) -> &'static str {
     i18n::keys().iter().copied().find(|k| k.strip_prefix("fx_") == Some(key)).unwrap_or("effects")
+}
+
+fn guide_events(src: &std::path::Path) -> anyhow::Result<(Vec<pelicula_core::guide::Click>, Vec<pelicula_core::guide::Key>)> {
+    let events = pelicula_input::load(&src.with_extension("evenimente.json"))?;
+    let (mut clicks, mut keys) = (Vec::new(), Vec::new());
+    for e in &events {
+        let t = e.t_ms as f64 / 1000.0;
+        match &e.kind {
+            pelicula_input::InputKind::Click { x, y, button } => {
+                clicks.push(pelicula_core::guide::Click { t, x: f64::from(*x), y: f64::from(*y), button: *button })
+            }
+            pelicula_input::InputKind::Key { label } => keys.push(pelicula_core::guide::Key { t, label: label.clone() }),
+            pelicula_input::InputKind::Move { .. } => {}
+        }
+    }
+    Ok((clicks, keys))
 }
 
 fn finish_job(s: &Settings, path: PathBuf) -> anyhow::Result<String> {

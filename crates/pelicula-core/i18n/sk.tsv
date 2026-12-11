@@ -211,3 +211,7 @@ deny_windows	Zakázané okná (oddelené čiarkou)
 ramp_btn	Adaptívna rýchlosť
 seal_btn	Zapečatiť
 describe_btn	Popis
+bundle_btn	Balík
+narrate_btn	Nahovoriť
+safe_rec_btn	Nahrávať so zakrývaním
+safe_stop_btn	Zastaviť nahrávanie so zakrývaním

@@ -211,3 +211,7 @@ deny_windows	Забранени прозорци (разделени със за
 ramp_btn	Адаптивна скорост
 seal_btn	Запечатай
 describe_btn	Описание
+bundle_btn	Пакет
+narrate_btn	Озвучи
+safe_rec_btn	Запис със скриване
+safe_stop_btn	Спри записа със скриване

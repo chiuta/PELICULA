@@ -211,3 +211,7 @@ deny_windows	Yasaklı pencereler (virgülle ayrılmış)
 ramp_btn	Uyarlanır hız
 seal_btn	Mühürle
 describe_btn	Açıkla
+bundle_btn	Paket
+narrate_btn	Seslendir
+safe_rec_btn	Gizlemeyle kaydet
+safe_stop_btn	Gizlemeli kaydı durdur

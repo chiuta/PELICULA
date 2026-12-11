@@ -211,3 +211,7 @@ deny_windows	Tiltott ablakok (vesszővel elválasztva)
 ramp_btn	Adaptív sebesség
 seal_btn	Lezárás
 describe_btn	Leírás
+bundle_btn	Csomag
+narrate_btn	Narrálás
+safe_rec_btn	Felvétel eltakarással
+safe_stop_btn	Eltakart felvétel leállítása

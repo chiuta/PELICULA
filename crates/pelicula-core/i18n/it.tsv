@@ -211,3 +211,7 @@ deny_windows	Finestre vietate (separate da virgole)
 ramp_btn	Velocità adattiva
 seal_btn	Sigilla
 describe_btn	Descrivi
+bundle_btn	Pacchetto
+narrate_btn	Narra
+safe_rec_btn	Registra con oscuramento
+safe_stop_btn	Ferma la registrazione oscurata

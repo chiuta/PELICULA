@@ -211,3 +211,7 @@ deny_windows	Dritare të ndaluara (të ndara me presje)
 ramp_btn	Shpejtësi adaptive
 seal_btn	Vulos
 describe_btn	Përshkruaj
+bundle_btn	Paketë
+narrate_btn	Tregoje
+safe_rec_btn	Regjistro me fshehje
+safe_stop_btn	Ndale regjistrimin me fshehje

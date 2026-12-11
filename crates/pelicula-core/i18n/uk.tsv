@@ -211,3 +211,7 @@ deny_windows	Заборонені вікна (через кому)
 ramp_btn	Адаптивна швидкість
 seal_btn	Запечатати
 describe_btn	Опис
+bundle_btn	Пакет
+narrate_btn	Озвучити
+safe_rec_btn	Запис із приховуванням
+safe_stop_btn	Зупинити запис із приховуванням

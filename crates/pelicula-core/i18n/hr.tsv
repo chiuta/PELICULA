@@ -211,3 +211,7 @@ deny_windows	Zabranjeni prozori (odvojeni zarezom)
 ramp_btn	Prilagodljiva brzina
 seal_btn	Zapečati
 describe_btn	Opis
+bundle_btn	Paket
+narrate_btn	Ozvuči
+safe_rec_btn	Snimaj s prekrivanjem
+safe_stop_btn	Zaustavi snimanje s prekrivanjem

@@ -211,3 +211,7 @@ deny_windows	Yasaq pencereler (virgül ile ayrılğan)
 ramp_btn	Uyğunlaşqan sürat
 seal_btn	Mühürle
 describe_btn	Tasvir
+bundle_btn	Paket
+narrate_btn	Seslendir
+safe_rec_btn	Yaşırıp yaz
+safe_stop_btn	Yaşırıp yazuvnı toqtat

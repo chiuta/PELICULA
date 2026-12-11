@@ -211,3 +211,7 @@ deny_windows	Malpermesataj fenestroj (apartigitaj per komoj)
 ramp_btn	Adapta rapido
 seal_btn	Sigeli
 describe_btn	Priskribi
+bundle_btn	Pako
+narrate_btn	Rakonti
+safe_rec_btn	Registri kun kaŝo
+safe_stop_btn	Haltigi la kaŝan registradon

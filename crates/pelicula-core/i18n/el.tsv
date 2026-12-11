@@ -211,3 +211,7 @@ deny_windows	Απαγορευμένα παράθυρα (χωρισμένα με 
 ramp_btn	Προσαρμοστική ταχύτητα
 seal_btn	Σφράγισμα
 describe_btn	Περιγραφή
+bundle_btn	Πακέτο
+narrate_btn	Αφήγηση
+safe_rec_btn	Εγγραφή με απόκρυψη
+safe_stop_btn	Διακοπή εγγραφής με απόκρυψη

@@ -211,3 +211,7 @@ deny_windows	Janelas proibidas (separadas por vírgulas)
 ramp_btn	Velocidade adaptativa
 seal_btn	Selar
 describe_btn	Descrever
+bundle_btn	Pacote
+narrate_btn	Narrar
+safe_rec_btn	Gravar com ocultação
+safe_stop_btn	Parar a gravação ocultada

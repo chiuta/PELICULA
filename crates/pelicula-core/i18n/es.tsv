@@ -211,3 +211,7 @@ deny_windows	Ventanas prohibidas (separadas por comas)
 ramp_btn	Velocidad adaptativa
 seal_btn	Sellar
 describe_btn	Describir
+bundle_btn	Paquete
+narrate_btn	Narrar
+safe_rec_btn	Grabar con ocultación
+safe_stop_btn	Detener la grabación oculta

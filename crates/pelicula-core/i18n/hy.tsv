@@ -211,3 +211,7 @@ deny_windows	Արգելված պատուհաններ (ստորակետով բա�
 ramp_btn	Հարմարվող արագություն
 seal_btn	Կնքել
 describe_btn	Նկարագրություն
+bundle_btn	Փաթեթ
+narrate_btn	Ձայնավորել
+safe_rec_btn	Ձայնագրել թաքցմամբ
+safe_stop_btn	Կանգնեցնել թաքցմամբ ձայնագրությունը

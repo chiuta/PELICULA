@@ -1424,125 +1424,23 @@ fn run() -> Result<()> {
             finish(r.dst, &settings)?
         }
         Cmd::Bundle { item, redact, origin, langs, language } => {
-            use pelicula_core::bundle::{readme, Omitted, Part};
             let orig = resolve_item(&item)?;
             let ff = ffmpeg::locate(&settings)?;
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
-            let mut omitted: Vec<Omitted> = Vec::new();
-            let mut parts: Vec<Part> = Vec::new();
-            let base = if redact {
-                match pelicula_core::redact::redact(&ff, &orig, &langs) {
-                    Ok(r) => {
-                        eprintln!("{}", tr!("zone acoperite: {}", r.zones));
-                        r.dst
-                    }
-                    Err(e) => {
-                        omitted.push(Omitted { what: tr!("acoperirea datelor sensibile"), why: e.to_string() });
-                        orig.clone()
-                    }
-                }
-            } else {
-                omitted.push(Omitted { what: tr!("acoperirea datelor sensibile"), why: tr!("nu s-a cerut (--redact): clipul poate conține date sensibile") });
-                orig.clone()
-            };
-            let mut dir = base.with_extension("pachet");
-            let mut n = 2;
-            while dir.exists() {
-                dir = base.with_extension(format!("pachet{n}"));
-                n += 1;
-            }
-            std::fs::create_dir_all(&dir)?;
-            let name = base.file_name().ok_or_else(|| anyhow!("{}", tr!("cale invalidă")))?;
-            let video = dir.join(name);
-            std::fs::copy(&base, &video)?;
-            pelicula_core::config::restrict(&video);
-            parts.push(Part { file: name.to_string_lossy().into_owned(), what: tr!("clipul") });
-            let what_guide = tr!("ghid pas cu pas");
-            match guide_events(&orig).and_then(|(c, k)| pelicula_core::guide::build(&ff, &video, &c, &k, (ox, oy), &langs, pelicula_core::guide::Format::Html))
-            {
-                Ok(r) => {
-                    if !r.ocr {
-                        omitted.push(Omitted { what: tr!("etichetele pașilor"), why: tr!("tesseract lipsește") });
-                    }
-                    parts.push(Part { file: r.dst.file_name().unwrap_or_default().to_string_lossy().into_owned(), what: what_guide });
-                }
-                Err(e) => omitted.push(Omitted { what: what_guide, why: e.to_string() }),
-            }
-            let idx = match pelicula_core::search::build(&ff, &video, 2.0, &langs) {
-                Ok(i) => {
-                    parts.push(Part {
-                        file: pelicula_core::search::index_path(&video).file_name().unwrap_or_default().to_string_lossy().into_owned(),
-                        what: tr!("indexul textului de pe ecran"),
-                    });
-                    Some(i)
-                }
-                Err(e) => {
-                    omitted.push(Omitted { what: tr!("indexul textului de pe ecran"), why: e.to_string() });
-                    None
-                }
-            };
-            if let Some(idx) = idx {
-                let mut evs = Vec::new();
-                if let (Some((w, h)), _) = post::probe_streams(&ff, &video) {
-                    for e in pelicula_input::load(&events_path(&orig)).unwrap_or_default() {
-                        let t = e.t_ms as f64 / 1000.0;
-                        match e.kind {
-                            pelicula_input::InputKind::Click { x, y, button } => evs.push(pelicula_core::describe::Event {
-                                t,
-                                what: pelicula_core::describe::What::Click {
-                                    x_pct: (f64::from(x) / f64::from(w) * 100.0).clamp(0.0, 100.0).round() as u32,
-                                    y_pct: (f64::from(y) / f64::from(h) * 100.0).clamp(0.0, 100.0).round() as u32,
-                                    right: button == 3,
-                                },
-                            }),
-                            pelicula_input::InputKind::Key { label } => {
-                                evs.push(pelicula_core::describe::Event { t, what: pelicula_core::describe::What::Keys(label) })
-                            }
-                            pelicula_input::InputKind::Move { .. } => {}
-                        }
-                    }
-                }
-                let cues = pelicula_core::describe::cues(&idx.frames, &evs);
-                if cues.is_empty() {
-                    omitted.push(Omitted { what: tr!("descrierea (WebVTT)"), why: tr!("nu am găsit nimic de descris") });
-                } else {
-                    let vtt = post::derived(&video, "descriere", "vtt");
-                    pelicula_core::config::write_atomic(
-                        &vtt,
-                        pelicula_core::describe::webvtt(&cues, pelicula_core::ffmpeg::probe_duration(&ff, &video).unwrap_or(0.0)).as_bytes(),
-                    )?;
-                    pelicula_core::config::restrict(&vtt);
-                    parts.push(Part { file: vtt.file_name().unwrap_or_default().to_string_lossy().into_owned(), what: tr!("descrierea (WebVTT)") });
-                }
-            }
-            match pelicula_core::textedit::transcribe_words(&settings, &ff, &video, &language) {
-                Ok(_) => parts.push(Part {
-                    file: pelicula_core::textedit::text_path(&video).file_name().unwrap_or_default().to_string_lossy().into_owned(),
-                    what: tr!("transcrierea"),
-                }),
-                Err(e) => omitted.push(Omitted { what: tr!("transcrierea"), why: e.to_string() }),
-            }
-            pelicula_core::provenance::sign(&video, &[tr!("împachetat cu pelicula bundle")])?;
-            parts.push(Part {
-                file: pelicula_core::provenance::manifest_path(&video).file_name().unwrap_or_default().to_string_lossy().into_owned(),
-                what: tr!("proveniența semnată"),
-            });
-            pelicula_core::chain::seal(&video, pelicula_core::chain::DEFAULT_BLOCK)?;
-            parts.push(Part {
-                file: pelicula_core::chain::chain_path(&video).file_name().unwrap_or_default().to_string_lossy().into_owned(),
-                what: tr!("lanțul de blocuri semnat"),
-            });
-            let title = video.file_stem().and_then(|s| s.to_str()).unwrap_or("clip").to_string();
-            let txt = dir.join("CITESTE.txt");
-            pelicula_core::config::write_atomic(&txt, readme(&title, &parts, &omitted).as_bytes())?;
-            pelicula_core::config::restrict(&txt);
-            for o in &omitted {
+            let (clicks, keys) = guide_events(&orig).unwrap_or_default();
+            let r = pelicula_core::bundle::make(
+                &settings,
+                &ff,
+                &orig,
+                &pelicula_core::bundle::Request { redact, origin: (ox, oy), langs, language, clicks, keys },
+            )?;
+            for o in &r.omitted {
                 eprintln!("{}", tr!("omis: {} ({})", o.what, o.why));
             }
-            println!("{}", dir.display());
+            println!("{}", r.dir.display());
         }
         Cmd::Describe { item, speak, every, langs } => {
             let src = resolve_item(&item)?;
