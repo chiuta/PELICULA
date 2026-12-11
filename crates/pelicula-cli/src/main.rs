@@ -343,6 +343,9 @@ enum Cmd {
         /// Cu --check: scrie și un raport JUnit XML (pentru integrare continuă)
         #[arg(long, requires = "check")]
         junit: Option<PathBuf>,
+        /// Cu --check: scrie un raport JSON (pentru `guide-heal --raport`)
+        #[arg(long, requires = "check")]
+        raport: Option<PathBuf>,
     },
     /// Viteză adaptivă: accelerează automat porțiunile în care ecranul stă nemișcat; la clic/tastă revine la normal
     Ramp {
@@ -405,6 +408,95 @@ enum Cmd {
         /// Limbi tesseract (se poate repeta)
         #[arg(long = "lang")]
         langs: Vec<String>,
+    },
+    /// Quiz din ghid: pagină HTML cu întrebări „după pasul X, ce urmează?” și scor local (fără model de limbă)
+    GuideQuiz {
+        item: String,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        /// Limbi tesseract (se poate repeta)
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Verifică pașii ghidului după un fișier de reguli (interzis:, obligatoriu:, maxim-pasi:, ordine: A < B); ieșire cu eroare la încălcări
+    GuidePolicy {
+        item: String,
+        /// Fișierul de reguli
+        reguli: PathBuf,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Audiodescriere: voce suplimentară care spune la fiecare pas ce se face și în ce zonă a ecranului (pentru persoane nevăzătoare)
+    AudioDescription {
+        item: String,
+        /// Limba vocii
+        #[arg(long, default_value = "ro")]
+        lang: String,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        /// Limbi tesseract pentru etichete (se poate repeta)
+        #[arg(long = "ocr")]
+        ocr: Vec<String>,
+    },
+    /// Pachet SCORM 1.2 (ZIP) cu ghidul și un quiz care raportează scorul unui LMS
+    GuideScorm {
+        item: String,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Ghid HTML care își notează local până unde a citit cititorul și poate exporta un fișier de progres (fără telemetrie)
+    GuideTrack {
+        item: String,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Adună fișierele de progres exportate de cititori și arată câți au ajuns la fiecare pas
+    Heatmap {
+        #[arg(required = true, num_args = 1..)]
+        files: Vec<PathBuf>,
+    },
+    /// Repară un ghid învechit: pașii din înregistrarea nouă (doar porțiunea refăcută) iau locul celor stricați
+    GuideHeal {
+        vechi: String,
+        nou: String,
+        /// Primul pas vechi stricat (de la 1); altfel din raportul `guide --check --raport`
+        #[arg(long)]
+        de: Option<usize>,
+        /// Ultimul pas vechi de înlocuit; altfel până la primul pas vechi care se potrivește cu ultimul pas nou
+        #[arg(long)]
+        pana: Option<usize>,
+        /// Raportul scris de `guide --check --raport`
+        #[arg(long)]
+        raport: Option<PathBuf>,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Creează un fișier-cheie pentru cosemnare (se păstrează secret) și scrie cheia publică
+    CosignKey { fisier: PathBuf },
+    /// Aprobă clipul cu cheia ta (mai multe persoane pot aproba, fiecare cu cheia ei)
+    Cosign {
+        item: String,
+        #[arg(long)]
+        key: PathBuf,
+        #[arg(long)]
+        name: String,
+    },
+    /// Verifică aprobările: cel puțin --prag semnături valide de la chei diferite (opțional doar din --cheie de încredere)
+    VerifyCosign {
+        item: String,
+        #[arg(long, default_value_t = 2)]
+        prag: usize,
+        /// Cheie publică de încredere (se poate repeta); fără ea contează orice cheie
+        #[arg(long = "cheie")]
+        chei: Vec<String>,
     },
     /// Pachet multilingv: subtitrări WebVTT și, unde există voce locală, clipul narat, pentru fiecare limbă cerută
     Dub {
@@ -1064,6 +1156,19 @@ fn record(a: RecordArgs) -> Result<()> {
 }
 
 /// Fișierul de evenimente de lângă un clip: `nume.evenimente.json`.
+fn parse_origin(origin: &str) -> Result<(f64, f64)> {
+    origin
+        .split_once(',')
+        .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))
+}
+
+fn step_texts_of(src: &Path, origin: &str, langs: &[String], settings: &Settings) -> Result<Vec<String>> {
+    let (ox, oy) = parse_origin(origin)?;
+    let (c, k) = guide_events(src)?;
+    Ok(pelicula_core::guide::step_texts(&ffmpeg::locate(settings)?, src, &c, &k, (ox, oy), langs)?.into_iter().map(|(_, t)| t).collect())
+}
+
 fn guide_events(src: &Path) -> Result<(Vec<pelicula_core::guide::Click>, Vec<pelicula_core::guide::Key>)> {
     let events = pelicula_input::load(&events_path(src))?;
     let (mut clicks, mut keys) = (Vec::new(), Vec::new());
@@ -1418,7 +1523,7 @@ fn run() -> Result<()> {
             eprintln!("{}", tr!("zone acoperite: {}", r.zones));
             finish(r.dst, &settings)?
         }
-        Cmd::Guide { item, origin, langs, markdown, check, replay, display, wait, junit } => {
+        Cmd::Guide { item, origin, langs, markdown, check, replay, display, wait, junit, raport } => {
             let src = resolve_item(&item)?;
             let (ox, oy) = origin
                 .split_once(',')
@@ -1436,6 +1541,24 @@ fn run() -> Result<()> {
                     pelicula_core::guide::check_live(&ff, &display, &steps, &langs, replay, wait, |x, y, b| pelicula_input::replay::click(&display, x, y, b))?;
                 if let Some(j) = &junit {
                     std::fs::write(j, pelicula_core::guide::junit(&steps, &rep.results))?;
+                }
+                if let Some(r) = &raport {
+                    let rows: Vec<serde_json::Value> = rep
+                        .results
+                        .iter()
+                        .map(|(i, o)| match o {
+                            Outcome::Checked(Check::Ok) => serde_json::json!({"pas": i + 1, "rezultat": "ok"}),
+                            Outcome::Checked(Check::Drift { expected, found }) => {
+                                serde_json::json!({"pas": i + 1, "rezultat": "abatere", "asteptat": expected, "gasit": found})
+                            }
+                            Outcome::Skipped => serde_json::json!({"pas": i + 1, "rezultat": "sarit"}),
+                        })
+                        .collect();
+                    let first = rep.results.iter().find(|(_, o)| matches!(o, Outcome::Checked(Check::Drift { .. }))).map(|(i, _)| i + 1);
+                    std::fs::write(
+                        r,
+                        serde_json::to_string_pretty(&serde_json::json!({"format": "pelicula-raport-ghid-v1", "prima_abatere": first, "pasi": rows}))?,
+                    )?;
                 }
                 let mut drift = 0;
                 for (i, o) in &rep.results {
@@ -1670,6 +1793,169 @@ fn run() -> Result<()> {
             pelicula_core::config::restrict(&dst);
             eprintln!("{}", tr!("{} înregistrări îmbinate, {} ramuri", recs.len(), b.forks));
             finish(dst, &settings)?
+        }
+        Cmd::GuideQuiz { item, origin, langs } => {
+            let src = resolve_item(&item)?;
+            let texts = step_texts_of(&src, &origin, &langs, &settings)?;
+            let qs = pelicula_core::quiz::questions(&texts);
+            let title = tr!("Quiz: {}", src.file_stem().and_then(|s| s.to_str()).unwrap_or("?"));
+            let dst = pelicula_core::post::derived(&src, "quiz", "html");
+            pelicula_core::config::write_atomic(&dst, pelicula_core::quiz::html(&title, &qs, false, None)?.as_bytes())?;
+            pelicula_core::config::restrict(&dst);
+            eprintln!("{}", tr!("{} întrebări", qs.len()));
+            finish(dst, &settings)?
+        }
+        Cmd::GuidePolicy { item, reguli, origin, langs } => {
+            let src = resolve_item(&item)?;
+            let rules =
+                pelicula_core::policy::parse(&std::fs::read_to_string(&reguli).map_err(|_| anyhow!("{}", tr!("fișierul nu există: {}", reguli.display())))?)?;
+            let texts = step_texts_of(&src, &origin, &langs, &settings)?;
+            let v = pelicula_core::policy::check(&rules, &texts);
+            for x in &v {
+                println!("{x}");
+            }
+            if !v.is_empty() {
+                bail!("{}", tr!("ghidul încalcă politica: {} încălcări", v.len()));
+            }
+            println!("{}", tr!("ghidul respectă politica ({} reguli, {} pași)", rules.len(), texts.len()));
+        }
+        Cmd::AudioDescription { item, lang, origin, ocr } => {
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = parse_origin(&origin)?;
+            let (clicks, keys) = guide_events(&src)?;
+            let steps = pelicula_core::guide::step_labels(&ff, &src, &clicks, &keys, (ox, oy), &ocr)?;
+            let (Some((w, h)), _) = post::probe_streams(&ff, &src) else { bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
+            let cues = pelicula_core::audiodesc::cues(&steps, (f64::from(w), f64::from(h)));
+            let txt = pelicula_core::post::derived(&src, "audiodescriere", "txt");
+            let body: String = cues.iter().map(|c| format!("{:.1}\t{}\n", c.t, c.text)).collect();
+            pelicula_core::config::write_atomic(&txt, body.as_bytes())?;
+            eprintln!("{}", tr!("elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris"));
+            let dst = pelicula_core::post::derived(&src, "audiodescriere", src.extension().and_then(|e| e.to_str()).unwrap_or("mp4"));
+            match pelicula_core::narrate::narrate_to(&ff, &src, &cues, &lang, &dst) {
+                Ok(r) => {
+                    eprintln!("{}", tr!("{} replici citite", r.cues));
+                    println!("{}", txt.display());
+                    finish(r.dst, &settings)?
+                }
+                Err(e) => {
+                    eprintln!("{}", tr!("fără voce: {}; textul audiodescrierii a fost scris oricum", e));
+                    println!("{}", txt.display());
+                }
+            }
+        }
+        Cmd::GuideScorm { item, origin, langs } => {
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = parse_origin(&origin)?;
+            let (c, k) = guide_events(&src)?;
+            let r = pelicula_core::guide::render_steps(&ff, &src, &c, &k, (ox, oy), &langs)?;
+            if !r.ocr {
+                eprintln!("{}", tr!("tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite"));
+            }
+            let title = src.file_stem().and_then(|s| s.to_str()).unwrap_or("?").to_string();
+            let texts: Vec<String> = r.rendered.iter().map(|x| x.text.clone()).collect();
+            let qs = pelicula_core::quiz::questions(&texts);
+            let quiz = pelicula_core::quiz::html(&title, &qs, true, Some("ghid.html"))?;
+            let zip = pelicula_core::scorm::package(&title, &pelicula_core::guide::html(&title, &r.rendered), &quiz)?;
+            let dst = pelicula_core::post::derived(&src, "scorm", "zip");
+            pelicula_core::config::write_atomic(&dst, &zip)?;
+            pelicula_core::config::restrict(&dst);
+            eprintln!(
+                "{}",
+                tr!("pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată", texts.len(), qs.len())
+            );
+            println!("{}", dst.display());
+        }
+        Cmd::GuideTrack { item, origin, langs } => {
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = parse_origin(&origin)?;
+            let (c, k) = guide_events(&src)?;
+            let r = pelicula_core::guide::render_steps(&ff, &src, &c, &k, (ox, oy), &langs)?;
+            let title = src.file_stem().and_then(|s| s.to_str()).unwrap_or("?").to_string();
+            let dst = pelicula_core::post::derived(&src, "ghid-urmarit", "html");
+            pelicula_core::config::write_atomic(&dst, pelicula_core::track::tracked_html(&title, &r.rendered).as_bytes())?;
+            pelicula_core::config::restrict(&dst);
+            finish(dst, &settings)?
+        }
+        Cmd::Heatmap { files } => {
+            let mut all = Vec::new();
+            for f in &files {
+                all.push(pelicula_core::track::parse(&std::fs::read(f).map_err(|_| anyhow!("{}", tr!("fișierul nu există: {}", f.display())))?)?);
+            }
+            let reach = pelicula_core::track::reach(&all)?;
+            let max = reach.first().copied().unwrap_or(0).max(1);
+            println!("{}", tr!("{} cititori, ghid „{}”", all.len(), all[0].ghid));
+            for (i, n) in reach.iter().enumerate() {
+                println!("{:>3} {:>4}  {}", i + 1, n, "#".repeat(n * 40 / max));
+            }
+        }
+        Cmd::GuideHeal { vechi, nou, de, pana, raport, origin, langs } => {
+            use pelicula_core::heal::Pick;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = parse_origin(&origin)?;
+            let load = |item: &str| -> Result<(PathBuf, pelicula_core::guide::RenderedSet)> {
+                let src = resolve_item(item)?;
+                let (c, k) = guide_events(&src)?;
+                let r = pelicula_core::guide::render_steps(&ff, &src, &c, &k, (ox, oy), &langs)?;
+                Ok((src, r))
+            };
+            let from = match (de, &raport) {
+                (Some(n), _) if n >= 1 => n - 1,
+                (Some(_), _) => bail!("{}", tr!("pașii se numără de la 1")),
+                (None, Some(r)) => {
+                    let v: serde_json::Value =
+                        serde_json::from_slice(&std::fs::read(r).map_err(|_| anyhow!("{}", tr!("fișierul nu există: {}", r.display())))?)?;
+                    v["prima_abatere"].as_u64().filter(|n| *n >= 1).ok_or_else(|| anyhow!("{}", tr!("raportul nu arată nicio abatere")))? as usize - 1
+                }
+                (None, None) => bail!("{}", tr!("dați --de sau --raport")),
+            };
+            let ((osrc, old), (_, new)) = (load(&vechi)?, load(&nou)?);
+            let h = pelicula_core::heal::merge(&old.steps, &new.steps, from, pana.map(|p| p.saturating_sub(1)))?;
+            let rendered: Vec<pelicula_core::guide::Rendered> = h
+                .picks
+                .iter()
+                .map(|p| {
+                    let r = match p {
+                        Pick::Old(i) => &old.rendered[*i],
+                        Pick::New(j) => &new.rendered[*j],
+                    };
+                    pelicula_core::guide::Rendered { text: r.text.clone(), image: r.image.clone() }
+                })
+                .collect();
+            let title = osrc.file_stem().and_then(|s| s.to_str()).unwrap_or("?").to_string();
+            let dst = pelicula_core::post::derived(&osrc, "ghid-reparat", "html");
+            pelicula_core::config::write_atomic(&dst, pelicula_core::guide::html(&title, &rendered).as_bytes())?;
+            pelicula_core::config::restrict(&dst);
+            eprintln!("{}", tr!("pașii vechi {}–{} înlocuiți cu {} pași noi", h.replaced.0 + 1, h.replaced.1 + 1, new.steps.len()));
+            finish(dst, &settings)?
+        }
+        Cmd::CosignKey { fisier } => {
+            let pubk = pelicula_core::cosign::new_key(&fisier)?;
+            eprintln!("{}", tr!("păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică"));
+            println!("{pubk}");
+        }
+        Cmd::Cosign { item, key, name } => {
+            let src = resolve_item(&item)?;
+            let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+            println!("{}", pelicula_core::cosign::approve(&src, &pelicula_core::cosign::load_key(&key)?, &name, now)?.display());
+        }
+        Cmd::VerifyCosign { item, prag, chei } => {
+            let o = pelicula_core::cosign::check(&resolve_item(&item)?, &chei)?;
+            for (n, k) in &o.valid {
+                println!("{}", tr!("aprobat de {} ({}…)", n, &k[..16.min(k.len())]));
+            }
+            if o.modified {
+                bail!("{}", tr!("fișierul s-a schimbat după aprobări"));
+            }
+            if o.rejected > 0 {
+                eprintln!("{}", tr!("{} aprobări respinse (stricate sau de la chei neîncrezute)", o.rejected));
+            }
+            if o.valid.len() < prag {
+                bail!("{}", tr!("sunt {} aprobări valide, se cer cel puțin {}", o.valid.len(), prag));
+            }
+            println!("{}", tr!("prag atins: {} aprobări valide din {} cerute", o.valid.len(), prag));
         }
         Cmd::Dub { item, langs, origin, ocr } => {
             let src = resolve_item(&item)?;
@@ -2126,12 +2412,20 @@ mod tests {
     /// Cu `PELICULA_DUMP_HELP=cale` scrie textele de ajutor (pentru unealta de traducere); fără, doar verifică.
     #[test]
     fn help_strings_are_collected() {
-        let mut v = Vec::new();
-        help_strings(&Cli::command(), &mut v);
-        assert!(v.len() > 40, "{}", v.len());
-        if let Ok(path) = std::env::var("PELICULA_DUMP_HELP") {
-            std::fs::write(path, serde_json::to_string(&v).unwrap()).unwrap();
-        }
+        // enumul de comenzi a crescut: clap construiește arborele recursiv, iar firul de test are doar 2 MiB de stivă
+        std::thread::Builder::new()
+            .stack_size(16 << 20)
+            .spawn(|| {
+                let mut v = Vec::new();
+                help_strings(&Cli::command(), &mut v);
+                assert!(v.len() > 40, "{}", v.len());
+                if let Ok(path) = std::env::var("PELICULA_DUMP_HELP") {
+                    std::fs::write(path, serde_json::to_string(&v).unwrap()).unwrap();
+                }
+            })
+            .unwrap()
+            .join()
+            .unwrap();
     }
 
     #[test]

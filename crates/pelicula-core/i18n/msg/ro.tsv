@@ -607,3 +607,56 @@ Ghid interactiv: {}	Ghid interactiv: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	ancora e valabilă: lanțul exista la {}; semnătura autorității verificată
 semnătura autorității NU s-a verificat cu certificatele date	semnătura autorității NU s-a verificat cu certificatele date
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)
+După pasul „{}”, ce urmează?	După pasul „{}”, ce urmează?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	ghidul are prea puțini pași pentru un quiz (minimum doi)
+Următoarea	Următoarea
+Scor: {} din {}	Scor: {} din {}
+Corect.	Corect.
+Greșit.	Greșit.
+Deschide ghidul	Deschide ghidul
+Exportă progresul	Exportă progresul
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.
+fișier de progres nevalid	fișier de progres nevalid
+niciun fișier de progres	niciun fișier de progres
+fișierele de progres sunt de la ghiduri diferite	fișierele de progres sunt de la ghiduri diferite
+nume de fișier nepermis în pachet: {}	nume de fișier nepermis în pachet: {}
+fișierul există deja: {}	fișierul există deja: {}
+fișier-cheie stricat: {}	fișier-cheie stricat: {}
+numele semnatarului nu poate fi gol	numele semnatarului nu poate fi gol
+fișierul de cosemnături nu poate fi citit	fișierul de cosemnături nu poate fi citit
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`
+sus	sus
+la mijloc	la mijloc
+jos	jos
+în stânga	în stânga
+în centru	în centru
+în dreapta	în dreapta
+Pasul {} din {}.	Pasul {} din {}.
+Zona clicului: {}, {}.	Zona clicului: {}, {}.
+înregistrarea nouă nu are pași	înregistrarea nouă nu are pași
+pasul {} nu există în ghidul vechi ({} pași)	pasul {} nu există în ghidul vechi ({} pași)
+interval de pași nevalid: {}–{}	interval de pași nevalid: {}–{}
+regulă necunoscută la linia {}: {}	regulă necunoscută la linia {}: {}
+pasul {} conține textul interzis „{}”	pasul {} conține textul interzis „{}”
+lipsește textul obligatoriu „{}”	lipsește textul obligatoriu „{}”
+ghidul are {} pași, maxim {}	ghidul are {} pași, maxim {}
+„{}” nu apare înaintea lui „{}”	„{}” nu apare înaintea lui „{}”
+Quiz: {}	Quiz: {}
+{} întrebări	{} întrebări
+ghidul încalcă politica: {} încălcări	ghidul încalcă politica: {} încălcări
+ghidul respectă politica ({} reguli, {} pași)	ghidul respectă politica ({} reguli, {} pași)
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris
+fără voce: {}; textul audiodescrierii a fost scris oricum	fără voce: {}; textul audiodescrierii a fost scris oricum
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată
+{} cititori, ghid „{}”	{} cititori, ghid „{}”
+pașii se numără de la 1	pașii se numără de la 1
+raportul nu arată nicio abatere	raportul nu arată nicio abatere
+dați --de sau --raport	dați --de sau --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	pașii vechi {}–{} înlocuiți cu {} pași noi
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică
+aprobat de {} ({}…)	aprobat de {} ({}…)
+fișierul s-a schimbat după aprobări	fișierul s-a schimbat după aprobări
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} aprobări respinse (stricate sau de la chei neîncrezute)
+sunt {} aprobări valide, se cer cel puțin {}	sunt {} aprobări valide, se cer cel puțin {}
+prag atins: {} aprobări valide din {} cerute	prag atins: {} aprobări valide din {} cerute

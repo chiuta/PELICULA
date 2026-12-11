@@ -608,3 +608,56 @@ Ghid interactiv: {}	Інтерактівный путеводитель: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	якір є дійсный: ланцюг ёснував в {}; підпис орґану проверено
 semnătura autorității NU s-a verificat cu certificatele date	підпис орґану НЕ проверено дапымы сертіфікатами
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	отпечаток ся збігать, час в одповіді: {}; підпис орґану НЕ проверено (задайте --ca)
+După pasul „{}”, ce urmează?	Што йде по кроку «{}»?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	путеводитель мать затоварьно мало кроків на квіз (найменше два)
+Următoarea	Дале
+Scor: {} din {}	Резултат: {} з {}
+Corect.	Правилно.
+Greșit.	Неправилно.
+Deschide ghidul	Одкрыти путеводитель
+Exportă progresul	Експортовати проґрес
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Файл проґресу містить лем назву путеводителя і досягнуты крок.
+fișier de progres nevalid	неплатный файл проґресу
+niciun fișier de progres	нєт файлів проґресу
+fișierele de progres sunt de la ghiduri diferite	файлы проґресу сут з рôзных путеводителёв
+nume de fișier nepermis în pachet: {}	нєдозволена назва файла в пакеті: {}
+fișierul există deja: {}	файл уж єст: {}
+fișier-cheie stricat: {}	пошкодженый файл ключа: {}
+numele semnatarului nu poate fi gol	назва підписателя не може быти порожня
+fișierul de cosemnături nu poate fi citit	файл співпідписів ся не дасть прочітати
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	кліп ся змінив по першых схваленях; вымажте файл співпідписів і зачняйте наново
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	співпідписы не найдены; наперед схвальте командов `pelicula cosign`
+sus	горі
+la mijloc	по середині
+jos	долов
+în stânga	вліво
+în centru	в центрі
+în dreapta	вправо
+Pasul {} din {}.	Крок {} з {}.
+Zona clicului: {}, {}.	Область кліку: {}, {}.
+înregistrarea nouă nu are pași	новый запис не мать кроків
+pasul {} nu există în ghidul vechi ({} pași)	кроку {} нєт в старім путеводителю ({} кроків)
+interval de pași nevalid: {}–{}	неплатный розсяг кроків: {}–{}
+regulă necunoscută la linia {}: {}	незнаме правило в рядку {}: {}
+pasul {} conține textul interzis „{}”	крок {} містить заборонений текст «{}»
+lipsește textul obligatoriu „{}”	не хыбіть обовязковый текст «{}»
+ghidul are {} pași, maxim {}	путеводитель мать {} кроків, найвеце {}
+„{}” nu apare înaintea lui „{}”	«{}» ся не явить перед «{}»
+Quiz: {}	Квіз: {}
+{} întrebări	питань: {}
+ghidul încalcă politica: {} încălcări	путеводитель порушує політику: порушень — {}
+ghidul respectă politica ({} reguli, {} pași)	путеводитель одповідать політиці (правил: {}, кроків: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	елементы без тексту (лем графіка) ся не дають описати; перевірьте написаный текст
+fără voce: {}; textul audiodescrierii a fost scris oricum	голосу нєт: {}; текст аудіоопису ся вшак записав
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	пакет SCORM 1.2: кроків — {}, питань — {}; сумістность з вашов LMS не перевірена
+{} cititori, ghid „{}”	чітателів: {}, путеводитель «{}»
+pașii se numără de la 1	кроки ся чісловать од 1
+raportul nu arată nicio abatere	звіт не указує жадны одхылкы
+dați --de sau --raport	задайте --de або --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	стары кроки {}–{} замінены {} новыма кроками
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	файл ключа дершьте в тайности; другым давайте лем отворений ключ
+aprobat de {} ({}…)	схвалив(ла): {} ({}…)
+fișierul s-a schimbat după aprobări	файл ся змінив по схваленях
+{} aprobări respinse (stricate sau de la chei neîncrezute)	одкінуто схвалень: {} (пошкодженых або од нєдовіреных ключів)
+sunt {} aprobări valide, se cer cel puțin {}	платных схвалень: {}, потребне найменше {}
+prag atins: {} aprobări valide din {} cerute	порог досягнутый: платных схвалень {} з потребных {}

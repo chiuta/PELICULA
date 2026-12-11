@@ -7,6 +7,7 @@
 
 pub mod anchor;
 pub mod annotate;
+pub mod audiodesc;
 pub mod audit;
 pub mod branch;
 pub mod bundle;
@@ -15,6 +16,7 @@ pub mod chapters;
 pub mod compact;
 pub mod config;
 pub mod control;
+pub mod cosign;
 pub mod crypto;
 pub mod describe;
 pub mod devices;
@@ -22,7 +24,12 @@ pub mod dub;
 pub mod effects;
 pub mod ffmpeg;
 pub mod guide;
+pub mod heal;
 pub mod i18n;
+pub mod policy;
+pub mod quiz;
+pub mod scorm;
+pub mod track;
 pub use pelicula_msg as msg;
 pub use pelicula_msg::tr;
 pub mod library;

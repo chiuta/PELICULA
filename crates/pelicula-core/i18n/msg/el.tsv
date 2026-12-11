@@ -608,3 +608,56 @@ Ghid interactiv: {}	Διαδραστικός οδηγός: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	η άγκυρα είναι έγκυρη: η αλυσίδα υπήρχε στις {}· η υπογραφή της αρχής επαληθεύτηκε
 semnătura autorității NU s-a verificat cu certificatele date	η υπογραφή της αρχής ΔΕΝ επαληθεύτηκε με τα δοθέντα πιστοποιητικά
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	το αποτύπωμα ταιριάζει, ώρα στην απάντηση: {}· η υπογραφή της αρχής ΔΕΝ επαληθεύτηκε (δώστε --ca)
+După pasul „{}”, ce urmează?	Τι ακολουθεί μετά το βήμα «{}»;
+ghidul are prea puțini pași pentru un quiz (minimum doi)	ο οδηγός έχει πολύ λίγα βήματα για κουίζ (τουλάχιστον δύο)
+Următoarea	Επόμενο
+Scor: {} din {}	Βαθμολογία: {} από {}
+Corect.	Σωστό.
+Greșit.	Λάθος.
+Deschide ghidul	Άνοιγμα οδηγού
+Exportă progresul	Εξαγωγή προόδου
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Το αρχείο προόδου περιέχει μόνο το όνομα του οδηγού και το βήμα που φτάσατε.
+fișier de progres nevalid	μη έγκυρο αρχείο προόδου
+niciun fișier de progres	κανένα αρχείο προόδου
+fișierele de progres sunt de la ghiduri diferite	τα αρχεία προόδου είναι από διαφορετικούς οδηγούς
+nume de fișier nepermis în pachet: {}	μη επιτρεπτό όνομα αρχείου στο πακέτο: {}
+fișierul există deja: {}	το αρχείο υπάρχει ήδη: {}
+fișier-cheie stricat: {}	κατεστραμμένο αρχείο κλειδιού: {}
+numele semnatarului nu poate fi gol	το όνομα του υπογράφοντος δεν μπορεί να είναι κενό
+fișierul de cosemnături nu poate fi citit	το αρχείο συνυπογραφών δεν διαβάζεται
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	το κλιπ άλλαξε μετά τις πρώτες εγκρίσεις· διαγράψτε το αρχείο συνυπογραφών και ξεκινήστε από την αρχή
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	δεν βρέθηκαν συνυπογραφές· εγκρίνετε πρώτα με `pelicula cosign`
+sus	πάνω
+la mijloc	στη μέση
+jos	κάτω
+în stânga	αριστερά
+în centru	στο κέντρο
+în dreapta	δεξιά
+Pasul {} din {}.	Βήμα {} από {}.
+Zona clicului: {}, {}.	Περιοχή κλικ: {}, {}.
+înregistrarea nouă nu are pași	η νέα εγγραφή δεν έχει βήματα
+pasul {} nu există în ghidul vechi ({} pași)	το βήμα {} δεν υπάρχει στον παλιό οδηγό ({} βήματα)
+interval de pași nevalid: {}–{}	μη έγκυρο εύρος βημάτων: {}–{}
+regulă necunoscută la linia {}: {}	άγνωστος κανόνας στη γραμμή {}: {}
+pasul {} conține textul interzis „{}”	το βήμα {} περιέχει το απαγορευμένο κείμενο «{}»
+lipsește textul obligatoriu „{}”	λείπει το υποχρεωτικό κείμενο «{}»
+ghidul are {} pași, maxim {}	ο οδηγός έχει {} βήματα, το πολύ {}
+„{}” nu apare înaintea lui „{}”	το «{}» δεν εμφανίζεται πριν από το «{}»
+Quiz: {}	Κουίζ: {}
+{} întrebări	ερωτήσεις: {}
+ghidul încalcă politica: {} încălcări	ο οδηγός παραβιάζει την πολιτική: παραβάσεις — {}
+ghidul respectă politica ({} reguli, {} pași)	ο οδηγός τηρεί την πολιτική (κανόνες: {}, βήματα: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	στοιχεία χωρίς κείμενο (μόνο γραφικά) δεν μπορούν να περιγραφούν· ελέγξτε το γραπτό κείμενο
+fără voce: {}; textul audiodescrierii a fost scris oricum	χωρίς φωνή: {}· το κείμενο της περιγραφής ήχου γράφτηκε πάντως
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	πακέτο SCORM 1.2: βήματα — {}, ερωτήσεις — {}· η συμβατότητα με το LMS σας δεν έχει επαληθευτεί
+{} cititori, ghid „{}”	αναγνώστες: {}, οδηγός «{}»
+pașii se numără de la 1	τα βήματα αριθμούνται από το 1
+raportul nu arată nicio abatere	η αναφορά δεν δείχνει απόκλιση
+dați --de sau --raport	δώστε --de ή --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	τα παλιά βήματα {}–{} αντικαταστάθηκαν από {} νέα βήματα
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	κρατήστε το αρχείο κλειδιού μυστικό· δώστε στους άλλους μόνο το δημόσιο κλειδί
+aprobat de {} ({}…)	εγκρίθηκε από {} ({}…)
+fișierul s-a schimbat după aprobări	το αρχείο άλλαξε μετά τις εγκρίσεις
+{} aprobări respinse (stricate sau de la chei neîncrezute)	απορρίφθηκαν {} εγκρίσεις (κατεστραμμένες ή από μη αξιόπιστα κλειδιά)
+sunt {} aprobări valide, se cer cel puțin {}	υπάρχουν {} έγκυρες εγκρίσεις, απαιτούνται τουλάχιστον {}
+prag atins: {} aprobări valide din {} cerute	το όριο επιτεύχθηκε: {} έγκυρες εγκρίσεις από τις {} που απαιτούνται

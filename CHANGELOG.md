@@ -2,6 +2,18 @@
 
 ## Nepublicat
 
+### Încă opt funcții (din a patra recenzie comparativă)
+
+- `guide-quiz`: quiz HTML din pașii ghidului („după pasul X, ce urmează?”), scor local, fără model de limbă.
+- `guide-policy`: reguli (`interzis:`, `obligatoriu:`, `maxim-pasi:`, `ordine: A < B`) aplicate pe ghid; ieșire cu eroare la încălcări (pentru CI).
+- `audio-description`: scrie textul audiodescrierii (pas, etichetă OCR, zona ecranului în care s-a dat clic) și, dacă există voce locală, clipul cu voce. Elementele fără text nu pot fi descrise.
+- `guide-scorm`: pachet SCORM 1.2 (ZIP scris de mână) cu ghid și quiz care raportează scorul. Probat cu un API SCORM fals în Chrome; nu cu un LMS real.
+- `guide-track` și `heatmap`: ghid HTML care notează local pasul atins și exportă un JSON; `heatmap` adună fișierele. Nimic nu pleacă singur.
+- `guide --check --raport` și `guide-heal`: raportul abaterilor și reînlocuirea porțiunii stricate cu o înregistrare nouă. Redarea clicurilor exista deja (`--check --replay`).
+- `cosign-key`, `cosign`, `verify-cosign --prag M [--cheie PUB]`: aprobare cu mai multe chei Ed25519. Nu e integrată în `verifica.html`.
+- Test: `help_strings_are_collected` rulează pe un fir cu stivă mai mare (enumul de comenzi a crescut).
+- 53 de mesaje noi traduse în toate cele 27 de limbi (cele mai slabe: rmy, crh, yi, rue, eo, la). Fără butoane în GUI pentru aceste funcții.
+
 - GUI: parolă mascată și bifa „Seif criptat” la înregistrarea sigură, „Readu zonele”, „Verifică ancora”, „Marchează clipul”, „Diferențe față de marcat” și „Ghid cu ramuri” (ultimele două cer două clipuri). `--junit` rămâne doar în CLI (pentru CI). Butoanele nu au fost apăsate într-o sesiune grafică reală.
 
 - **Încă opt funcții** (din a treia recenzie comparativă):

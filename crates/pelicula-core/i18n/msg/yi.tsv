@@ -608,3 +608,56 @@ Ghid interactiv: {}	אינטעראַקטיווע דרך־ווײַזונג: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	דער אַנקער איז גילטיק: די קייט האָט עקזיסטירט ביי {}; די אונטערשריפֿט פֿון דער אויטאָריטעט באַשטעטיקט
 semnătura autorității NU s-a verificat cu certificatele date	די אונטערשריפֿט פֿון דער אויטאָריטעט איז נישט באַשטעטיקט מיט די געגעבענע סערטיפֿיקאַטן
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	דער פֿינגערפּרינט שטימט, צײַט אין ענטפֿער: {}; די אונטערשריפֿט פֿון דער אויטאָריטעט איז נישט באַשטעטיקט (גיט --ca)
+După pasul „{}”, ce urmează?	וואָס קומט נאָך דעם שריט „{}“?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	דער פֿירער האָט צו ווייניק שריט פֿאַר אַ קוויז (מינדסטנס צוויי)
+Următoarea	ווײַטער
+Scor: {} din {}	רעזולטאַט: {} פֿון {}
+Corect.	ריכטיק.
+Greșit.	אומריכטיק.
+Deschide ghidul	עפֿענען דעם פֿירער
+Exportă progresul	עקספּאָרטירן דעם פֿאָרשריט
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	די פֿאָרשריט־טעקע אַנטהאַלט נאָר דעם נאָמען פֿונעם פֿירער און דעם דערגרייכטן שריט.
+fișier de progres nevalid	אומגילטיקע פֿאָרשריט־טעקע
+niciun fișier de progres	קיין פֿאָרשריט־טעקעס
+fișierele de progres sunt de la ghiduri diferite	די פֿאָרשריט־טעקעס זענען פֿון פֿאַרשידענע פֿירער
+nume de fișier nepermis în pachet: {}	אומערלויבטער טעקע־נאָמען אין פּעקל: {}
+fișierul există deja: {}	די טעקע עקזיסטירט שוין: {}
+fișier-cheie stricat: {}	בייז שליסל־טעקע: {}
+numele semnatarului nu poate fi gol	דער נאָמען פֿונעם אונטערשרייבער טאָר נישט זײַן ליידיק
+fișierul de cosemnături nu poate fi citit	די טעקע פֿון מיט־אונטערשריפֿטן קען מען נישט לייענען
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	דער קליפּ האָט זיך געביטן זינט די ערשטע באַשטעטיקונגען; אויסמעקט די טעקע פֿון מיט־אונטערשריפֿטן און הייבט אָן פֿון ס׳נײַ
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	מיט־אונטערשריפֿטן נישט געפֿונען; באַשטעטיקט ערשט מיט `pelicula cosign`
+sus	אויבן
+la mijloc	אין מיטן
+jos	אונטן
+în stânga	לינקס
+în centru	אין צענטער
+în dreapta	רעכטס
+Pasul {} din {}.	שריט {} פֿון {}.
+Zona clicului: {}, {}.	געגנט פֿונעם קליק: {}, {}.
+înregistrarea nouă nu are pași	די נײַע ארויפֿנעמונג האָט קיין שריט
+pasul {} nu există în ghidul vechi ({} pași)	שריט {} עקזיסטירט נישט אין דעם אַלטן פֿירער ({} שריט)
+interval de pași nevalid: {}–{}	אומגילטיקער שריט־באַרייך: {}–{}
+regulă necunoscută la linia {}: {}	אומבאַקאַנטע כּלל אין שורה {}: {}
+pasul {} conține textul interzis „{}”	שריט {} אַנטהאַלט דעם פֿאַרבאָטענעם טעקסט „{}“
+lipsește textul obligatoriu „{}”	דער פֿליכטיקער טעקסט „{}“ פֿעלט
+ghidul are {} pași, maxim {}	דער פֿירער האָט {} שריט, מאַקסימום {}
+„{}” nu apare înaintea lui „{}”	„{}“ דערשײַנט נישט פֿאַר „{}“
+Quiz: {}	קוויז: {}
+{} întrebări	פֿראַגעס: {}
+ghidul încalcă politica: {} încălcări	דער פֿירער פֿאַרלעצט די פּאָליטיק: פֿאַרלעצונגען — {}
+ghidul respectă politica ({} reguli, {} pași)	דער פֿירער האַלט די פּאָליטיק (כּללים: {}, שריט: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	עלעמענטן אָן טעקסט (נאָר גראַפֿיק) קען מען נישט באַשרײַבן; קאָנטראָלירט דעם געשריבענעם טעקסט
+fără voce: {}; textul audiodescrierii a fost scris oricum	קיין קול: {}; דער טעקסט פֿון דער אויד־באַשרײַבונג איז אָבער געשריבן געוואָרן
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2 פּעקל: שריט — {}, פֿראַגעס — {}; די קאָמפּאַטיבילקייט מיט אײַער LMS איז נישט געפּרוּווט געוואָרן
+{} cititori, ghid „{}”	לייענער: {}, פֿירער „{}“
+pașii se numără de la 1	די שריט ווערן געציילט פֿון 1
+raportul nu arată nicio abatere	דער באַריכט ווײַזט קיין אָפּווײַכונג
+dați --de sau --raport	גיט --de אָדער --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	אַלטע שריט {}–{} ערזעצט מיט {} נײַע שריט
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	האַלט די שליסל־טעקע געהיים; גיט אַנדערע נאָר דעם עפֿנטלעכן שליסל
+aprobat de {} ({}…)	באַשטעטיקט דורך {} ({}…)
+fișierul s-a schimbat după aprobări	די טעקע האָט זיך געביטן נאָך די באַשטעטיקונגען
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} באַשטעטיקונגען אָפּגעוואָרפֿן (בייז אָדער פֿון נישט־פֿאַרטרויטע שליסלען)
+sunt {} aprobări valide, se cer cel puțin {}	עס זענען דאָ {} גילטיקע באַשטעטיקונגען, מען דאַרף מינדסטנס {}
+prag atins: {} aprobări valide din {} cerute	שוועל דערגרייכט: {} גילטיקע באַשטעטיקונגען פֿון {} פֿאַרלאַנגטע

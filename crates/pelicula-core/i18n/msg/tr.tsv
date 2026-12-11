@@ -608,3 +608,56 @@ Ghid interactiv: {}	Etkileşimli kılavuz: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	çapa geçerli: zincir {} anında vardı; makamın imzası doğrulandı
 semnătura autorității NU s-a verificat cu certificatele date	makamın imzası verilen sertifikalarla DOĞRULANMADI
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	özet uyuşuyor, yanıttaki zaman: {}; makamın imzası DOĞRULANMADI (--ca verin)
+După pasul „{}”, ce urmează?	“{}” adımından sonra ne gelir?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	rehberin sınav için çok az adımı var (en az iki)
+Următoarea	Sonraki
+Scor: {} din {}	Puan: {} / {}
+Corect.	Doğru.
+Greșit.	Yanlış.
+Deschide ghidul	Rehberi aç
+Exportă progresul	İlerlemeyi dışa aktar
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	İlerleme dosyası yalnızca rehberin adını ve ulaştığınız adımı içerir.
+fișier de progres nevalid	geçersiz ilerleme dosyası
+niciun fișier de progres	ilerleme dosyası yok
+fișierele de progres sunt de la ghiduri diferite	ilerleme dosyaları farklı rehberlere ait
+nume de fișier nepermis în pachet: {}	pakette izin verilmeyen dosya adı: {}
+fișierul există deja: {}	dosya zaten var: {}
+fișier-cheie stricat: {}	bozuk anahtar dosyası: {}
+numele semnatarului nu poate fi gol	imzalayanın adı boş olamaz
+fișierul de cosemnături nu poate fi citit	ortak imza dosyası okunamıyor
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	klip ilk onaylardan beri değişti; ortak imza dosyasını silip yeniden başlayın
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	ortak imzalar bulunamadı; önce `pelicula cosign` ile onaylayın
+sus	üst
+la mijloc	orta
+jos	alt
+în stânga	solda
+în centru	ortada
+în dreapta	sağda
+Pasul {} din {}.	Adım {} / {}.
+Zona clicului: {}, {}.	Tıklama bölgesi: {}, {}.
+înregistrarea nouă nu are pași	yeni kayıtta adım yok
+pasul {} nu există în ghidul vechi ({} pași)	{}. adım eski rehberde yok ({} adım)
+interval de pași nevalid: {}–{}	geçersiz adım aralığı: {}–{}
+regulă necunoscută la linia {}: {}	{}. satırda bilinmeyen kural: {}
+pasul {} conține textul interzis „{}”	{}. adım yasaklı “{}” metnini içeriyor
+lipsește textul obligatoriu „{}”	zorunlu “{}” metni eksik
+ghidul are {} pași, maxim {}	rehberin {} adımı var, en fazla {} olabilir
+„{}” nu apare înaintea lui „{}”	“{}”, “{}” öncesinde görünmüyor
+Quiz: {}	Sınav: {}
+{} întrebări	{} soru
+ghidul încalcă politica: {} încălcări	rehber ilkeyi ihlal ediyor: {} ihlal
+ghidul respectă politica ({} reguli, {} pași)	rehber ilkeye uyuyor ({} kural, {} adım)
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	metinsiz (yalnızca grafik) öğeler tanımlanamaz; yazılı metni denetleyin
+fără voce: {}; textul audiodescrierii a fost scris oricum	ses yok: {}; sesli betimleme metni yine de yazıldı
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2 paketi: {} adım, {} soru; LMS’inizle uyumluluk doğrulanmadı
+{} cititori, ghid „{}”	{} okuyucu, “{}” rehberi
+pașii se numără de la 1	adımlar 1’den başlayarak numaralanır
+raportul nu arată nicio abatere	rapor hiçbir sapma göstermiyor
+dați --de sau --raport	--de veya --raport verin
+pașii vechi {}–{} înlocuiți cu {} pași noi	eski {}–{} adımları {} yeni adımla değiştirildi
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	anahtar dosyasını gizli tutun; başkalarına yalnızca genel anahtarı verin
+aprobat de {} ({}…)	onaylayan: {} ({}…)
+fișierul s-a schimbat după aprobări	dosya onaylardan sonra değişti
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} onay reddedildi (bozuk veya güvenilmeyen anahtarlardan)
+sunt {} aprobări valide, se cer cel puțin {}	{} geçerli onay var, en az {} gerekli
+prag atins: {} aprobări valide din {} cerute	eşiğe ulaşıldı: istenen {} onaydan {} geçerli onay

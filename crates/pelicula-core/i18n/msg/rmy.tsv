@@ -608,3 +608,56 @@ Ghid interactiv: {}	Interaktivo ghido: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	e ankora si čačiphen: o lanco sas ko {}; o dastur le autoritetosko si dikhlo
 semnătura autorității NU s-a verificat cu certificatele date	o dastur le autoritetosko NA si dikhlo le dine certifikatenca
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	o ango si jekh, o vakti ando phendipen: {}; o dastur le autoritetosko NA si dikhlo (de --ca)
+După pasul „{}”, ce urmează?	So avel palal o pas „{}”?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	o ghido si les but cheje pasura vaš kviz (nekobor duj)
+Următoarea	Aver
+Scor: {} din {}	Punktura: {} andar {}
+Corect.	Sasto.
+Greșit.	Na sasto.
+Deschide ghidul	Putrav o ghido
+Exportă progresul	Anel avri o dromipen
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	O fajlo e dromipnaskero si les samo o nav e ghidoskero thaj o pas kaj ele.
+fișier de progres nevalid	na avel e dromipnaskero fajlo
+niciun fișier de progres	nane dromipnaskere fajlura
+fișierele de progres sunt de la ghiduri diferite	e dromipnaskere fajlura si katar aver ghide
+nume de fișier nepermis în pachet: {}	nane ucharde nav fajloskero ando paketo: {}
+fișierul există deja: {}	o fajlo si sas: {}
+fișier-cheie stricat: {}	xalado fajlo e cavlosko: {}
+numele semnatarului nu poate fi gol	o nav e vazdinaskero na šaj te avel čučo
+fișierul de cosemnături nu poate fi citit	o fajlo e ekhetane vazdimata našti dikhel pes
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	o klipo ašilo avera palal e angluno pačajipe; našav o fajlo e ekhetane vazdimenco thaj tharav palpale
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	nane arakhle ekhetane vazdimata; pačav angleder le `pelicula cosign`
+sus	opre
+la mijloc	ando maškar
+jos	tele
+în stânga	ando çhavo
+în centru	ando centro
+în dreapta	ando šuvlo
+Pasul {} din {}.	Pas {} andar {}.
+Zona clicului: {}, {}.	Than e klikoskero: {}, {}.
+înregistrarea nouă nu are pași	e nevi ramomos nane pasura
+pasul {} nu există în ghidul vechi ({} pași)	o pas {} nane ando purano ghido ({} pasura)
+interval de pași nevalid: {}–{}	na avel o dromo e pasurengo: {}–{}
+regulă necunoscută la linia {}: {}	na džanel e regula ando rindo {}: {}
+pasul {} conține textul interzis „{}”	o pas {} si les o text o phandlo „{}”
+lipsește textul obligatoriu „{}”	našti avel čučo o zurales text „{}”
+ghidul are {} pași, maxim {}	o ghido si les {} pasura, maksimum {}
+„{}” nu apare înaintea lui „{}”	„{}” na dikhel pes angle „{}”
+Quiz: {}	Kviz: {}
+{} întrebări	puči: {}
+ghidul încalcă politica: {} încălcări	o ghido na dikhel e politika: sas {} xasarde
+ghidul respectă politica ({} reguli, {} pași)	o ghido dikhel e politika (regule: {}, pasura: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	e elementura bi textosko (samo grafika) našti te vakerel pes pa lende; dikh o ramome text
+fără voce: {}; textul audiodescrierii a fost scris oricum	bi glaso: {}; o text e audio-vakeripnaskero sas ramome vaš ekh dži
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2 paketo: pasura — {}, puči — {}; ka kherlo LMS nane dikhlo
+{} cititori, ghid „{}”	cinavne: {}, ghido „{}”
+pașii se numără de la 1	e pasura ginavde si andar 1
+raportul nu arată nicio abatere	o raporto na sikavel pharipen
+dați --de sau --raport	de --de vaj --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	e purane pasura {}–{} ele thode e {} neve pasurenca
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	rakh o fajlo e cavlosko garavdo; de e averenge samo e puterdo cavlo
+aprobat de {} ({}…)	pačado katar {} ({}…)
+fișierul s-a schimbat după aprobări	o fajlo ašilo avera palal e pačajipe
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} pačajipe ele čhide avri (xalade vaj katar na pačande cavle)
+sunt {} aprobări valide, se cer cel puțin {}	si {} sasti pačajipe, trubul nekobor {}
+prag atins: {} aprobări valide din {} cerute	o prago ele: {} sasti pačajipe andar {} manglde

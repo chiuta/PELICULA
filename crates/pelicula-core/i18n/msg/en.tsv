@@ -607,3 +607,56 @@ Ghid interactiv: {}	Interactive guide: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	the anchor is valid: the chain existed at {}; the authority's signature was verified
 semnătura autorității NU s-a verificat cu certificatele date	the authority's signature was NOT verified with the given certificates
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	the digest matches, time in the reply: {}; the authority's signature was NOT verified (give --ca)
+După pasul „{}”, ce urmează?	After the step “{}”, what comes next?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	the guide has too few steps for a quiz (at least two)
+Următoarea	Next
+Scor: {} din {}	Score: {} of {}
+Corect.	Correct.
+Greșit.	Wrong.
+Deschide ghidul	Open the guide
+Exportă progresul	Export progress
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	The progress file contains only the guide's name and the step you reached.
+fișier de progres nevalid	invalid progress file
+niciun fișier de progres	no progress files
+fișierele de progres sunt de la ghiduri diferite	the progress files are from different guides
+nume de fișier nepermis în pachet: {}	file name not allowed in the package: {}
+fișierul există deja: {}	the file already exists: {}
+fișier-cheie stricat: {}	corrupted key file: {}
+numele semnatarului nu poate fi gol	the signer's name cannot be empty
+fișierul de cosemnături nu poate fi citit	the co-signature file cannot be read
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	the clip has changed since the first approvals; delete the co-signature file and start again
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	co-signatures not found; approve first with `pelicula cosign`
+sus	top
+la mijloc	middle
+jos	bottom
+în stânga	on the left
+în centru	in the center
+în dreapta	on the right
+Pasul {} din {}.	Step {} of {}.
+Zona clicului: {}, {}.	Click area: {}, {}.
+înregistrarea nouă nu are pași	the new recording has no steps
+pasul {} nu există în ghidul vechi ({} pași)	step {} does not exist in the old guide ({} steps)
+interval de pași nevalid: {}–{}	invalid step range: {}–{}
+regulă necunoscută la linia {}: {}	unknown rule at line {}: {}
+pasul {} conține textul interzis „{}”	step {} contains the forbidden text “{}”
+lipsește textul obligatoriu „{}”	the required text “{}” is missing
+ghidul are {} pași, maxim {}	the guide has {} steps, maximum {}
+„{}” nu apare înaintea lui „{}”	“{}” does not appear before “{}”
+Quiz: {}	Quiz: {}
+{} întrebări	{} questions
+ghidul încalcă politica: {} încălcări	the guide breaks the policy: {} violations
+ghidul respectă politica ({} reguli, {} pași)	the guide meets the policy ({} rules, {} steps)
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	elements without text (graphics only) cannot be described; check the written text
+fără voce: {}; textul audiodescrierii a fost scris oricum	no voice: {}; the audio description text was written anyway
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2 package: {} steps, {} questions; compatibility with your LMS has not been verified
+{} cititori, ghid „{}”	{} readers, guide “{}”
+pașii se numără de la 1	steps are numbered from 1
+raportul nu arată nicio abatere	the report shows no deviation
+dați --de sau --raport	give --de or --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	old steps {}–{} replaced with {} new steps
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	keep the key file secret; give others only the public key
+aprobat de {} ({}…)	approved by {} ({}…)
+fișierul s-a schimbat după aprobări	the file changed after the approvals
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} approvals rejected (corrupted or from untrusted keys)
+sunt {} aprobări valide, se cer cel puțin {}	there are {} valid approvals, at least {} are required
+prag atins: {} aprobări valide din {} cerute	threshold reached: {} valid approvals out of {} required

@@ -608,3 +608,56 @@ Ghid interactiv: {}	Guía interactiva: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	el ancla es válida: la cadena existía a las {}; firma de la autoridad verificada
 semnătura autorității NU s-a verificat cu certificatele date	la firma de la autoridad NO se verificó con los certificados dados
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	la huella coincide, hora en la respuesta: {}; la firma de la autoridad NO se verificó (indique --ca)
+După pasul „{}”, ce urmează?	Después del paso «{}», ¿qué sigue?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	la guía tiene muy pocos pasos para un cuestionario (mínimo dos)
+Următoarea	Siguiente
+Scor: {} din {}	Puntuación: {} de {}
+Corect.	Correcto.
+Greșit.	Incorrecto.
+Deschide ghidul	Abrir la guía
+Exportă progresul	Exportar el progreso
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	El archivo de progreso solo contiene el nombre de la guía y el paso alcanzado.
+fișier de progres nevalid	archivo de progreso no válido
+niciun fișier de progres	ningún archivo de progreso
+fișierele de progres sunt de la ghiduri diferite	los archivos de progreso son de guías distintas
+nume de fișier nepermis în pachet: {}	nombre de archivo no permitido en el paquete: {}
+fișierul există deja: {}	el archivo ya existe: {}
+fișier-cheie stricat: {}	archivo de clave dañado: {}
+numele semnatarului nu poate fi gol	el nombre del firmante no puede estar vacío
+fișierul de cosemnături nu poate fi citit	no se puede leer el archivo de cofirmas
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	el clip ha cambiado desde las primeras aprobaciones; borre el archivo de cofirmas y empiece de nuevo
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	no se encontraron cofirmas; apruebe primero con `pelicula cosign`
+sus	arriba
+la mijloc	en medio
+jos	abajo
+în stânga	a la izquierda
+în centru	en el centro
+în dreapta	a la derecha
+Pasul {} din {}.	Paso {} de {}.
+Zona clicului: {}, {}.	Zona del clic: {}, {}.
+înregistrarea nouă nu are pași	la nueva grabación no tiene pasos
+pasul {} nu există în ghidul vechi ({} pași)	el paso {} no existe en la guía antigua ({} pasos)
+interval de pași nevalid: {}–{}	intervalo de pasos no válido: {}–{}
+regulă necunoscută la linia {}: {}	regla desconocida en la línea {}: {}
+pasul {} conține textul interzis „{}”	el paso {} contiene el texto prohibido «{}»
+lipsește textul obligatoriu „{}”	falta el texto obligatorio «{}»
+ghidul are {} pași, maxim {}	la guía tiene {} pasos, máximo {}
+„{}” nu apare înaintea lui „{}”	«{}» no aparece antes de «{}»
+Quiz: {}	Cuestionario: {}
+{} întrebări	{} preguntas
+ghidul încalcă politica: {} încălcări	la guía incumple la política: {} infracciones
+ghidul respectă politica ({} reguli, {} pași)	la guía cumple la política ({} reglas, {} pasos)
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	los elementos sin texto (solo gráficos) no se pueden describir; revise el texto escrito
+fără voce: {}; textul audiodescrierii a fost scris oricum	sin voz: {}; el texto de la audiodescripción se escribió de todos modos
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	paquete SCORM 1.2: {} pasos, {} preguntas; no se ha verificado la compatibilidad con su LMS
+{} cititori, ghid „{}”	{} lectores, guía «{}»
+pașii se numără de la 1	los pasos se numeran desde 1
+raportul nu arată nicio abatere	el informe no muestra ninguna desviación
+dați --de sau --raport	indique --de o --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	pasos antiguos {}–{} sustituidos por {} pasos nuevos
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	mantenga secreto el archivo de clave; dé a los demás solo la clave pública
+aprobat de {} ({}…)	aprobado por {} ({}…)
+fișierul s-a schimbat după aprobări	el archivo cambió después de las aprobaciones
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} aprobaciones rechazadas (dañadas o de claves no confiables)
+sunt {} aprobări valide, se cer cel puțin {}	hay {} aprobaciones válidas, se requieren al menos {}
+prag atins: {} aprobări valide din {} cerute	umbral alcanzado: {} aprobaciones válidas de {} requeridas

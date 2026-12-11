@@ -608,3 +608,56 @@ Ghid interactiv: {}	Dux interactivus: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	ancora valida est: catena ad {} exstabat; subscriptio auctoritatis verificata
 semnătura autorității NU s-a verificat cu certificatele date	subscriptio auctoritatis cum testimoniis datis NON verificata est
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	digitus congruit, tempus in responso: {}; subscriptio auctoritatis NON verificata est (da --ca)
+După pasul „{}”, ce urmează?	Quid sequitur post gradum «{}»?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	ductus nimis paucos gradus habet ad quaestionarium (minimum duos)
+Următoarea	Proximum
+Scor: {} din {}	Puncta: {} ex {}
+Corect.	Recte.
+Greșit.	Perperam.
+Deschide ghidul	Ductum aperire
+Exportă progresul	Progressum exportare
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Tabella progressus solum nomen ducti et gradum perventum continet.
+fișier de progres nevalid	tabella progressus invalida
+niciun fișier de progres	nullae tabellae progressus
+fișierele de progres sunt de la ghiduri diferite	tabellae progressus ex diversis ductibus sunt
+nume de fișier nepermis în pachet: {}	nomen tabellae in fasciculo non permissum: {}
+fișierul există deja: {}	tabella iam exstat: {}
+fișier-cheie stricat: {}	tabella clavis corrupta: {}
+numele semnatarului nu poate fi gol	nomen subscriptoris vacuum esse non potest
+fișierul de cosemnături nu poate fi citit	tabella consubscriptionum legi non potest
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	clipeum post primas approbationes mutatum est; tabellam consubscriptionum dele et iterum incipe
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	consubscriptiones non inventae; prius approba per `pelicula cosign`
+sus	sursum
+la mijloc	in medio
+jos	deorsum
+în stânga	ad sinistram
+în centru	in centro
+în dreapta	ad dextram
+Pasul {} din {}.	Gradus {} ex {}.
+Zona clicului: {}, {}.	Area ictus: {}, {}.
+înregistrarea nouă nu are pași	nova recordatio gradus non habet
+pasul {} nu există în ghidul vechi ({} pași)	gradus {} in vetere ductu non exstat ({} gradus)
+interval de pași nevalid: {}–{}	spatium graduum invalidum: {}–{}
+regulă necunoscută la linia {}: {}	regula ignota in linea {}: {}
+pasul {} conține textul interzis „{}”	gradus {} textum vetitum «{}» continet
+lipsește textul obligatoriu „{}”	textus necessarius «{}» deest
+ghidul are {} pași, maxim {}	ductus {} gradus habet, maximum {}
+„{}” nu apare înaintea lui „{}”	«{}» ante «{}» non apparet
+Quiz: {}	Quaestionarium: {}
+{} întrebări	quaestiones: {}
+ghidul încalcă politica: {} încălcări	ductus consilium violat: violationes — {}
+ghidul respectă politica ({} reguli, {} pași)	ductus consilium servat (regulae: {}, gradus: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	elementa sine textu (sola imagines) describi non possunt; textum scriptum inspice
+fără voce: {}; textul audiodescrierii a fost scris oricum	sine voce: {}; textus audiodescriptionis tamen scriptus est
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	fasciculus SCORM 1.2: gradus — {}, quaestiones — {}; congruentia cum LMS tuo non est probata
+{} cititori, ghid „{}”	lectores: {}, ductus «{}»
+pașii se numără de la 1	gradus ab 1 numerantur
+raportul nu arată nicio abatere	relatio nullam deviationem ostendit
+dați --de sau --raport	da --de aut --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	gradus veteres {}–{} {} novis gradibus substituti sunt
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	tabellam clavis secretam serva; aliis solam clavem publicam da
+aprobat de {} ({}…)	approbatum a {} ({}…)
+fișierul s-a schimbat după aprobări	tabella post approbationes mutata est
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} approbationes reiectae (corruptae vel a clavibus non fidis)
+sunt {} aprobări valide, se cer cel puțin {}	approbationes validae sunt {}, saltem {} requiruntur
+prag atins: {} aprobări valide din {} cerute	limen attactum: approbationes validae {} ex {} requisitis

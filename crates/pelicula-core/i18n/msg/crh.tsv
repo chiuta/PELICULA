@@ -608,3 +608,56 @@ Ghid interactiv: {}	Interaktiv qılavuz: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	lenger yaraqlı: zincir {} vaqtında bar edi; idarenin imzası tekşerildi
 semnătura autorității NU s-a verificat cu certificatele date	idarenin imzası berilgen şahadetnamelerle tekşerilmedi
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	ögünçi uyuya, cevaptaki vaqıt: {}; idarenin imzası tekşerilmedi (--ca beriñiz)
+După pasul „{}”, ce urmează?	“{}” adımdan soñ ne kele?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	rehberde sınav içün pek az adım bar (eñ az eki)
+Următoarea	Soñraki
+Scor: {} din {}	Puan: {} / {}
+Corect.	Doğru.
+Greșit.	Yañlış.
+Deschide ghidul	Rehberni aç
+Exportă progresul	İlerlevni dışarı çıqar
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	İlerlev dosyasında rehberniñ adı ve yetişilgen adım ğana bar.
+fișier de progres nevalid	yaramaycaq ilerlev dosyası
+niciun fișier de progres	ilerlev dosyaları yoq
+fișierele de progres sunt de la ghiduri diferite	ilerlev dosyaları ayrı rehberlerden
+nume de fișier nepermis în pachet: {}	pakette izin berilmegen dosya adı: {}
+fișierul există deja: {}	dosya endi bar: {}
+fișier-cheie stricat: {}	bozuq anahtar dosyası: {}
+numele semnatarului nu poate fi gol	imzalağanıñ adı boş olamaz
+fișierul de cosemnături nu poate fi citit	ortaq imza dosyasını oqup olmaz
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	klip ilk tasdıqlardan berli deñişti; ortaq imza dosyasını sil ve yañıdan başla
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	ortaq imzalar tapılmadı; evel `pelicula cosign` ile tasdıqla
+sus	yuqarıda
+la mijloc	ortada
+jos	aşağıda
+în stânga	solda
+în centru	merkezde
+în dreapta	sağda
+Pasul {} din {}.	Adım {} / {}.
+Zona clicului: {}, {}.	Çertüv yeri: {}, {}.
+înregistrarea nouă nu are pași	yañı yazuvda adım yoq
+pasul {} nu există în ghidul vechi ({} pași)	{}-nci adım eski rehberde yoq ({} adım)
+interval de pași nevalid: {}–{}	yaramaycaq adım aralığı: {}–{}
+regulă necunoscută la linia {}: {}	{}-nci satırda belgisiz qaide: {}
+pasul {} conține textul interzis „{}”	{}-nci adımda yasaq “{}” metin bar
+lipsește textul obligatoriu „{}”	lâzim “{}” metin yoq
+ghidul are {} pași, maxim {}	rehberde {} adım bar, eñ çoq {}
+„{}” nu apare înaintea lui „{}”	“{}” “{}” aldında körünmey
+Quiz: {}	Sınav: {}
+{} întrebări	suallar: {}
+ghidul încalcă politica: {} încălcări	rehber siyasetni bozuvdır: bozuvlar — {}
+ghidul respectă politica ({} reguli, {} pași)	rehber siyasetke uyğundır (qaideler: {}, adımlar: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	metinsiz (faqat grafika) unsurlar tasvirlenmez; yazılğan metinni teşir
+fără voce: {}; textul audiodescrierii a fost scris oricum	ses yoq: {}; sesli tasvir metni yine de yazıldı
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2 paketi: adımlar — {}, suallar — {}; LMS’iñizle uyğunlıq tekşerilmedi
+{} cititori, ghid „{}”	oquyıcılar: {}, rehber “{}”
+pașii se numără de la 1	adımlar 1’den başlap sayılır
+raportul nu arată nicio abatere	raportta ayrılma körünmey
+dați --de sau --raport	--de yaki --raport ber
+pașii vechi {}–{} înlocuiți cu {} pași noi	eski {}–{} adımlar {} yañı adım ile deñiştirildi
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	anahtar dosyasını gizli tut; başqalarğa ancaq açıq anahtarnı ber
+aprobat de {} ({}…)	tasdıqlağan: {} ({}…)
+fișierul s-a schimbat după aprobări	dosya tasdıqlardan soñ deñişti
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} tasdıq redd etildi (bozuq yaki ışanılmağan anahtarlardan)
+sunt {} aprobări valide, se cer cel puțin {}	{} yaramlı tasdıq bar, eñ az {} kerek
+prag atins: {} aprobări valide din {} cerute	eşik yetildi: kerek olğan {} tasdıqtan {} yaramlı tasdıq

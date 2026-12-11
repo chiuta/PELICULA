@@ -608,3 +608,56 @@ Ghid interactiv: {}	Interaktywny przewodnik: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	kotwica jest ważna: łańcuch istniał o {}; podpis urzędu zweryfikowany
 semnătura autorității NU s-a verificat cu certificatele date	podpisu urzędu NIE zweryfikowano podanymi certyfikatami
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	skrót się zgadza, czas w odpowiedzi: {}; podpisu urzędu NIE zweryfikowano (podaj --ca)
+După pasul „{}”, ce urmează?	Co następuje po kroku „{}”?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	przewodnik ma za mało kroków na quiz (co najmniej dwa)
+Următoarea	Dalej
+Scor: {} din {}	Wynik: {} z {}
+Corect.	Dobrze.
+Greșit.	Źle.
+Deschide ghidul	Otwórz przewodnik
+Exportă progresul	Eksportuj postęp
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Plik postępu zawiera tylko nazwę przewodnika i osiągnięty krok.
+fișier de progres nevalid	nieprawidłowy plik postępu
+niciun fișier de progres	brak plików postępu
+fișierele de progres sunt de la ghiduri diferite	pliki postępu pochodzą z różnych przewodników
+nume de fișier nepermis în pachet: {}	niedozwolona nazwa pliku w pakiecie: {}
+fișierul există deja: {}	plik już istnieje: {}
+fișier-cheie stricat: {}	uszkodzony plik klucza: {}
+numele semnatarului nu poate fi gol	nazwa podpisującego nie może być pusta
+fișierul de cosemnături nu poate fi citit	nie można odczytać pliku współpodpisów
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	klip zmienił się od pierwszych zatwierdzeń; usuń plik współpodpisów i zacznij od nowa
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	nie znaleziono współpodpisów; najpierw zatwierdź poleceniem `pelicula cosign`
+sus	u góry
+la mijloc	pośrodku
+jos	na dole
+în stânga	po lewej
+în centru	na środku
+în dreapta	po prawej
+Pasul {} din {}.	Krok {} z {}.
+Zona clicului: {}, {}.	Obszar kliknięcia: {}, {}.
+înregistrarea nouă nu are pași	nowe nagranie nie ma kroków
+pasul {} nu există în ghidul vechi ({} pași)	kroku {} nie ma w starym przewodniku ({} kroków)
+interval de pași nevalid: {}–{}	nieprawidłowy zakres kroków: {}–{}
+regulă necunoscută la linia {}: {}	nieznana reguła w wierszu {}: {}
+pasul {} conține textul interzis „{}”	krok {} zawiera zakazany tekst „{}”
+lipsește textul obligatoriu „{}”	brakuje wymaganego tekstu „{}”
+ghidul are {} pași, maxim {}	przewodnik ma {} kroków, maksymalnie {}
+„{}” nu apare înaintea lui „{}”	„{}” nie występuje przed „{}”
+Quiz: {}	Quiz: {}
+{} întrebări	pytań: {}
+ghidul încalcă politica: {} încălcări	przewodnik łamie politykę: naruszeń — {}
+ghidul respectă politica ({} reguli, {} pași)	przewodnik spełnia politykę (reguł: {}, kroków: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	elementów bez tekstu (tylko grafika) nie można opisać; sprawdź napisany tekst
+fără voce: {}; textul audiodescrierii a fost scris oricum	brak głosu: {}; tekst audiodeskrypcji i tak zapisano
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	pakiet SCORM 1.2: kroków — {}, pytań — {}; zgodność z Twoim LMS nie została sprawdzona
+{} cititori, ghid „{}”	czytelników: {}, przewodnik „{}”
+pașii se numără de la 1	kroki numeruje się od 1
+raportul nu arată nicio abatere	raport nie pokazuje odchyleń
+dați --de sau --raport	podaj --de lub --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	stare kroki {}–{} zastąpiono {} nowymi krokami
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	plik klucza trzymaj w tajemnicy; innym dawaj tylko klucz publiczny
+aprobat de {} ({}…)	zatwierdził(a): {} ({}…)
+fișierul s-a schimbat după aprobări	plik zmienił się po zatwierdzeniach
+{} aprobări respinse (stricate sau de la chei neîncrezute)	odrzucono zatwierdzeń: {} (uszkodzone lub z niezaufanych kluczy)
+sunt {} aprobări valide, se cer cel puțin {}	ważnych zatwierdzeń: {}, wymagane co najmniej {}
+prag atins: {} aprobări valide din {} cerute	próg osiągnięty: ważnych zatwierdzeń {} z wymaganych {}

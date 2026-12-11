@@ -135,7 +135,7 @@ pub fn step_text(s: &Step, label: Option<&str>) -> String {
     }
 }
 
-fn esc(s: &str) -> String {
+pub(crate) fn esc(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
@@ -455,7 +455,7 @@ pub enum Change {
     Added(usize, String),
 }
 
-fn same_step(a: &(Step, Option<String>), b: &(Step, Option<String>)) -> bool {
+pub(crate) fn same_step(a: &(Step, Option<String>), b: &(Step, Option<String>)) -> bool {
     if std::mem::discriminant(&a.0.kind) != std::mem::discriminant(&b.0.kind) {
         return false;
     }

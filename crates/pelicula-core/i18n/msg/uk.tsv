@@ -608,3 +608,56 @@ Ghid interactiv: {}	Інтерактивний посібник: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	якір дійсний: ланцюг існував о {}; підпис органу перевірено
 semnătura autorității NU s-a verificat cu certificatele date	підпис органу НЕ перевірено наданими сертифікатами
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	відбиток збігається, час у відповіді: {}; підпис органу НЕ перевірено (вкажіть --ca)
+După pasul „{}”, ce urmează?	Що йде після кроку «{}»?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	у посібнику замало кроків для вікторини (щонайменше два)
+Următoarea	Далі
+Scor: {} din {}	Результат: {} з {}
+Corect.	Правильно.
+Greșit.	Неправильно.
+Deschide ghidul	Відкрити посібник
+Exportă progresul	Експортувати прогрес
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Файл прогресу містить лише назву посібника й досягнутий крок.
+fișier de progres nevalid	недійсний файл прогресу
+niciun fișier de progres	немає файлів прогресу
+fișierele de progres sunt de la ghiduri diferite	файли прогресу належать різним посібникам
+nume de fișier nepermis în pachet: {}	недозволена назва файлу в пакеті: {}
+fișierul există deja: {}	файл уже існує: {}
+fișier-cheie stricat: {}	пошкоджений файл ключа: {}
+numele semnatarului nu poate fi gol	ім’я підписанта не може бути порожнім
+fișierul de cosemnături nu poate fi citit	файл співпідписів неможливо прочитати
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	кліп змінився після перших схвалень; видаліть файл співпідписів і почніть заново
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	співпідписи не знайдено; спершу схваліть командою `pelicula cosign`
+sus	угорі
+la mijloc	посередині
+jos	унизу
+în stânga	ліворуч
+în centru	по центру
+în dreapta	праворуч
+Pasul {} din {}.	Крок {} з {}.
+Zona clicului: {}, {}.	Ділянка кліку: {}, {}.
+înregistrarea nouă nu are pași	у новому записі немає кроків
+pasul {} nu există în ghidul vechi ({} pași)	кроку {} немає в старому посібнику ({} кроків)
+interval de pași nevalid: {}–{}	недійсний діапазон кроків: {}–{}
+regulă necunoscută la linia {}: {}	невідоме правило в рядку {}: {}
+pasul {} conține textul interzis „{}”	крок {} містить заборонений текст «{}»
+lipsește textul obligatoriu „{}”	бракує обов’язкового тексту «{}»
+ghidul are {} pași, maxim {}	у посібнику {} кроків, максимум {}
+„{}” nu apare înaintea lui „{}”	«{}» не стоїть перед «{}»
+Quiz: {}	Вікторина: {}
+{} întrebări	питань: {}
+ghidul încalcă politica: {} încălcări	посібник порушує політику: порушень — {}
+ghidul respectă politica ({} reguli, {} pași)	посібник відповідає політиці (правил: {}, кроків: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	елементи без тексту (лише графіка) неможливо описати; перевірте написаний текст
+fără voce: {}; textul audiodescrierii a fost scris oricum	голосу немає: {}; текст аудіоопису все одно записано
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	пакет SCORM 1.2: кроків — {}, питань — {}; сумісність із вашою LMS не перевірена
+{} cititori, ghid „{}”	читачів: {}, посібник «{}»
+pașii se numără de la 1	кроки нумеруються з 1
+raportul nu arată nicio abatere	у звіті немає відхилень
+dați --de sau --raport	вкажіть --de або --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	старі кроки {}–{} замінено на {} нових кроків
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	тримайте файл ключа в таємниці; іншим давайте лише відкритий ключ
+aprobat de {} ({}…)	схвалив(ла): {} ({}…)
+fișierul s-a schimbat după aprobări	файл змінився після схвалень
+{} aprobări respinse (stricate sau de la chei neîncrezute)	відхилено схвалень: {} (пошкоджені або від недовірених ключів)
+sunt {} aprobări valide, se cer cel puțin {}	дійсних схвалень: {}, потрібно щонайменше {}
+prag atins: {} aprobări valide din {} cerute	поріг досягнуто: дійсних схвалень {} із потрібних {}

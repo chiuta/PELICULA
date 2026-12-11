@@ -608,3 +608,56 @@ Ghid interactiv: {}	Ինտերակտիվ ուղեցույց. {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	խարիսխը վավեր է. շղթան գոյություն ուներ {}-ին. մարմնի ստորագրությունը ստուգված է
 semnătura autorității NU s-a verificat cu certificatele date	մարմնի ստորագրությունը ՉՍՏՈՒԳՎԵՑ տրված վկայագրերով
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	մատնահետքը համընկնում է, ժամանակը պատասխանում. {}. մարմնի ստորագրությունը ՉՍՏՈՒԳՎԵՑ (նշեք --ca)
+După pasul „{}”, ce urmează?	Ի՞նչ է հաջորդում «{}» քայլից հետո:
+ghidul are prea puțini pași pentru un quiz (minimum doi)	ուղեցույցն ունի շատ քիչ քայլեր վիկտորինայի համար (առնվազն երկու)
+Următoarea	Հաջորդը
+Scor: {} din {}	Արդյունք՝ {} {}-ից
+Corect.	Ճիշտ է։
+Greșit.	Սխալ է։
+Deschide ghidul	Բացել ուղեցույցը
+Exportă progresul	Արտահանել առաջընթացը
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Առաջընթացի ֆայլը պարունակում է միայն ուղեցույցի անունը և հասած քայլը։
+fișier de progres nevalid	անվավեր առաջընթացի ֆայլ
+niciun fișier de progres	առաջընթացի ֆայլեր չկան
+fișierele de progres sunt de la ghiduri diferite	առաջընթացի ֆայլերը տարբեր ուղեցույցների են
+nume de fișier nepermis în pachet: {}	փաթեթում արգելված ֆայլի անուն՝ {}
+fișierul există deja: {}	ֆայլն արդեն գոյություն ունի՝ {}
+fișier-cheie stricat: {}	վնասված բանալու ֆայլ՝ {}
+numele semnatarului nu poate fi gol	ստորագրողի անունը չի կարող դատարկ լինել
+fișierul de cosemnături nu poate fi citit	համաստորագրությունների ֆայլը հնարավոր չէ կարդալ
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	կլիպը փոխվել է առաջին հաստատումներից հետո. ջնջեք համաստորագրությունների ֆայլը և սկսեք նորից
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	համաստորագրություններ չգտնվեցին. նախ հաստատեք `pelicula cosign` հրամանով
+sus	վերևում
+la mijloc	մեջտեղում
+jos	ներքևում
+în stânga	ձախում
+în centru	կենտրոնում
+în dreapta	աջում
+Pasul {} din {}.	Քայլ {} {}-ից։
+Zona clicului: {}, {}.	Սեղմման տարածք՝ {}, {}։
+înregistrarea nouă nu are pași	նոր ձայնագրությունը քայլեր չունի
+pasul {} nu există în ghidul vechi ({} pași)	{}-րդ քայլը հին ուղեցույցում չկա ({} քայլ)
+interval de pași nevalid: {}–{}	քայլերի անվավեր միջակայք՝ {}–{}
+regulă necunoscută la linia {}: {}	անհայտ կանոն {}-րդ տողում՝ {}
+pasul {} conține textul interzis „{}”	{}-րդ քայլը պարունակում է արգելված «{}» տեքստը
+lipsește textul obligatoriu „{}”	բացակայում է պարտադիր «{}» տեքստը
+ghidul are {} pași, maxim {}	ուղեցույցն ունի {} քայլ, առավելագույնը՝ {}
+„{}” nu apare înaintea lui „{}”	«{}»-ը չի հանդիպում «{}»-ից առաջ
+Quiz: {}	Վիկտորինա՝ {}
+{} întrebări	հարցեր՝ {}
+ghidul încalcă politica: {} încălcări	ուղեցույցը խախտում է քաղաքականությունը. խախտումներ՝ {}
+ghidul respectă politica ({} reguli, {} pași)	ուղեցույցը համապատասխանում է քաղաքականությանը (կանոններ՝ {}, քայլեր՝ {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	առանց տեքստի (միայն գրաֆիկական) տարրերը հնարավոր չէ նկարագրել. ստուգեք գրված տեքստը
+fără voce: {}; textul audiodescrierii a fost scris oricum	ձայն չկա՝ {}. ձայնային նկարագրության տեքստը, այնուամենայնիվ, գրվել է
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2 փաթեթ՝ քայլեր՝ {}, հարցեր՝ {}. ձեր LMS-ի հետ համատեղելիությունը չի ստուգվել
+{} cititori, ghid „{}”	ընթերցողներ՝ {}, ուղեցույց «{}»
+pașii se numără de la 1	քայլերը համարակալվում են 1-ից
+raportul nu arată nicio abatere	զեկույցը շեղում չի ցույց տալիս
+dați --de sau --raport	նշեք --de կամ --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	հին {}–{} քայլերը փոխարինվել են {} նոր քայլով
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	բանալու ֆայլը պահեք գաղտնի. ուրիշներին տվեք միայն հանրային բանալին
+aprobat de {} ({}…)	հաստատել է՝ {} ({}…)
+fișierul s-a schimbat după aprobări	ֆայլը փոխվել է հաստատումներից հետո
+{} aprobări respinse (stricate sau de la chei neîncrezute)	մերժվել է {} հաստատում (վնասված կամ անվստահելի բանալիներից)
+sunt {} aprobări valide, se cer cel puțin {}	վավեր հաստատումներ՝ {}, պահանջվում է առնվազն {}
+prag atins: {} aprobări valide din {} cerute	շեմին հասել է. վավեր հաստատումներ՝ {} պահանջվող {}-ից

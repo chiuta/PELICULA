@@ -608,3 +608,56 @@ Ghid interactiv: {}	Интерактивно ръководство: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	котвата е валидна: веригата е съществувала в {}; подписът на органа е проверен
 semnătura autorității NU s-a verificat cu certificatele date	подписът на органа НЕ е проверен с дадените сертификати
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	отпечатъкът съвпада, време в отговора: {}; подписът на органа НЕ е проверен (посочете --ca)
+După pasul „{}”, ce urmează?	Какво следва след стъпката „{}“?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	ръководството има твърде малко стъпки за тест (поне две)
+Următoarea	Напред
+Scor: {} din {}	Резултат: {} от {}
+Corect.	Вярно.
+Greșit.	Грешно.
+Deschide ghidul	Отвори ръководството
+Exportă progresul	Експортирай напредъка
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Файлът за напредък съдържа само името на ръководството и достигнатата стъпка.
+fișier de progres nevalid	невалиден файл за напредък
+niciun fișier de progres	няма файлове за напредък
+fișierele de progres sunt de la ghiduri diferite	файловете за напредък са от различни ръководства
+nume de fișier nepermis în pachet: {}	недопустимо име на файл в пакета: {}
+fișierul există deja: {}	файлът вече съществува: {}
+fișier-cheie stricat: {}	повреден файл с ключ: {}
+numele semnatarului nu poate fi gol	името на подписващия не може да е празно
+fișierul de cosemnături nu poate fi citit	файлът със съвместни подписи не може да се прочете
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	клипът е променен след първите одобрения; изтрийте файла с подписите и започнете отначало
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	съвместните подписи не са намерени; първо одобрете с `pelicula cosign`
+sus	горе
+la mijloc	по средата
+jos	долу
+în stânga	вляво
+în centru	в центъра
+în dreapta	вдясно
+Pasul {} din {}.	Стъпка {} от {}.
+Zona clicului: {}, {}.	Област на щракването: {}, {}.
+înregistrarea nouă nu are pași	новият запис няма стъпки
+pasul {} nu există în ghidul vechi ({} pași)	стъпка {} не съществува в старото ръководство ({} стъпки)
+interval de pași nevalid: {}–{}	невалиден диапазон от стъпки: {}–{}
+regulă necunoscută la linia {}: {}	непознато правило на ред {}: {}
+pasul {} conține textul interzis „{}”	стъпка {} съдържа забранения текст „{}“
+lipsește textul obligatoriu „{}”	липсва задължителният текст „{}“
+ghidul are {} pași, maxim {}	ръководството има {} стъпки, най-много {}
+„{}” nu apare înaintea lui „{}”	„{}“ не се появява преди „{}“
+Quiz: {}	Тест: {}
+{} întrebări	въпроси: {}
+ghidul încalcă politica: {} încălcări	ръководството нарушава политиката: нарушения — {}
+ghidul respectă politica ({} reguli, {} pași)	ръководството отговаря на политиката (правила: {}, стъпки: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	елементи без текст (само графика) не могат да се опишат; проверете написания текст
+fără voce: {}; textul audiodescrierii a fost scris oricum	няма глас: {}; текстът на аудиоописанието въпреки това е записан
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	пакет SCORM 1.2: стъпки — {}, въпроси — {}; съвместимостта с вашата LMS не е проверена
+{} cititori, ghid „{}”	читатели: {}, ръководство „{}“
+pașii se numără de la 1	стъпките се номерират от 1
+raportul nu arată nicio abatere	отчетът не показва отклонения
+dați --de sau --raport	задайте --de или --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	старите стъпки {}–{} са заменени с {} нови стъпки
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	пазете файла с ключа в тайна; на другите давайте само публичния ключ
+aprobat de {} ({}…)	одобрено от {} ({}…)
+fișierul s-a schimbat după aprobări	файлът е променен след одобренията
+{} aprobări respinse (stricate sau de la chei neîncrezute)	отхвърлени одобрения: {} (повредени или от недоверени ключове)
+sunt {} aprobări valide, se cer cel puțin {}	валидни одобрения: {}, изискват се поне {}
+prag atins: {} aprobări valide din {} cerute	прагът е достигнат: валидни одобрения {} от изискваните {}

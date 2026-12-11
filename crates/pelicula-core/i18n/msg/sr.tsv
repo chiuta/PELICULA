@@ -608,3 +608,56 @@ Ghid interactiv: {}	Интерактивни водич: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	сидро је важеће: ланац је постојао у {}; потпис органа је проверен
 semnătura autorității NU s-a verificat cu certificatele date	потпис органа НИЈЕ проверен датим сертификатима
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	отисак се поклапа, време у одговору: {}; потпис органа НИЈЕ проверен (наведите --ca)
+După pasul „{}”, ce urmează?	Шта следи после корака „{}“?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	водич има премало корака за квиз (најмање два)
+Următoarea	Даље
+Scor: {} din {}	Резултат: {} од {}
+Corect.	Тачно.
+Greșit.	Нетачно.
+Deschide ghidul	Отвори водич
+Exportă progresul	Извези напредак
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Датотека напретка садржи само назив водича и достигнути корак.
+fișier de progres nevalid	неважећа датотека напретка
+niciun fișier de progres	нема датотека напретка
+fișierele de progres sunt de la ghiduri diferite	датотеке напретка су из различитих водича
+nume de fișier nepermis în pachet: {}	недозвољен назив датотеке у пакету: {}
+fișierul există deja: {}	датотека већ постоји: {}
+fișier-cheie stricat: {}	оштећена датотека кључа: {}
+numele semnatarului nu poate fi gol	име потписника не може бити празно
+fișierul de cosemnături nu poate fi citit	датотека косигнатура се не може прочитати
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	клип се променио од првих одобрења; обришите датотеку косигнатура и почните изнова
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	косигнатуре нису пронађене; прво одобрите командом `pelicula cosign`
+sus	горе
+la mijloc	по средини
+jos	доле
+în stânga	лево
+în centru	у центру
+în dreapta	десно
+Pasul {} din {}.	Корак {} од {}.
+Zona clicului: {}, {}.	Подручје клика: {}, {}.
+înregistrarea nouă nu are pași	нови снимак нема корака
+pasul {} nu există în ghidul vechi ({} pași)	корак {} не постоји у старом водичу ({} корака)
+interval de pași nevalid: {}–{}	неважећи опсег корака: {}–{}
+regulă necunoscută la linia {}: {}	непозната правила у реду {}: {}
+pasul {} conține textul interzis „{}”	корак {} садржи забрањени текст „{}“
+lipsește textul obligatoriu „{}”	недостаје обавезни текст „{}“
+ghidul are {} pași, maxim {}	водич има {} корака, највише {}
+„{}” nu apare înaintea lui „{}”	„{}“ се не појављује пре „{}“
+Quiz: {}	Квиз: {}
+{} întrebări	питања: {}
+ghidul încalcă politica: {} încălcări	водич крши политику: прекршаја — {}
+ghidul respectă politica ({} reguli, {} pași)	водич испуњава политику (правила: {}, корака: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	елементи без текста (само графика) не могу се описати; проверите написани текст
+fără voce: {}; textul audiodescrierii a fost scris oricum	нема гласа: {}; текст аудио-описа ипак је записан
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2 пакет: корака — {}, питања — {}; компатибилност са вашим LMS-ом није проверена
+{} cititori, ghid „{}”	читалаца: {}, водич „{}“
+pașii se numără de la 1	кораци се броје од 1
+raportul nu arată nicio abatere	извештај не показује одступања
+dați --de sau --raport	наведите --de или --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	стари кораци {}–{} замењени са {} нових корака
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	чувајте датотеку кључа у тајности; другима дајте само јавни кључ
+aprobat de {} ({}…)	одобрио/ла: {} ({}…)
+fișierul s-a schimbat după aprobări	датотека се променила после одобрења
+{} aprobări respinse (stricate sau de la chei neîncrezute)	одбијено одобрења: {} (оштећена или са неповерених кључева)
+sunt {} aprobări valide, se cer cel puțin {}	важећих одобрења: {}, потребно најмање {}
+prag atins: {} aprobări valide din {} cerute	праг достигнут: важећих одобрења {} од тражених {}

@@ -608,3 +608,56 @@ Ghid interactiv: {}	Udhëzues ndërveprues: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	spiranca është e vlefshme: zinxhiri ekzistonte në {}; nënshkrimi i autoritetit u verifikua
 semnătura autorității NU s-a verificat cu certificatele date	nënshkrimi i autoritetit NUK u verifikua me certifikatat e dhëna
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	shenja përputhet, koha në përgjigje: {}; nënshkrimi i autoritetit NUK u verifikua (jepni --ca)
+După pasul „{}”, ce urmează?	Çfarë vjen pas hapit «{}»?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	udhëzuesi ka shumë pak hapa për një kuiz (të paktën dy)
+Următoarea	Para
+Scor: {} din {}	Pikët: {} nga {}
+Corect.	Saktë.
+Greșit.	Gabim.
+Deschide ghidul	Hap udhëzuesin
+Exportă progresul	Eksporto përparimin
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Skedari i përparimit përmban vetëm emrin e udhëzuesit dhe hapin e arritur.
+fișier de progres nevalid	skedar përparimi i pavlefshëm
+niciun fișier de progres	asnjë skedar përparimi
+fișierele de progres sunt de la ghiduri diferite	skedarët e përparimit janë nga udhëzues të ndryshëm
+nume de fișier nepermis în pachet: {}	emër skedari i palejuar në paketë: {}
+fișierul există deja: {}	skedari ekziston tashmë: {}
+fișier-cheie stricat: {}	skedar çelësi i dëmtuar: {}
+numele semnatarului nu poate fi gol	emri i nënshkruesit nuk mund të jetë bosh
+fișierul de cosemnături nu poate fi citit	skedari i bashkënënshkrimeve nuk lexohet
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	klipi ka ndryshuar që nga miratimet e para; fshini skedarin e bashkënënshkrimeve dhe filloni nga e para
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	nuk u gjetën bashkënënshkrime; miratoni më parë me `pelicula cosign`
+sus	lart
+la mijloc	në mes
+jos	poshtë
+în stânga	majtas
+în centru	në qendër
+în dreapta	djathtas
+Pasul {} din {}.	Hapi {} nga {}.
+Zona clicului: {}, {}.	Zona e klikimit: {}, {}.
+înregistrarea nouă nu are pași	regjistrimi i ri nuk ka hapa
+pasul {} nu există în ghidul vechi ({} pași)	hapi {} nuk ekziston në udhëzuesin e vjetër ({} hapa)
+interval de pași nevalid: {}–{}	interval hapash i pavlefshëm: {}–{}
+regulă necunoscută la linia {}: {}	rregull i panjohur në rreshtin {}: {}
+pasul {} conține textul interzis „{}”	hapi {} përmban tekstin e ndaluar «{}»
+lipsește textul obligatoriu „{}”	mungon teksti i detyrueshëm «{}»
+ghidul are {} pași, maxim {}	udhëzuesi ka {} hapa, maksimumi {}
+„{}” nu apare înaintea lui „{}”	«{}» nuk shfaqet para «{}»
+Quiz: {}	Kuiz: {}
+{} întrebări	pyetje: {}
+ghidul încalcă politica: {} încălcări	udhëzuesi shkel politikën: shkelje — {}
+ghidul respectă politica ({} reguli, {} pași)	udhëzuesi respekton politikën (rregulla: {}, hapa: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	elementet pa tekst (vetëm grafikë) nuk mund të përshkruhen; kontrolloni tekstin e shkruar
+fără voce: {}; textul audiodescrierii a fost scris oricum	pa zë: {}; teksti i audiopërshkrimit u shkrua gjithsesi
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	paketa SCORM 1.2: hapa — {}, pyetje — {}; përputhshmëria me LMS-në tuaj nuk është verifikuar
+{} cititori, ghid „{}”	lexues: {}, udhëzuesi «{}»
+pașii se numără de la 1	hapat numërohen nga 1
+raportul nu arată nicio abatere	raporti nuk tregon asnjë devijim
+dați --de sau --raport	jepni --de ose --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	hapat e vjetër {}–{} u zëvendësuan me {} hapa të rinj
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	mbajeni të fshehtë skedarin e çelësit; të tjerëve jepuni vetëm çelësin publik
+aprobat de {} ({}…)	miratuar nga {} ({}…)
+fișierul s-a schimbat după aprobări	skedari ka ndryshuar pas miratimeve
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} miratime u refuzuan (të dëmtuara ose nga çelësa jo të besuar)
+sunt {} aprobări valide, se cer cel puțin {}	ka {} miratime të vlefshme, kërkohen të paktën {}
+prag atins: {} aprobări valide din {} cerute	pragu u arrit: {} miratime të vlefshme nga {} të kërkuara

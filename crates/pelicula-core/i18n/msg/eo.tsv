@@ -608,3 +608,56 @@ Ghid interactiv: {}	Interaga gvido: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	la ankro validas: la ĉeno ekzistis je {}; la subskribo de la aŭtoritato kontrolita
 semnătura autorității NU s-a verificat cu certificatele date	la subskribo de la aŭtoritato NE kontroliĝis per la donitaj atestiloj
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	la fingrospuro kongruas, tempo en la respondo: {}; la subskribo de la aŭtoritato NE kontroliĝis (donu --ca)
+După pasul „{}”, ce urmează?	Kio sekvas post la paŝo „{}“?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	la gvidilo havas tro malmultajn paŝojn por kvizo (almenaŭ du)
+Următoarea	Sekva
+Scor: {} din {}	Poentaro: {} el {}
+Corect.	Ĝuste.
+Greșit.	Malĝuste.
+Deschide ghidul	Malfermi la gvidilon
+Exportă progresul	Eksporti la progreson
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	La progresa dosiero enhavas nur la nomon de la gvidilo kaj la atingitan paŝon.
+fișier de progres nevalid	nevalida progresa dosiero
+niciun fișier de progres	neniuj progresaj dosieroj
+fișierele de progres sunt de la ghiduri diferite	la progresaj dosieroj estas el malsamaj gvidiloj
+nume de fișier nepermis în pachet: {}	nepermesata dosiernomo en la pako: {}
+fișierul există deja: {}	la dosiero jam ekzistas: {}
+fișier-cheie stricat: {}	difektita ŝlosila dosiero: {}
+numele semnatarului nu poate fi gol	la nomo de la subskribanto ne povas esti malplena
+fișierul de cosemnături nu poate fi citit	la dosiero de kunsubskriboj ne legeblas
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	la filmeto ŝanĝiĝis ekde la unuaj aprobaj; forigu la dosieron de kunsubskriboj kaj rekomencu
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	kunsubskriboj ne troviĝis; aprobu unue per `pelicula cosign`
+sus	supre
+la mijloc	meze
+jos	malsupre
+în stânga	maldekstre
+în centru	centre
+în dreapta	dekstre
+Pasul {} din {}.	Paŝo {} el {}.
+Zona clicului: {}, {}.	Klakzono: {}, {}.
+înregistrarea nouă nu are pași	la nova registrado ne havas paŝojn
+pasul {} nu există în ghidul vechi ({} pași)	la paŝo {} ne ekzistas en la malnova gvidilo ({} paŝoj)
+interval de pași nevalid: {}–{}	nevalida paŝointervalo: {}–{}
+regulă necunoscută la linia {}: {}	nekonata regulo en la linio {}: {}
+pasul {} conține textul interzis „{}”	la paŝo {} enhavas la malpermesatan tekston „{}“
+lipsește textul obligatoriu „{}”	mankas la deviga teksto „{}“
+ghidul are {} pași, maxim {}	la gvidilo havas {} paŝojn, maksimume {}
+„{}” nu apare înaintea lui „{}”	„{}“ ne aperas antaŭ „{}“
+Quiz: {}	Kvizo: {}
+{} întrebări	demandoj: {}
+ghidul încalcă politica: {} încălcări	la gvidilo malobservas la politikon: malobservoj — {}
+ghidul respectă politica ({} reguli, {} pași)	la gvidilo plenumas la politikon (reguloj: {}, paŝoj: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	elementoj sen teksto (nur grafikaj) ne priskribeblas; kontrolu la skribitan tekston
+fără voce: {}; textul audiodescrierii a fost scris oricum	sen voĉo: {}; la teksto de la aŭdopriskribo tamen estis skribita
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2-pako: paŝoj — {}, demandoj — {}; kongruo kun via LMS ne estis kontrolita
+{} cititori, ghid „{}”	legantoj: {}, gvidilo „{}“
+pașii se numără de la 1	la paŝoj estas numeritaj ekde 1
+raportul nu arată nicio abatere	la raporto montras neniun devion
+dați --de sau --raport	donu --de aŭ --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	malnovaj paŝoj {}–{} anstataŭitaj per {} novaj paŝoj
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	tenu la ŝlosilan dosieron sekreta; donu al aliaj nur la publikan ŝlosilon
+aprobat de {} ({}…)	aprobita de {} ({}…)
+fișierul s-a schimbat după aprobări	la dosiero ŝanĝiĝis post la aprobaj
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} aprobaj rifuzitaj (difektitaj aŭ de nefidindaj ŝlosiloj)
+sunt {} aprobări valide, se cer cel puțin {}	estas {} validaj aprobaj, almenaŭ {} necesas
+prag atins: {} aprobări valide din {} cerute	sojlo atingita: {} validaj aprobaj el {} postulataj

@@ -608,3 +608,56 @@ Ghid interactiv: {}	Interaktív útmutató: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	a horgony érvényes: a lánc létezett ekkor: {}; a hatóság aláírása ellenőrizve
 semnătura autorității NU s-a verificat cu certificatele date	a hatóság aláírását NEM sikerült ellenőrizni a megadott tanúsítványokkal
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	az ujjlenyomat egyezik, a válasz ideje: {}; a hatóság aláírását NEM ellenőrizték (adja meg a --ca-t)
+După pasul „{}”, ce urmează?	A(z) „{}” lépés után mi következik?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	az útmutatónak túl kevés lépése van egy kvízhez (legalább kettő)
+Următoarea	Következő
+Scor: {} din {}	Pontszám: {} / {}
+Corect.	Helyes.
+Greșit.	Hibás.
+Deschide ghidul	Útmutató megnyitása
+Exportă progresul	Haladás exportálása
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	A haladásfájl csak az útmutató nevét és az elért lépést tartalmazza.
+fișier de progres nevalid	érvénytelen haladásfájl
+niciun fișier de progres	nincs haladásfájl
+fișierele de progres sunt de la ghiduri diferite	a haladásfájlok különböző útmutatókból származnak
+nume de fișier nepermis în pachet: {}	nem engedélyezett fájlnév a csomagban: {}
+fișierul există deja: {}	a fájl már létezik: {}
+fișier-cheie stricat: {}	sérült kulcsfájl: {}
+numele semnatarului nu poate fi gol	az aláíró neve nem lehet üres
+fișierul de cosemnături nu poate fi citit	az együttes aláírások fájlja nem olvasható
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	a klip megváltozott az első jóváhagyások óta; törölje az együttes aláírások fájlját, és kezdje újra
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	nem találhatók együttes aláírások; először hagyja jóvá a `pelicula cosign` paranccsal
+sus	fent
+la mijloc	középen
+jos	lent
+în stânga	balra
+în centru	középen
+în dreapta	jobbra
+Pasul {} din {}.	{}. lépés / {}.
+Zona clicului: {}, {}.	A kattintás helye: {}, {}.
+înregistrarea nouă nu are pași	az új felvételnek nincs lépése
+pasul {} nu există în ghidul vechi ({} pași)	a(z) {}. lépés nincs a régi útmutatóban ({} lépés)
+interval de pași nevalid: {}–{}	érvénytelen lépéstartomány: {}–{}
+regulă necunoscută la linia {}: {}	ismeretlen szabály a(z) {}. sorban: {}
+pasul {} conține textul interzis „{}”	a(z) {}. lépés tiltott szöveget tartalmaz: „{}”
+lipsește textul obligatoriu „{}”	hiányzik a kötelező szöveg: „{}”
+ghidul are {} pași, maxim {}	az útmutatónak {} lépése van, legfeljebb {} lehet
+„{}” nu apare înaintea lui „{}”	„{}” nem fordul elő „{}” előtt
+Quiz: {}	Kvíz: {}
+{} întrebări	{} kérdés
+ghidul încalcă politica: {} încălcări	az útmutató megsérti a szabályzatot: {} szabálysértés
+ghidul respectă politica ({} reguli, {} pași)	az útmutató megfelel a szabályzatnak ({} szabály, {} lépés)
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	a szöveg nélküli (csak grafikus) elemek nem írhatók le; ellenőrizze a leírt szöveget
+fără voce: {}; textul audiodescrierii a fost scris oricum	nincs hang: {}; a hangleírás szövege ettől még elkészült
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	SCORM 1.2 csomag: {} lépés, {} kérdés; az Ön LMS-ével való kompatibilitást nem ellenőriztük
+{} cititori, ghid „{}”	{} olvasó, „{}” útmutató
+pașii se numără de la 1	a lépések számozása 1-től indul
+raportul nu arată nicio abatere	a jelentés nem mutat eltérést
+dați --de sau --raport	adja meg a --de vagy a --raport kapcsolót
+pașii vechi {}–{} înlocuiți cu {} pași noi	a régi {}–{}. lépés helyére {} új lépés került
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	tartsa titokban a kulcsfájlt; másoknak csak a nyilvános kulcsot adja
+aprobat de {} ({}…)	jóváhagyta: {} ({}…)
+fișierul s-a schimbat după aprobări	a fájl a jóváhagyások után megváltozott
+{} aprobări respinse (stricate sau de la chei neîncrezute)	{} jóváhagyás elutasítva (sérült vagy nem megbízható kulcsról)
+sunt {} aprobări valide, se cer cel puțin {}	{} érvényes jóváhagyás van, legalább {} kell
+prag atins: {} aprobări valide din {} cerute	küszöb elérve: {} érvényes jóváhagyás a megkövetelt {} közül

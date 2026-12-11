@@ -608,3 +608,56 @@ Ghid interactiv: {}	Интерактивное руководство: {}
 ancora e valabilă: lanțul exista la {}; semnătura autorității verificată	якорь действителен: цепочка существовала в {}; подпись службы проверена
 semnătura autorității NU s-a verificat cu certificatele date	подпись службы НЕ проверена с указанными сертификатами
 amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)	отпечаток совпадает, время в ответе: {}; подпись службы НЕ проверена (укажите --ca)
+După pasul „{}”, ce urmează?	Что идёт после шага «{}»?
+ghidul are prea puțini pași pentru un quiz (minimum doi)	в руководстве слишком мало шагов для викторины (минимум два)
+Următoarea	Далее
+Scor: {} din {}	Результат: {} из {}
+Corect.	Верно.
+Greșit.	Неверно.
+Deschide ghidul	Открыть руководство
+Exportă progresul	Экспортировать прогресс
+Fișierul de progres conține doar numele ghidului și pasul la care ați ajuns.	Файл прогресса содержит только название руководства и достигнутый шаг.
+fișier de progres nevalid	недействительный файл прогресса
+niciun fișier de progres	нет файлов прогресса
+fișierele de progres sunt de la ghiduri diferite	файлы прогресса относятся к разным руководствам
+nume de fișier nepermis în pachet: {}	недопустимое имя файла в пакете: {}
+fișierul există deja: {}	файл уже существует: {}
+fișier-cheie stricat: {}	повреждённый файл ключа: {}
+numele semnatarului nu poate fi gol	имя подписанта не может быть пустым
+fișierul de cosemnături nu poate fi citit	файл сопутствующих подписей не читается
+clipul s-a schimbat de la primele aprobări; ștergeți fișierul de cosemnături și reluați	клип изменился после первых одобрений; удалите файл подписей и начните заново
+nu am găsit cosemnăturile; aprobați mai întâi cu `pelicula cosign`	сопутствующие подписи не найдены; сначала одобрите командой `pelicula cosign`
+sus	вверху
+la mijloc	посередине
+jos	внизу
+în stânga	слева
+în centru	по центру
+în dreapta	справа
+Pasul {} din {}.	Шаг {} из {}.
+Zona clicului: {}, {}.	Область клика: {}, {}.
+înregistrarea nouă nu are pași	в новой записи нет шагов
+pasul {} nu există în ghidul vechi ({} pași)	шага {} нет в старом руководстве (шагов: {})
+interval de pași nevalid: {}–{}	недопустимый диапазон шагов: {}–{}
+regulă necunoscută la linia {}: {}	неизвестное правило в строке {}: {}
+pasul {} conține textul interzis „{}”	шаг {} содержит запрещённый текст «{}»
+lipsește textul obligatoriu „{}”	отсутствует обязательный текст «{}»
+ghidul are {} pași, maxim {}	в руководстве {} шагов, максимум {}
+„{}” nu apare înaintea lui „{}”	«{}» не стоит перед «{}»
+Quiz: {}	Викторина: {}
+{} întrebări	вопросов: {}
+ghidul încalcă politica: {} încălcări	руководство нарушает политику: нарушений — {}
+ghidul respectă politica ({} reguli, {} pași)	руководство соответствует политике (правил: {}, шагов: {})
+elementele fără text (doar grafice) nu pot fi descrise; verificați textul scris	элементы без текста (только графика) описать нельзя; проверьте написанный текст
+fără voce: {}; textul audiodescrierii a fost scris oricum	голоса нет: {}; текст аудиоописания всё равно записан
+pachet SCORM 1.2: {} pași, {} întrebări; compatibilitatea cu LMS-ul dumneavoastră nu a fost verificată	пакет SCORM 1.2: шагов — {}, вопросов — {}; совместимость с вашей LMS не проверена
+{} cititori, ghid „{}”	читателей: {}, руководство «{}»
+pașii se numără de la 1	шаги нумеруются с 1
+raportul nu arată nicio abatere	в отчёте нет отклонений
+dați --de sau --raport	укажите --de или --raport
+pașii vechi {}–{} înlocuiți cu {} pași noi	старые шаги {}–{} заменены {} новыми шагами
+păstrați fișierul-cheie secret; trimiteți celorlalți doar cheia publică	держите файл ключа в секрете; другим давайте только открытый ключ
+aprobat de {} ({}…)	одобрил(а): {} ({}…)
+fișierul s-a schimbat după aprobări	файл изменился после одобрений
+{} aprobări respinse (stricate sau de la chei neîncrezute)	отклонено одобрений: {} (повреждённые или от недоверенных ключей)
+sunt {} aprobări valide, se cer cel puțin {}	действительных одобрений: {}, требуется не менее {}
+prag atins: {} aprobări valide din {} cerute	порог достигнут: действительных одобрений {} из требуемых {}
