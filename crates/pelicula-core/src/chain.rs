@@ -11,7 +11,7 @@
 use crate::provenance::{hex, load_or_create_key, unhex};
 use crate::tr;
 use anyhow::{anyhow, bail, Result};
-use ed25519_dalek::{Signature, Signer, Verifier, VerifyingKey};
+use ed25519_dalek::{Signature, Signer, VerifyingKey};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::io::Read;
@@ -136,7 +136,7 @@ pub fn check(video: &Path, c: &Chain) -> Result<Verdict> {
         }
         let pk = <[u8; 32]>::try_from(unhex(&c.cheie_publica)?).ok()?;
         let sig = Signature::from_slice(&unhex(&c.semnatura)?).ok()?;
-        VerifyingKey::from_bytes(&pk).ok()?.verify(&signed_bytes(c), &sig).ok()
+        VerifyingKey::from_bytes(&pk).ok()?.verify_strict(&signed_bytes(c), &sig).ok()
     })()
     .is_some();
     if !sig_ok {

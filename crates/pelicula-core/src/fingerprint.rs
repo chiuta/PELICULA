@@ -114,7 +114,7 @@ pub fn make_default(ffmpeg: &Path, clip: &Path, pas: f64) -> Result<PathBuf> {
 }
 
 pub fn load(path: &Path) -> Result<(Vec<[u8; 32]>, f64, bool)> {
-    use ed25519_dalek::{Signature, Verifier, VerifyingKey};
+    use ed25519_dalek::{Signature, VerifyingKey};
     let p: Print = serde_json::from_slice(&std::fs::read(path)?).map_err(|_| anyhow::anyhow!("{}", tr!("amprenta nu poate fi citită")))?;
     if p.format != FORMAT {
         bail!("{}", tr!("amprenta nu poate fi citită"));
@@ -128,7 +128,7 @@ pub fn load(path: &Path) -> Result<(Vec<[u8; 32]>, f64, bool)> {
     let ok = (|| {
         let k = VerifyingKey::from_bytes(&<[u8; 32]>::try_from(unhex(&p.cheie_publica)?).ok()?).ok()?;
         let s = Signature::from_bytes(&<[u8; 64]>::try_from(unhex(&p.semnatura)?).ok()?);
-        k.verify(&signed_bytes(&p), &s).ok()
+        k.verify_strict(&signed_bytes(&p), &s).ok()
     })()
     .is_some();
     Ok((hs, p.pas, ok))

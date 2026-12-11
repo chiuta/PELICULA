@@ -74,7 +74,41 @@ pub(crate) fn is_token(t: &str) -> bool {
 
 pub(crate) fn is_label(t: &str) -> bool {
     let l = t.trim_matches(|c: char| !c.is_alphanumeric()).to_lowercase();
-    matches!(l.as_str(), "password" | "parola" | "parolă" | "pass" | "passwd" | "secret" | "token" | "pin") && t.ends_with([':', '='])
+    matches!(
+        l.as_str(),
+        "password"
+            | "parola"
+            | "parolă"
+            | "pass"
+            | "passwd"
+            | "passphrase"
+            | "secret"
+            | "token"
+            | "pin"
+            | "apikey"
+            | "api_key"
+            | "api-key"
+            | "key"
+            | "bearer"
+            | "cvv"
+            | "cvc"
+            | "passwort"
+            | "kennwort"
+            | "mdp"
+            | "contraseña"
+            | "contrasena"
+            | "senha"
+            | "jeton"
+            | "parol"
+            | "пароль"
+            | "парола"
+            | "lozinka"
+            | "heslo"
+            | "hasło"
+            | "jelszó"
+            | "şifre"
+            | "sifre"
+    ) && t.ends_with([':', '='])
 }
 
 /// Indicii cuvintelor care trebuie acoperite.
@@ -89,6 +123,30 @@ pub fn sensitive(words: &[Word]) -> Vec<usize> {
                 if n.line == w.line {
                     hit[i + 1] = true;
                 }
+            }
+        }
+    }
+    // IBAN tipărit în grupuri de câte 4 („RO49 AAAA 1B31 0075 9384 0000”): niciun grup singur nu arată a IBAN
+    for (i, w) in words.iter().enumerate() {
+        let t = &w.text;
+        let head = t.len() == 4 && t[..2].chars().all(|c| c.is_ascii_uppercase()) && t[2..].chars().all(|c| c.is_ascii_digit());
+        if !head {
+            continue;
+        }
+        let (mut j, mut total) = (i + 1, 4usize);
+        while j < words.len()
+            && words[j].line == w.line
+            && !words[j].text.is_empty()
+            && words[j].text.len() <= 4
+            && words[j].text.chars().all(|c| c.is_ascii_alphanumeric())
+            && total + words[j].text.len() <= 34
+        {
+            total += words[j].text.len();
+            j += 1;
+        }
+        if total >= 15 && j - i >= 4 {
+            for h in hit.iter_mut().take(j).skip(i) {
+                *h = true;
             }
         }
     }
@@ -267,6 +325,22 @@ mod tests {
         ];
         let hit = sensitive(&ws);
         assert_eq!(hit, vec![1, 2, 3, 4, 5, 6, 8, 9]);
+    }
+
+    #[test]
+    fn spaced_iban_and_more_password_labels_are_caught() {
+        let ws = vec![
+            w("RO49", 0, 1),
+            w("AAAA", 60, 1),
+            w("1B31", 120, 1),
+            w("0075", 180, 1),
+            w("9384", 240, 1),
+            w("0000", 300, 1),
+            w("Passwort:", 0, 2),
+            w("geheim", 60, 2),
+            w("2026", 0, 3),
+        ];
+        assert_eq!(sensitive(&ws), vec![0, 1, 2, 3, 4, 5, 7]);
     }
 
     #[test]

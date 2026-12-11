@@ -8,7 +8,7 @@
 use crate::provenance::{hex, sha256_file, unhex};
 use crate::tr;
 use anyhow::{anyhow, bail, Result};
-use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
+use ed25519_dalek::{Signature, Signer, SigningKey, VerifyingKey};
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 
@@ -106,7 +106,7 @@ pub fn check(video: &Path, trusted: &[String]) -> Result<Outcome> {
         let ok = (|| {
             let k = VerifyingKey::from_bytes(&<[u8; 32]>::try_from(unhex(&a.cheie_publica)?).ok()?).ok()?;
             let s = Signature::from_bytes(&<[u8; 64]>::try_from(unhex(&a.semnatura)?).ok()?);
-            k.verify(&signed_bytes(&f.sha256, f.dimensiune, a), &s).ok()
+            k.verify_strict(&signed_bytes(&f.sha256, f.dimensiune, a), &s).ok()
         })()
         .is_some();
         let trusted_ok = trusted.is_empty() || trusted.iter().any(|t| t.eq_ignore_ascii_case(&a.cheie_publica));
@@ -176,5 +176,23 @@ mod tests {
         let pubk = new_key(&k).unwrap();
         assert!(new_key(&k).is_err());
         assert_eq!(hex(load_key(&k).unwrap().verifying_key().as_bytes()), pubk);
+    }
+
+    #[test]
+    fn small_order_keys_cannot_forge_approvals() {
+        let (_d, p) = clip(b"clip");
+        let key = SigningKey::from_bytes(&[7u8; 32]);
+        approve(&p, &key, "Ana", 1).unwrap();
+        // Cheia „identitate” (punct de ordin mic) cu semnătura zero verifică pentru orice mesaj în verificarea nestrictă.
+        let mut ident = [0u8; 32];
+        ident[0] = 1;
+        let mut sig = [0u8; 64];
+        sig[0] = 1;
+        let mut f: File = serde_json::from_slice(&std::fs::read(path_for(&p)).unwrap()).unwrap();
+        f.aprobari.push(Approval { nume: "fals".into(), cheie_publica: hex(&ident), creat: 2, semnatura: hex(&sig) });
+        std::fs::write(path_for(&p), serde_json::to_vec(&f).unwrap()).unwrap();
+        let o = check(&p, &[]).unwrap();
+        assert_eq!(o.valid.len(), 1, "doar semnătura reală contează: {o:?}");
+        assert_eq!(o.rejected, 1);
     }
 }

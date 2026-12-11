@@ -2,6 +2,15 @@
 
 ## Nepublicat
 
+Audit adversarial (11 dec 2026), reparat:
+- Cosemnături, proveniență, amprentă și lanț de blocuri: verificare strictă Ed25519. Înainte, opt chei de ordin mic cu semnătură zero treceau drept aprobări valide pentru orice clip, deci `verify-cosign --prag` putea fi trecut fără niciun aprobator real.
+- Bilet: fiecare conexiune are o sare nouă; o reluare după o cădere nu mai refolosește aceeași cheie și aceleași nonce-uri pe date posibil diferite. Fișierul parțial se creează exclusiv. Biletele alpha.6 nu sunt compatibile cu alpha.7+.
+- Releu: salut cu limită totală de 10 s, cel mult 256 de saluturi simultane, 8 oferte per adresă, transfer închis după 2 minute fără octeți (înainte, un client putea bloca cele 64 de locuri).
+- Partajare cu parolă: încercarea se numără înainte de verificare (o rafală paralelă nu mai ghicește parola în bloc), IPv6 pe prefix /64, tabelă mărginită.
+- Primire de la telefon: încărcarea se oprește la expirarea sesiunii.
+- Server MCP: nu urmează linkuri simbolice din dosarul de ghiduri.
+- Acoperire: IBAN tipărit în grupuri de 4 și etichete de parolă în încă 15 limbi.
+
 ## 0.1.0-alpha.7 — 2026-12-11
 
 Corecturi pentru Windows și traduceri; fără funcții noi.

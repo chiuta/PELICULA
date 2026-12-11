@@ -6,7 +6,7 @@
 //!
 //! Transferul este criptat (ChaCha20-Poly1305, bucăți de 64 KiB cu nonce numărat) cu o cheie derivată din secretul din
 //! bilet, care nu trece niciodată prin rețea: cine ascultă rețeaua nu vede fișierul, dar cine are biletul îl poate
-//! descărca. Direct, merge în aceeași rețea locală sau cu un port deschis/redirecționat. Dacă niciuna dintre părți nu poate primi
+//! descărca. Fiecare conexiune primește o sare nouă de 16 octeți, deci o reluare nu refolosește cheia și nonce-urile. Direct, merge în aceeași rețea locală sau cu un port deschis/redirecționat. Dacă niciuna dintre părți nu poate primi
 //! conexiuni (NAT), biletul se poate oferi printr-un releu propriu (`pelicula relay`, bilet `pelicula+relay://`):
 //! releul vede doar octeți criptați. Nu există hole punching și nu există un releu public; releul trebuie pornit de
 //! cineva, pe o adresă accesibilă. Nu se ascunde faptul că are loc un transfer. Integritatea e verificată: amprenta SHA-256 din bilet
@@ -54,8 +54,14 @@ impl Ticket {
     fn rendezvous(&self) -> String {
         derive("releu", &self.token)[..16].iter().map(|b| format!("{b:02x}")).collect()
     }
-    fn cipher(&self) -> ChaCha20Poly1305 {
-        ChaCha20Poly1305::new(Key::from_slice(&derive("cheie", &self.token)))
+    /// Cheia unei sesiuni: din secretul biletului și din sarea aleasă de ofertant la fiecare conexiune, ca o reluare după o
+    /// cădere (cu nonce numărat de la 0) să nu refolosească niciodată aceeași cheie și același nonce pe date diferite.
+    fn cipher(&self, salt: &[u8; 16]) -> ChaCha20Poly1305 {
+        let mut h = Sha256::new();
+        h.update(derive("cheie", &self.token));
+        h.update(salt);
+        let k: [u8; 32] = h.finalize().into();
+        ChaCha20Poly1305::new(Key::from_slice(&k))
     }
 
     pub fn render(&self) -> String {
@@ -135,8 +141,11 @@ impl Offer {
             return Ok(None);
         }
         let mut f = std::fs::File::open(&self.file)?;
+        let mut salt = [0u8; 16];
+        getrandom::getrandom(&mut salt).map_err(|e| anyhow!("{e}"))?;
         s.write_all(format!("OK {}\n", self.size).as_bytes())?;
-        Ok(Some(self.send(&mut f, s).is_ok() && s.flush().is_ok()))
+        s.write_all(&salt)?;
+        Ok(Some(self.send(&mut f, s, &salt).is_ok() && s.flush().is_ok()))
     }
 
     fn serve_relay(&self, relay: SocketAddr, end: Instant) -> Result<bool> {
@@ -171,8 +180,8 @@ impl Offer {
         Ok(false)
     }
 
-    fn send(&self, f: &mut std::fs::File, s: &mut TcpStream) -> Result<()> {
-        let c = self.ticket.cipher();
+    fn send(&self, f: &mut std::fs::File, s: &mut TcpStream, salt: &[u8; 16]) -> Result<()> {
+        let c = self.ticket.cipher(salt);
         let mut buf = vec![0u8; CHUNK];
         let mut i = 0u64;
         loop {
@@ -243,11 +252,14 @@ pub fn fetch(ticket: &Ticket, dest: &Path, name: &str) -> Result<PathBuf> {
         .strip_prefix("OK ")
         .and_then(|n| n.parse().ok())
         .ok_or_else(|| anyhow!("{}", tr!("oferta a refuzat biletul (jeton greșit sau deja folosit)")))?;
+    let mut salt = [0u8; 16];
+    r.read_exact(&mut salt).map_err(|_| anyhow!("{}", tr!("oferta a refuzat biletul (jeton greșit sau deja folosit)")))?;
     let tmp = out.with_extension("parțial");
     let res = (|| -> Result<()> {
-        let mut f = std::fs::File::create(&tmp)?;
+        // create_new: nu urmăm un link simbolic sau un fișier .parțial pus dinainte în dosarul de destinație.
+        let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
         let mut h = Sha256::new();
-        let c = ticket.cipher();
+        let c = ticket.cipher(&salt);
         let mut got = 0u64;
         let mut i = 0u64;
         while got < size {
@@ -354,13 +366,17 @@ mod tests {
         s.read_to_end(&mut wire).unwrap();
         assert!(h.join().unwrap());
         assert!(wire.starts_with(b"OK 200000\n"));
+        // sare diferită la fiecare conexiune
+        assert_ne!(wire[10..26], [0u8; 16]);
         assert!(!wire.windows(marker.len()).any(|w| w == marker), "text în clar pe fir");
         assert!(!t.token.is_empty() && !wire.windows(64).any(|w| w == t.token.as_bytes()), "secretul nu circulă");
         // un octet schimbat în datele criptate se respinge
         let head = wire.iter().position(|b| *b == b'\n').unwrap() + 1;
+        let salt: [u8; 16] = wire[head..head + 16].try_into().unwrap();
+        let head = head + 16;
         let mut bad = wire[head..].to_vec();
         bad[10] ^= 1;
-        let c = t.cipher();
+        let c = t.cipher(&salt);
         let len = u32::from_be_bytes(bad[..4].try_into().unwrap()) as usize;
         assert!(c.decrypt(Nonce::from_slice(&nonce(0)), &bad[4..4 + len]).is_err());
     }

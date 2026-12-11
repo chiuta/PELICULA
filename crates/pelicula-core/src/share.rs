@@ -581,6 +581,17 @@ fn find_header(req: &Request, name: &'static str) -> Option<String> {
     req.headers().iter().find(|h| h.field.equiv(name)).map(|h| h.value.as_str().to_string())
 }
 
+/// Cheia de frânare pentru o adresă: IPv6 pe prefixul /64, IPv4 întreagă.
+fn rate_key(ip: &str) -> String {
+    match ip.parse::<std::net::IpAddr>() {
+        Ok(std::net::IpAddr::V6(v6)) => {
+            let s = v6.segments();
+            format!("{:x}:{:x}:{:x}:{:x}::/64", s[0], s[1], s[2], s[3])
+        }
+        _ => ip.to_string(),
+    }
+}
+
 fn authorized(req: &Request, link: &Link, guard: &Guard, ip: &str) -> Auth {
     let Some(hash) = &link.password_hash else { return Auth::Ok };
     let Some(value) = find_header(req, "Authorization") else { return Auth::Denied };
@@ -588,13 +599,23 @@ fn authorized(req: &Request, link: &Link, guard: &Guard, ip: &str) -> Auth {
     if guard.auth_ok.lock().map(|c| c.contains(&key)).unwrap_or(false) {
         return Auth::Ok;
     }
-    // Frână la ghicirea parolei: după câteva greșeli adresa așteaptă un minut.
+    // Frână la ghicirea parolei: după câteva greșeli adresa așteaptă un minut. Încercarea se numără ÎNAINTE de verificare
+    // (sub același lacăt), altfel o rafală de cereri paralele ar trece toate de verificarea contorului și ar ghici
+    // parola în bloc, plus ar consuma procesorul cu Argon2. Adresele IPv6 se grupează pe prefixul /64, iar tabela e
+    // mărginită, ca rotirea adreselor să nu ocolească frâna sau să umple memoria.
     let now = Instant::now();
+    let ip = &rate_key(ip);
     if let Ok(mut fails) = guard.fails.lock() {
         fails.retain(|_, (_, until)| *until > now);
-        if fails.get(ip).map(|(n, _)| *n >= MAX_AUTH_FAILS).unwrap_or(false) {
+        if fails.len() >= 50_000 {
             return Auth::Locked;
         }
+        if fails.get(ip.as_str()).map(|(n, _)| *n >= MAX_AUTH_FAILS).unwrap_or(false) {
+            return Auth::Locked;
+        }
+        let e = fails.entry(ip.to_string()).or_insert((0, now));
+        e.0 += 1;
+        e.1 = now + LOCKOUT;
     }
     let ok = value
         .strip_prefix("Basic ")
@@ -617,11 +638,6 @@ fn authorized(req: &Request, link: &Link, guard: &Guard, ip: &str) -> Auth {
         }
         Auth::Ok
     } else {
-        if let Ok(mut fails) = guard.fails.lock() {
-            let e = fails.entry(ip.to_string()).or_insert((0, now));
-            e.0 += 1;
-            e.1 = now + LOCKOUT;
-        }
         Auth::Denied
     }
 }
@@ -1127,5 +1143,12 @@ mod tests {
         // Fără TLS pe portul HTTPS nu se obține nimic.
         assert!(ureq::get(&base.replace("https://", "http://")).call().is_err());
         server.stop();
+    }
+
+    #[test]
+    fn rate_limit_key_groups_ipv6_by_prefix() {
+        assert_eq!(rate_key("203.0.113.9"), "203.0.113.9");
+        assert_eq!(rate_key("2001:db8:1:2:aaaa:bbbb:cccc:dddd"), rate_key("2001:db8:1:2:1::1"));
+        assert_ne!(rate_key("2001:db8:1:2::1"), rate_key("2001:db8:1:3::1"));
     }
 }

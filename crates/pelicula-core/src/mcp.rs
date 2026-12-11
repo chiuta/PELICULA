@@ -52,8 +52,9 @@ fn resolve(dir: &Path, name: &str) -> Result<PathBuf, String> {
         return Err(tr!("ghidul nu există: {}", name));
     }
     let p = dir.join(name);
-    match std::fs::metadata(&p) {
-        Ok(m) if m.len() <= MAX_FILE => Ok(p),
+    // symlink_metadata: un link simbolic pus în dosar nu poate scoate din el un fișier din alt loc.
+    match std::fs::symlink_metadata(&p) {
+        Ok(m) if m.is_file() && m.len() <= MAX_FILE => Ok(p),
         _ => Err(tr!("fișierul nu poate fi citit")),
     }
 }
@@ -197,5 +198,14 @@ mod tests {
         let r = run(&p, "nu e json\n{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"nimic\"}\n");
         assert_eq!(r[0]["error"]["code"], -32700);
         assert_eq!(r[1]["error"]["code"], -32601);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_symlinked_guide_is_not_followed_out_of_the_folder() {
+        let (d, p) = setup();
+        let target = d.path().join("secret.txt");
+        std::os::unix::fs::symlink(&target, p.join("ln.ghid.html")).unwrap();
+        assert!(resolve(&p, "ln.ghid.html").is_err());
     }
 }

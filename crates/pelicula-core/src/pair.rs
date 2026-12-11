@@ -144,10 +144,10 @@ impl Pair {
                     let _ = req.respond(plain(503, "busy"));
                     continue;
                 }
-                let (rc, tk, se, q, a) = (rc.clone(), tk.clone(), se.clone(), quota.clone(), active.clone());
+                let (rc, tk, se, q, a, st2) = (rc.clone(), tk.clone(), se.clone(), quota.clone(), active.clone(), st.clone());
                 a.fetch_add(1, Ordering::SeqCst);
                 std::thread::spawn(move || {
-                    handle(req, &tk, &se, &q, &rc);
+                    handle(req, &tk, &se, &q, &rc, &st2, deadline);
                     a.fetch_sub(1, Ordering::SeqCst);
                 });
             }
@@ -178,7 +178,27 @@ impl Drop for Pair {
     }
 }
 
-fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64, received: &Mutex<Vec<PathBuf>>) {
+/// Ca `io::copy`, dar se oprește (cu eroare) când sesiunea a expirat sau a fost oprită: un telefon care trimite un octet
+/// pe minut nu poate ține un fir și un fișier parțial după încheierea sesiunii.
+fn copy_until(r: &mut impl std::io::Read, w: &mut impl std::io::Write, stop: &AtomicBool, deadline: Instant) -> std::io::Result<u64> {
+    let mut buf = vec![0u8; 64 * 1024];
+    let mut total = 0u64;
+    loop {
+        if stop.load(Ordering::SeqCst) || Instant::now() >= deadline {
+            return Err(std::io::Error::new(std::io::ErrorKind::TimedOut, "sesiune încheiată"));
+        }
+        let n = match r.read(&mut buf) {
+            Ok(0) => return Ok(total),
+            Ok(n) => n,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(e) => return Err(e),
+        };
+        w.write_all(&buf[..n])?;
+        total += n as u64;
+    }
+}
+
+fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64, received: &Mutex<Vec<PathBuf>>, stop: &AtomicBool, deadline: Instant) {
     let url = req.url().to_string();
     let (path, query) = url.split_once('?').unwrap_or((&url, ""));
     let mut seg = path.trim_start_matches('/').splitn(2, '/');
@@ -220,7 +240,7 @@ fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64,
                 let _ = req.respond(plain(500, "cannot save"));
                 return;
             };
-            let ok = std::io::copy(&mut req.as_reader().take(declared), &mut file).and_then(|n| file.sync_all().map(|()| n));
+            let ok = copy_until(&mut req.as_reader().take(declared), &mut file, stop, deadline).and_then(|n| file.sync_all().map(|()| n));
             drop(file);
             match ok {
                 Ok(n) if n == declared && std::fs::rename(&part, &dst).is_ok() => {
