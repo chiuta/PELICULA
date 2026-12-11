@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nem
 valid: fișierul este identic cu cel semnat de cheia {}…	valjano: datoteka je identična onoj potpisanoj ključem {}…
 fișierul s-a schimbat după semnare	datoteka se promijenila nakon potpisivanja
 manifestul a fost alterat sau nu este valid	manifest je izmijenjen ili nije valjan
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Ponuda je otvorena {} min, za jedno preuzimanje. Prijenos nije šifriran. Ctrl+C je zatvara.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Ponuda je otvorena {} min, za jedno preuzimanje. Ctrl+C je zatvara.
 transfer încheiat	prijenos dovršen
 oferta a expirat fără transfer	ponuda je istekla bez prijenosa

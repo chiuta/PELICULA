@@ -4,13 +4,16 @@
 //! fără server intermediar și fără cont. Biletul e de unică folosință: după un transfer reușit (sau la expirare, sau
 //! după 20 de jetoane greșite) portul se închide.
 //!
-//! Limite, spuse deschis: NU traversează NAT și nu folosește relee; merge în aceeași rețea locală sau cu un port
-//! deschis/redirecționat. Transferul NU este criptat: cine poate asculta rețeaua vede fișierul (criptați-l mai întâi cu
-//! `pelicula encrypt` dacă nu aveți încredere în rețea). Integritatea e verificată: amprenta SHA-256 din bilet
+//! Transferul este criptat (ChaCha20-Poly1305, bucăți de 64 KiB cu nonce numărat) cu o cheie derivată din secretul din
+//! bilet, care nu trece niciodată prin rețea: cine ascultă rețeaua nu vede fișierul, dar cine are biletul îl poate
+//! descărca. Limite, spuse deschis: NU traversează NAT și nu folosește relee; merge în aceeași rețea locală sau cu un
+//! port deschis/redirecționat. Nu ascunde faptul că are loc un transfer. Integritatea e verificată: amprenta SHA-256 din bilet
 //! trebuie să coincidă cu fișierul primit, altfel fișierul se șterge. Cine are biletul poate descărca fișierul o dată.
 
 use crate::tr;
 use anyhow::{anyhow, bail, Result};
+use chacha20poly1305::aead::{Aead, KeyInit};
+use chacha20poly1305::{ChaCha20Poly1305, Key, Nonce};
 use sha2::{Digest, Sha256};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr, TcpListener, TcpStream, UdpSocket};
@@ -19,15 +22,34 @@ use std::time::{Duration, Instant};
 
 const MAGIC: &str = "PELICULA1";
 const MAX_BAD: u32 = 20;
+const CHUNK: usize = 64 * 1024;
+
+fn derive(label: &str, secret: &str) -> [u8; 32] {
+    Sha256::digest(format!("pelicula-ticket-{label}:{secret}").as_bytes()).into()
+}
+
+fn nonce(n: u64) -> [u8; 12] {
+    let mut b = [0u8; 12];
+    b[4..].copy_from_slice(&n.to_be_bytes());
+    b
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Ticket {
     pub addr: SocketAddr,
+    /// Secretul din bilet (32 de octeți, hex): din el se derivă jetonul trimis și cheia de criptare, care nu se trimite.
     pub token: String,
     pub sha256: String,
 }
 
 impl Ticket {
+    fn proof(&self) -> String {
+        derive("jeton", &self.token).iter().map(|b| format!("{b:02x}")).collect()
+    }
+    fn cipher(&self) -> ChaCha20Poly1305 {
+        ChaCha20Poly1305::new(Key::from_slice(&derive("cheie", &self.token)))
+    }
+
     pub fn render(&self) -> String {
         format!("pelicula://{}/{}#{}", self.addr, self.token, self.sha256)
     }
@@ -39,7 +61,7 @@ impl Ticket {
         let (token, sha) = rest.split_once('#').ok_or_else(bad)?;
         let addr: SocketAddr = addr.parse().map_err(|_| bad())?;
         let hex = |x: &str, n: usize| x.len() == n && x.bytes().all(|b| b.is_ascii_hexdigit());
-        if !hex(token, 32) || !hex(sha, 64) {
+        if !hex(token, 64) || !hex(sha, 64) {
             return Err(bad());
         }
         Ok(Ticket { addr, token: token.to_ascii_lowercase(), sha256: sha.to_ascii_lowercase() })
@@ -72,10 +94,33 @@ pub fn offer(file: &Path, host: Option<IpAddr>, port: u16) -> Result<Offer> {
     let listener = TcpListener::bind(SocketAddr::new(if host.is_loopback() { host } else { IpAddr::V4(Ipv4Addr::UNSPECIFIED) }, port))?;
     let addr = SocketAddr::new(host, listener.local_addr()?.port());
     listener.set_nonblocking(true)?;
-    Ok(Offer { listener, ticket: Ticket { addr, token: crate::random_hex(16), sha256 }, file: file.to_path_buf(), size })
+    Ok(Offer { listener, ticket: Ticket { addr, token: crate::random_hex(32), sha256 }, file: file.to_path_buf(), size })
 }
 
 impl Offer {
+    fn send(&self, f: &mut std::fs::File, s: &mut TcpStream) -> Result<()> {
+        let c = self.ticket.cipher();
+        let mut buf = vec![0u8; CHUNK];
+        let mut i = 0u64;
+        loop {
+            let mut k = 0;
+            while k < CHUNK {
+                let n = f.read(&mut buf[k..])?;
+                if n == 0 {
+                    break;
+                }
+                k += n;
+            }
+            if k == 0 {
+                return Ok(());
+            }
+            let ct = c.encrypt(Nonce::from_slice(&nonce(i)), &buf[..k]).map_err(|_| anyhow!("cifrare"))?;
+            s.write_all(&(ct.len() as u32).to_be_bytes())?;
+            s.write_all(&ct)?;
+            i += 1;
+        }
+    }
+
     /// Așteaptă un descărcător cu jetonul bun, cel mult `wait`. `Ok(true)` = transfer reușit.
     pub fn serve(self, wait: Duration) -> Result<bool> {
         let end = Instant::now() + wait;
@@ -98,7 +143,7 @@ impl Offer {
                 bad += 1;
                 continue;
             }
-            let ok = line.trim().strip_prefix(MAGIC).map(str::trim).is_some_and(|t| ct_eq(t, &self.ticket.token));
+            let ok = line.trim().strip_prefix(MAGIC).map(str::trim).is_some_and(|t| ct_eq(t, &self.ticket.proof()));
             if !ok {
                 let _ = s.write_all(b"NO\n");
                 bad += 1;
@@ -106,7 +151,7 @@ impl Offer {
             }
             let mut f = std::fs::File::open(&self.file)?;
             s.write_all(format!("OK {}\n", self.size).as_bytes())?;
-            if std::io::copy(&mut f, &mut s).is_ok() && s.flush().is_ok() {
+            if self.send(&mut f, &mut s).is_ok() && s.flush().is_ok() {
                 // Jetonul se consumă numai la transfer încheiat; un client căzut la jumătate poate relua.
                 return Ok(true);
             }
@@ -124,7 +169,7 @@ pub fn fetch(ticket: &Ticket, dest: &Path, name: &str) -> Result<PathBuf> {
     let mut s =
         TcpStream::connect_timeout(&ticket.addr, Duration::from_secs(10)).map_err(|e| anyhow!("{}", tr!("nu mă pot conecta la {}: {}", ticket.addr, e)))?;
     s.set_read_timeout(Some(Duration::from_secs(30)))?;
-    s.write_all(format!("{MAGIC} {}\n", ticket.token).as_bytes())?;
+    s.write_all(format!("{MAGIC} {}\n", ticket.proof()).as_bytes())?;
     let mut r = BufReader::new(s);
     let mut head = String::new();
     r.by_ref().take(64).read_line(&mut head)?;
@@ -137,17 +182,28 @@ pub fn fetch(ticket: &Ticket, dest: &Path, name: &str) -> Result<PathBuf> {
     let res = (|| -> Result<()> {
         let mut f = std::fs::File::create(&tmp)?;
         let mut h = Sha256::new();
-        let mut buf = vec![0u8; 1 << 16];
+        let c = ticket.cipher();
         let mut got = 0u64;
+        let mut i = 0u64;
         while got < size {
-            let want = buf.len().min((size - got) as usize);
-            let k = r.read(&mut buf[..want])?;
-            if k == 0 {
+            let mut len = [0u8; 4];
+            r.read_exact(&mut len).map_err(|_| anyhow!("{}", tr!("transferul s-a întrerupt după {} din {} octeți", got, size)))?;
+            let len = u32::from_be_bytes(len) as usize;
+            if !(16..=CHUNK + 16).contains(&len) {
                 bail!("{}", tr!("transferul s-a întrerupt după {} din {} octeți", got, size));
             }
-            f.write_all(&buf[..k])?;
-            h.update(&buf[..k]);
-            got += k as u64;
+            let mut ct = vec![0u8; len];
+            r.read_exact(&mut ct).map_err(|_| anyhow!("{}", tr!("transferul s-a întrerupt după {} din {} octeți", got, size)))?;
+            let pt = c
+                .decrypt(Nonce::from_slice(&nonce(i)), ct.as_slice())
+                .map_err(|_| anyhow!("{}", tr!("amprenta fișierului primit nu corespunde biletului; fișierul a fost șters")))?;
+            if got + pt.len() as u64 > size {
+                bail!("{}", tr!("amprenta fișierului primit nu corespunde biletului; fișierul a fost șters"));
+            }
+            f.write_all(&pt)?;
+            h.update(&pt);
+            got += pt.len() as u64;
+            i += 1;
         }
         f.sync_all()?;
         let sha: String = h.finalize().iter().map(|b| format!("{b:02x}")).collect();
@@ -182,15 +238,15 @@ mod tests {
 
     #[test]
     fn ticket_text_round_trips_and_rejects_garbage() {
-        let t = Ticket { addr: "192.168.1.5:4000".parse().unwrap(), token: "a".repeat(32), sha256: "b".repeat(64) };
+        let t = Ticket { addr: "192.168.1.5:4000".parse().unwrap(), token: "a".repeat(64), sha256: "b".repeat(64) };
         assert_eq!(Ticket::parse(&t.render()).unwrap(), t);
         assert_eq!(Ticket::parse(&format!("  {}  ", t.render().to_uppercase().replace("PELICULA://", "pelicula://"))).unwrap().addr, t.addr);
         for bad in [
             "",
             "http://x",
             "pelicula://1.2.3.4:5/abc#def",
-            "pelicula://nu-adresa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#bbbb",
-            "pelicula://1.2.3.4:5/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "pelicula://nu-adresa/aaaa#bbbb",
+            "pelicula://1.2.3.4:5/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         ] {
             assert!(Ticket::parse(bad).is_err(), "{bad}");
         }
@@ -205,7 +261,7 @@ mod tests {
         let h = std::thread::spawn(move || o.serve(Duration::from_secs(15)).unwrap());
         // jeton greșit: refuzat, oferta rămâne deschisă
         let mut wrong = t.clone();
-        wrong.token = "0".repeat(32);
+        wrong.token = "0".repeat(64);
         let dest = d.path().join("primit");
         std::fs::create_dir(&dest).unwrap();
         assert!(fetch(&wrong, &dest, "x.mp4").is_err());
@@ -217,6 +273,31 @@ mod tests {
         assert!(fetch(&t, &dest, "c.mp4").is_err());
         // oferta s-a închis: a doua descărcare nu se poate
         assert!(fetch(&t, &dest, "al-doilea.mp4").is_err());
+    }
+
+    #[test]
+    fn the_wire_carries_no_plaintext_and_a_tampered_chunk_is_rejected() {
+        let marker = b"TEXT-SECRET-IN-CLEAR-0123456789";
+        let body: Vec<u8> = marker.iter().cycle().take(200_000).copied().collect();
+        let (_d, p) = setup(&body);
+        let o = offer(&p, Some(IpAddr::V4(Ipv4Addr::LOCALHOST)), 0).unwrap();
+        let t = o.ticket.clone();
+        let h = std::thread::spawn(move || o.serve(Duration::from_secs(10)).unwrap());
+        let mut s = TcpStream::connect(t.addr).unwrap();
+        s.write_all(format!("{MAGIC} {}\n", t.proof()).as_bytes()).unwrap();
+        let mut wire = Vec::new();
+        s.read_to_end(&mut wire).unwrap();
+        assert!(h.join().unwrap());
+        assert!(wire.starts_with(b"OK 200000\n"));
+        assert!(!wire.windows(marker.len()).any(|w| w == marker), "text în clar pe fir");
+        assert!(!t.token.is_empty() && !wire.windows(64).any(|w| w == t.token.as_bytes()), "secretul nu circulă");
+        // un octet schimbat în datele criptate se respinge
+        let head = wire.iter().position(|b| *b == b'\n').unwrap() + 1;
+        let mut bad = wire[head..].to_vec();
+        bad[10] ^= 1;
+        let c = t.cipher();
+        let len = u32::from_be_bytes(bad[..4].try_into().unwrap()) as usize;
+        assert!(c.decrypt(Nonce::from_slice(&nonce(0)), &bad[4..4 + len]).is_err());
     }
 
     #[test]

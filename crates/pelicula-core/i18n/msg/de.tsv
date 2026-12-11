@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	kei
 valid: fișierul este identic cu cel semnat de cheia {}…	gültig: die Datei ist identisch mit der vom Schlüssel {} signierten…
 fișierul s-a schimbat după semnare	die Datei hat sich nach der Signatur geändert
 manifestul a fost alterat sau nu este valid	das Manifest wurde verändert oder ist ungültig
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Angebot {} Min. offen, für einen einzigen Download. Die Übertragung ist nicht verschlüsselt. Strg+C schließt es.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Angebot {} Min. offen, für einen einzigen Download. Strg+C schließt es.
 transfer încheiat	Übertragung abgeschlossen
 oferta a expirat fără transfer	das Angebot ist ohne Übertragung abgelaufen

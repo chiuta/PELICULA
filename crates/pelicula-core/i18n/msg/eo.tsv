@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nen
 valid: fișierul este identic cu cel semnat de cheia {}…	valida: la dosiero estas identa al tiu subskribita de ŝlosilo {}…
 fișierul s-a schimbat după semnare	la dosiero ŝanĝiĝis post la subskribo
 manifestul a fost alterat sau nu este valid	la manifesto estis ŝanĝita aŭ ne estas valida
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Oferto malfermita {} min, por unu elŝuto. La transigo ne estas ĉifrita. Ctrl+C fermas ĝin.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Oferto malfermita {} min, por unu elŝuto. Ctrl+C fermas ĝin.
 transfer încheiat	transigo finita
 oferta a expirat fără transfer	la oferto eksvalidiĝis sen transigo

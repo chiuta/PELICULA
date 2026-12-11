@@ -381,7 +381,7 @@ enum Cmd {
     },
     /// Verifică manifestul de proveniență al unui clip
     Verify { item: String },
-    /// Bilet de transfer direct, o singură descărcare, fără server (nu e criptat și nu trece de NAT)
+    /// Bilet de transfer direct, o singură descărcare, fără server (criptat, dar nu trece de NAT)
     Ticket {
         item: String,
         /// Minute cât așteaptă oferta
@@ -1448,7 +1448,7 @@ fn run() -> Result<()> {
             let src = resolve_item(&item)?;
             let o = pelicula_core::ticket::offer(&src, host, port)?;
             println!("{}", o.ticket.render());
-            eprintln!("{}", tr!("Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.", minutes.clamp(1, 240)));
+            eprintln!("{}", tr!("Oferta e deschisă {} min, pentru o singură descărcare. Transferul e criptat. Ctrl+C o închide.", minutes.clamp(1, 240)));
             if o.serve(std::time::Duration::from_secs(minutes.clamp(1, 240) * 60))? {
                 eprintln!("{}", tr!("transfer încheiat"));
             } else {

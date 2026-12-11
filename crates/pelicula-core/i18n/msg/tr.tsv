@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	eş
 valid: fișierul este identic cu cel semnat de cheia {}…	geçerli: dosya {} anahtarıyla imzalananla aynı…
 fișierul s-a schimbat după semnare	dosya imzadan sonra değişti
 manifestul a fost alterat sau nu este valid	bildirim değiştirilmiş veya geçerli değil
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Teklif {} dk açık, tek indirme için. Aktarım şifreli değildir. Ctrl+C kapatır.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Teklif {} dk açık, tek indirme için. Ctrl+C kapatır.
 transfer încheiat	aktarım tamamlandı
 oferta a expirat fără transfer	teklif aktarım olmadan zaman aşımına uğradı

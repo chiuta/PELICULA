@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	հ�
 valid: fișierul este identic cu cel semnat de cheia {}…	վավեր. ֆայլը նույնն է, ինչ {} բանալիով ստորագրվածը…
 fișierul s-a schimbat după semnare	ֆայլը փոխվել է ստորագրումից հետո
 manifestul a fost alterat sau nu este valid	մանիֆեստը փոփոխվել է կամ վավեր չէ
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Առաջարկը բաց է {} րոպե, մեկ ներբեռնման համար։ Փոխանցումը գաղտնագրված չէ։ Ctrl+C-ն փակում է այն։
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Առաջարկը բաց է {} րոպե, մեկ ներբեռնման համար։ Ctrl+C-ն փակում է այն։
 transfer încheiat	փոխանցումն ավարտվեց
 oferta a expirat fără transfer	առաջարկը ժամկետանց եղավ առանց փոխանցման

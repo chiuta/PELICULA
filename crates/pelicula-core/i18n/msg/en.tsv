@@ -488,6 +488,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	no 
 valid: fișierul este identic cu cel semnat de cheia {}…	valid: the file is identical to the one signed by key {}…
 fișierul s-a schimbat după semnare	the file changed after signing
 manifestul a fost alterat sau nu este valid	the manifest was altered or is not valid
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Offer open for {} min, for a single download. The transfer is not encrypted. Ctrl+C closes it.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Offer open for {} min, for a single download. Ctrl+C closes it.
 transfer încheiat	transfer complete
 oferta a expirat fără transfer	the offer expired without a transfer

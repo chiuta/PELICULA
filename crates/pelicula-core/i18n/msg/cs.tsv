@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	ž�
 valid: fișierul este identic cu cel semnat de cheia {}…	platné: soubor je shodný se souborem podepsaným klíčem {}…
 fișierul s-a schimbat după semnare	soubor se po podpisu změnil
 manifestul a fost alterat sau nu este valid	manifest byl změněn nebo není platný
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Nabídka je otevřená {} min, pro jediné stažení. Přenos není šifrovaný. Ctrl+C ji zavře.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Nabídka je otevřená {} min, pro jediné stažení. Ctrl+C ji zavře.
 transfer încheiat	přenos dokončen
 oferta a expirat fără transfer	nabídka vypršela bez přenosu

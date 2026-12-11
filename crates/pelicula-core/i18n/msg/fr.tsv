@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	auc
 valid: fișierul este identic cu cel semnat de cheia {}…	valide : le fichier est identique à celui signé par la clé {}…
 fișierul s-a schimbat după semnare	le fichier a changé après la signature
 manifestul a fost alterat sau nu este valid	le manifeste a été altéré ou n'est pas valide
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Offre ouverte {} min, pour un seul téléchargement. Le transfert n'est pas chiffré. Ctrl+C la ferme.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Offre ouverte {} min, pour un seul téléchargement. Ctrl+C la ferme.
 transfer încheiat	transfert terminé
 oferta a expirat fără transfer	l'offre a expiré sans transfert

@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nul
 valid: fișierul este identic cu cel semnat de cheia {}…	validum: plica eadem est ac illa clave {} subscripta…
 fișierul s-a schimbat după semnare	plica post subscriptionem mutata est
 manifestul a fost alterat sau nu este valid	manifestum mutatum est aut validum non est
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Oblatio {} min aperta, ad unam tantum descarcationem. Translatio non est cryptata. Ctrl+C eam claudit.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Oblatio {} min aperta, ad unam tantum descarcationem. Ctrl+C eam claudit.
 transfer încheiat	translatio perfecta
 oferta a expirat fără transfer	oblatio sine translatione exspiravit

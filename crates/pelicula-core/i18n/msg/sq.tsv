@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nuk
 valid: fișierul este identic cu cel semnat de cheia {}…	i vlefshëm: skedari është identik me atë të nënshkruar nga çelësi {}…
 fișierul s-a schimbat după semnare	skedari ndryshoi pas nënshkrimit
 manifestul a fost alterat sau nu este valid	manifesti është ndryshuar ose nuk është i vlefshëm
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Oferta është e hapur {} min, për një shkarkim të vetëm. Transferimi nuk është i enkriptuar. Ctrl+C e mbyll.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Oferta është e hapur {} min, për një shkarkim të vetëm. Ctrl+C e mbyll.
 transfer încheiat	transferimi përfundoi
 oferta a expirat fără transfer	oferta skadoi pa transferim

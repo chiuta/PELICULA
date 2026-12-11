@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nin
 valid: fișierul este identic cu cel semnat de cheia {}…	érvényes: a fájl megegyezik a(z) {} kulccsal aláírttal…
 fișierul s-a schimbat după semnare	a fájl az aláírás után megváltozott
 manifestul a fost alterat sau nu este valid	a jegyzéket módosították, vagy érvénytelen
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Az ajánlat {} percig nyitva áll, egyetlen letöltésre. Az átvitel nincs titkosítva. A Ctrl+C bezárja.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Az ajánlat {} percig nyitva áll, egyetlen letöltésre. A Ctrl+C bezárja.
 transfer încheiat	az átvitel befejeződött
 oferta a expirat fără transfer	az ajánlat átvitel nélkül lejárt

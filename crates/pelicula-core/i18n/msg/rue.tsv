@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	з�
 valid: fișierul este identic cu cel semnat de cheia {}…	платный: файл є ідентічный з підписаным ключом {}…
 fișierul s-a schimbat după semnare	файл ся змінив по підписі
 manifestul a fost alterat sau nu este valid	маніфест ся змінив або не є платный
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Понука отворена {} хв, на єдно звантажіня. Передача не є шіфрована. Ctrl+C ю затварят.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Понука отворена {} хв, на єдно звантажіня. Ctrl+C ю затварят.
 transfer încheiat	передача скінчена
 oferta a expirat fără transfer	понука выпрала без передачі

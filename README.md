@@ -63,7 +63,7 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Control din alt proces**: `pelicula stop|pause|resume|toggle|cancel` — se leagă la scurtăturile globale ale sistemului.
 - **Rezistență la întreruperi**: se înregistrează în Matroska și se mută în MP4 abia la final; dacă finalizarea eșuează, segmentul brut rămâne pe disc.
 - **Mod portabil**: un dosar `Data/` lângă executabil ține setările și biblioteca.
-- **Ghid, transcript, căutare, proveniență, bilet** (CLI): `guide` (pași cu cadre din clicurile înregistrate), `words` + `edit-text` (montaj prin ștergerea cuvintelor), `index` + `find` (căutare în textul de pe ecran), `zoom --voice`, `compact --score`, `record --deny-window`, `sign` + `verify` (semnătură Ed25519 locală, **nu C2PA**), `ticket` + `fetch` (transfer direct, o descărcare, **necriptat**, fără NAT traversal). Detalii și limite în CHANGELOG.
+- **Ghid, transcript, căutare, proveniență, bilet** (CLI): `guide` (pași cu cadre din clicurile înregistrate), `words` + `edit-text` (montaj prin ștergerea cuvintelor), `index` + `find` (căutare în textul de pe ecran), `zoom --voice`, `compact --score`, `record --deny-window`, `sign` + `verify` (semnătură Ed25519 locală, **nu C2PA**), `ticket` + `fetch` (transfer direct, o descărcare, criptat, fără NAT traversal). Detalii și limite în CHANGELOG.
 
 ### Limbi (alpha.5)
 

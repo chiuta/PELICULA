@@ -488,6 +488,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	nic
 valid: fișierul este identic cu cel semnat de cheia {}…	valid: fișierul este identic cu cel semnat de cheia {}…
 fișierul s-a schimbat după semnare	fișierul s-a schimbat după semnare
 manifestul a fost alterat sau nu este valid	manifestul a fost alterat sau nu este valid
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.
 transfer încheiat	transfer încheiat
 oferta a expirat fără transfer	oferta a expirat fără transfer

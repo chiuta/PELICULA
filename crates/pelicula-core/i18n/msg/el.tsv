@@ -489,6 +489,6 @@ nicio potrivire (clipurile trebuie indexate mai întâi cu `pelicula index`)	κ�
 valid: fișierul este identic cu cel semnat de cheia {}…	έγκυρο: το αρχείο είναι ίδιο με αυτό που υπέγραψε το κλειδί {}…
 fișierul s-a schimbat după semnare	το αρχείο άλλαξε μετά την υπογραφή
 manifestul a fost alterat sau nu este valid	το μανιφέστο τροποποιήθηκε ή δεν είναι έγκυρο
-Oferta e deschisă {} min, pentru o singură descărcare. Transferul nu e criptat. Ctrl+C o închide.	Η προσφορά είναι ανοιχτή {} λεπτά, για μία λήψη. Η μεταφορά δεν είναι κρυπτογραφημένη. Το Ctrl+C την κλείνει.
+Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Η προσφορά είναι ανοιχτή {} λεπτά, για μία λήψη. Το Ctrl+C την κλείνει.
 transfer încheiat	η μεταφορά ολοκληρώθηκε
 oferta a expirat fără transfer	η προσφορά έληξε χωρίς μεταφορά
