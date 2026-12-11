@@ -225,3 +225,11 @@ restore_btn	Vrati područja (lozinka)
 verify_anchor_btn	Provjeri sidro
 seif_check	Šifrirani sef za prekrivena područja
 seif_pass	lozinka sefa
+quiz_btn	Kviz iz vodiča
+scorm_btn	SCORM paket
+track_btn	Vodič s praćenjem
+audiodesc_btn	Audioopis
+policy_btn	Provjeri pravila
+cosign_btn	Odobri (supotpis)
+verify_cosign_btn	Provjeri odobrenja
+heal_btn	Popravi vodič

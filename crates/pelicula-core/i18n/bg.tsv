@@ -225,3 +225,11 @@ restore_btn	Върни областите (парола)
 verify_anchor_btn	Провери котвата
 seif_check	Криптиран трезор за закритите области
 seif_pass	парола на трезора
+quiz_btn	Тест от ръководството
+scorm_btn	SCORM пакет
+track_btn	Ръководство с проследяване
+audiodesc_btn	Аудиоописание
+policy_btn	Провери политиката
+cosign_btn	Одобри (съвместен подпис)
+verify_cosign_btn	Провери одобренията
+heal_btn	Поправи ръководството

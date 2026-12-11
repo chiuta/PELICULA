@@ -225,3 +225,11 @@ restore_btn	Obnoviť oblasti (heslo)
 verify_anchor_btn	Overiť kotvu
 seif_check	Šifrovaný trezor pre zakryté oblasti
 seif_pass	heslo trezoru
+quiz_btn	Kvíz z návodu
+scorm_btn	Balík SCORM
+track_btn	Návod so sledovaním
+audiodesc_btn	Zvukový opis
+policy_btn	Skontrolovať politiku
+cosign_btn	Schváliť (spolupodpis)
+verify_cosign_btn	Overiť schválenia
+heal_btn	Opraviť návod

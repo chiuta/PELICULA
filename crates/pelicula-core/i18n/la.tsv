@@ -225,3 +225,11 @@ restore_btn	Areas restitue (tessera)
 verify_anchor_btn	Ancoram proba
 seif_check	Armarium cryptatum areis tectis
 seif_pass	tessera armarii
+quiz_btn	Quaestionarium ex ductu
+scorm_btn	Fasciculus SCORM
+track_btn	Ductus cum investigatione
+audiodesc_btn	Audiodescriptio
+policy_btn	Consilium proba
+cosign_btn	Approba (consubscriptio)
+verify_cosign_btn	Approbationes proba
+heal_btn	Ductum refice

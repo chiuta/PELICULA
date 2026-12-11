@@ -225,3 +225,11 @@ restore_btn	Alanları geri getir (parola)
 verify_anchor_btn	Çapayı doğrula
 seif_check	Kapatılan alanlar için şifreli kasa
 seif_pass	kasa parolası
+quiz_btn	Rehber sınavı
+scorm_btn	SCORM paketi
+track_btn	İzlenen rehber
+audiodesc_btn	Sesli betimleme
+policy_btn	İlkeyi denetle
+cosign_btn	Onayla (ortak imza)
+verify_cosign_btn	Onayları doğrula
+heal_btn	Rehberi onar

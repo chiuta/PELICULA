@@ -225,3 +225,11 @@ restore_btn	Restaurar áreas (palavra-passe)
 verify_anchor_btn	Verificar âncora
 seif_check	Cofre cifrado para áreas cobertas
 seif_pass	palavra-passe do cofre
+quiz_btn	Questionário do guia
+scorm_btn	Pacote SCORM
+track_btn	Guia com acompanhamento
+audiodesc_btn	Audiodescrição
+policy_btn	Verificar a política
+cosign_btn	Aprovar (cossignar)
+verify_cosign_btn	Verificar aprovações
+heal_btn	Reparar o guia

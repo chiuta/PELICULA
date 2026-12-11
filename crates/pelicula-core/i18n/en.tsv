@@ -225,3 +225,11 @@ restore_btn	Restore areas (password)
 verify_anchor_btn	Verify anchor
 seif_check	Encrypted vault for covered areas
 seif_pass	vault password
+quiz_btn	Guide quiz
+scorm_btn	SCORM package
+track_btn	Tracked guide
+audiodesc_btn	Audio description
+policy_btn	Check policy
+cosign_btn	Approve (co-sign)
+verify_cosign_btn	Verify approvals
+heal_btn	Heal guide

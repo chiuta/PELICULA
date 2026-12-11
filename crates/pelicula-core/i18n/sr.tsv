@@ -225,3 +225,11 @@ restore_btn	Врати области (лозинка)
 verify_anchor_btn	Провери сидро
 seif_check	Шифровани сеф за прекривене области
 seif_pass	лозинка сефа
+quiz_btn	Квиз из водича
+scorm_btn	SCORM пакет
+track_btn	Водич са праћењем
+audiodesc_btn	Аудио-опис
+policy_btn	Провери политику
+cosign_btn	Одобри (косигнатура)
+verify_cosign_btn	Провери одобрења
+heal_btn	Поправи водич

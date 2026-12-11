@@ -1292,6 +1292,141 @@ impl App {
                                 Ok(r.dir.display().to_string())
                             });
                         }
+                        if item.kind == ItemKind::Video {
+                            let steps_of = |s: &Settings, p: &std::path::Path| -> anyhow::Result<pelicula_core::guide::RenderedSet> {
+                                let (c, k) = guide_events(p)?;
+                                pelicula_core::guide::render_steps(&ffmpeg::locate(s)?, p, &c, &k, (0.0, 0.0), &[])
+                            };
+                            if ui.button(t("quiz_btn")).clicked() {
+                                let (s, p) = (self.s.clone(), path.clone());
+                                self.run_job(ctx, move || {
+                                    let texts: Vec<String> = steps_of(&s, &p)?.rendered.into_iter().map(|r| r.text).collect();
+                                    let qs = pelicula_core::quiz::questions(&texts);
+                                    let dst = pelicula_core::post::derived(&p, "quiz", "html");
+                                    let title = p.file_stem().and_then(|n| n.to_str()).unwrap_or("?").to_string();
+                                    pelicula_core::config::write_atomic(&dst, pelicula_core::quiz::html(&title, &qs, false, None)?.as_bytes())?;
+                                    finish_job(&s, dst)
+                                });
+                            }
+                            if ui.button(t("scorm_btn")).clicked() {
+                                let (s, p) = (self.s.clone(), path.clone());
+                                self.run_job(ctx, move || {
+                                    let r = steps_of(&s, &p)?;
+                                    let title = p.file_stem().and_then(|n| n.to_str()).unwrap_or("?").to_string();
+                                    let texts: Vec<String> = r.rendered.iter().map(|x| x.text.clone()).collect();
+                                    let quiz = pelicula_core::quiz::html(&title, &pelicula_core::quiz::questions(&texts), true, Some("ghid.html"))?;
+                                    let zip = pelicula_core::scorm::package(&title, &pelicula_core::guide::html(&title, &r.rendered), &quiz)?;
+                                    let dst = pelicula_core::post::derived(&p, "scorm", "zip");
+                                    pelicula_core::config::write_atomic(&dst, &zip)?;
+                                    Ok(dst.display().to_string())
+                                });
+                            }
+                            if ui.button(t("track_btn")).clicked() {
+                                let (s, p) = (self.s.clone(), path.clone());
+                                self.run_job(ctx, move || {
+                                    let r = steps_of(&s, &p)?;
+                                    let title = p.file_stem().and_then(|n| n.to_str()).unwrap_or("?").to_string();
+                                    let dst = pelicula_core::post::derived(&p, "ghid-urmarit", "html");
+                                    pelicula_core::config::write_atomic(&dst, pelicula_core::track::tracked_html(&title, &r.rendered).as_bytes())?;
+                                    finish_job(&s, dst)
+                                });
+                            }
+                            if ui.button(t("audiodesc_btn")).clicked() {
+                                let (s, p) = (self.s.clone(), path.clone());
+                                self.run_job(ctx, move || {
+                                    let ff = ffmpeg::locate(&s)?;
+                                    let (c, k) = guide_events(&p)?;
+                                    let steps = pelicula_core::guide::step_labels(&ff, &p, &c, &k, (0.0, 0.0), &[])?;
+                                    let (Some((w, h)), _) = pelicula_core::post::probe_streams(&ff, &p) else {
+                                        anyhow::bail!("{}", pelicula_core::tr!("nu pot afla dimensiunea clipului"))
+                                    };
+                                    let cues = pelicula_core::audiodesc::cues(&steps, (f64::from(w), f64::from(h)));
+                                    let txt = pelicula_core::post::derived(&p, "audiodescriere", "txt");
+                                    let body: String = cues.iter().map(|c| format!("{:.1}\t{}\n", c.t, c.text)).collect();
+                                    pelicula_core::config::write_atomic(&txt, body.as_bytes())?;
+                                    let lang = pelicula_core::msg::language().to_string();
+                                    let dst = pelicula_core::post::derived(&p, "audiodescriere", p.extension().and_then(|e| e.to_str()).unwrap_or("mp4"));
+                                    match pelicula_core::narrate::narrate_to(&ff, &p, &cues, &lang, &dst) {
+                                        Ok(r) => finish_job(&s, r.dst),
+                                        Err(e) => Ok(format!(
+                                            "{}\n{}",
+                                            pelicula_core::tr!("fără voce: {}; textul audiodescrierii a fost scris oricum", e),
+                                            txt.display()
+                                        )),
+                                    }
+                                });
+                            }
+                            let rules = path.with_extension("reguli.txt");
+                            if rules.is_file() && ui.button(t("policy_btn")).clicked() {
+                                let (s, p) = (self.s.clone(), path.clone());
+                                self.run_job(ctx, move || {
+                                    let r = pelicula_core::policy::parse(&std::fs::read_to_string(&rules)?)?;
+                                    let texts: Vec<String> = steps_of(&s, &p)?.rendered.into_iter().map(|x| x.text).collect();
+                                    let v = pelicula_core::policy::check(&r, &texts);
+                                    Ok(if v.is_empty() {
+                                        pelicula_core::tr!("ghidul respectă politica ({} reguli, {} pași)", r.len(), texts.len())
+                                    } else {
+                                        v.join("\n")
+                                    })
+                                });
+                            }
+                            if ui.button(t("cosign_btn")).clicked() {
+                                let p = path.clone();
+                                self.run_job(ctx, move || {
+                                    let key = pelicula_core::config::data_dir().join("cosemnare.cheie");
+                                    if !key.exists() {
+                                        pelicula_core::cosign::new_key(&key)?;
+                                    }
+                                    let name = std::env::var("USER").or_else(|_| std::env::var("USERNAME")).unwrap_or_else(|_| "semnatar".into());
+                                    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+                                    Ok(pelicula_core::cosign::approve(&p, &pelicula_core::cosign::load_key(&key)?, &name, now)?.display().to_string())
+                                });
+                            }
+                            if pelicula_core::cosign::path_for(&path).is_file() && ui.button(t("verify_cosign_btn")).clicked() {
+                                let p = path.clone();
+                                self.run_job(ctx, move || {
+                                    let o = pelicula_core::cosign::check(&p, &[])?;
+                                    let mut out: Vec<String> =
+                                        o.valid.iter().map(|(n, k)| pelicula_core::tr!("aprobat de {} ({}…)", n, &k[..16.min(k.len())])).collect();
+                                    if o.modified {
+                                        out.push(pelicula_core::tr!("fișierul s-a schimbat după aprobări"));
+                                    }
+                                    Ok(out.join("\n"))
+                                });
+                            }
+                            if let Some(old) = self.mark.clone().filter(|m| *m != path) {
+                                if ui.button(t("heal_btn")).clicked() {
+                                    let (s, p) = (self.s.clone(), path.clone());
+                                    self.run_job(ctx, move || {
+                                        use pelicula_core::heal::Pick;
+                                        let (o, n) = (steps_of(&s, &old)?, steps_of(&s, &p)?);
+                                        let from = pelicula_core::guide::diff(&o.steps, &n.steps)
+                                            .iter()
+                                            .find_map(|c| match c {
+                                                pelicula_core::guide::Change::Removed(i, _) => Some(*i),
+                                                _ => None,
+                                            })
+                                            .unwrap_or(0);
+                                        let h = pelicula_core::heal::merge(&o.steps, &n.steps, from, None)?;
+                                        let rendered: Vec<pelicula_core::guide::Rendered> = h
+                                            .picks
+                                            .iter()
+                                            .map(|k| {
+                                                let r = match k {
+                                                    Pick::Old(i) => &o.rendered[*i],
+                                                    Pick::New(j) => &n.rendered[*j],
+                                                };
+                                                pelicula_core::guide::Rendered { text: r.text.clone(), image: r.image.clone() }
+                                            })
+                                            .collect();
+                                        let title = old.file_stem().and_then(|x| x.to_str()).unwrap_or("?").to_string();
+                                        let dst = pelicula_core::post::derived(&old, "ghid-reparat", "html");
+                                        pelicula_core::config::write_atomic(&dst, pelicula_core::guide::html(&title, &rendered).as_bytes())?;
+                                        finish_job(&s, dst)
+                                    });
+                                }
+                            }
+                        }
                         if item.kind == ItemKind::Video && ui.button(t("mark_btn")).clicked() {
                             self.mark = Some(path.clone());
                         }

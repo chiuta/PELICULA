@@ -225,3 +225,11 @@ restore_btn	Restarigi zonojn (pasvorto)
 verify_anchor_btn	Kontroli ankron
 seif_check	Ĉifrita trezorejo por kovritaj zonoj
 seif_pass	pasvorto de la trezorejo
+quiz_btn	Kvizo el la gvidilo
+scorm_btn	SCORM-pako
+track_btn	Gvidilo kun sekvado
+audiodesc_btn	Aŭdopriskribo
+policy_btn	Kontroli la politikon
+cosign_btn	Aprobi (kunsubskribo)
+verify_cosign_btn	Kontroli aprobojn
+heal_btn	Ripari la gvidilon

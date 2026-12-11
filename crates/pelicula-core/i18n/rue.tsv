@@ -225,3 +225,11 @@ restore_btn	Вернути области (пароль)
 verify_anchor_btn	Проверити якір
 seif_check	Зашифрованый сховок закрытых областей
 seif_pass	пароль сховка
+quiz_btn	Квіз з путеводителя
+scorm_btn	Пакет SCORM
+track_btn	Путеводитель зо слідованём
+audiodesc_btn	Аудіоопис
+policy_btn	Перевірити політику
+cosign_btn	Схвалити (співпідпис)
+verify_cosign_btn	Перевірити схваленя
+heal_btn	Направити путеводитель

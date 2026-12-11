@@ -225,3 +225,11 @@ restore_btn	Ripristina le aree (password)
 verify_anchor_btn	Verifica l’àncora
 seif_check	Cassaforte cifrata per le aree coperte
 seif_pass	password della cassaforte
+quiz_btn	Quiz della guida
+scorm_btn	Pacchetto SCORM
+track_btn	Guida con tracciamento
+audiodesc_btn	Audiodescrizione
+policy_btn	Verifica la politica
+cosign_btn	Approva (cofirma)
+verify_cosign_btn	Verifica le approvazioni
+heal_btn	Ripara la guida

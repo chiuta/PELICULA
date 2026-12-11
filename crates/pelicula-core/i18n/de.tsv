@@ -225,3 +225,11 @@ restore_btn	Bereiche wiederherstellen (Passwort)
 verify_anchor_btn	Anker prüfen
 seif_check	Verschlüsselter Tresor für abgedeckte Bereiche
 seif_pass	Tresor-Passwort
+quiz_btn	Anleitungs-Quiz
+scorm_btn	SCORM-Paket
+track_btn	Anleitung mit Verfolgung
+audiodesc_btn	Audiodeskription
+policy_btn	Richtlinie prüfen
+cosign_btn	Freigeben (mitsignieren)
+verify_cosign_btn	Freigaben prüfen
+heal_btn	Anleitung reparieren

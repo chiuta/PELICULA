@@ -225,3 +225,11 @@ restore_btn	Restaurar zonas (contraseña)
 verify_anchor_btn	Verificar ancla
 seif_check	Caja fuerte cifrada para zonas tapadas
 seif_pass	contraseña de la caja
+quiz_btn	Cuestionario de la guía
+scorm_btn	Paquete SCORM
+track_btn	Guía con seguimiento
+audiodesc_btn	Audiodescripción
+policy_btn	Comprobar la política
+cosign_btn	Aprobar (cofirmar)
+verify_cosign_btn	Verificar aprobaciones
+heal_btn	Reparar la guía

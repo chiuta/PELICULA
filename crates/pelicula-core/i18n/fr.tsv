@@ -225,3 +225,11 @@ restore_btn	Restaurer les zones (mot de passe)
 verify_anchor_btn	Vérifier l’ancre
 seif_check	Coffre chiffré des zones masquées
 seif_pass	mot de passe du coffre
+quiz_btn	Quiz du guide
+scorm_btn	Paquet SCORM
+track_btn	Guide avec suivi
+audiodesc_btn	Audiodescription
+policy_btn	Vérifier la politique
+cosign_btn	Approuver (cosigner)
+verify_cosign_btn	Vérifier les approbations
+heal_btn	Réparer le guide

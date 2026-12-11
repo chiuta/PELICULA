@@ -225,3 +225,11 @@ restore_btn	Saalarnı tikle (parol)
 verify_anchor_btn	Lengerni tekşer
 seif_check	Örtülgen saalar içün şifrelengen kasa
 seif_pass	kasa paroli
+quiz_btn	Rehber sınavı
+scorm_btn	SCORM paketi
+track_btn	Közetilgen rehber
+audiodesc_btn	Sesli tasvir
+policy_btn	Siyaseti teşir
+cosign_btn	Tasdıqla (ortaq imza)
+verify_cosign_btn	Tasdıqlarnı tekşer
+heal_btn	Rehberni tüzet

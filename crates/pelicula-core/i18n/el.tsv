@@ -225,3 +225,11 @@ restore_btn	Επαναφορά περιοχών (κωδικός)
 verify_anchor_btn	Έλεγχος άγκυρας
 seif_check	Κρυπτογραφημένο θησαυροφυλάκιο καλυμμένων περιοχών
 seif_pass	κωδικός θησαυροφυλακίου
+quiz_btn	Κουίζ οδηγού
+scorm_btn	Πακέτο SCORM
+track_btn	Οδηγός με παρακολούθηση
+audiodesc_btn	Περιγραφή ήχου
+policy_btn	Έλεγχος πολιτικής
+cosign_btn	Έγκριση (συνυπογραφή)
+verify_cosign_btn	Έλεγχος εγκρίσεων
+heal_btn	Επιδιόρθωση οδηγού

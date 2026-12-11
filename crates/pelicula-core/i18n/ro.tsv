@@ -225,3 +225,11 @@ restore_btn	Readu zonele (parolă)
 verify_anchor_btn	Verifică ancora
 seif_check	Seif criptat pentru zonele acoperite
 seif_pass	parola seifului
+quiz_btn	Quiz din ghid
+scorm_btn	Pachet SCORM
+track_btn	Ghid cu urmărire
+audiodesc_btn	Audiodescriere
+policy_btn	Verifică politica
+cosign_btn	Aprobă (cosemnare)
+verify_cosign_btn	Verifică aprobările
+heal_btn	Repară ghidul

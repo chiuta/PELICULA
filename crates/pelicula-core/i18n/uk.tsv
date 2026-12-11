@@ -225,3 +225,11 @@ restore_btn	Відновити ділянки (пароль)
 verify_anchor_btn	Перевірити якір
 seif_check	Зашифроване сховище закритих ділянок
 seif_pass	пароль сховища
+quiz_btn	Вікторина з посібника
+scorm_btn	Пакет SCORM
+track_btn	Посібник зі стеженням
+audiodesc_btn	Аудіоопис
+policy_btn	Перевірити політику
+cosign_btn	Схвалити (співпідпис)
+verify_cosign_btn	Перевірити схвалення
+heal_btn	Полагодити посібник

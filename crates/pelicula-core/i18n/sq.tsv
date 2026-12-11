@@ -225,3 +225,11 @@ restore_btn	Rikthe zonat (fjalëkalim)
 verify_anchor_btn	Verifiko spirancën
 seif_check	Kasafortë e enkriptuar për zonat e mbuluara
 seif_pass	fjalëkalimi i kasafortës
+quiz_btn	Kuiz nga udhëzuesi
+scorm_btn	Paketë SCORM
+track_btn	Udhëzues me ndjekje
+audiodesc_btn	Audiopërshkrim
+policy_btn	Kontrollo politikën
+cosign_btn	Mirato (bashkënënshkrim)
+verify_cosign_btn	Verifiko miratimet
+heal_btn	Ndrysho udhëzuesin

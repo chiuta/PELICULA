@@ -225,3 +225,11 @@ restore_btn	Przywróć obszary (hasło)
 verify_anchor_btn	Sprawdź kotwicę
 seif_check	Szyfrowany sejf dla zakrytych obszarów
 seif_pass	hasło sejfu
+quiz_btn	Quiz z przewodnika
+scorm_btn	Pakiet SCORM
+track_btn	Przewodnik ze śledzeniem
+audiodesc_btn	Audiodeskrypcja
+policy_btn	Sprawdź politykę
+cosign_btn	Zatwierdź (współpodpis)
+verify_cosign_btn	Sprawdź zatwierdzenia
+heal_btn	Napraw przewodnik

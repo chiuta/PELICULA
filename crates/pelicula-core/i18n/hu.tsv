@@ -225,3 +225,11 @@ restore_btn	Területek visszaállítása (jelszó)
 verify_anchor_btn	Horgony ellenőrzése
 seif_check	Titkosított páncélszekrény a letakart területekhez
 seif_pass	szekrény jelszava
+quiz_btn	Útmutató-kvíz
+scorm_btn	SCORM-csomag
+track_btn	Követett útmutató
+audiodesc_btn	Hangleírás
+policy_btn	Szabályzat ellenőrzése
+cosign_btn	Jóváhagyás (együttes aláírás)
+verify_cosign_btn	Jóváhagyások ellenőrzése
+heal_btn	Útmutató javítása

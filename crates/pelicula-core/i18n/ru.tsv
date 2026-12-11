@@ -225,3 +225,11 @@ restore_btn	Вернуть области (пароль)
 verify_anchor_btn	Проверить якорь
 seif_check	Зашифрованное хранилище закрытых областей
 seif_pass	пароль хранилища
+quiz_btn	Викторина по руководству
+scorm_btn	Пакет SCORM
+track_btn	Руководство со слежением
+audiodesc_btn	Аудиоописание
+policy_btn	Проверить политику
+cosign_btn	Одобрить (подпись)
+verify_cosign_btn	Проверить одобрения
+heal_btn	Починить руководство

@@ -12,7 +12,7 @@
 - `guide --check --raport` și `guide-heal`: raportul abaterilor și reînlocuirea porțiunii stricate cu o înregistrare nouă. Redarea clicurilor exista deja (`--check --replay`).
 - `cosign-key`, `cosign`, `verify-cosign --prag M [--cheie PUB]`: aprobare cu mai multe chei Ed25519. Nu e integrată în `verifica.html`.
 - Test: `help_strings_are_collected` rulează pe un fir cu stivă mai mare (enumul de comenzi a crescut).
-- 53 de mesaje noi traduse în toate cele 27 de limbi (cele mai slabe: rmy, crh, yi, rue, eo, la). Fără butoane în GUI pentru aceste funcții.
+- 53 de mesaje noi traduse în toate cele 27 de limbi (cele mai slabe: rmy, crh, yi, rue, eo, la). GUI: butoane pentru quiz, SCORM, ghid cu urmărire, audiodescriere, politică (dacă există `<clip>.reguli.txt`), aprobare și verificare cosemnături (cheia în dosarul de date) și reparare ghid (cu clipul marcat ca bază); butoanele nu au fost apăsate într-o sesiune grafică reală. `heatmap` rămâne doar în CLI.
 
 - GUI: parolă mascată și bifa „Seif criptat” la înregistrarea sigură, „Readu zonele”, „Verifică ancora”, „Marchează clipul”, „Diferențe față de marcat” și „Ghid cu ramuri” (ultimele două cer două clipuri). `--junit` rămâne doar în CLI (pentru CI). Butoanele nu au fost apăsate într-o sesiune grafică reală.
 
