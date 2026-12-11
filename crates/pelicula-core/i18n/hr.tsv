@@ -215,3 +215,6 @@ bundle_btn	Paket
 narrate_btn	Ozvuči
 safe_rec_btn	Snimaj s prekrivanjem
 safe_stop_btn	Zaustavi snimanje s prekrivanjem
+audit_btn	Revizija prekrivanja
+anchor_btn	Usidri vrijeme
+dub_btn	Sinkronizacija

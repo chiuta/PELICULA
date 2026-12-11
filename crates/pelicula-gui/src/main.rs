@@ -1252,6 +1252,35 @@ impl App {
                                 finish_job(&s, vtt)
                             });
                         }
+                        if item.kind == ItemKind::Video && ui.button(t("audit_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                let r = pelicula_core::audit::audit(&ffmpeg::locate(&s)?, &p, 2.0, &[])?;
+                                let mut out =
+                                    pelicula_core::tr!("audit: {} cadre verificate, {} cu text citibil, {} găsiri", r.frames, r.readable, r.findings.len());
+                                for f in &r.findings {
+                                    out.push('\n');
+                                    out.push_str(&pelicula_core::tr!("la {} s: {} ({})", f.t.round() as u64, f.kind, f.hint));
+                                }
+                                Ok(out)
+                            });
+                        }
+                        if pelicula_core::chain::chain_path(&path).is_file() && ui.button(t("anchor_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || finish_job(&s, pelicula_core::anchor::anchor(&p, pelicula_core::anchor::DEFAULT_TSA)?));
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("dub_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                let ff = ffmpeg::locate(&s)?;
+                                let (clicks, keys) = guide_events(&p)?;
+                                let steps = pelicula_core::guide::step_labels(&ff, &p, &clicks, &keys, (0.0, 0.0), &[])?;
+                                let cur = pelicula_core::msg::language().to_string();
+                                let langs: Vec<String> = if cur == "en" { vec![cur] } else { vec![cur, "en".into()] };
+                                let r = pelicula_core::dub::pack(&ff, &p, &steps, &langs)?;
+                                Ok(r.dir.display().to_string())
+                            });
+                        }
                         if ui.button(t("sign_btn")).clicked() {
                             let (s, p) = (self.s.clone(), path.clone());
                             self.run_job(ctx, move || finish_job(&s, pelicula_core::provenance::sign(&p, &[])?));

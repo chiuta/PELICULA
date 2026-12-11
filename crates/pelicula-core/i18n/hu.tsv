@@ -215,3 +215,6 @@ bundle_btn	Csomag
 narrate_btn	Narrálás
 safe_rec_btn	Felvétel eltakarással
 safe_stop_btn	Eltakart felvétel leállítása
+audit_btn	Takarás auditja
+anchor_btn	Idő rögzítése
+dub_btn	Szinkron

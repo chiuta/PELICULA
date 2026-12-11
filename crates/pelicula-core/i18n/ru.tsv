@@ -215,3 +215,6 @@ bundle_btn	Пакет
 narrate_btn	Озвучить
 safe_rec_btn	Запись со скрытием
 safe_stop_btn	Остановить запись со скрытием
+audit_btn	Аудит скрытия
+anchor_btn	Привязать время
+dub_btn	Дубляж

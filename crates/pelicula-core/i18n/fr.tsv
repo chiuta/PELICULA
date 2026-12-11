@@ -215,3 +215,6 @@ bundle_btn	Paquet
 narrate_btn	Narrer
 safe_rec_btn	Enregistrer avec masquage
 safe_stop_btn	Arrêter l'enregistrement masqué
+audit_btn	Audit de masquage
+anchor_btn	Ancrer le temps
+dub_btn	Doublage

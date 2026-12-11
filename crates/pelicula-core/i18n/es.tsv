@@ -215,3 +215,6 @@ bundle_btn	Paquete
 narrate_btn	Narrar
 safe_rec_btn	Grabar con ocultación
 safe_stop_btn	Detener la grabación oculta
+audit_btn	Auditar tapado
+anchor_btn	Anclar tiempo
+dub_btn	Doblaje

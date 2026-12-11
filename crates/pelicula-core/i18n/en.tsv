@@ -215,3 +215,6 @@ bundle_btn	Bundle
 narrate_btn	Narrate
 safe_rec_btn	Record with redaction
 safe_stop_btn	Stop redacted recording
+audit_btn	Redaction audit
+anchor_btn	Anchor time
+dub_btn	Dub
