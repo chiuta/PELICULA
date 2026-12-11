@@ -218,3 +218,10 @@ safe_stop_btn	Ačhav o zapisinipe
 audit_btn	Audito garavipnaskoro
 anchor_btn	Ankora vakti
 dub_btn	Dubliripen
+mark_btn	Marki o klip
+diff_btn	Alavipena katar o markime
+branch_btn	Ghido le branchenca
+restore_btn	Anel palpale thana (parola)
+verify_anchor_btn	Dikh e ankora
+seif_check	Garavdo seifo le garavde thanenge
+seif_pass	parola le seifosko

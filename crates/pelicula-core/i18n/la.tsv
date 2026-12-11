@@ -218,3 +218,10 @@ safe_stop_btn	Sistere recordationem occultatam
 audit_btn	Recensio tegendi
 anchor_btn	Tempus ancora
 dub_btn	Vox alia
+mark_btn	Clipeum nota
+diff_btn	Differentiae a nota
+branch_btn	Dux cum ramis
+restore_btn	Areas restitue (tessera)
+verify_anchor_btn	Ancoram proba
+seif_check	Armarium cryptatum areis tectis
+seif_pass	tessera armarii

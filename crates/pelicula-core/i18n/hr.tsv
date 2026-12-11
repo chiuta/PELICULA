@@ -218,3 +218,10 @@ safe_stop_btn	Zaustavi snimanje s prekrivanjem
 audit_btn	Revizija prekrivanja
 anchor_btn	Usidri vrijeme
 dub_btn	Sinkronizacija
+mark_btn	Označi isječak
+diff_btn	Razlike prema označenom
+branch_btn	Vodič s granama
+restore_btn	Vrati područja (lozinka)
+verify_anchor_btn	Provjeri sidro
+seif_check	Šifrirani sef za prekrivena područja
+seif_pass	lozinka sefa

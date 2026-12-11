@@ -218,3 +218,10 @@ safe_stop_btn	Затримати запис з укрываныма
 audit_btn	Аудіт закрытя
 anchor_btn	Привязати час
 dub_btn	Дубляж
+mark_btn	Означити кліп
+diff_btn	Розлиты од означеного
+branch_btn	Путеводитель з ветками
+restore_btn	Вернути области (пароль)
+verify_anchor_btn	Проверити якір
+seif_check	Зашифрованый сховок закрытых областей
+seif_pass	пароль сховка

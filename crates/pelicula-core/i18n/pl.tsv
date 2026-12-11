@@ -218,3 +218,10 @@ safe_stop_btn	Zatrzymaj nagrywanie z zakrywaniem
 audit_btn	Audyt zakrycia
 anchor_btn	Zakotwicz czas
 dub_btn	Dubbing
+mark_btn	Zaznacz klip
+diff_btn	Różnice względem zaznaczonego
+branch_btn	Przewodnik z gałęziami
+restore_btn	Przywróć obszary (hasło)
+verify_anchor_btn	Sprawdź kotwicę
+seif_check	Szyfrowany sejf dla zakrytych obszarów
+seif_pass	hasło sejfu

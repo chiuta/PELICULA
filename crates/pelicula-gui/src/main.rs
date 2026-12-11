@@ -102,6 +102,9 @@ struct App {
     lib: Library,
     query: String,
     selected: Option<String>,
+    vault_pass: String,
+    seif_on: bool,
+    mark: Option<std::path::PathBuf>,
     tag_in: String,
     coll_in: String,
     trim_a: f64,
@@ -234,6 +237,9 @@ impl App {
             lib: Library::open_default(),
             query: String::new(),
             selected: None,
+            vault_pass: String::new(),
+            seif_on: false,
+            mark: None,
             tag_in: String::new(),
             coll_in: String::new(),
             trim_a: 0.0,
@@ -767,7 +773,12 @@ impl App {
                 }
             }
             None => {
-                if ui.button(t("safe_rec_btn")).clicked() {
+                ui.checkbox(&mut self.seif_on, t("seif_check"));
+                if self.seif_on {
+                    ui.add(egui::TextEdit::singleline(&mut self.vault_pass).password(true).hint_text(t("seif_pass")));
+                }
+                if ui.button(t("safe_rec_btn")).clicked() && (!self.seif_on || !self.vault_pass.is_empty()) {
+                    let vault_pass = if self.seif_on { Some(self.vault_pass.clone()) } else { None };
                     let flag = Arc::new(std::sync::atomic::AtomicBool::new(false));
                     self.safe_stop = Some(flag.clone());
                     let s = self.s.clone();
@@ -785,7 +796,7 @@ impl App {
                             seconds: 3600,
                             sample_every: 3,
                             langs: vec![],
-                            vault: None,
+                            vault: vault_pass.map(|pw| (pelicula_core::vault::path_for(&dst), pw)),
                         };
                         let r = pelicula_core::redactlive::record(&ffmpeg::locate(&s)?, &dst, &o, &flag)?;
                         finish_job(&s, r.dst)
@@ -1279,6 +1290,70 @@ impl App {
                                 let langs: Vec<String> = if cur == "en" { vec![cur] } else { vec![cur, "en".into()] };
                                 let r = pelicula_core::dub::pack(&ff, &p, &steps, &langs)?;
                                 Ok(r.dir.display().to_string())
+                            });
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("mark_btn")).clicked() {
+                            self.mark = Some(path.clone());
+                        }
+                        if let Some(base) = self.mark.clone().filter(|m| item.kind == ItemKind::Video && *m != path) {
+                            if ui.button(t("diff_btn")).clicked() {
+                                let (s, p, base) = (self.s.clone(), path.clone(), base.clone());
+                                self.run_job(ctx, move || {
+                                    use pelicula_core::guide::Change;
+                                    let ff = ffmpeg::locate(&s)?;
+                                    let load = |x: &std::path::Path| -> anyhow::Result<Vec<(pelicula_core::guide::Step, Option<String>)>> {
+                                        let (c, k) = guide_events(x)?;
+                                        pelicula_core::guide::step_labels(&ff, x, &c, &k, (0.0, 0.0), &[])
+                                    };
+                                    let d = pelicula_core::guide::diff(&load(&base)?, &load(&p)?);
+                                    let mut out = Vec::new();
+                                    for c in &d {
+                                        match c {
+                                            Change::Removed(i, t) => out.push(pelicula_core::tr!("- pasul {} din ghidul vechi a dispărut: {}", i + 1, t)),
+                                            Change::Added(j, t) => out.push(pelicula_core::tr!("+ pasul {} din ghidul nou e în plus: {}", j + 1, t)),
+                                            Change::Same(..) => {}
+                                        }
+                                    }
+                                    Ok(if out.is_empty() { pelicula_core::tr!("ghidurile au aceiași pași") } else { out.join("\n") })
+                                });
+                            }
+                            if ui.button(t("branch_btn")).clicked() {
+                                let (s, p) = (self.s.clone(), path.clone());
+                                self.run_job(ctx, move || {
+                                    let ff = ffmpeg::locate(&s)?;
+                                    let mut recs = Vec::new();
+                                    for x in [&base, &p] {
+                                        let (c, k) = guide_events(x)?;
+                                        let r = pelicula_core::guide::render_steps(&ff, x, &c, &k, (0.0, 0.0), &[])?;
+                                        recs.push(pelicula_core::branch::Recording {
+                                            name: x.file_stem().and_then(|n| n.to_str()).unwrap_or("?").to_string(),
+                                            steps: r.steps,
+                                            rendered: r.rendered,
+                                        });
+                                    }
+                                    let b = pelicula_core::branch::build(&pelicula_core::tr!("Ghid interactiv: {}", recs[0].name), &recs)?;
+                                    let dst = post::derived(&base, "ghid-ramuri", "html");
+                                    pelicula_core::config::write_atomic(&dst, b.html.as_bytes())?;
+                                    finish_job(&s, dst)
+                                });
+                            }
+                        }
+                        if pelicula_core::anchor::reply_path(&path).is_file() && ui.button(t("verify_anchor_btn")).clicked() {
+                            let p = path.clone();
+                            self.run_job(ctx, move || {
+                                let r = pelicula_core::anchor::check(&p, None)?;
+                                Ok(pelicula_core::tr!(
+                                    "amprenta se potrivește, ora din răspuns: {}; semnătura autorității NU s-a verificat (dați --ca)",
+                                    r.time
+                                ))
+                            });
+                        }
+                        if pelicula_core::vault::path_for(&path).is_file() && !self.vault_pass.is_empty() && ui.button(t("restore_btn")).clicked() {
+                            let (s, p, pw) = (self.s.clone(), path.clone(), self.vault_pass.clone());
+                            self.run_job(ctx, move || {
+                                let dst = post::derived(&p, "restaurat", "mp4");
+                                pelicula_core::redactlive::restore(&ffmpeg::locate(&s)?, &p, &pelicula_core::vault::path_for(&p), &pw, &dst)?;
+                                finish_job(&s, dst)
                             });
                         }
                         if ui.button(t("sign_btn")).clicked() {

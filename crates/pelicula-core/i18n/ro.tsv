@@ -218,3 +218,10 @@ safe_stop_btn	Oprește înregistrarea acoperită
 audit_btn	Audit acoperire
 anchor_btn	Ancorează timpul
 dub_btn	Dublaj
+mark_btn	Marchează clipul
+diff_btn	Diferențe față de marcat
+branch_btn	Ghid cu ramuri
+restore_btn	Readu zonele (parolă)
+verify_anchor_btn	Verifică ancora
+seif_check	Seif criptat pentru zonele acoperite
+seif_pass	parola seifului

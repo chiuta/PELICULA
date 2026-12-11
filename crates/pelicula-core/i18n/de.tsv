@@ -218,3 +218,10 @@ safe_stop_btn	Geschwärzte Aufnahme beenden
 audit_btn	Abdeckung prüfen
 anchor_btn	Zeit verankern
 dub_btn	Vertonung
+mark_btn	Clip markieren
+diff_btn	Unterschiede zum markierten
+branch_btn	Verzweigte Anleitung
+restore_btn	Bereiche wiederherstellen (Passwort)
+verify_anchor_btn	Anker prüfen
+seif_check	Verschlüsselter Tresor für abgedeckte Bereiche
+seif_pass	Tresor-Passwort

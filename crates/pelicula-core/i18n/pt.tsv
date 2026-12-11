@@ -218,3 +218,10 @@ safe_stop_btn	Parar a gravação ocultada
 audit_btn	Auditar cobertura
 anchor_btn	Ancorar tempo
 dub_btn	Dobragem
+mark_btn	Marcar clipe
+diff_btn	Diferenças do marcado
+branch_btn	Guia com ramos
+restore_btn	Restaurar áreas (palavra-passe)
+verify_anchor_btn	Verificar âncora
+seif_check	Cofre cifrado para áreas cobertas
+seif_pass	palavra-passe do cofre

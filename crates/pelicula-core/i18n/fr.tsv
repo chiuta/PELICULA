@@ -218,3 +218,10 @@ safe_stop_btn	Arrêter l'enregistrement masqué
 audit_btn	Audit de masquage
 anchor_btn	Ancrer le temps
 dub_btn	Doublage
+mark_btn	Marquer le clip
+diff_btn	Différences avec le marqué
+branch_btn	Guide à branches
+restore_btn	Restaurer les zones (mot de passe)
+verify_anchor_btn	Vérifier l’ancre
+seif_check	Coffre chiffré des zones masquées
+seif_pass	mot de passe du coffre

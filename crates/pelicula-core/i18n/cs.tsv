@@ -218,3 +218,10 @@ safe_stop_btn	Zastavit nahrávání se zakrýváním
 audit_btn	Audit zakrytí
 anchor_btn	Ukotvit čas
 dub_btn	Dabing
+mark_btn	Označit klip
+diff_btn	Rozdíly oproti označenému
+branch_btn	Návod s větvemi
+restore_btn	Obnovit oblasti (heslo)
+verify_anchor_btn	Ověřit kotvu
+seif_check	Šifrovaný trezor pro zakryté oblasti
+seif_pass	heslo trezoru

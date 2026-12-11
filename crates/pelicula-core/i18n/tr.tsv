@@ -218,3 +218,10 @@ safe_stop_btn	Gizlemeli kaydı durdur
 audit_btn	Kapatma denetimi
 anchor_btn	Zamanı çapala
 dub_btn	Dublaj
+mark_btn	Klibi işaretle
+diff_btn	İşaretliden farklar
+branch_btn	Dallı kılavuz
+restore_btn	Alanları geri getir (parola)
+verify_anchor_btn	Çapayı doğrula
+seif_check	Kapatılan alanlar için şifreli kasa
+seif_pass	kasa parolası

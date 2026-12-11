@@ -218,3 +218,10 @@ safe_stop_btn	Запри го снимањето со сокривање
 audit_btn	Ревизија на покривање
 anchor_btn	Закотви време
 dub_btn	Дублажа
+mark_btn	Означи клип
+diff_btn	Разлики од означениот
+branch_btn	Водич со гранки
+restore_btn	Врати области (лозинка)
+verify_anchor_btn	Провери сидро
+seif_check	Шифриран сеф за покриените области
+seif_pass	лозинка на сефот

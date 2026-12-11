@@ -218,3 +218,10 @@ safe_stop_btn	Eltakart felvétel leállítása
 audit_btn	Takarás auditja
 anchor_btn	Idő rögzítése
 dub_btn	Szinkron
+mark_btn	Klip megjelölése
+diff_btn	Eltérések a megjelöltől
+branch_btn	Elágazó útmutató
+restore_btn	Területek visszaállítása (jelszó)
+verify_anchor_btn	Horgony ellenőrzése
+seif_check	Titkosított páncélszekrény a letakart területekhez
+seif_pass	szekrény jelszava

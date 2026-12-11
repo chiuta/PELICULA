@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- GUI: parolă mascată și bifa „Seif criptat” la înregistrarea sigură, „Readu zonele”, „Verifică ancora”, „Marchează clipul”, „Diferențe față de marcat” și „Ghid cu ramuri” (ultimele două cer două clipuri). `--junit` rămâne doar în CLI (pentru CI). Butoanele nu au fost apăsate într-o sesiune grafică reală.
+
 - **Încă opt funcții** (din a treia recenzie comparativă):
   - `guide --check --junit raport.xml`: raport JUnit (pas = caz de test; abaterea e eșec) pentru integrare continuă.
   - `bundle` adaugă `verifica.html`: verificator autonom (SHA-256 și Ed25519 cu WebCrypto, fără rețea) cu manifestul și lanțul încorporate. Verificat cu un cod JS independent, pe clip intact și modificat. Unde browserul nu are Ed25519, spune „nu pot verifica”, nu tace.

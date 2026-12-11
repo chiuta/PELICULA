@@ -218,3 +218,10 @@ safe_stop_btn	Yaşırıp yazuvnı toqtat
 audit_btn	Örtme denetlemesi
 anchor_btn	Vaqıtnı lengerle
 dub_btn	Dublyaj
+mark_btn	Klipni işaretle
+diff_btn	İşaretlengenden farqlar
+branch_btn	Dallı qılavuz
+restore_btn	Saalarnı tikle (parol)
+verify_anchor_btn	Lengerni tekşer
+seif_check	Örtülgen saalar içün şifrelengen kasa
+seif_pass	kasa paroli

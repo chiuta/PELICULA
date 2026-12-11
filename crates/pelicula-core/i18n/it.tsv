@@ -218,3 +218,10 @@ safe_stop_btn	Ferma la registrazione oscurata
 audit_btn	Audit di copertura
 anchor_btn	Ancora il tempo
 dub_btn	Doppiaggio
+mark_btn	Segna la clip
+diff_btn	Differenze dalla segnata
+branch_btn	Guida a rami
+restore_btn	Ripristina le aree (password)
+verify_anchor_btn	Verifica l’àncora
+seif_check	Cassaforte cifrata per le aree coperte
+seif_pass	password della cassaforte

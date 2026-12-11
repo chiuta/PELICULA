@@ -218,3 +218,10 @@ safe_stop_btn	Ndale regjistrimin me fshehje
 audit_btn	Auditim mbulimi
 anchor_btn	Ankoro kohën
 dub_btn	Dublim
+mark_btn	Shëno klipin
+diff_btn	Dallime nga i shënuari
+branch_btn	Udhëzues me degë
+restore_btn	Rikthe zonat (fjalëkalim)
+verify_anchor_btn	Verifiko spirancën
+seif_check	Kasafortë e enkriptuar për zonat e mbuluara
+seif_pass	fjalëkalimi i kasafortës

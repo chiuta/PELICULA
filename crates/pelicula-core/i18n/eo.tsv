@@ -218,3 +218,10 @@ safe_stop_btn	Haltigi la kaŝan registradon
 audit_btn	Revizio de kovrado
 anchor_btn	Ankri tempon
 dub_btn	Dublado
+mark_btn	Marki klipon
+diff_btn	Diferencoj de la markita
+branch_btn	Branĉa gvido
+restore_btn	Restarigi zonojn (pasvorto)
+verify_anchor_btn	Kontroli ankron
+seif_check	Ĉifrita trezorejo por kovritaj zonoj
+seif_pass	pasvorto de la trezorejo

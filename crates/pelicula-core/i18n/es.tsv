@@ -218,3 +218,10 @@ safe_stop_btn	Detener la grabación oculta
 audit_btn	Auditar tapado
 anchor_btn	Anclar tiempo
 dub_btn	Doblaje
+mark_btn	Marcar clip
+diff_btn	Diferencias con el marcado
+branch_btn	Guía con ramas
+restore_btn	Restaurar zonas (contraseña)
+verify_anchor_btn	Verificar ancla
+seif_check	Caja fuerte cifrada para zonas tapadas
+seif_pass	contraseña de la caja

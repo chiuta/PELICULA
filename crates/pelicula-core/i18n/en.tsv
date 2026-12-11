@@ -218,3 +218,10 @@ safe_stop_btn	Stop redacted recording
 audit_btn	Redaction audit
 anchor_btn	Anchor time
 dub_btn	Dub
+mark_btn	Mark clip
+diff_btn	Differences from marked
+branch_btn	Branching guide
+restore_btn	Restore areas (password)
+verify_anchor_btn	Verify anchor
+seif_check	Encrypted vault for covered areas
+seif_pass	vault password
