@@ -51,7 +51,7 @@
  "p2t": "Odkaz na váš vlastní počítač",
  "p2d": "Sdílení zajišťuje přímo PELICULA, s náhodným tokenem, volitelným heslem, vypršením platnosti a vestavěným HTTPS.",
  "p3t": "Ověřeno a upřímně",
- "p3d": "223 automatizovaných testů a písemný audit. Co se na skutečných strojích neověřilo, je uvedeno níže, ne skryto.",
+ "p3d": "393 automatizovaných testů a písemný audit. Co se na skutečných strojích neověřilo, je uvedeno níže, ne skryto.",
  "studio_h": "Skutečné okno, ve vašem jazyce",
  "studio_d": "Toto jsou skutečné snímky rozhraní v tomto jazyce. Dvacet sedm jazyků, včetně jidiš psaného zprava doleva.",
  "tab_record": "Nahrávání",
@@ -80,5 +80,14 @@
  "link_changelog": "Seznam změn",
  "link_clean": "Pravidla clean-room",
  "link_tr": "Poznámky k překladu",
- "ai_note": "Překlady kromě rumunštiny a angličtiny jsou vytvořeny s pomocí AI a nebyly zkontrolovány rodilými mluvčími."
+ "ai_note": "Překlady kromě rumunštiny a angličtiny jsou vytvořeny s pomocí AI a nebyly zkontrolovány rodilými mluvčími.",
+ "sec_guides": "Od nahrávky ke kurzu",
+ "guides_d": "Nahrajte postup jednou. PELICULA z něj udělá průvodce krok za krokem, kvíz, interaktivní ukázku nebo balíček SCORM a udrží ho aktuální — vše na vašem počítači.",
+ "f_guide_t": "Průvodci, kvízy a interaktivní ukázky",
+ "f_guide_d": "Kroky z vašich kliknutí a kláves, popsané textem na obrazovce; HTML průvodce, kvíz, ukázka „klikněte na správné místo“, balíček SCORM, historie verzí, kontroly přístupnosti a zvukový popis.",
+ "f_proof_t": "Důkaz, že nahrávka je vaše",
+ "f_proof_d": "Podepsaný původ, zapečetěný řetězec bloků, časová kotva, více podpisů různých lidí, percepční otisk, který pozná překódovanou kopii, a manifest C2PA pro c2patool. PELICULA sama C2PA nepodepisuje.",
+ "f_coach_t": "Živý průvodce a místní přístup pro AI",
+ "f_coach_d": "Kouč čte vaši skutečnou obrazovku a říká, v jakém kroku jste; místní MCP server jen pro čtení umožní asistentovi AI číst vaše průvodce, aniž by opustili váš počítač.",
+ "new_h": "Novinka v alpha.6: průvodci a důkazy"
 }

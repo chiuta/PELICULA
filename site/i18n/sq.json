@@ -51,7 +51,7 @@
  "p2t": "Një link drejt kompjuterit tënd",
  "p2d": "Ndarjen e bën vetë PELICULA, me token të rastësishëm, fjalëkalim opsional, skadim dhe HTTPS të integruar.",
  "p3t": "I verifikuar dhe i sinqertë për këtë",
- "p3d": "223 teste automatike dhe një auditim i shkruar. Ajo që nuk u verifikua në makina reale renditet më poshtë, nuk fshihet.",
+ "p3d": "393 teste automatike dhe një auditim i shkruar. Ajo që nuk u verifikua në makina reale renditet më poshtë, nuk fshihet.",
  "studio_h": "Një dritare e vërtetë, në gjuhën tënde",
  "studio_d": "Këto janë pamje të vërteta të ndërfaqes në këtë gjuhë. Njëzet e shtatë gjuhë, përfshirë jidishen, që shkruhet nga e djathta në të majtë.",
  "tab_record": "Regjistrim",
@@ -80,5 +80,14 @@
  "link_changelog": "Ditari i ndryshimeve",
  "link_clean": "Rregullat clean-room",
  "link_tr": "Shënime përkthimi",
- "ai_note": "Përkthimet, përveç rumanishtes dhe anglishtes, janë të asistuara nga IA dhe nuk janë shqyrtuar nga folës amtare."
+ "ai_note": "Përkthimet, përveç rumanishtes dhe anglishtes, janë të asistuara nga IA dhe nuk janë shqyrtuar nga folës amtare.",
+ "sec_guides": "Nga një regjistrim në një kurs",
+ "guides_d": "Regjistroni një procedurë vetëm një herë. PELICULA e kthen në udhëzues hap pas hapi, kuiz, demo interaktive ose paketë SCORM dhe e mban të përditësuar, gjithçka në kompjuterin tuaj.",
+ "f_guide_t": "Udhëzues, kuize dhe demo interaktive",
+ "f_guide_d": "Hapa nga klikimet dhe tastet tuaja, të etiketuar me tekstin në ekran; udhëzues HTML, kuiz, demo «klikoni vendin e duhur», paketë SCORM, historik versionesh, kontrolle qasshmërie dhe audiopërshkrim.",
+ "f_proof_t": "Prova që një regjistrim është i juaji",
+ "f_proof_d": "Prejardhje e nënshkruar, zinxhir bllokqesh i vulosur, spirancë kohe, disa nënshkrime nga njerëz të ndryshëm, një gjurmë perceptuale që njeh një kopje të rikoduar dhe një manifest C2PA për c2patool. PELICULA nuk nënshkruan vetë C2PA.",
+ "f_coach_t": "Udhëzues i drejtpërdrejtë dhe qasje lokale për IA-në",
+ "f_coach_d": "Trajneri lexon ekranin tuaj real dhe thotë në cilin hap jeni; një server lokal MCP vetëm për lexim e lë një asistent IA të lexojë udhëzuesit tuaj pa dalë nga kompjuteri.",
+ "new_h": "E reja në alpha.6: udhëzues dhe prova"
 }

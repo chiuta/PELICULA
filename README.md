@@ -10,7 +10,7 @@ PELICULA este o implementare *clean-room*, scrisă de la zero, a categoriei de
 programe „înregistrez ecranul și trimit imediat un link”. Diferența de fond:
 linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 
-> Stare: `0.1.0-alpha.5`. Verificat cap-coadă pe Linux/X11. Windows și macOS
+> Stare: `0.1.0-alpha.6`. Verificat cap-coadă pe Linux/X11. Windows și macOS
 > sunt scrise și acoperite de teste unitare, dar **nu au fost încă rulate pe
 > mașini reale** — vezi [Limitări cunoscute](#limitări-cunoscute).
 
@@ -67,7 +67,16 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Încă opt**: `bundle` (pachet cu lista a ce nu s-a făcut), `ramp` (viteză adaptivă), `seal` + `verify-chain` (lanț de blocuri semnat), `guide --check` (ghid verificat pe ecran viu), `describe` și `narrate` (descriere WebVTT și voce locală), curba de reținere în `stats`, `record-safe` (acoperire la sursă, Linux/X11). Limite în CHANGELOG.
 - **Încă opt (a treia rundă)**: `guide --check --junit`, `verifica.html` în pachet, `audit-redact`, `guide-diff`, `anchor` / `verify-anchor` (RFC 3161), `dub` (subtitrări și voce în mai multe limbi), `record-safe --seif` + `restore-safe`, `guide-branch` (ghid interactiv cu ramuri). Limite în CHANGELOG.
 - **Încă opt (a patra rundă)**: `guide-quiz`, `guide-policy`, `audio-description`, `guide-scorm`, `guide-track` + `heatmap`, `guide --check --raport` + `guide-heal`, `cosign-key` / `cosign` / `verify-cosign`; butoane în GUI pentru ele (fără `heatmap`). Limite în CHANGELOG.
+- **Documentație**: [docs/GHIDURI.md](docs/GHIDURI.md) (ro) și [docs/GUIDES.en.md](docs/GUIDES.en.md) (en) descriu ghidurile, dovezile și accesul local pentru IA.
 - **Încă opt (a cincea rundă)**: `--pronuntie`, `guide-hotspot`, `guide-versions`, `guide-access`, `c2pa-manifest`, `fingerprint` + `match-copy`, `mcp`, `coach`; butoane în GUI pentru demo și amprentă. Limite în CHANGELOG.
+
+### Nou în alpha.6: ghiduri și dovezi
+
+Înregistrați o procedură o singură dată. PELICULA o face ghid pas cu pas, quiz, demo interactiv sau pachet SCORM și o ține la zi, totul pe calculatorul dumneavoastră.
+
+- **Ghiduri, quiz-uri și demo-uri interactive.** Pași din clicurile și tastele dumneavoastră, cu textul de pe ecran drept etichetă; ghid HTML, quiz, demo „apăsați locul potrivit”, pachet SCORM, istoric de versiuni, verificări de accesibilitate și audiodescriere.
+- **Dovada că o înregistrare este a dumneavoastră.** Proveniență semnată, lanț de blocuri sigilat, ancoră de timp, mai multe semnături de la persoane diferite, o amprentă perceptuală care recunoaște o copie recodată și un manifest C2PA pentru c2patool. PELICULA nu semnează C2PA singură.
+- **Ghid în direct și acces local pentru IA.** Coach-ul citește ecranul real și spune la ce pas ați ajuns; un server MCP local, doar pentru citire, lasă un asistent AI să vă citească ghidurile fără ca ele să plece de pe calculator.
 
 ### Limbi (alpha.5)
 

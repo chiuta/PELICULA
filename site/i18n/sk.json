@@ -51,7 +51,7 @@
  "p2t": "Odkaz na váš vlastný počítač",
  "p2d": "Zdieľanie zabezpečuje samotná PELICULA, s náhodným tokenom, voliteľným heslom, vypršaním platnosti a vstavaným HTTPS.",
  "p3t": "Overené a úprimne",
- "p3d": "223 automatických testov a písaný audit. Čo sa na reálnych strojoch neoverilo, je uvedené nižšie, nie skryté.",
+ "p3d": "393 automatických testov a písaný audit. Čo sa na reálnych strojoch neoverilo, je uvedené nižšie, nie skryté.",
  "studio_h": "Skutočné okno, vo vašom jazyku",
  "studio_d": "Toto sú skutočné snímky rozhrania v tomto jazyku. Dvadsaťsedem jazykov, vrátane jidiš písaného sprava doľava.",
  "tab_record": "Nahrávanie",
@@ -80,5 +80,14 @@
  "link_changelog": "Zoznam zmien",
  "link_clean": "Pravidlá clean-room",
  "link_tr": "Poznámky k prekladu",
- "ai_note": "Preklady okrem rumunčiny a angličtiny sú vytvorené s pomocou AI a nekontrolovali ich rodení hovoriaci."
+ "ai_note": "Preklady okrem rumunčiny a angličtiny sú vytvorené s pomocou AI a nekontrolovali ich rodení hovoriaci.",
+ "sec_guides": "Od nahrávky ku kurzu",
+ "guides_d": "Nahrajte postup raz. PELICULA z neho urobí sprievodcu krok za krokom, kvíz, interaktívnu ukážku alebo balík SCORM a udrží ho aktuálny — všetko na vašom počítači.",
+ "f_guide_t": "Sprievodcovia, kvízy a interaktívne ukážky",
+ "f_guide_d": "Kroky z vašich kliknutí a klávesov, popísané textom na obrazovke; HTML sprievodca, kvíz, ukážka „kliknite na správne miesto“, balík SCORM, história verzií, kontroly prístupnosti a zvukový popis.",
+ "f_proof_t": "Dôkaz, že nahrávka je vaša",
+ "f_proof_d": "Podpísaný pôvod, zapečatený reťazec blokov, časová kotva, viac podpisov rôznych ľudí, percepčný odtlačok, ktorý spozná prekódovanú kópiu, a manifest C2PA pre c2patool. PELICULA sama C2PA nepodpisuje.",
+ "f_coach_t": "Živý sprievodca a miestny prístup pre AI",
+ "f_coach_d": "Tréner číta vašu skutočnú obrazovku a hovorí, v ktorom kroku ste; miestny MCP server len na čítanie umožní asistentovi AI čítať vašich sprievodcov bez toho, aby opustili váš počítač.",
+ "new_h": "Novinka v alpha.6: sprievodcovia a dôkazy"
 }

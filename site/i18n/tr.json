@@ -51,7 +51,7 @@
  "p2t": "Kendi bilgisayarına giden bir bağlantı",
  "p2d": "Paylaşımı PELICULA'nın kendisi sunar: rastgele bir belirteç, isteğe bağlı parola, son kullanma tarihi ve yerleşik HTTPS ile.",
  "p3t": "Denetlendi ve bu konuda dürüst",
- "p3d": "223 otomatik test ve yazılı bir denetim. Gerçek makinelerde doğrulanmayanlar aşağıda listelenir, gizlenmez.",
+ "p3d": "393 otomatik test ve yazılı bir denetim. Gerçek makinelerde doğrulanmayanlar aşağıda listelenir, gizlenmez.",
  "studio_h": "Gerçek bir pencere, kendi dilinde",
  "studio_d": "Bunlar arayüzün bu dildeki gerçek ekran görüntüleridir. Sağdan sola yazılan Yidiş dahil yirmi yedi dil.",
  "tab_record": "Kayıt",
@@ -80,5 +80,14 @@
  "link_changelog": "Değişiklik günlüğü",
  "link_clean": "Clean-room kuralları",
  "link_tr": "Çeviri notları",
- "ai_note": "Rumence ve İngilizce dışındaki çeviriler yapay zekâ destekli olup anadili konuşanlarca gözden geçirilmemiştir."
+ "ai_note": "Rumence ve İngilizce dışındaki çeviriler yapay zekâ destekli olup anadili konuşanlarca gözden geçirilmemiştir.",
+ "sec_guides": "Bir kayıttan bir derse",
+ "guides_d": "Bir işlemi bir kez kaydedin. PELICULA onu adım adım rehbere, sınava, etkileşimli demoya veya SCORM paketine dönüştürür ve güncel tutar; hepsi kendi bilgisayarınızda.",
+ "f_guide_t": "Rehberler, sınavlar ve etkileşimli demolar",
+ "f_guide_d": "Tıklamalarınızdan ve tuşlarınızdan çıkan, ekrandaki metinle etiketlenmiş adımlar; HTML rehber, sınav, “doğru yere tıklayın” demosu, SCORM paketi, sürüm geçmişi, erişilebilirlik denetimleri ve sesli betimleme.",
+ "f_proof_t": "Kaydın size ait olduğunun kanıtı",
+ "f_proof_d": "İmzalı köken, mühürlü blok zinciri, zaman çıpası, farklı kişilerden birden çok imza, yeniden kodlanmış bir kopyayı tanıyan algısal parmak izi ve c2patool için bir C2PA bildirimi. PELICULA C2PA’yı kendisi imzalamaz.",
+ "f_coach_t": "Canlı rehber ve yapay zekâ için yerel erişim",
+ "f_coach_d": "Koç gerçek ekranınızı okur ve hangi adımda olduğunuzu söyler; yalnızca okuma yapan yerel bir MCP sunucusu, bir yapay zekâ asistanının rehberlerinizi bilgisayarınızdan çıkmadan okumasını sağlar.",
+ "new_h": "alpha.6’da yeni: rehberler ve kanıtlar"
 }

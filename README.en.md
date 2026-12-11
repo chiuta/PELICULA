@@ -10,7 +10,7 @@ PELICULA is a clean-room, from-scratch implementation of the "record my screen
 and send a link straight away" category of tools. The key difference: the link
 points to **your own computer or server**, not to someone else's cloud.
 
-> Status: `0.1.0-alpha.5`. Verified end to end on Linux/X11. Windows and macOS
+> Status: `0.1.0-alpha.6`. Verified end to end on Linux/X11. Windows and macOS
 > code paths are written and unit-tested but **have not yet been run on real
 > machines** — see [Known limitations](#known-limitations).
 
@@ -63,6 +63,14 @@ highlighting** · scrolling capture · **OCR** through tesseract · a visual
 only) · AppImage / PortableApps-format / DMG packaging scripts · an untested
 Wayland portal path and Windows WASAPI system-audio capture. The whole
 workspace now type-checks for Windows and macOS, but has still never run there.
+
+### New in alpha.6: guides and proof
+
+Record a procedure once. PELICULA turns it into a step-by-step guide, a quiz, an interactive demo or a SCORM package, and keeps it up to date, all on your own computer.
+
+- **Guides, quizzes and interactive demos.** Steps from your clicks and keys, labelled with the text on screen; an HTML guide, a quiz, a click-the-right-spot demo, a SCORM package, version history, accessibility checks and audio description.
+- **Proof that a recording is yours.** Signed provenance, a sealed block chain, a time anchor, several signatures from different people, a perceptual fingerprint that recognises a re-encoded copy, and a C2PA manifest for c2patool. PELICULA does not sign C2PA by itself.
+- **Live guide and local AI access.** The coach reads your real screen and says which step you are on; a local, read-only MCP server lets an AI assistant read your guides without them leaving your computer.
 
 ### Languages (alpha.5)
 

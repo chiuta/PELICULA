@@ -51,7 +51,7 @@
  "p2t": "Un link al tuo computer",
  "p2d": "La condivisione è servita da PELICULA stesso, con un token casuale, una password facoltativa, scadenza e HTTPS integrato.",
  "p3t": "Verificato, e onesto al riguardo",
- "p3d": "223 test automatici e un audit scritto. Ciò che non è stato verificato su macchine reali è elencato sotto, non nascosto.",
+ "p3d": "393 test automatici e un audit scritto. Ciò che non è stato verificato su macchine reali è elencato sotto, non nascosto.",
  "studio_h": "Una vera finestra, nella tua lingua",
  "studio_d": "Sono catture reali dell’interfaccia in questa lingua. Ventisette lingue, compreso lo yiddish scritto da destra a sinistra.",
  "tab_record": "Registrazione",
@@ -80,5 +80,14 @@
  "link_changelog": "Registro delle modifiche",
  "link_clean": "Regole clean-room (senza riuso di codice)",
  "link_tr": "Note di traduzione",
- "ai_note": "Le traduzioni diverse da rumeno e inglese sono assistite dall’IA e non riviste da madrelingua."
+ "ai_note": "Le traduzioni diverse da rumeno e inglese sono assistite dall’IA e non riviste da madrelingua.",
+ "sec_guides": "Da una registrazione a un corso",
+ "guides_d": "Registrate una procedura una sola volta. PELICULA la trasforma in guida passo passo, quiz, demo interattiva o pacchetto SCORM e la tiene aggiornata, tutto sul vostro computer.",
+ "f_guide_t": "Guide, quiz e demo interattive",
+ "f_guide_d": "Passaggi ricavati dai vostri clic e tasti, con il testo sullo schermo come etichetta; guida HTML, quiz, demo «fate clic nel punto giusto», pacchetto SCORM, cronologia delle versioni, controlli di accessibilità e audiodescrizione.",
+ "f_proof_t": "La prova che una registrazione è vostra",
+ "f_proof_d": "Provenienza firmata, catena di blocchi sigillata, ancora temporale, più firme di persone diverse, un’impronta percettiva che riconosce una copia ricodificata e un manifesto C2PA per c2patool. PELICULA non firma C2PA da sola.",
+ "f_coach_t": "Guida dal vivo e accesso locale per l’IA",
+ "f_coach_d": "Il coach legge lo schermo reale e dice a che passaggio siete; un server MCP locale, di sola lettura, permette a un assistente IA di leggere le vostre guide senza che lascino il computer.",
+ "new_h": "Novità in alpha.6: guide e prove"
 }

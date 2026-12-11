@@ -51,7 +51,7 @@
  "p2t": "Nexus ad computatrum tuum",
  "p2d": "Communicationem ipsa PELICULA praebet, cum indicio fortuito, tessera optativa, exspiratione et HTTPS inserto.",
  "p3t": "Probatum, et de hoc sincerum",
- "p3d": "223 probationes automaticae et recensio scripta. Quae in machinis veris non sunt probata, infra enumerantur, non celantur.",
+ "p3d": "393 probationes automaticae et recensio scripta. Quae in machinis veris non sunt probata, infra enumerantur, non celantur.",
  "studio_h": "Fenestra vera, in lingua tua",
  "studio_d": "Hae sunt imagines verae interfaciei in hac lingua. Viginti septem linguae, inter quas Yiddish a dextra ad sinistram scripta.",
  "tab_record": "Registratio",
@@ -80,5 +80,14 @@
  "link_changelog": "Acta mutationum",
  "link_clean": "Regulae clean-room",
  "link_tr": "Notae translationis",
- "ai_note": "Translationes praeter Romanianam et Anglicam ab IA adiuvantur nec a locutoribus nativis recognitae sunt."
+ "ai_note": "Translationes praeter Romanianam et Anglicam ab IA adiuvantur nec a locutoribus nativis recognitae sunt.",
+ "sec_guides": "Ab inscriptione ad cursum",
+ "guides_d": "Proceduram semel inscribe. PELICULA eam in ductorem gradatim, quaestionarium, demonstrationem interactivam vel fasciculum SCORM vertit et recentem servat, omnia in computatro tuo.",
+ "f_guide_t": "Ductores, quaestionaria et demonstrationes interactivae",
+ "f_guide_d": "Gradus ex clicis et clavibus tuis, textu in tabula notati; ductor HTML, quaestionarium, demonstratio «locum rectum preme», fasciculus SCORM, historia versionum, probationes accessibilitatis et descriptio audibilis.",
+ "f_proof_t": "Probatio inscriptionem tuam esse",
+ "f_proof_d": "Origo signata, catena truncorum sigillata, ancora temporis, plures subscriptiones diversorum hominum, digitus perceptivus qui exemplum recodatum agnoscit, et manifestum C2PA pro c2patool. PELICULA ipsa C2PA non signat.",
+ "f_coach_t": "Ductor vivus et aditus localis pro AI",
+ "f_coach_d": "Exercitator tabulam tuam veram legit et dicit in quo gradu sis; servitor MCP localis, lectioni tantum, adiutorem AI ductores tuos legere sinit sine eo quod computatrum relinquant.",
+ "new_h": "Novum in alpha.6: ductores et probationes"
 }

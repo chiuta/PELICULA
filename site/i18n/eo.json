@@ -51,7 +51,7 @@
  "p2t": "Ligilo al via propra komputilo",
  "p2d": "Kunhavigon servas PELICULA mem, per hazarda ĵetono, nedevigaj pasvorto, limdato kaj enkonstruita HTTPS.",
  "p3t": "Kontrolita, kaj honesta pri tio",
- "p3d": "223 aŭtomataj testoj kaj skribita revizio. Kio ne estis kontrolita sur realaj maŝinoj, estas listigita sube, ne kaŝita.",
+ "p3d": "393 aŭtomataj testoj kaj skribita revizio. Kio ne estis kontrolita sur realaj maŝinoj, estas listigita sube, ne kaŝita.",
  "studio_h": "Reala fenestro, en via lingvo",
  "studio_d": "Jen realaj ekrankopioj de la interfaco en ĉi tiu lingvo. Dudek sep lingvoj, inkluzive de la jida, skribata de dekstre maldekstren.",
  "tab_record": "Registrado",
@@ -80,5 +80,14 @@
  "link_changelog": "Ŝanĝolisto",
  "link_clean": "Reguloj clean-room",
  "link_tr": "Tradukaj notoj",
- "ai_note": "Tradukoj krom la rumana kaj la angla estas IA-helpataj kaj ne reviziitaj de denaskaj parolantoj."
+ "ai_note": "Tradukoj krom la rumana kaj la angla estas IA-helpataj kaj ne reviziitaj de denaskaj parolantoj.",
+ "sec_guides": "De registrado al kurso",
+ "guides_d": "Registru proceduron nur unufoje. PELICULA igas ĝin paŝ-post-paŝa gvidilo, kvizo, interaga demonstraĵo aŭ SCORM-pako kaj tenas ĝin aktuala, ĉio en via propra komputilo.",
+ "f_guide_t": "Gvidiloj, kvizoj kaj interagaj demonstraĵoj",
+ "f_guide_d": "Paŝoj el viaj klakoj kaj klavoj, etikeditaj per la teksto sur la ekrano; HTML-gvidilo, kvizo, demonstraĵo „alklaku la ĝustan lokon“, SCORM-pako, versia historio, alireblecaj kontroloj kaj aŭdperskribo.",
+ "f_proof_t": "Pruvo ke registrado estas via",
+ "f_proof_d": "Subskribita origino, sigelita blokĉeno, tempa ankro, pluraj subskriboj de malsamaj homoj, perceptebla fingrospuro kiu rekonas rekodigitan kopion, kaj C2PA-manifesto por c2patool. PELICULA mem ne subskribas C2PA.",
+ "f_coach_t": "Viva gvidilo kaj loka aliro por AI",
+ "f_coach_d": "La trejnisto legas vian veran ekranon kaj diras ĉe kiu paŝo vi estas; loka nurlega MCP-servilo lasas AI-asistanton legi viajn gvidilojn sen ke ili forlasu vian komputilon.",
+ "new_h": "Nova en alpha.6: gvidiloj kaj pruvoj"
 }

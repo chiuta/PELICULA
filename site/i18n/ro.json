@@ -51,7 +51,7 @@
  "p2t": "Un link către calculatorul tău",
  "p2d": "Partajarea o face PELICULA însuși, cu jeton aleatoriu, parolă opțională, expirare și HTTPS integrat.",
  "p3t": "Verificat, și sincer în privința asta",
- "p3d": "223 de teste automate și un audit scris. Ce nu a fost verificat pe mașini reale este listat mai jos, nu ascuns.",
+ "p3d": "393 de teste automate și un audit scris. Ce nu a fost verificat pe mașini reale este listat mai jos, nu ascuns.",
  "studio_h": "O fereastră reală, în limba ta",
  "studio_d": "Sunt capturi reale ale interfeței în această limbă. Douăzeci și șapte de limbi, inclusiv idiș, scris de la dreapta la stânga.",
  "tab_record": "Înregistrare",
@@ -80,5 +80,14 @@
  "link_changelog": "Jurnal de modificări",
  "link_clean": "Reguli clean-room",
  "link_tr": "Note de traducere",
- "ai_note": "Traducerile, în afară de română și engleză, sunt asistate de IA și nerevizuite de vorbitori nativi."
+ "ai_note": "Traducerile, în afară de română și engleză, sunt asistate de IA și nerevizuite de vorbitori nativi.",
+ "sec_guides": "De la o înregistrare la un curs",
+ "guides_d": "Înregistrați o procedură o singură dată. PELICULA o face ghid pas cu pas, quiz, demo interactiv sau pachet SCORM și o ține la zi, totul pe calculatorul dumneavoastră.",
+ "f_guide_t": "Ghiduri, quiz-uri și demo-uri interactive",
+ "f_guide_d": "Pași din clicurile și tastele dumneavoastră, cu textul de pe ecran drept etichetă; ghid HTML, quiz, demo „apăsați locul potrivit”, pachet SCORM, istoric de versiuni, verificări de accesibilitate și audiodescriere.",
+ "f_proof_t": "Dovada că o înregistrare este a dumneavoastră",
+ "f_proof_d": "Proveniență semnată, lanț de blocuri sigilat, ancoră de timp, mai multe semnături de la persoane diferite, o amprentă perceptuală care recunoaște o copie recodată și un manifest C2PA pentru c2patool. PELICULA nu semnează C2PA singură.",
+ "f_coach_t": "Ghid în direct și acces local pentru IA",
+ "f_coach_d": "Coach-ul citește ecranul real și spune la ce pas ați ajuns; un server MCP local, doar pentru citire, lasă un asistent AI să vă citească ghidurile fără ca ele să plece de pe calculator.",
+ "new_h": "Nou în alpha.6: ghiduri și dovezi"
 }

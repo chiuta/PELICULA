@@ -8,7 +8,7 @@
 
 A PELICULA a „rögzítsd a képernyőm, és azonnal küldj egy linket” típusú eszközök tiszta szobás (clean-room), nulláról írt megvalósítása. A lényeges különbség: a link **a saját számítógépedre vagy szerveredre** mutat, nem valaki más felhőjébe.
 
-> Állapot: `0.1.0-alpha.5`. Linux/X11 alatt végponttól végpontig ellenőrizve. A Windows és macOS kódútvonalak megvannak és egységtesztekkel ellenőrzöttek, de **valódi gépen még nem futtattuk őket** – lásd az [Ismert korlátozások](#ismert-korlátozások) részt.
+> Állapot: `0.1.0-alpha.6`. Linux/X11 alatt végponttól végpontig ellenőrizve. A Windows és macOS kódútvonalak megvannak és egységtesztekkel ellenőrzöttek, de **valódi gépen még nem futtattuk őket** – lásd az [Ismert korlátozások](#ismert-korlátozások) részt.
 
 ## Funkciók
 
@@ -37,6 +37,14 @@ Szünet/folytatás · visszajátszási puffer („az utolsó N másodperc menté
 Újdonság az alpha.3-ban: **globális billentyűparancsok** (Ctrl+Alt+F8/F9/F10) · mikrofon zajcsökkentés, **külön hangsávok**, fájlok hangforrásként · területelmosás, vízjel, **beégetett feliratok**, hangtisztítás, háttérkeretezés, klipek összefűzése, APNG/WebP · átlátszatlan **kitakarás** és reflektorfény eszközök · **QR-kódok**, megtekintésszámra korlátozott linkek, lejátszási sebesség és honosított megtekintőoldal · privát kimeneti fájlok (0600), lemezhely-védelem, ütemezett indítás, zöld hátteres kamera.
 
 Újdonság az alpha.4-ben: beépített **HTTPS** a megosztáshoz (`serve --tls`) · **jelenetek** (képernyő, több kamera, képek és szöveg egy vásznon) · **kattintások és billentyűparancsok kiemelése** · görgetéses felvétel · **OCR** a tesseracton keresztül · vizuális **vágószerkesztő** · **natív motor**, amelynek Linuxon nincs szüksége FFmpegre (csak videó) · AppImage / PortableApps-formátumú / DMG csomagolási szkriptek · egy kipróbálatlan Wayland-portálútvonal és a Windows WASAPI rendszerhang-rögzítés. A teljes munkaterület típusellenőrzése már lefut Windowsra és macOS-re, de ott még soha nem futott.
+
+### Újdonság az alpha.6-ban: útmutatók és bizonyítékok
+
+Vegyen fel egy eljárást egyszer. A PELICULA lépésről lépésre útmutatóvá, kvízzé, interaktív demóvá vagy SCORM-csomaggá alakítja, és naprakészen tartja, mindezt a saját gépén.
+
+- **Útmutatók, kvízek és interaktív demók.** Lépések a kattintásaiból és billentyűleütéseiből, a képernyőn látható szöveggel címkézve; HTML-útmutató, kvíz, „kattintson a megfelelő helyre” demó, SCORM-csomag, verziótörténet, akadálymentességi ellenőrzés és hangleírás.
+- **Bizonyíték, hogy a felvétel az öné.** Aláírt eredet, lepecsételt blokklánc, időhorgony, több különböző személytől származó aláírás, egy érzékelési ujjlenyomat, amely felismeri az újrakódolt másolatot, és egy C2PA-jegyzék a c2patoolhoz. A PELICULA maga nem ír alá C2PA-t.
+- **Élő útmutató és helyi AI-hozzáférés.** A coach a valódi képernyőjét olvassa, és megmondja, melyik lépésnél tart; egy helyi, csak olvasható MCP-kiszolgáló lehetővé teszi, hogy egy AI-asszisztens elolvassa az útmutatóit anélkül, hogy azok elhagynák a gépét.
 
 ### Nyelvek (alpha.5)
 

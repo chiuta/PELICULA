@@ -10,7 +10,7 @@ PELICULA estas "clean-room" realigo de nulo de la kategorio da iloj "registru
 mian ekranon kaj tuj sendu ligilon". La ŝlosila diferenco: la ligilo montras
 al **via propra komputilo aŭ servilo**, ne al nubo de iu alia.
 
-> Stato: `0.1.0-alpha.5`. Kontrolita de komenco ĝis fino en Linux/X11. La
+> Stato: `0.1.0-alpha.6`. Kontrolita de komenco ĝis fino en Linux/X11. La
 > kodvojoj por Windows kaj macOS estas skribitaj kaj unuotestitaj, sed **ankoraŭ
 > ne funkciis en realaj maŝinoj** — vidu [Konataj limigoj](#konataj-limigoj).
 
@@ -66,6 +66,14 @@ vida **tondredaktilo** · **denaska motoro**, kiu ne bezonas FFmpeg en Linux
 neprovita vojo per Wayland-portalo kaj kapto de sistemsono per Windows WASAPI.
 La tuta laborspaco nun trapasas la tipkontrolon por Windows kaj macOS, sed
 ankoraŭ neniam funkciis tie.
+
+### Nova en alpha.6: gvidiloj kaj pruvoj
+
+Registru proceduron nur unufoje. PELICULA igas ĝin paŝ-post-paŝa gvidilo, kvizo, interaga demonstraĵo aŭ SCORM-pako kaj tenas ĝin aktuala, ĉio en via propra komputilo.
+
+- **Gvidiloj, kvizoj kaj interagaj demonstraĵoj.** Paŝoj el viaj klakoj kaj klavoj, etikeditaj per la teksto sur la ekrano; HTML-gvidilo, kvizo, demonstraĵo „alklaku la ĝustan lokon“, SCORM-pako, versia historio, alireblecaj kontroloj kaj aŭdperskribo.
+- **Pruvo ke registrado estas via.** Subskribita origino, sigelita blokĉeno, tempa ankro, pluraj subskriboj de malsamaj homoj, perceptebla fingrospuro kiu rekonas rekodigitan kopion, kaj C2PA-manifesto por c2patool. PELICULA mem ne subskribas C2PA.
+- **Viva gvidilo kaj loka aliro por AI.** La trejnisto legas vian veran ekranon kaj diras ĉe kiu paŝo vi estas; loka nurlega MCP-servilo lasas AI-asistanton legi viajn gvidilojn sen ke ili forlasu vian komputilon.
 
 ### Lingvoj (alpha.5)
 

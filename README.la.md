@@ -10,7 +10,7 @@ PELICULA est implementatio *clean-room*, ab initio scripta, generis instrumentor
 quae «tabulam meam recordant et statim nexum mittunt». Differentia praecipua: nexus
 ad **computatrum vel servitorem tuum** ducit, non ad nubem alienam.
 
-> Status: `0.1.0-alpha.5`. Ab initio ad finem in Linux/X11 probatum. Itinera codicis
+> Status: `0.1.0-alpha.6`. Ab initio ad finem in Linux/X11 probatum. Itinera codicis
 > pro Windows et macOS scripta et per probationes unitarias temptata sunt, sed
 > **in machinis veris nondum cucurrerunt** — vide [Limitationes notae](#limitationes-notae).
 
@@ -64,6 +64,14 @@ visualis · **motor nativus** qui FFmpeg in Linux non requirit (video solum) · 
 fasciculandi AppImage / forma PortableApps / DMG · via per portam systematis pro
 Wayland non probata et captio soni systematis Windows WASAPI. Tota
 workspace nunc pro Windows et macOS typos recte examinat, sed ibi adhuc numquam cucurrit.
+
+### Novum in alpha.6: ductores et probationes
+
+Proceduram semel inscribe. PELICULA eam in ductorem gradatim, quaestionarium, demonstrationem interactivam vel fasciculum SCORM vertit et recentem servat, omnia in computatro tuo.
+
+- **Ductores, quaestionaria et demonstrationes interactivae.** Gradus ex clicis et clavibus tuis, textu in tabula notati; ductor HTML, quaestionarium, demonstratio «locum rectum preme», fasciculus SCORM, historia versionum, probationes accessibilitatis et descriptio audibilis.
+- **Probatio inscriptionem tuam esse.** Origo signata, catena truncorum sigillata, ancora temporis, plures subscriptiones diversorum hominum, digitus perceptivus qui exemplum recodatum agnoscit, et manifestum C2PA pro c2patool. PELICULA ipsa C2PA non signat.
+- **Ductor vivus et aditus localis pro AI.** Exercitator tabulam tuam veram legit et dicit in quo gradu sis; servitor MCP localis, lectioni tantum, adiutorem AI ductores tuos legere sinit sine eo quod computatrum relinquant.
 
 ### Linguae (alpha.5)
 

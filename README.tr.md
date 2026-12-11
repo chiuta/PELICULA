@@ -11,7 +11,7 @@ temiz oda (clean-room) yöntemiyle, sıfırdan yazılmış bir uygulamasıdır. 
 fark: bağlantı, başkasının bulutuna değil **sizin kendi bilgisayarınıza veya
 sunucunuza** işaret eder.
 
-> Durum: `0.1.0-alpha.5`. Linux/X11 üzerinde uçtan uca doğrulandı. Windows ve
+> Durum: `0.1.0-alpha.6`. Linux/X11 üzerinde uçtan uca doğrulandı. Windows ve
 > macOS kod yolları yazıldı ve birim testlerinden geçti ancak **henüz gerçek
 > makinelerde çalıştırılmadı** — bkz. [Bilinen sınırlamalar](#bilinen-sınırlamalar).
 
@@ -67,6 +67,14 @@ görsel **kırpma düzenleyicisi** · Linux'ta FFmpeg gerektirmeyen **yerel moto
 denenmemiş bir Wayland portal yolu ve Windows WASAPI ile sistem sesi yakalama.
 Çalışma alanının tamamı artık Windows ve macOS için tür denetiminden geçiyor,
 ancak orada hâlâ hiç çalıştırılmadı.
+
+### alpha.6’da yeni: rehberler ve kanıtlar
+
+Bir işlemi bir kez kaydedin. PELICULA onu adım adım rehbere, sınava, etkileşimli demoya veya SCORM paketine dönüştürür ve güncel tutar; hepsi kendi bilgisayarınızda.
+
+- **Rehberler, sınavlar ve etkileşimli demolar.** Tıklamalarınızdan ve tuşlarınızdan çıkan, ekrandaki metinle etiketlenmiş adımlar; HTML rehber, sınav, “doğru yere tıklayın” demosu, SCORM paketi, sürüm geçmişi, erişilebilirlik denetimleri ve sesli betimleme.
+- **Kaydın size ait olduğunun kanıtı.** İmzalı köken, mühürlü blok zinciri, zaman çıpası, farklı kişilerden birden çok imza, yeniden kodlanmış bir kopyayı tanıyan algısal parmak izi ve c2patool için bir C2PA bildirimi. PELICULA C2PA’yı kendisi imzalamaz.
+- **Canlı rehber ve yapay zekâ için yerel erişim.** Koç gerçek ekranınızı okur ve hangi adımda olduğunuzu söyler; yalnızca okuma yapan yerel bir MCP sunucusu, bir yapay zekâ asistanının rehberlerinizi bilgisayarınızdan çıkmadan okumasını sağlar.
 
 ### Diller (alpha.5)
 

@@ -51,7 +51,7 @@
  "p2t": "A link to your own computer",
  "p2d": "Sharing is served by PELICULA itself, with a random token, an optional password, expiry and built-in HTTPS.",
  "p3t": "Checked, and honest about it",
- "p3d": "223 automated tests and a written audit. What was not verified on real machines is listed below, not hidden.",
+ "p3d": "393 automated tests and a written audit. What was not verified on real machines is listed below, not hidden.",
  "studio_h": "A real window, in your language",
  "studio_d": "These are real captures of the interface in this language. Twenty-seven languages, including Yiddish written right to left.",
  "tab_record": "Record",
@@ -80,5 +80,14 @@
  "link_changelog": "Changelog",
  "link_clean": "Clean-room rules",
  "link_tr": "Translation notes",
- "ai_note": "Translations other than Romanian and English are AI-assisted and not reviewed by native speakers."
+ "ai_note": "Translations other than Romanian and English are AI-assisted and not reviewed by native speakers.",
+ "sec_guides": "From a recording to a course",
+ "guides_d": "Record a procedure once. PELICULA turns it into a step-by-step guide, a quiz, an interactive demo or a SCORM package, and keeps it up to date, all on your own computer.",
+ "f_guide_t": "Guides, quizzes and interactive demos",
+ "f_guide_d": "Steps from your clicks and keys, labelled with the text on screen; an HTML guide, a quiz, a click-the-right-spot demo, a SCORM package, version history, accessibility checks and audio description.",
+ "f_proof_t": "Proof that a recording is yours",
+ "f_proof_d": "Signed provenance, a sealed block chain, a time anchor, several signatures from different people, a perceptual fingerprint that recognises a re-encoded copy, and a C2PA manifest for c2patool. PELICULA does not sign C2PA by itself.",
+ "f_coach_t": "Live guide and local AI access",
+ "f_coach_d": "The coach reads your real screen and says which step you are on; a local, read-only MCP server lets an AI assistant read your guides without them leaving your computer.",
+ "new_h": "New in alpha.6: guides and proof"
 }

@@ -51,7 +51,7 @@
  "p2t": "Ein Link zu deinem eigenen Rechner",
  "p2d": "Das Teilen übernimmt PELICULA selbst, mit zufälligem Token, optionalem Passwort, Ablaufdatum und eingebautem HTTPS.",
  "p3t": "Geprüft, und ehrlich dabei",
- "p3d": "223 automatische Tests und ein schriftliches Audit. Was auf echten Rechnern nicht überprüft wurde, steht unten, nicht versteckt.",
+ "p3d": "393 automatische Tests und ein schriftliches Audit. Was auf echten Rechnern nicht überprüft wurde, steht unten, nicht versteckt.",
  "studio_h": "Ein echtes Fenster, in deiner Sprache",
  "studio_d": "Das sind echte Aufnahmen der Oberfläche in dieser Sprache. Siebenundzwanzig Sprachen, darunter Jiddisch von rechts nach links.",
  "tab_record": "Aufnahme",
@@ -80,5 +80,14 @@
  "link_changelog": "Änderungsprotokoll",
  "link_clean": "Clean-room-Regeln (ohne Code-Übernahme)",
  "link_tr": "Übersetzungshinweise",
- "ai_note": "Übersetzungen außer Rumänisch und Englisch sind KI-gestützt und nicht von Muttersprachlern geprüft."
+ "ai_note": "Übersetzungen außer Rumänisch und Englisch sind KI-gestützt und nicht von Muttersprachlern geprüft.",
+ "sec_guides": "Von der Aufnahme zum Kurs",
+ "guides_d": "Nehmen Sie ein Verfahren einmal auf. PELICULA macht daraus eine Schritt-für-Schritt-Anleitung, ein Quiz, eine interaktive Demo oder ein SCORM-Paket und hält sie aktuell – alles auf Ihrem eigenen Rechner.",
+ "f_guide_t": "Anleitungen, Quiz und interaktive Demos",
+ "f_guide_d": "Schritte aus Ihren Klicks und Tasten, beschriftet mit dem Text auf dem Bildschirm; HTML-Anleitung, Quiz, Demo „an die richtige Stelle klicken“, SCORM-Paket, Versionsverlauf, Barrierefreiheitsprüfung und Audiodeskription.",
+ "f_proof_t": "Der Beweis, dass eine Aufnahme von Ihnen stammt",
+ "f_proof_d": "Signierte Herkunft, versiegelte Blockkette, Zeitanker, mehrere Signaturen verschiedener Personen, ein Wahrnehmungs-Fingerabdruck, der eine neu kodierte Kopie erkennt, und ein C2PA-Manifest für c2patool. PELICULA signiert C2PA nicht selbst.",
+ "f_coach_t": "Live-Anleitung und lokaler KI-Zugriff",
+ "f_coach_d": "Der Coach liest Ihren echten Bildschirm und sagt, bei welchem Schritt Sie sind; ein lokaler MCP-Server, nur lesend, lässt einen KI-Assistenten Ihre Anleitungen lesen, ohne dass sie Ihren Rechner verlassen.",
+ "new_h": "Neu in alpha.6: Anleitungen und Nachweise"
 }

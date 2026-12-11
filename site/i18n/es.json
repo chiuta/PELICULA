@@ -51,7 +51,7 @@
  "p2t": "Un enlace a tu propio ordenador",
  "p2d": "PELICULA mismo sirve lo compartido, con un token aleatorio, contraseña opcional, caducidad y HTTPS integrado.",
  "p3t": "Comprobado, y honesto al respecto",
- "p3d": "223 pruebas automáticas y una auditoría escrita. Lo que no se verificó en máquinas reales se enumera abajo, no se oculta.",
+ "p3d": "393 pruebas automáticas y una auditoría escrita. Lo que no se verificó en máquinas reales se enumera abajo, no se oculta.",
  "studio_h": "Una ventana real, en tu idioma",
  "studio_d": "Son capturas reales de la interfaz en este idioma. Veintisiete idiomas, incluido el yidis escrito de derecha a izquierda.",
  "tab_record": "Grabación",
@@ -80,5 +80,14 @@
  "link_changelog": "Registro de cambios",
  "link_clean": "Reglas clean-room (sin reutilizar código)",
  "link_tr": "Notas de traducción",
- "ai_note": "Las traducciones distintas del rumano y el inglés están asistidas por IA y no revisadas por hablantes nativos."
+ "ai_note": "Las traducciones distintas del rumano y el inglés están asistidas por IA y no revisadas por hablantes nativos.",
+ "sec_guides": "De una grabación a un curso",
+ "guides_d": "Grabe un procedimiento una sola vez. PELICULA lo convierte en guía paso a paso, cuestionario, demostración interactiva o paquete SCORM y lo mantiene al día, todo en su propio ordenador.",
+ "f_guide_t": "Guías, cuestionarios y demostraciones interactivas",
+ "f_guide_d": "Pasos sacados de sus clics y teclas, etiquetados con el texto de la pantalla; guía HTML, cuestionario, demostración «pulse el lugar correcto», paquete SCORM, historial de versiones, comprobaciones de accesibilidad y audiodescripción.",
+ "f_proof_t": "La prueba de que una grabación es suya",
+ "f_proof_d": "Procedencia firmada, cadena de bloques sellada, ancla de tiempo, varias firmas de personas distintas, una huella perceptual que reconoce una copia recodificada y un manifiesto C2PA para c2patool. PELICULA no firma C2PA por sí sola.",
+ "f_coach_t": "Guía en directo y acceso local para la IA",
+ "f_coach_d": "El coach lee su pantalla real y dice en qué paso está; un servidor MCP local, de solo lectura, permite que un asistente de IA lea sus guías sin que salgan de su ordenador.",
+ "new_h": "Novedad en alpha.6: guías y pruebas"
 }

@@ -51,7 +51,7 @@
  "p2t": "Jekh link ki tiri mašina",
  "p2d": "O del avri kerel PELICULA korkoro, e random tokenosa, parola so šaj te avel, našelpe thaj HTTPS andro program.",
  "p3t": "Ladžardo thaj čačo pe kodo",
- "p3d": "223 automatikane teste thaj jekh ramome audit. So na si ladžardo pe čačipaskere mašini si ramome tele, na garuvdo.",
+ "p3d": "393 automatikane teste thaj jekh ramome audit. So na si ladžardo pe čačipaskere mašini si ramome tele, na garuvdo.",
  "studio_h": "Jekh čačipasko vudar, ande tiri čhib",
  "studio_d": "Kadala si čačipaskere fotografie e interfejsosqe ande kadi čhib. Bišthaefta čhiba, mamuj lende i idiš, ramome katar i čaći rig.",
  "tab_record": "Zapisaripe",
@@ -80,5 +80,14 @@
  "link_changelog": "Lista e parkerimenqi",
  "link_clean": "Regule clean-room",
  "link_tr": "Ramomata vaš e prevedimata",
- "ai_note": "E prevedimata, avrenca katar rumunikani thaj anglikani, si kerde e AI-sa thaj na si dikhle katar manuša so vakeren e čhiba."
+ "ai_note": "E prevedimata, avrenca katar rumunikani thaj anglikani, si kerde e AI-sa thaj na si dikhle katar manuša so vakeren e čhiba.",
+ "sec_guides": "Katar jekh zapisimos ando jekh kurso",
+ "guides_d": "Zapisin jekh procedura dojekh data. PELICULA kerel la ghid pașo-pașo, quiz, interaktivno demo vaj paketo SCORM thaj mukhel la aktualno — sa pe tuke jekhesko kompjuteri.",
+ "f_guide_t": "Ghiduria, quizuria thaj interaktivne demouria",
+ "f_guide_d": "Pașa katar le kliki thaj le tastele, markime le tekstosa katar o ekrano; HTML ghid, quiz, demo „klikin ando drom o than”, SCORM paketo, istoriya le versiengiri, kontrolurya le accesibilitateske thaj audio-dikhipen.",
+ "f_proof_t": "Dovada kaj o zapisimos si tuko",
+ "f_proof_d": "Semnime proveniența, sigilime lanțo le blokengo, timpo-ancora, but semnaturi katar aver manușa, perceptivno anglo so prindjarel jekh kopiya kodime palpale thaj manifesto C2PA le c2patool-esko. PELICULA korkori na semnil C2PA.",
+ "f_coach_t": "Dzivo ghid thaj lokalno drom le AI-eske",
+ "f_coach_d": "O coach citil o chacho ekrano thaj phenel pe savo pașo sal; jekh lokalno MCP server numa le citimaske mukhel jekhe AI-ajutoritoreske te citil le ghiduria bi te džan avri katar o kompjuteri.",
+ "new_h": "Nevo ando alpha.6: ghiduria thaj dovade"
 }

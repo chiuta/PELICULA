@@ -10,7 +10,7 @@ PELICULA është një zbatim "clean-room", i shkruar nga e para, i kategorisë s
 mjeteve "regjistro ekranin tim dhe dërgo menjëherë një lidhje". Dallimi kryesor:
 lidhja çon te **kompjuteri ose serveri juaj**, jo te reja kompjuterike e dikujt tjetër.
 
-> Gjendja: `0.1.0-alpha.5`. E verifikuar nga fillimi në fund në Linux/X11. Rrugët e
+> Gjendja: `0.1.0-alpha.6`. E verifikuar nga fillimi në fund në Linux/X11. Rrugët e
 > kodit për Windows dhe macOS janë shkruar dhe testuar njësi për njësi, por **nuk
 > janë ekzekutuar ende në makina reale** — shihni [Kufizime të njohura](#kufizime-të-njohura).
 
@@ -65,6 +65,14 @@ video) · skripte paketimi AppImage / format PortableApps / DMG · një rrugë e
 paprovuar përmes portalit Wayland dhe kapje e zërit të sistemit me WASAPI në
 Windows. I gjithë hapësira e punës tani kalon kontrollin e tipave për Windows dhe
 macOS, por ende nuk është ekzekutuar kurrë atje.
+
+### E reja në alpha.6: udhëzues dhe prova
+
+Regjistroni një procedurë vetëm një herë. PELICULA e kthen në udhëzues hap pas hapi, kuiz, demo interaktive ose paketë SCORM dhe e mban të përditësuar, gjithçka në kompjuterin tuaj.
+
+- **Udhëzues, kuize dhe demo interaktive.** Hapa nga klikimet dhe tastet tuaja, të etiketuar me tekstin në ekran; udhëzues HTML, kuiz, demo «klikoni vendin e duhur», paketë SCORM, historik versionesh, kontrolle qasshmërie dhe audiopërshkrim.
+- **Prova që një regjistrim është i juaji.** Prejardhje e nënshkruar, zinxhir bllokqesh i vulosur, spirancë kohe, disa nënshkrime nga njerëz të ndryshëm, një gjurmë perceptuale që njeh një kopje të rikoduar dhe një manifest C2PA për c2patool. PELICULA nuk nënshkruan vetë C2PA.
+- **Udhëzues i drejtpërdrejtë dhe qasje lokale për IA-në.** Trajneri lexon ekranin tuaj real dhe thotë në cilin hap jeni; një server lokal MCP vetëm për lexim e lë një asistent IA të lexojë udhëzuesit tuaj pa dalë nga kompjuteri.
 
 ### Gjuhët (alpha.5)
 

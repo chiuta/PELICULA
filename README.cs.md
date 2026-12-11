@@ -10,7 +10,7 @@ PELICULA je zcela nová implementace metodou „clean-room“ pro kategorii nás
 typu „nahraj obrazovku a hned pošli odkaz“. Zásadní rozdíl: odkaz vede
 na **váš vlastní počítač nebo server**, ne do cizího cloudu.
 
-> Stav: `0.1.0-alpha.5`. Ověřeno od začátku do konce na Linux/X11. Kód pro
+> Stav: `0.1.0-alpha.6`. Ověřeno od začátku do konce na Linux/X11. Kód pro
 > Windows a macOS je napsaný a otestovaný jednotkovými testy, ale **zatím nebyl
 > spuštěn na skutečných počítačích** — viz [Známá omezení](#známá-omezení).
 
@@ -66,6 +66,14 @@ video) · skripty pro balíčky AppImage / ve formátu PortableApps / DMG · nev
 cesta přes portál Waylandu a zachytávání zvuku systému přes WASAPI ve Windows.
 Celý projekt se nyní úspěšně typově kontroluje pro Windows a macOS, ale stále tam
 nikdy nebyl spuštěn.
+
+### Novinka v alpha.6: průvodci a důkazy
+
+Nahrajte postup jednou. PELICULA z něj udělá průvodce krok za krokem, kvíz, interaktivní ukázku nebo balíček SCORM a udrží ho aktuální — vše na vašem počítači.
+
+- **Průvodci, kvízy a interaktivní ukázky.** Kroky z vašich kliknutí a kláves, popsané textem na obrazovce; HTML průvodce, kvíz, ukázka „klikněte na správné místo“, balíček SCORM, historie verzí, kontroly přístupnosti a zvukový popis.
+- **Důkaz, že nahrávka je vaše.** Podepsaný původ, zapečetěný řetězec bloků, časová kotva, více podpisů různých lidí, percepční otisk, který pozná překódovanou kopii, a manifest C2PA pro c2patool. PELICULA sama C2PA nepodepisuje.
+- **Živý průvodce a místní přístup pro AI.** Kouč čte vaši skutečnou obrazovku a říká, v jakém kroku jste; místní MCP server jen pro čtení umožní asistentovi AI číst vaše průvodce, aniž by opustili váš počítač.
 
 ### Jazyky (alpha.5)
 

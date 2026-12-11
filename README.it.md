@@ -11,7 +11,7 @@ strumenti del tipo «registro lo schermo e invio subito un link». La differenza
 fondamentale: il link punta al **tuo computer o al tuo server**, non al cloud di
 qualcun altro.
 
-> Stato: `0.1.0-alpha.5`. Verificato end to end su Linux/X11. I percorsi di
+> Stato: `0.1.0-alpha.6`. Verificato end to end su Linux/X11. I percorsi di
 > codice per Windows e macOS sono scritti e testati con unit test, ma **non sono
 > ancora stati eseguiti su macchine reali** — vedi
 > [Limitazioni note](#limitazioni-note).
@@ -69,6 +69,14 @@ FFmpeg (solo video) · script di creazione pacchetti AppImage / formato Portable
 DMG · un percorso Wayland tramite portale, non testato, e l'acquisizione dell'audio
 di sistema WASAPI su Windows. L'intero workspace ora supera il controllo dei tipi
 per Windows e macOS, ma non vi è ancora mai stato eseguito.
+
+### Novità in alpha.6: guide e prove
+
+Registrate una procedura una sola volta. PELICULA la trasforma in guida passo passo, quiz, demo interattiva o pacchetto SCORM e la tiene aggiornata, tutto sul vostro computer.
+
+- **Guide, quiz e demo interattive.** Passaggi ricavati dai vostri clic e tasti, con il testo sullo schermo come etichetta; guida HTML, quiz, demo «fate clic nel punto giusto», pacchetto SCORM, cronologia delle versioni, controlli di accessibilità e audiodescrizione.
+- **La prova che una registrazione è vostra.** Provenienza firmata, catena di blocchi sigillata, ancora temporale, più firme di persone diverse, un’impronta percettiva che riconosce una copia ricodificata e un manifesto C2PA per c2patool. PELICULA non firma C2PA da sola.
+- **Guida dal vivo e accesso locale per l’IA.** Il coach legge lo schermo reale e dice a che passaggio siete; un server MCP locale, di sola lettura, permette a un assistente IA di leggere le vostre guide senza che lascino il computer.
 
 ### Lingue (alpha.5)
 

@@ -2,6 +2,10 @@
 
 ## Nepublicat
 
+## 0.1.0-alpha.6 — 2026-12-11
+
+Trei runde de funcții noi (a treia, a patra și a cincea recenzie comparativă) pe lângă cele din alpha.5; 393 de teste automate. Pagina de prezentare și README-urile (27 de limbi) au o secțiune nouă despre ghiduri și dovezi.
+
 ### Încă opt funcții (din a cincea recenzie comparativă)
 - `--pronuntie FIȘIER` (global) și `pronuntie.txt` din dosarul de date: dicționar de pronunție (`termen = pronunție`) aplicat textului înainte de voce (narare, dublaj, audiodescriere). Doar cuvinte întregi, fără deosebire între litere mari și mici.
 - `guide-hotspot`: demo interactiv într-un HTML; cititorul apasă pe imagine locul clicului (zona NU e încadrată), greșelile se numără, pașii cu tastă cer „Am făcut”. Verificat în Chrome (clic greșit, apoi corecte).

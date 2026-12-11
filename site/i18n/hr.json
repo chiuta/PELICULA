@@ -51,7 +51,7 @@
  "p2t": "Poveznica na tvoje računalo",
  "p2d": "Dijeljenje poslužuje sama PELICULA, s nasumičnim tokenom, neobveznom lozinkom, rokom isteka i ugrađenim HTTPS-om.",
  "p3t": "Provjereno, i iskreno o tome",
- "p3d": "223 automatizirana testa i pisana revizija. Što nije provjereno na stvarnim računalima, navedeno je ispod, a ne skriveno.",
+ "p3d": "393 automatizirana testa i pisana revizija. Što nije provjereno na stvarnim računalima, navedeno je ispod, a ne skriveno.",
  "studio_h": "Pravi prozor, na tvom jeziku",
  "studio_d": "Ovo su stvarne snimke sučelja na ovom jeziku. Dvadeset i sedam jezika, uključujući jidiš, pisan zdesna nalijevo.",
  "tab_record": "Snimanje",
@@ -80,5 +80,14 @@
  "link_changelog": "Popis promjena",
  "link_clean": "Pravila clean-room",
  "link_tr": "Bilješke o prijevodu",
- "ai_note": "Prijevodi, osim rumunjskog i engleskog, nastali su uz pomoć umjetne inteligencije i nisu ih pregledali izvorni govornici."
+ "ai_note": "Prijevodi, osim rumunjskog i engleskog, nastali su uz pomoć umjetne inteligencije i nisu ih pregledali izvorni govornici.",
+ "sec_guides": "Od snimke do tečaja",
+ "guides_d": "Snimite postupak jednom. PELICULA ga pretvara u vodič korak po korak, kviz, interaktivni demo ili SCORM paket i drži ga ažurnim, sve na vašem računalu.",
+ "f_guide_t": "Vodiči, kvizovi i interaktivni demoi",
+ "f_guide_d": "Koraci iz vaših klikova i tipki, označeni tekstom na zaslonu; HTML vodič, kviz, demo „kliknite pravo mjesto“, SCORM paket, povijest verzija, provjere pristupačnosti i audiodeskripcija.",
+ "f_proof_t": "Dokaz da je snimka vaša",
+ "f_proof_d": "Potpisano podrijetlo, zapečaćeni lanac blokova, vremensko sidro, više potpisa različitih osoba, perceptivni otisak koji prepoznaje ponovno kodiranu kopiju i C2PA manifest za c2patool. PELICULA sama ne potpisuje C2PA.",
+ "f_coach_t": "Vodič uživo i lokalni pristup za AI",
+ "f_coach_d": "Coach čita vaš stvarni zaslon i kaže na kojem ste koraku; lokalni MCP poslužitelj samo za čitanje omogućuje AI asistentu da čita vaše vodiče bez da napuste računalo.",
+ "new_h": "Novo u alpha.6: vodiči i dokazi"
 }

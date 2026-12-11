@@ -51,7 +51,7 @@
  "p2t": "Un lien vers votre propre ordinateur",
  "p2d": "Le partage est assuré par PELICULA lui-même, avec un jeton aléatoire, un mot de passe facultatif, une expiration et HTTPS intégré.",
  "p3t": "Vérifié, et honnête à ce sujet",
- "p3d": "223 tests automatisés et un audit écrit. Ce qui n’a pas été vérifié sur de vraies machines est listé plus bas, non caché.",
+ "p3d": "393 tests automatisés et un audit écrit. Ce qui n’a pas été vérifié sur de vraies machines est listé plus bas, non caché.",
  "studio_h": "Une vraie fenêtre, dans votre langue",
  "studio_d": "Ce sont de vraies captures de l’interface dans cette langue. Vingt-sept langues, dont le yiddish écrit de droite à gauche.",
  "tab_record": "Enregistrement",
@@ -80,5 +80,14 @@
  "link_changelog": "Journal des modifications",
  "link_clean": "Règles clean-room (sans reprise de code)",
  "link_tr": "Notes de traduction",
- "ai_note": "Les traductions autres que le roumain et l’anglais sont assistées par IA et n’ont pas été relues par des locuteurs natifs."
+ "ai_note": "Les traductions autres que le roumain et l’anglais sont assistées par IA et n’ont pas été relues par des locuteurs natifs.",
+ "sec_guides": "D’un enregistrement à un cours",
+ "guides_d": "Enregistrez une procédure une seule fois. PELICULA en fait un guide pas à pas, un quiz, une démo interactive ou un paquet SCORM, et le tient à jour, le tout sur votre ordinateur.",
+ "f_guide_t": "Guides, quiz et démos interactives",
+ "f_guide_d": "Des étapes tirées de vos clics et touches, étiquetées par le texte à l’écran ; guide HTML, quiz, démo « cliquez au bon endroit », paquet SCORM, historique des versions, contrôles d’accessibilité et audiodescription.",
+ "f_proof_t": "La preuve qu’un enregistrement est le vôtre",
+ "f_proof_d": "Provenance signée, chaîne de blocs scellée, ancre de temps, plusieurs signatures de personnes différentes, une empreinte perceptuelle qui reconnaît une copie réencodée et un manifeste C2PA pour c2patool. PELICULA ne signe pas C2PA elle-même.",
+ "f_coach_t": "Guide en direct et accès local pour l’IA",
+ "f_coach_d": "Le coach lit votre écran réel et indique l’étape où vous en êtes ; un serveur MCP local, en lecture seule, laisse un assistant IA lire vos guides sans qu’ils quittent votre ordinateur.",
+ "new_h": "Nouveau dans alpha.6 : guides et preuves"
 }

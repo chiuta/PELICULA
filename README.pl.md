@@ -10,7 +10,7 @@ PELICULA to napisana od zera implementacja typu „clean-room” dla kategorii
 narzędzi „nagraj mój ekran i od razu wyślij link”. Kluczowa różnica: link
 wskazuje na **Twój własny komputer lub serwer**, a nie na cudzą chmurę.
 
-> Stan: `0.1.0-alpha.5`. Zweryfikowane od początku do końca w systemie Linux/X11. Ścieżki
+> Stan: `0.1.0-alpha.6`. Zweryfikowane od początku do końca w systemie Linux/X11. Ścieżki
 > kodu dla Windows i macOS są napisane i przetestowane jednostkowo, ale **nie były jeszcze
 > uruchamiane na prawdziwych maszynach** — zobacz [Znane ograniczenia](#znane-ograniczenia).
 
@@ -63,6 +63,14 @@ zrzuty z przewijaniem · **OCR** przez tesseract · wizualny **edytor przycinani
 pakowania AppImage / w formacie PortableApps / DMG · nieprzetestowana ścieżka portalu
 Wayland i przechwytywanie dźwięku systemowego WASAPI w Windows. Cały obszar roboczy
 przechodzi teraz sprawdzanie typów dla Windows i macOS, ale nadal nigdy tam nie był uruchamiany.
+
+### Nowość w alpha.6: przewodniki i dowody
+
+Nagraj procedurę raz. PELICULA zamieni ją w przewodnik krok po kroku, quiz, interaktywne demo lub pakiet SCORM i będzie go aktualizować — wszystko na Twoim komputerze.
+
+- **Przewodniki, quizy i interaktywne dema.** Kroki z Twoich kliknięć i klawiszy, opisane tekstem z ekranu; przewodnik HTML, quiz, demo „kliknij właściwe miejsce”, pakiet SCORM, historia wersji, kontrole dostępności i audiodeskrypcja.
+- **Dowód, że nagranie jest Twoje.** Podpisane pochodzenie, zapieczętowany łańcuch bloków, kotwica czasu, kilka podpisów różnych osób, odcisk percepcyjny rozpoznający ponownie zakodowaną kopię oraz manifest C2PA dla c2patool. PELICULA sama nie podpisuje C2PA.
+- **Przewodnik na żywo i lokalny dostęp dla AI.** Coach czyta Twój prawdziwy ekran i mówi, na którym jesteś kroku; lokalny serwer MCP tylko do odczytu pozwala asystentowi AI czytać Twoje przewodniki bez wynoszenia ich z komputera.
 
 ### Języki (alpha.5)
 

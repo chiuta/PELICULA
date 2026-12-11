@@ -51,7 +51,7 @@
  "p2t": "Link do Twojego własnego komputera",
  "p2d": "Udostępnianiem zajmuje się sama PELICULA: z losowym tokenem, opcjonalnym hasłem, wygaśnięciem i wbudowanym HTTPS.",
  "p3t": "Sprawdzone i szczere w tej kwestii",
- "p3d": "223 testy automatyczne i pisemny audyt. To, czego nie zweryfikowano na prawdziwych maszynach, jest wypisane poniżej, a nie ukryte.",
+ "p3d": "393 testy automatyczne i pisemny audyt. To, czego nie zweryfikowano na prawdziwych maszynach, jest wypisane poniżej, a nie ukryte.",
  "studio_h": "Prawdziwe okno, w Twoim języku",
  "studio_d": "To prawdziwe zrzuty interfejsu w tym języku. Dwadzieścia siedem języków, w tym jidysz pisany od prawej do lewej.",
  "tab_record": "Nagrywanie",
@@ -80,5 +80,14 @@
  "link_changelog": "Dziennik zmian",
  "link_clean": "Zasady clean-room",
  "link_tr": "Uwagi o tłumaczeniu",
- "ai_note": "Tłumaczenia inne niż rumuńskie i angielskie są wspomagane przez SI i nie były sprawdzane przez rodzimych użytkowników języka."
+ "ai_note": "Tłumaczenia inne niż rumuńskie i angielskie są wspomagane przez SI i nie były sprawdzane przez rodzimych użytkowników języka.",
+ "sec_guides": "Od nagrania do kursu",
+ "guides_d": "Nagraj procedurę raz. PELICULA zamieni ją w przewodnik krok po kroku, quiz, interaktywne demo lub pakiet SCORM i będzie go aktualizować — wszystko na Twoim komputerze.",
+ "f_guide_t": "Przewodniki, quizy i interaktywne dema",
+ "f_guide_d": "Kroki z Twoich kliknięć i klawiszy, opisane tekstem z ekranu; przewodnik HTML, quiz, demo „kliknij właściwe miejsce”, pakiet SCORM, historia wersji, kontrole dostępności i audiodeskrypcja.",
+ "f_proof_t": "Dowód, że nagranie jest Twoje",
+ "f_proof_d": "Podpisane pochodzenie, zapieczętowany łańcuch bloków, kotwica czasu, kilka podpisów różnych osób, odcisk percepcyjny rozpoznający ponownie zakodowaną kopię oraz manifest C2PA dla c2patool. PELICULA sama nie podpisuje C2PA.",
+ "f_coach_t": "Przewodnik na żywo i lokalny dostęp dla AI",
+ "f_coach_d": "Coach czyta Twój prawdziwy ekran i mówi, na którym jesteś kroku; lokalny serwer MCP tylko do odczytu pozwala asystentowi AI czytać Twoje przewodniki bez wynoszenia ich z komputera.",
+ "new_h": "Nowość w alpha.6: przewodniki i dowody"
 }

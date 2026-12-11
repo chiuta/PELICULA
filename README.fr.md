@@ -11,7 +11,7 @@ catégorie d'outils du type « j'enregistre mon écran et j'envoie un lien aussi
 La différence essentielle : le lien pointe vers **votre propre ordinateur ou
 serveur**, et non vers le cloud de quelqu'un d'autre.
 
-> Statut : `0.1.0-alpha.5`. Vérifié de bout en bout sous Linux/X11. Les chemins
+> Statut : `0.1.0-alpha.6`. Vérifié de bout en bout sous Linux/X11. Les chemins
 > de code pour Windows et macOS sont écrits et couverts par des tests unitaires,
 > mais **n'ont pas encore été exécutés sur de vraies machines** — voir
 > [Limites connues](#limites-connues).
@@ -68,6 +68,14 @@ de découpage** visuel · un **moteur natif** qui n'a pas besoin de FFmpeg sous 
 chemin Wayland par le portail, non testé, et la capture audio système WASAPI sous
 Windows. Tout l'espace de travail passe désormais la vérification de types pour
 Windows et macOS, mais n'y a toujours jamais été exécuté.
+
+### Nouveau dans alpha.6 : guides et preuves
+
+Enregistrez une procédure une seule fois. PELICULA en fait un guide pas à pas, un quiz, une démo interactive ou un paquet SCORM, et le tient à jour, le tout sur votre ordinateur.
+
+- **Guides, quiz et démos interactives.** Des étapes tirées de vos clics et touches, étiquetées par le texte à l’écran ; guide HTML, quiz, démo « cliquez au bon endroit », paquet SCORM, historique des versions, contrôles d’accessibilité et audiodescription.
+- **La preuve qu’un enregistrement est le vôtre.** Provenance signée, chaîne de blocs scellée, ancre de temps, plusieurs signatures de personnes différentes, une empreinte perceptuelle qui reconnaît une copie réencodée et un manifeste C2PA pour c2patool. PELICULA ne signe pas C2PA elle-même.
+- **Guide en direct et accès local pour l’IA.** Le coach lit votre écran réel et indique l’étape où vous en êtes ; un serveur MCP local, en lecture seule, laisse un assistant IA lire vos guides sans qu’ils quittent votre ordinateur.
 
 ### Langues (alpha.5)
 

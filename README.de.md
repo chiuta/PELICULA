@@ -8,7 +8,7 @@
 
 PELICULA ist eine Clean-Room-Neuimplementierung von Grund auf für die Werkzeugkategorie „Bildschirm aufnehmen und sofort einen Link senden“. Der entscheidende Unterschied: Der Link zeigt auf **Ihren eigenen Rechner oder Server**, nicht auf die Cloud eines Dritten.
 
-> Status: `0.1.0-alpha.5`. Durchgängig unter Linux/X11 verifiziert. Die Codepfade für Windows und macOS sind geschrieben und per Unit-Test geprüft, **wurden aber noch nicht auf echten Rechnern ausgeführt** – siehe [Bekannte Einschränkungen](#bekannte-einschränkungen).
+> Status: `0.1.0-alpha.6`. Durchgängig unter Linux/X11 verifiziert. Die Codepfade für Windows und macOS sind geschrieben und per Unit-Test geprüft, **wurden aber noch nicht auf echten Rechnern ausgeführt** – siehe [Bekannte Einschränkungen](#bekannte-einschränkungen).
 
 ## Funktionen
 
@@ -37,6 +37,14 @@ Neu in alpha.2: 16 kombinierbare **Kameraeffekte** · beliebige **Videodatei, Bi
 Neu in alpha.3: **globale Tastenkürzel** (Ctrl+Alt+F8/F9/F10) · Rauschunterdrückung für das Mikrofon, **getrennte Audiospuren**, Dateien als Audioquellen · Bereichsunschärfe, Wasserzeichen, **eingebrannte Untertitel**, Audiobereinigung, Hintergrundrahmen, Zusammenfügen von Clips, APNG/WebP · deckende **Schwärzung** und Spotlight-Werkzeuge · **QR-Codes**, Links mit begrenzter Aufrufzahl, Wiedergabegeschwindigkeit und eine lokalisierte Viewer-Seite · private Ausgabedateien (0600), Schutz vor vollem Datenträger, geplanter Start, Greenscreen-Kamera.
 
 Neu in alpha.4: integriertes **HTTPS** für das Teilen (`serve --tls`) · **Szenen** (Bildschirm, mehrere Kameras, Bilder und Text auf einer Arbeitsfläche) · **Hervorhebung von Klicks und Tastenkürzeln** · Scroll-Aufnahme · **OCR** über tesseract · ein visueller **Schnitt-Editor** · eine **native Engine**, die unter Linux kein FFmpeg benötigt (nur Video) · Paketierungsskripte für AppImage / PortableApps-Format / DMG · ein ungetesteter Wayland-Portalpfad und die Systemaudio-Aufnahme über Windows WASAPI. Der gesamte Workspace besteht jetzt die Typprüfung für Windows und macOS, wurde dort aber noch nie ausgeführt.
+
+### Neu in alpha.6: Anleitungen und Nachweise
+
+Nehmen Sie ein Verfahren einmal auf. PELICULA macht daraus eine Schritt-für-Schritt-Anleitung, ein Quiz, eine interaktive Demo oder ein SCORM-Paket und hält sie aktuell – alles auf Ihrem eigenen Rechner.
+
+- **Anleitungen, Quiz und interaktive Demos.** Schritte aus Ihren Klicks und Tasten, beschriftet mit dem Text auf dem Bildschirm; HTML-Anleitung, Quiz, Demo „an die richtige Stelle klicken“, SCORM-Paket, Versionsverlauf, Barrierefreiheitsprüfung und Audiodeskription.
+- **Der Beweis, dass eine Aufnahme von Ihnen stammt.** Signierte Herkunft, versiegelte Blockkette, Zeitanker, mehrere Signaturen verschiedener Personen, ein Wahrnehmungs-Fingerabdruck, der eine neu kodierte Kopie erkennt, und ein C2PA-Manifest für c2patool. PELICULA signiert C2PA nicht selbst.
+- **Live-Anleitung und lokaler KI-Zugriff.** Der Coach liest Ihren echten Bildschirm und sagt, bei welchem Schritt Sie sind; ein lokaler MCP-Server, nur lesend, lässt einen KI-Assistenten Ihre Anleitungen lesen, ohne dass sie Ihren Rechner verlassen.
 
 ### Sprachen (alpha.5)
 

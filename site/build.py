@@ -13,6 +13,7 @@ SRC = (ROOT.parent / "crates/pelicula-core/src/i18n.rs").read_text(encoding="utf
 CODES = re.findall(r'\("([a-z]{2,3})", "[^"]+"\),', SRC.split("pub const LANGS")[1].split("];")[0])
 RTL = {"yi"}
 REPO = "https://github.com/chiuta/PELICULA"
+FEATURES2 = ["guide", "proof", "coach"]
 FEATURES = ["record", "share", "privacy", "annotate", "scenes", "highlight", "edit", "native"]
 
 ICONS = {
@@ -23,6 +24,9 @@ ICONS = {
     "scenes": '<rect x="6" y="9" width="36" height="26" rx="3"/><circle cx="35" cy="28" r="6"/><path d="M14 17h12M14 23h8"/>',
     "highlight": '<path d="M17 10l4 26 5-8 8-1z"/><path d="M12 14a14 14 0 0 1 4-5M8 20a18 18 0 0 1 2-6"/>',
     "edit": '<path d="M6 34h36"/><path d="M14 24V12M34 36V22"/><path d="M24 34V16"/><circle cx="14" cy="28" r="3"/><circle cx="34" cy="28" r="3"/>',
+    "guide": '<rect x="7" y="6" width="26" height="36" rx="3"/><path d="M13 15h14M13 22h14M13 29h8"/><path d="m30 33 4 4 8-9"/>',
+    "proof": '<path d="M24 5 8 11v12c0 10 7 17 16 20 9-3 16-10 16-20V11z"/><circle cx="24" cy="23" r="5"/><path d="M24 28v6"/>',
+    "coach": '<rect x="6" y="9" width="36" height="24" rx="3"/><path d="M18 41h12M24 33v8"/><path d="m16 21 5 5 11-10"/>',
     "native": '<path d="M24 5 41 14.5v19L24 43 7 33.5v-19z"/><path d="M24 24 41 14.5M24 24 7 14.5M24 24v19"/>',
 }
 
@@ -285,6 +289,15 @@ def render(code, fixed):
         f'<h3 data-i="f_{f}_t">{t(f"f_{f}_t")}</h3><p data-i="f_{f}_d">{t(f"f_{f}_d")}</p></div>'
         for f in FEATURES
     )
+    feats2 = "\n".join(
+        f'<div class="fc"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{ICONS[f]}</svg>'
+        f'<h3 data-i="f_{f}_t">{t(f"f_{f}_t")}</h3><p data-i="f_{f}_d">{t(f"f_{f}_d")}</p></div>'
+        for f in FEATURES2
+    )
+    gcode = ("$ pelicula record --clicks --keys --duration 60\n$ pelicula guide-quiz a1b2 &amp;&amp; pelicula guide-hotspot a1b2\n"
+             "$ pelicula guide-scorm a1b2 &amp;&amp; pelicula guide-access a1b2.ghid.html\n$ pelicula seal a1b2 &amp;&amp; pelicula cosign a1b2 --key ana.key --name Ana\n"
+             "$ pelicula fingerprint a1b2 &amp;&amp; pelicula match-copy a1b2 copie.mp4\n$ pelicula mcp --dir ~/PELICULA")
+    gblock = '<div class="code"><pre class="pre"><button class="copy" type="button" data-i="copy">' + t("copy") + '</button>' + gcode.replace("$ ", "<span class=p>$ </span>") + '</pre></div>'
     langlist = "\n".join(
         f'<li><a href="{pre}{c}/" hreflang="{c}" lang="{c}">{html.escape(data[c]["lang_name"])}</a></li>' for c in CODES
     )
@@ -381,6 +394,16 @@ def render(code, fixed):
 </div>
 </div>
 </section>
+<section id="guides">
+<div class="wrap">
+<h2 class="h2" data-i="sec_guides">{t("sec_guides")}</h2>
+<p class="lead" data-i="guides_d">{t("guides_d")}</p>
+<div class="grid">
+{feats2}
+</div>
+{gblock}
+</div>
+</section>
 <section class="studio">
 <div class="wrap studio-grid">
 <div>
@@ -407,7 +430,7 @@ def render(code, fixed):
 <div class="wrap">
 <div class="stats">
 <div class="stat"><b>27</b><span data-i="stat1">{t("stat1")}</span></div>
-<div class="stat"><b>223</b><span data-i="stat2">{t("stat2")}</span></div>
+<div class="stat"><b>393</b><span data-i="stat2">{t("stat2")}</span></div>
 <div class="stat"><b>16</b><span data-i="stat3">{t("stat3")}</span></div>
 <div class="stat"><b>0</b><span data-i="stat4">{t("stat4")}</span></div>
 </div>

@@ -51,7 +51,7 @@
  "p2t": "Öz kompüteriñe link",
  "p2d": "Paylaşuvnı PELICULA özü yapa: tesadüfiy token, ihtiyariy parol, muddet bitüvi ve içine qurulğan HTTPS ile.",
  "p3t": "Teşirilgen ve açıq aytılğan",
- "p3d": "223 avtomatik sınav ve yazılı audit. Asıl kompüterlerde teşirilmegeni aşağıda yazılğandır, gizlenmegen.",
+ "p3d": "393 avtomatik sınav ve yazılı audit. Asıl kompüterlerde teşirilmegeni aşağıda yazılğandır, gizlenmegen.",
  "studio_h": "Aqiqiy pencere, öz tilinde",
  "studio_d": "Bular interfeysniñ bu tildeki aqiqiy ekran körünişleridir. Yigirmi yedi til, soldan oñğa yazılğan yidişni de ketirip.",
  "tab_record": "Yazuv",
@@ -80,5 +80,14 @@
  "link_changelog": "Deñişiklikler",
  "link_clean": "Clean-room qaideleri",
  "link_tr": "Tercime notaları",
- "ai_note": "Romen ve ingliz tillerinden maada tercimeler YI yardımı ile yapılğan ve ana tilini bilgenler tarafından közden keçirilmegen."
+ "ai_note": "Romen ve ingliz tillerinden maada tercimeler YI yardımı ile yapılğan ve ana tilini bilgenler tarafından közden keçirilmegen.",
+ "sec_guides": "Bir yazıdan bir derske",
+ "guides_d": "Bir işni bir kere yazıñız. PELICULA onı adım-adım rehberge, sınavğa, etkileşimli demoğa yaki SCORM paketine çevirir ve yañı tutar; episi öz kompyuterinizde.",
+ "f_guide_t": "Rehberler, sınavlar ve etkileşimli demolar",
+ "f_guide_d": "Basuvlarıñızdan ve tuşlarıñızdan çıqqan, ekrandaki metin ile etiketlengen adımlar; HTML rehber, sınav, “doğru yerge basıñız” demosı, SCORM paketi, versiya tarihı, erişilebilirlik teşkerüvleri ve sesli tasvir.",
+ "f_proof_t": "Yazınıñ sizge ait olğanınıñ isbatı",
+ "f_proof_d": "İmzalı menşe, mühürlengen blok zinciri, vaqıt çapası, başqa-başqa insanlardan bir qaç imza, qaytadan kodlanğan kopiyanı tanığan qavrayış parmaq izi ve c2patool içün C2PA manifesti. PELICULA C2PA’nı özü imzalamay.",
+ "f_coach_t": "Canlı rehber ve yapay zekâ içün yerli erişim",
+ "f_coach_d": "Koç aqiqiy ekranıñıznı oqur ve qaysı adımda olğanıñıznı ayta; faqat oqumaq içün yerli MCP serveri yapay zekâ yardımcısına rehberlerinizni kompyuterinizden çıqarmadan oqumağa imkân bere.",
+ "new_h": "alpha.6’da yañı: rehberler ve isbatlar"
 }

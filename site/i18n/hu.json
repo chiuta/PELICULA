@@ -51,7 +51,7 @@
  "p2t": "Hivatkozás a saját számítógépedre",
  "p2d": "A megosztást maga a PELICULA szolgálja ki, véletlen tokennel, opcionális jelszóval, lejárattal és beépített HTTPS-sel.",
  "p3t": "Ellenőrzött, és őszinte ezzel kapcsolatban",
- "p3d": "223 automatikus teszt és egy írásos audit. Ami valódi gépeken nem lett ellenőrizve, az lejjebb fel van sorolva, nem rejtve.",
+ "p3d": "393 automatikus teszt és egy írásos audit. Ami valódi gépeken nem lett ellenőrizve, az lejjebb fel van sorolva, nem rejtve.",
  "studio_h": "Valódi ablak, a te nyelveden",
  "studio_d": "Ezek az felület valódi képernyőképei ezen a nyelven. Huszonhét nyelv, köztük a jobbról balra írt jiddis.",
  "tab_record": "Felvétel",
@@ -80,5 +80,14 @@
  "link_changelog": "Változásnapló",
  "link_clean": "Clean-room szabályok (kódátvétel nélkül)",
  "link_tr": "Fordítási megjegyzések",
- "ai_note": "A romántól és az angoltól eltérő fordítások MI-támogatásúak, és anyanyelvi beszélők nem ellenőrizték őket."
+ "ai_note": "A romántól és az angoltól eltérő fordítások MI-támogatásúak, és anyanyelvi beszélők nem ellenőrizték őket.",
+ "sec_guides": "A felvételtől a tanfolyamig",
+ "guides_d": "Vegyen fel egy eljárást egyszer. A PELICULA lépésről lépésre útmutatóvá, kvízzé, interaktív demóvá vagy SCORM-csomaggá alakítja, és naprakészen tartja, mindezt a saját gépén.",
+ "f_guide_t": "Útmutatók, kvízek és interaktív demók",
+ "f_guide_d": "Lépések a kattintásaiból és billentyűleütéseiből, a képernyőn látható szöveggel címkézve; HTML-útmutató, kvíz, „kattintson a megfelelő helyre” demó, SCORM-csomag, verziótörténet, akadálymentességi ellenőrzés és hangleírás.",
+ "f_proof_t": "Bizonyíték, hogy a felvétel az öné",
+ "f_proof_d": "Aláírt eredet, lepecsételt blokklánc, időhorgony, több különböző személytől származó aláírás, egy érzékelési ujjlenyomat, amely felismeri az újrakódolt másolatot, és egy C2PA-jegyzék a c2patoolhoz. A PELICULA maga nem ír alá C2PA-t.",
+ "f_coach_t": "Élő útmutató és helyi AI-hozzáférés",
+ "f_coach_d": "A coach a valódi képernyőjét olvassa, és megmondja, melyik lépésnél tart; egy helyi, csak olvasható MCP-kiszolgáló lehetővé teszi, hogy egy AI-asszisztens elolvassa az útmutatóit anélkül, hogy azok elhagynák a gépét.",
+ "new_h": "Újdonság az alpha.6-ban: útmutatók és bizonyítékok"
 }

@@ -10,7 +10,7 @@ PELICULA je „clean-room” implementacija od nule za kategoriju alata „snimi
 i odmah pošalji poveznicu”. Ključna razlika: poveznica vodi na **vaše vlastito
 računalo ili poslužitelj**, a ne u tuđi oblak.
 
-> Stanje: `0.1.0-alpha.5`. Provjereno od početka do kraja na Linux/X11. Putovi
+> Stanje: `0.1.0-alpha.6`. Provjereno od početka do kraja na Linux/X11. Putovi
 > koda za Windows i macOS napisani su i testirani jediničnim testovima, ali
 > **još nisu pokrenuti na stvarnim računalima** — vidi [Poznata ograničenja](#poznata-ograničenja).
 
@@ -66,6 +66,14 @@ skripte za paketiranje AppImage / PortableApps format / DMG · neisprobani put
 preko Wayland portala i snimanje sistemskog zvuka preko WASAPI-ja na Windowsima.
 Cijeli radni prostor sada prolazi provjeru tipova za Windows i macOS, ali ondje
 još nikada nije pokrenut.
+
+### Novo u alpha.6: vodiči i dokazi
+
+Snimite postupak jednom. PELICULA ga pretvara u vodič korak po korak, kviz, interaktivni demo ili SCORM paket i drži ga ažurnim, sve na vašem računalu.
+
+- **Vodiči, kvizovi i interaktivni demoi.** Koraci iz vaših klikova i tipki, označeni tekstom na zaslonu; HTML vodič, kviz, demo „kliknite pravo mjesto“, SCORM paket, povijest verzija, provjere pristupačnosti i audiodeskripcija.
+- **Dokaz da je snimka vaša.** Potpisano podrijetlo, zapečaćeni lanac blokova, vremensko sidro, više potpisa različitih osoba, perceptivni otisak koji prepoznaje ponovno kodiranu kopiju i C2PA manifest za c2patool. PELICULA sama ne potpisuje C2PA.
+- **Vodič uživo i lokalni pristup za AI.** Coach čita vaš stvarni zaslon i kaže na kojem ste koraku; lokalni MCP poslužitelj samo za čitanje omogućuje AI asistentu da čita vaše vodiče bez da napuste računalo.
 
 ### Jezici (alpha.5)
 

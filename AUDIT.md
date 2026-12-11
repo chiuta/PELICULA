@@ -313,3 +313,7 @@ Rezoluția și cadența camerei sunt acum reglabile.
 
 ### Runda 5 — încheiere
 Cataloagele `msg/*.tsv` (27 × ≈420 șabloane) au test de paritate (chei și marcaje `{}`); GUI-ul setează limba la fiecare cadru; tiny_http vendorizat are `allow(unused_imports, dead_code)` în `lib.rs`.
+
+### alpha.6 — ce a fost verificat și ce nu (11 dec 2026)
+Verificat prin rulare reală pe Linux/X11: ghiduri, quiz (în Chrome, cu API SCORM fals), demo „apăsați locul potrivit” (în Chrome), pachet SCORM (ZIP deschis cu Python), urmărire, politică, versiuni cu lanț de hash, verificare de accesibilitate, cosemnare, reparare de ghid, amprentă și căutare de copii (pe clipuri bogate în imagine: copie redusă și recodată 12/12, tăiată 9/12, fără legătură 0/12), `coach` pe un ecran Xvfb cu Chrome, server MCP cu mesaje JSON-RPC proprii. 393 de teste automate.
+Neverificat: voce reală (nu există motor TTS în mediul de test), LMS real, `c2patool` și semnarea C2PA, client MCP real, butoanele GUI într-o sesiune grafică, Windows și macOS. Amprenta perceptuală nu poate decide pe ecrane cu puțin text (măsurat: diferență de 2 biți din 256 între ghiduri diferite); astfel de cadre sunt excluse. Textele de ajutor (`--help`) ale comenzilor adăugate după alpha.5 nu sunt traduse în celelalte limbi; mesajele de rulare sunt traduse în toate cele 27. Capturile de ecran de pe pagina de prezentare nu au fost refăcute pentru butoanele noi.

@@ -11,7 +11,7 @@ de herramientas del tipo «graba mi pantalla y envía un enlace al instante». L
 diferencia clave: el enlace apunta a **tu propio ordenador o servidor**, no a la
 nube de otra persona.
 
-> Estado: `0.1.0-alpha.5`. Verificado de principio a fin en Linux/X11. El código
+> Estado: `0.1.0-alpha.6`. Verificado de principio a fin en Linux/X11. El código
 > de Windows y macOS está escrito y probado con pruebas unitarias, pero **aún no
 > se ha ejecutado en máquinas reales**; consulta [Limitaciones conocidas](#limitaciones-conocidas).
 
@@ -70,6 +70,14 @@ formato PortableApps / DMG · una vía por el portal de Wayland sin probar y
 captura de audio del sistema con WASAPI en Windows. Todo el espacio de trabajo
 ya supera la comprobación de tipos para Windows y macOS, pero aún no se ha
 ejecutado allí.
+
+### Novedad en alpha.6: guías y pruebas
+
+Grabe un procedimiento una sola vez. PELICULA lo convierte en guía paso a paso, cuestionario, demostración interactiva o paquete SCORM y lo mantiene al día, todo en su propio ordenador.
+
+- **Guías, cuestionarios y demostraciones interactivas.** Pasos sacados de sus clics y teclas, etiquetados con el texto de la pantalla; guía HTML, cuestionario, demostración «pulse el lugar correcto», paquete SCORM, historial de versiones, comprobaciones de accesibilidad y audiodescripción.
+- **La prueba de que una grabación es suya.** Procedencia firmada, cadena de bloques sellada, ancla de tiempo, varias firmas de personas distintas, una huella perceptual que reconoce una copia recodificada y un manifiesto C2PA para c2patool. PELICULA no firma C2PA por sí sola.
+- **Guía en directo y acceso local para la IA.** El coach lee su pantalla real y dice en qué paso está; un servidor MCP local, de solo lectura, permite que un asistente de IA lea sus guías sin que salgan de su ordenador.
 
 ### Idiomas (alpha.5)
 

@@ -10,7 +10,7 @@ PELICULA si jekh program kerdo katar o nulla (clean-room) vaš o lilvari
 „zapisar o ekrano thaj bićhal sigo jekh link”. I bari diferencia: o link
 dikhel ki **tiri korkori mašina vaj servero**, na ando nor e avrenqo.
 
-> Stato: `0.1.0-alpha.5`. Ladžardo dži ko agor pe Linux/X11. O kodo vaš Windows
+> Stato: `0.1.0-alpha.6`. Ladžardo dži ko agor pe Linux/X11. O kodo vaš Windows
 > thaj macOS si ramome thaj ladžardo pe tikne kotora, ali **ni jekhvar na si
 > ladžardo pe čačipaskere mašini** — dikh [Džande limiti](#džande-limiti).
 
@@ -67,6 +67,14 @@ so na mangel FFmpeg pe Linux (numaj video) · skripti vaš AppImage /
 PortableApps / DMG · jekh drom prekal Wayland portal so na si ladžardo thaj
 Windows WASAPI vaš glaso e sistemosqo. Sa o workspace si akana kontrolimo vaš
 Windows thaj macOS, ali ni jekhvar na ćidlas kotche.
+
+### Nevo ando alpha.6: ghiduria thaj dovade
+
+Zapisin jekh procedura dojekh data. PELICULA kerel la ghid pașo-pașo, quiz, interaktivno demo vaj paketo SCORM thaj mukhel la aktualno — sa pe tuke jekhesko kompjuteri.
+
+- **Ghiduria, quizuria thaj interaktivne demouria.** Pașa katar le kliki thaj le tastele, markime le tekstosa katar o ekrano; HTML ghid, quiz, demo „klikin ando drom o than”, SCORM paketo, istoriya le versiengiri, kontrolurya le accesibilitateske thaj audio-dikhipen.
+- **Dovada kaj o zapisimos si tuko.** Semnime proveniența, sigilime lanțo le blokengo, timpo-ancora, but semnaturi katar aver manușa, perceptivno anglo so prindjarel jekh kopiya kodime palpale thaj manifesto C2PA le c2patool-esko. PELICULA korkori na semnil C2PA.
+- **Dzivo ghid thaj lokalno drom le AI-eske.** O coach citil o chacho ekrano thaj phenel pe savo pașo sal; jekh lokalno MCP server numa le citimaske mukhel jekhe AI-ajutoritoreske te citil le ghiduria bi te džan avri katar o kompjuteri.
 
 ### Čhiba (alpha.5)
 
