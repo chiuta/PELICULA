@@ -221,6 +221,27 @@ fn accept_one(listener: &TcpListener, shared: &Shared) -> Option<TcpStream> {
     }
 }
 
+/// Scrie tot, dar renunță când s-a cerut oprirea și clientul tot nu citește (după `STOP_GRACE`) sau când scrierea eșuează.
+fn write_until_stopped(stream: &mut TcpStream, mut data: &[u8], shared: &Shared) -> bool {
+    let mut stop_seen: Option<Instant> = None;
+    while !data.is_empty() {
+        match stream.write(data) {
+            Ok(0) => return false,
+            Ok(n) => data = &data[n..],
+            Err(e) if matches!(e.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut | ErrorKind::Interrupted) => {
+                if shared.stop.load(Ordering::SeqCst) {
+                    let since = *stop_seen.get_or_insert_with(Instant::now);
+                    if since.elapsed() >= STOP_GRACE {
+                        return false;
+                    }
+                }
+            }
+            Err(_) => return false,
+        }
+    }
+    true
+}
+
 fn run(listener: TcpListener, shared: &Shared, format: PcmFormat) {
     let Some(mut stream) = accept_one(&listener, shared) else { return };
     drop(listener); // un singur client: ceilalți sunt refuzați de sistem
@@ -228,6 +249,8 @@ fn run(listener: TcpListener, shared: &Shared, format: PcmFormat) {
         return;
     }
     let _ = stream.set_nodelay(true);
+    // Scriere cu timeout: un client care nu mai citește nu poate bloca oprirea (pe Windows, `shutdown` dintr-un alt fir nu deblochează întotdeauna `send`).
+    let _ = stream.set_write_timeout(Some(Duration::from_millis(100)));
     if let Ok(copy) = stream.try_clone() {
         *lock(&shared.client) = Some(copy);
     }
@@ -262,7 +285,7 @@ fn run(listener: TcpListener, shared: &Shared, format: PcmFormat) {
         if !samples.is_empty() {
             bytes.clear();
             samples_to_le_bytes(&samples, &mut bytes);
-            if stream.write_all(&bytes).is_err() {
+            if !write_until_stopped(&mut stream, &bytes, shared) {
                 break; // clientul a plecat
             }
             sent += plan.silence + plan.from_ring;
