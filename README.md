@@ -66,6 +66,7 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Ghid, transcript, căutare, proveniență, bilet** (CLI): `guide` (pași cu cadre din clicurile înregistrate), `words` + `edit-text` (montaj prin ștergerea cuvintelor), `index` + `find` (căutare în textul de pe ecran), `zoom --voice`, `compact --score`, `record --deny-window`, `sign` + `verify` (semnătură Ed25519 locală, **nu C2PA**), `ticket` + `fetch` (transfer direct, o descărcare, criptat; `relay` pentru NAT, fără hole punching). Detalii și limite în CHANGELOG.
 - **Încă opt**: `bundle` (pachet cu lista a ce nu s-a făcut), `ramp` (viteză adaptivă), `seal` + `verify-chain` (lanț de blocuri semnat), `guide --check` (ghid verificat pe ecran viu), `describe` și `narrate` (descriere WebVTT și voce locală), curba de reținere în `stats`, `record-safe` (acoperire la sursă, Linux/X11). Limite în CHANGELOG.
 - **Încă opt (a treia rundă)**: `guide --check --junit`, `verifica.html` în pachet, `audit-redact`, `guide-diff`, `anchor` / `verify-anchor` (RFC 3161), `dub` (subtitrări și voce în mai multe limbi), `record-safe --seif` + `restore-safe`, `guide-branch` (ghid interactiv cu ramuri). Limite în CHANGELOG.
+- **Încă opt (a patra rundă)**: `guide-quiz`, `guide-policy`, `audio-description`, `guide-scorm`, `guide-track` + `heatmap`, `guide --check --raport` + `guide-heal`, `cosign-key` / `cosign` / `verify-cosign`; butoane în GUI pentru ele (fără `heatmap`). Limite în CHANGELOG.
 
 ### Limbi (alpha.5)
 
