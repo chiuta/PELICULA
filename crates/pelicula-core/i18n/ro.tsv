@@ -204,3 +204,7 @@ trim_add	Adaugă selecția la montaj
 trim_montage	Montează
 trim_segments	Segmente păstrate
 chapters_btn	Capitole
+guide_btn	Ghid
+index_btn	Indexează
+sign_btn	Semnează
+deny_windows	Ferestre interzise (separate prin virgulă)

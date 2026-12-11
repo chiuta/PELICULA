@@ -204,3 +204,7 @@ trim_add	Ajouter la sélection au montage
 trim_montage	Assembler
 trim_segments	Segments conservés
 chapters_btn	Chapitres
+guide_btn	Guide
+index_btn	Indexer
+sign_btn	Signer
+deny_windows	Fenêtres interdites (séparées par des virgules)

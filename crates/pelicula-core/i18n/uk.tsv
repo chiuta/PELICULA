@@ -204,3 +204,7 @@ trim_add	Додати вибране до монтажу
 trim_montage	Змонтувати
 trim_segments	Збережені сегменти
 chapters_btn	Розділи
+guide_btn	Посібник
+index_btn	Індексувати
+sign_btn	Підписати
+deny_windows	Заборонені вікна (через кому)

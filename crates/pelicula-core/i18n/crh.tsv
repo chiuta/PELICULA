@@ -204,3 +204,7 @@ trim_add	Saylanğanı montajğa ekle
 trim_montage	Birleştir
 trim_segments	Saqlanğan qısımlar
 chapters_btn	Bölükler
+guide_btn	Qılavuz
+index_btn	İndekslemek
+sign_btn	İmzalamaq
+deny_windows	Yasaq pencereler (virgül ile ayrılğan)

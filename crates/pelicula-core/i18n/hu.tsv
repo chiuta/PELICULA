@@ -204,3 +204,7 @@ trim_add	Kijelölés hozzáadása a vágáshoz
 trim_montage	Összeállítás
 trim_segments	Megtartott szakaszok
 chapters_btn	Fejezetek
+guide_btn	Útmutató
+index_btn	Indexelés
+sign_btn	Aláírás
+deny_windows	Tiltott ablakok (vesszővel elválasztva)

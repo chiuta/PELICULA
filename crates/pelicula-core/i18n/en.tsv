@@ -204,3 +204,7 @@ trim_add	Add selection to the edit
 trim_montage	Assemble
 trim_segments	Kept segments
 chapters_btn	Chapters
+guide_btn	Guide
+index_btn	Index
+sign_btn	Sign
+deny_windows	Blocked windows (comma-separated)

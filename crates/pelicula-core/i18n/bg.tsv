@@ -204,3 +204,7 @@ trim_add	Добави избраното към монтажа
 trim_montage	Монтирай
 trim_segments	Запазени сегменти
 chapters_btn	Глави
+guide_btn	Ръководство
+index_btn	Индексирай
+sign_btn	Подпиши
+deny_windows	Забранени прозорци (разделени със запетая)

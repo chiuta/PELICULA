@@ -204,3 +204,7 @@ trim_add	Προσθήκη επιλογής στο μοντάζ
 trim_montage	Μοντάρισμα
 trim_segments	Τμήματα που διατηρούνται
 chapters_btn	Κεφάλαια
+guide_btn	Οδηγός
+index_btn	Ευρετηρίαση
+sign_btn	Υπογραφή
+deny_windows	Απαγορευμένα παράθυρα (χωρισμένα με κόμμα)

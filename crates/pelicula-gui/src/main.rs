@@ -1128,6 +1128,37 @@ impl App {
                                 None => anyhow::bail!("{}", pelicula_core::tr!("nu am găsit unde să împart clipul în capitole")),
                             });
                         }
+                        if item.kind == ItemKind::Video && ui.button(t("guide_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                use pelicula_core::guide as g;
+                                let ev = pelicula_input::load(&p.with_extension("evenimente.json"))?;
+                                let (mut clicks, mut keys) = (Vec::new(), Vec::new());
+                                for e in &ev {
+                                    let t = e.t_ms as f64 / 1000.0;
+                                    match &e.kind {
+                                        pelicula_input::InputKind::Click { x, y, button } => {
+                                            clicks.push(g::Click { t, x: f64::from(*x), y: f64::from(*y), button: *button })
+                                        }
+                                        pelicula_input::InputKind::Key { label } => keys.push(g::Key { t, label: label.clone() }),
+                                        pelicula_input::InputKind::Move { .. } => {}
+                                    }
+                                }
+                                let r = g::build(&ffmpeg::locate(&s)?, &p, &clicks, &keys, (0.0, 0.0), &[], g::Format::Html)?;
+                                finish_job(&s, r.dst)
+                            });
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("index_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                pelicula_core::search::build(&ffmpeg::locate(&s)?, &p, 5.0, &[])?;
+                                finish_job(&s, pelicula_core::search::index_path(&p))
+                            });
+                        }
+                        if ui.button(t("sign_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || finish_job(&s, pelicula_core::provenance::sign(&p, &[])?));
+                        }
                         if item.kind == ItemKind::Video && ui.button(t("redact_btn")).clicked() {
                             let (s, p) = (self.s.clone(), path.clone());
                             self.run_job(ctx, move || finish_job(&s, pelicula_core::redact::redact(&ffmpeg::locate(&s)?, &p, &[])?.dst));
@@ -1464,6 +1495,15 @@ impl App {
                 let mut ff = self.s.ffmpeg_path.as_ref().map(|p| p.display().to_string()).unwrap_or_default();
                 if ui.add(egui::TextEdit::singleline(&mut ff).desired_width(420.0)).changed() {
                     self.s.ffmpeg_path = (!ff.trim().is_empty()).then(|| PathBuf::from(ff.trim()));
+                }
+                ui.end_row();
+                ui.label(t("deny_windows"));
+                // Textul brut se ține în memoria interfeței, ca virgula tastată să nu fie ștearsă la fiecare reafișare.
+                let dw_id = egui::Id::new("deny_windows_text");
+                let mut dw: String = ui.data_mut(|d| d.get_temp(dw_id)).unwrap_or_else(|| self.s.deny_windows.join(", "));
+                if ui.add(egui::TextEdit::singleline(&mut dw).desired_width(420.0)).changed() {
+                    ui.data_mut(|d| d.insert_temp(dw_id, dw.clone()));
+                    self.s.deny_windows = dw.split(',').map(|x| x.trim().to_string()).filter(|x| !x.is_empty()).collect();
                 }
                 ui.end_row();
                 ui.label("whisper-cli");

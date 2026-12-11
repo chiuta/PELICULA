@@ -204,3 +204,7 @@ trim_add	Seçimi kurguya ekle
 trim_montage	Birleştir
 trim_segments	Tutulan bölümler
 chapters_btn	Bölümler
+guide_btn	Kılavuz
+index_btn	Dizinle
+sign_btn	İmzala
+deny_windows	Yasaklı pencereler (virgülle ayrılmış)

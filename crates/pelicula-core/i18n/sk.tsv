@@ -204,3 +204,7 @@ trim_add	Pridať výber do strihu
 trim_montage	Zmontovať
 trim_segments	Ponechané segmenty
 chapters_btn	Kapitoly
+guide_btn	Sprievodca
+index_btn	Indexovať
+sign_btn	Podpísať
+deny_windows	Zakázané okná (oddelené čiarkou)

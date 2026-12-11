@@ -204,3 +204,7 @@ trim_add	Добавить выделенное в монтаж
 trim_montage	Смонтировать
 trim_segments	Сохранённые фрагменты
 chapters_btn	Главы
+guide_btn	Руководство
+index_btn	Индексировать
+sign_btn	Подписать
+deny_windows	Запрещённые окна (через запятую)

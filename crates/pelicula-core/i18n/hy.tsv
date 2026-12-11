@@ -204,3 +204,7 @@ trim_add	Ավելացնել ընտրվածը մոնտաժին
 trim_montage	Մոնտաժել
 trim_segments	Պահվող հատվածներ
 chapters_btn	Գլուխներ
+guide_btn	Ուղեցույց
+index_btn	Ինդեքսավորել
+sign_btn	Ստորագրել
+deny_windows	Արգելված պատուհաններ (ստորակետով բաժանված)
