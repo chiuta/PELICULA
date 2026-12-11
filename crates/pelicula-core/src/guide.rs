@@ -166,7 +166,9 @@ pub enum Format {
 pub fn html(title: &str, steps: &[Rendered]) -> String {
     use base64::Engine as _;
     let mut h = format!(
-        "<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{t}</title>\n<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b}}li{{margin:0 0 2rem}}li p{{font-weight:600;margin:.2rem 0 .6rem}}img{{max-width:100%;border:1px solid #bbb;border-radius:6px}}.n{{color:#555;font-size:.9rem}}</style></head><body>\n<h1>{t}</h1>\n<p class=\"n\">{note}</p>\n<ol>\n",
+        "<!doctype html>\n<html lang=\"{lang}\" dir=\"{dir}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{t}</title>\n<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b}}li{{margin:0 0 2rem}}li p{{font-weight:600;margin:.2rem 0 .6rem}}img{{max-width:100%;border:1px solid #bbb;border-radius:6px}}.n{{color:#555;font-size:.9rem}}</style></head><body>\n<h1>{t}</h1>\n<p class=\"n\">{note}</p>\n<ol>\n",
+        lang = crate::msg::language(),
+        dir = if crate::i18n::is_rtl(crate::msg::language()) { "rtl" } else { "ltr" },
         t = esc(title),
         note = esc(&tr!("Zona clicului este încadrată cu roșu; datele sensibile găsite sunt acoperite. Verificați ghidul înainte de a-l partaja."))
     );
@@ -262,6 +264,12 @@ pub struct RenderedSet {
 
 /// Pașii unui clip, cu eticheta, textul și imaginea fiecăruia (date sensibile acoperite).
 pub fn render_steps(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: (f64, f64), langs: &[String]) -> Result<RenderedSet> {
+    render_steps_marked(ffmpeg, src, clicks, keys, origin, langs, true)
+}
+
+/// Ca `render_steps`; cu `mark = false` imaginea NU are zona clicului încadrată (pentru demo-uri în care cititorul o caută singur).
+/// Datele sensibile găsite sunt acoperite în ambele cazuri.
+pub fn render_steps_marked(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], origin: (f64, f64), langs: &[String], mark: bool) -> Result<RenderedSet> {
     let mut steps = plan(clicks, keys);
     if steps.is_empty() {
         bail!("{}", tr!("nu am găsit niciun clic sau nicio tastă de transformat în pași; înregistrați cu --clicks"));
@@ -286,7 +294,7 @@ pub fn render_steps(ffmpeg: &Path, src: &Path, clicks: &[Click], keys: &[Key], o
                 }
             }
             if let Ok(img) = image::open(&png) {
-                image = annotate(img.to_rgb8(), &words, at).ok();
+                image = annotate(img.to_rgb8(), &words, if mark { at } else { None }).ok();
             }
             let _ = std::fs::remove_file(&png);
         }
@@ -391,7 +399,7 @@ pub struct CheckReport {
     pub replayed: usize,
 }
 
-fn live_words(ffmpeg: &Path, display: &str, lang: &str) -> Result<Vec<Word>> {
+pub fn live_words(ffmpeg: &Path, display: &str, lang: &str) -> Result<Vec<Word>> {
     let tess = crate::redact::which_tesseract().ok_or_else(|| anyhow::anyhow!("{}", tr!("verificarea cere tesseract (OCR), care nu este instalat")))?;
     let tmp = PrivateDir::new("guide-live")?;
     let png = tmp.path().join("ecran.png");

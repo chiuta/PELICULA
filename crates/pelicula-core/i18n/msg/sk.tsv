@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	súbor sa po schváleniach zmenil
 {} aprobări respinse (stricate sau de la chei neîncrezute)	zamietnutých schválení: {} (poškodené alebo od nedôveryhodných kľúčov)
 sunt {} aprobări valide, se cer cel puțin {}	platných schválení: {}, vyžaduje sa aspoň {}
 prag atins: {} aprobări valide din {} cerute	prah dosiahnutý: platných schválení {} z požadovaných {}
+{} pași interactivi	{} interaktívnych krokov
+manifest nesemnat: {}	nepodpísaný manifest: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	podpísané pomocou c2patool; pred šírením skontrolujte výsledok pomocou c2patool
+semnătura amprentei {} nu este validă; o recalculez	podpis odtlačku {} nie je platný; počítam ho znova
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} zo {} informatívnych snímok originálu sa našlo v kópii ({} %), posun {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	príliš málo snímok s obsahom ({}): takmer prázdne obrazovky alebo obrazovky s malým množstvom textu sa odtlačkom nedajú rozlíšiť; nemožno rozhodnúť
+probabil o copie; este un indiciu, nu o dovadă	pravdepodobne kópia; je to indícia, nie dôkaz
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	nevyzerá to na kópiu (pod {} % alebo menej ako {} zhodných snímok)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	žiadny krok nemá štítok prečítaný z obrazovky; živý sprievodca nemá čo sledovať
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	sledujem {} krokov podľa toho, čo je vidieť na obrazovke; zastavte pomocou Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	sprievodca skončil
+{} lipsuri de accesibilitate	{} nedostatkov v prístupnosti
+nicio lipsă structurală de accesibilitate	žiadne štrukturálne nedostatky v prístupnosti
+versiunea {} salvată ({} pași)	verzia {} uložená ({} krokov)
+lanțul este stricat la versiunea {}	reťazec je prerušený vo verzii {}
+lanțul de versiuni este întreg ({} versiuni)	reťazec verzií je neporušený ({} verzií)
+versiunea {} nu există	verzia {} neexistuje
+versiunea {} marcată ca publicată	verzia {} označená ako zverejnená
+lipsește atributul lang pe <html>	na <html> chýba atribút lang
+lipsește titlul paginii (<title>)	chýba názov stránky (<title>)
+lipsește titlul principal (<h1>)	chýba hlavný nadpis (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	chýba meta značka viewport (stránka sa neprispôsobí telefónom)
+imaginea {} nu are text alternativ (alt)	obrázok {} nemá alternatívny text (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool nie je nainštalovaný; manifest nebol podpísaný
+lipsește certificatul (--cert); manifestul nu a fost semnat	chýba certifikát (--cert); manifest nebol podpísaný
+există deja: {}	už existuje: {}
+c2patool a eșuat: {}	c2patool zlyhal: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	krok vzorkovania musí byť aspoň 0,1 sekundy
+ffmpeg nu a putut citi clipul	ffmpeg nemohol prečítať klip
+clipul nu are cadre de eșantionat	klip nemá snímky na vzorkovanie
+amprenta nu poate fi citită	odtlačok nemožno prečítať
+nu există pași pentru demo	pre ukážku nie sú žiadne kroky
+Apăsați pe locul potrivit din imagine.	Kliknite na správne miesto v obrázku.
+Am făcut	Hotovo
+Greșeli: %1	Chyby: %1
+Terminat. Greșeli: %1 din %2 pași	Dokončené. Chyby: %1 z %2 krokov
+Pasul %1 din %2	Krok %1 z %2
+ghidul nu există: {}	sprievodca neexistuje: {}
+fișierul nu poate fi citit	súbor nemožno prečítať
+lipsește argumentul {}	chýba argument {}
+ghidul respectă politica	sprievodca spĺňa zásady
+unealtă necunoscută: {}	neznámy nástroj: {}
+regulă de pronunție nevalidă la linia {}: {}	neplatné pravidlo výslovnosti na riadku {}: {}
+istoricul ghidului nu poate fi citit	históriu sprievodcu nemožno prečítať
+istoricul este stricat la versiunea {}; nu adaug peste el	história je prerušená vo verzii {}; nič na ňu nepridávam
+ghidul nu s-a schimbat față de ultima versiune	sprievodca sa od poslednej verzie nezmenil

@@ -5,14 +5,17 @@
 //!
 //! Implementare clean-room: vezi `CLEANROOM.md` în rădăcina depozitului.
 
+pub mod access;
 pub mod anchor;
 pub mod annotate;
 pub mod audiodesc;
 pub mod audit;
 pub mod branch;
 pub mod bundle;
+pub mod c2pa;
 pub mod chain;
 pub mod chapters;
+pub mod coach;
 pub mod compact;
 pub mod config;
 pub mod control;
@@ -23,13 +26,18 @@ pub mod devices;
 pub mod dub;
 pub mod effects;
 pub mod ffmpeg;
+pub mod fingerprint;
 pub mod guide;
 pub mod heal;
+pub mod hotspot;
 pub mod i18n;
+pub mod mcp;
 pub mod policy;
+pub mod pronounce;
 pub mod quiz;
 pub mod scorm;
 pub mod track;
+pub mod versions;
 pub use pelicula_msg as msg;
 pub use pelicula_msg::tr;
 pub mod library;

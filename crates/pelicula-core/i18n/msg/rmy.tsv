@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	o fajlo ašilo avera palal e pačajipe
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} pačajipe ele čhide avri (xalade vaj katar na pačande cavle)
 sunt {} aprobări valide, se cer cel puțin {}	si {} sasti pačajipe, trubul nekobor {}
 prag atins: {} aprobări valide din {} cerute	o prago ele: {} sasti pačajipe andar {} manglde
+{} pași interactivi	{} interaktivne pașa
+manifest nesemnat: {}	nesemnime manifesto: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	semnime le c2patool; dikh o rezultato le c2patool angla te del les avri
+semnătura amprentei {} nu este validă; o recalculez	o semnaturo le anglengo {} naj valid; kerav les palpale
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} katar {} informativne kadre le originalosko si ando kopiya ({}%), phiripen {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	but cîrra kadre le zuriasa ({}): o ekrane skoro chuche vaj le cîrra lilvarimasa nane te diklarden le anglença; nashti te hotărav
+probabil o copie; este un indiciu, nu o dovadă	shaj kopiya; si ghanda, na dovada
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	na dikhel sar kopiya (tela {}% vaj maj cîrra sar {} kadre save si jekh)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	chi jekh pașo nane lo etiketa cititi katar o ekrano; o dzivo ghid nane so te dikhel
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	dav dikh pe {} pașa pala so dikhel pe ekrano; astar le Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	o ghid agorisardjas
+{} lipsuri de accesibilitate	{} lipse le accesibilitateske
+nicio lipsă structurală de accesibilitate	nane structurale lipse le accesibilitateske
+versiunea {} salvată ({} pași)	versiya {} rakhli ({} pașa)
+lanțul este stricat la versiunea {}	o lanțo si phagime ando versiya {}
+lanțul de versiuni este întreg ({} versiuni)	o lanțo le versiengo si sasto ({} versie)
+versiunea {} nu există	versiya {} nane
+versiunea {} marcată ca publicată	versiya {} markime sar publikime
+lipsește atributul lang pe <html>	lipsol o atributo lang pe <html>
+lipsește titlul paginii (<title>)	lipsol o anav le pagina (<title>)
+lipsește titlul principal (<h1>)	lipsol o buxlo anav (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	lipsol o meta viewport (i pagina na adaptil pe telefoni)
+imaginea {} nu are text alternativ (alt)	o imaji {} nane alternativo tekst (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool nane instalime; o manifesto na semnisardjas
+lipsește certificatul (--cert); manifestul nu a fost semnat	lipsol o certificato (--cert); o manifesto na semnisardjas
+există deja: {}	si dejá: {}
+c2patool a eșuat: {}	c2patool naštisardjas: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	o pașo le exemplengo trebul te avel sar tela 0,1 secundi
+ffmpeg nu a putut citi clipul	ffmpeg našti citisardjas o klipo
+clipul nu are cadre de eșantionat	o klipo nane kadre le exemplenge
+amprenta nu poate fi citită	o anglo našti te citil
+nu există pași pentru demo	nane pașa le demoske
+Apăsați pe locul potrivit din imagine.	Klikin ando drom o than ando imaji.
+Am făcut	Kerdo
+Greșeli: %1	Zumavipa: %1
+Terminat. Greșeli: %1 din %2 pași	Agordo. Zumavipa: %1 katar %2 pașa
+Pasul %1 din %2	Pașo %1 katar %2
+ghidul nu există: {}	o ghid nane: {}
+fișierul nu poate fi citit	o file našti te citil
+lipsește argumentul {}	lipsol o argumento {}
+ghidul respectă politica	o ghid kerel so rodel i politika
+unealtă necunoscută: {}	instrumento na prindjardo: {}
+regulă de pronunție nevalidă la linia {}: {}	nevalid regula le phenimaske ando rând {}: {}
+istoricul ghidului nu poate fi citit	i istoriya le ghideski našti te citil
+istoricul este stricat la versiunea {}; nu adaug peste el	i istoriya si phagime ando versiya {}; na thav khanchi opral
+ghidul nu s-a schimbat față de ultima versiune	o ghid na parudjilas katar i palutni versiya

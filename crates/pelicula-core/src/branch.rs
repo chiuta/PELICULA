@@ -122,6 +122,8 @@ pub fn build(title: &str, recs: &[Recording]) -> Result<Built> {
     }
     ui_json.push('}');
     let html = PAGE
+        .replace("__LANG__", crate::msg::language())
+        .replace("__DIR__", if crate::i18n::is_rtl(crate::msg::language()) { "rtl" } else { "ltr" })
         .replace("__TITLE__", &esc_html(title))
         .replace("__DATA__", &data)
         .replace("__UI__", &ui_json)
@@ -134,7 +136,7 @@ fn esc_html(s: &str) -> String {
 }
 
 const PAGE: &str = r#"<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title>
+<html lang="__LANG__" dir="__DIR__"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b}
 img{max-width:100%;border:1px solid #bbb;border-radius:6px}button{font:inherit;padding:.5rem 1rem;margin:.3rem .3rem .3rem 0;cursor:pointer}
 .n{color:#555;font-size:.9rem}h2{font-size:1.1rem}</style></head><body>

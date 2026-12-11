@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	dosya tasdıqlardan soñ deñişti
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} tasdıq redd etildi (bozuq yaki ışanılmağan anahtarlardan)
 sunt {} aprobări valide, se cer cel puțin {}	{} yaramlı tasdıq bar, eñ az {} kerek
 prag atins: {} aprobări valide din {} cerute	eşik yetildi: kerek olğan {} tasdıqtan {} yaramlı tasdıq
+{} pași interactivi	{} interaktiv adım
+manifest nesemnat: {}	imzalanmagan manifest: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	c2patool ile imzalandı; ṭarqatmadan evel netijeni c2patool ile teşkeriñiz
+semnătura amprentei {} nu este validă; o recalculez	{} parmaq izniñ imzası yaramay; yañıdan esaplayım
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	Asılnıñ {} bilgili kadrından {} kopiyada tapıldı (%{}), sürüşme {} san
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	mezmunlı kadrlar pek az ({}): deyerli boş yaki az metinli ekranlar parmaq izi ile ayırt etilmey; qarar berilmey
+probabil o copie; este un indiciu, nu o dovadă	belki kopiya; bu bir işaret, isbat degil
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	kopiyağa beñzemey (%{} aşağıda yaki {} kadrdan az ohşağan)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	ekrandan oqulğan etiketi olğan adım yoq; canlı rehberniñ közetecek şeyi yoq
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	ekranda körünenge köre {} adım közetilmekte; Ctrl+C ile toqtatıñız
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	rehber tamamlandı
+{} lipsuri de accesibilitate	{} erişilebilirlik eksikligi
+nicio lipsă structurală de accesibilitate	yapısal erişilebilirlik eksikligi yoq
+versiunea {} salvată ({} pași)	{} versiyası saqlandı ({} adım)
+lanțul este stricat la versiunea {}	zincir {} versiyasında üzük
+lanțul de versiuni este întreg ({} versiuni)	versiya zinciri sağlam ({} versiya)
+versiunea {} nu există	{} versiyası yoq
+versiunea {} marcată ca publicată	{} versiyası neşir etilgen kibi işaretlendi
+lipsește atributul lang pe <html>	<html> üstünde lang atributı yoq
+lipsește titlul paginii (<title>)	sayfa serlevası (<title>) yoq
+lipsește titlul principal (<h1>)	asıl serleva (<h1>) yoq
+lipsește meta viewport (pagina nu se adaptează pe telefon)	viewport meta etiketi yoq (sayfa telefonlarğa uyğunlaşmay)
+imaginea {} nu are text alternativ (alt)	{} resminiñ alternativ metni (alt) yoq
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool qurulmağan; manifest imzalanmadı
+lipsește certificatul (--cert); manifestul nu a fost semnat	sertifikat (--cert) yoq; manifest imzalanmadı
+există deja: {}	er-bar: {}
+c2patool a eșuat: {}	c2patool muvafaqiyetsiz oldı: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	nümune adımı eñ az 0,1 saniye olmalı
+ffmpeg nu a putut citi clipul	ffmpeg klipni oqıyalmadı
+clipul nu are cadre de eșantionat	klipte nümune alınacaq kadr yoq
+amprenta nu poate fi citită	parmaq izi oqulamay
+nu există pași pentru demo	demo içün adım yoq
+Apăsați pe locul potrivit din imagine.	Resimde doğru yerge basıñız.
+Am făcut	Yapıldı
+Greșeli: %1	Hatalar: %1
+Terminat. Greșeli: %1 din %2 pași	Bitti. Hatalar: %1 / %2 adım
+Pasul %1 din %2	Adım %1 / %2
+ghidul nu există: {}	rehber yoq: {}
+fișierul nu poate fi citit	dosye oqulamay
+lipsește argumentul {}	{} argumenti yoq
+ghidul respectă politica	rehber siyasetke uyğun
+unealtă necunoscută: {}	belgisiz alet: {}
+regulă de pronunție nevalidă la linia {}: {}	{}-ci satırda yañlış telaffuz qaidesi: {}
+istoricul ghidului nu poate fi citit	rehber tarihı oqulamay
+istoricul este stricat la versiunea {}; nu adaug peste el	tarih {} versiyasında üzük; üstüne bir şey ilâve etmeyim
+ghidul nu s-a schimbat față de ultima versiune	rehber soñki versiyadan berli deñişmedi

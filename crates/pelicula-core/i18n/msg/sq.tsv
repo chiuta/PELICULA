@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	skedari ka ndryshuar pas miratimeve
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} miratime u refuzuan (të dëmtuara ose nga çelësa jo të besuar)
 sunt {} aprobări valide, se cer cel puțin {}	ka {} miratime të vlefshme, kërkohen të paktën {}
 prag atins: {} aprobări valide din {} cerute	pragu u arrit: {} miratime të vlefshme nga {} të kërkuara
+{} pași interactivi	{} hapa interaktivë
+manifest nesemnat: {}	manifest i pafirmosur: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	u nënshkrua me c2patool; kontrolloni rezultatin me c2patool para shpërndarjes
+semnătura amprentei {} nu este validă; o recalculez	nënshkrimi i gjurmës {} nuk është i vlefshëm; po e llogaris përsëri
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} nga {} kuadro informuese të origjinalit gjenden në kopje ({}%), zhvendosje {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	shumë pak kuadro me përmbajtje ({}): ekranet pothuajse bosh ose me pak tekst nuk dallohen me gjurmë; nuk mund të vendosim
+probabil o copie; este un indiciu, nu o dovadă	ndoshta një kopje; është një tregues, jo provë
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	nuk duket si kopje (nën {}% ose më pak se {} kuadro që përputhen)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	asnjë hap nuk ka etiketë të lexuar nga ekrani; udhëzuesi i drejtpërdrejtë nuk ka çfarë të ndjekë
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	po ndjek {} hapa sipas asaj që shihet në ekran; ndalo me Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	udhëzuesi përfundoi
+{} lipsuri de accesibilitate	{} mangësi të qasshmërisë
+nicio lipsă structurală de accesibilitate	asnjë mangësi strukturore e qasshmërisë
+versiunea {} salvată ({} pași)	versioni {} u ruajt ({} hapa)
+lanțul este stricat la versiunea {}	zinxhiri është i thyer te versioni {}
+lanțul de versiuni este întreg ({} versiuni)	zinxhiri i versioneve është i paprekur ({} versione)
+versiunea {} nu există	versioni {} nuk ekziston
+versiunea {} marcată ca publicată	versioni {} u shënua si i botuar
+lipsește atributul lang pe <html>	mungon atributi lang te <html>
+lipsește titlul paginii (<title>)	mungon titulli i faqes (<title>)
+lipsește titlul principal (<h1>)	mungon titulli kryesor (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	mungon etiketa meta viewport (faqja nuk përshtatet me telefonat)
+imaginea {} nu are text alternativ (alt)	imazhi {} nuk ka tekst alternativ (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool nuk është i instaluar; manifesti nuk u nënshkrua
+lipsește certificatul (--cert); manifestul nu a fost semnat	mungon certifikata (--cert); manifesti nuk u nënshkrua
+există deja: {}	ekziston tashmë: {}
+c2patool a eșuat: {}	c2patool dështoi: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	hapi i marrjes së mostrave duhet të jetë të paktën 0,1 sekonda
+ffmpeg nu a putut citi clipul	ffmpeg nuk e lexoi dot klipin
+clipul nu are cadre de eșantionat	klipi nuk ka kuadro për mostrim
+amprenta nu poate fi citită	gjurma nuk lexohet
+nu există pași pentru demo	nuk ka hapa për demon
+Apăsați pe locul potrivit din imagine.	Klikoni në vendin e duhur në imazh.
+Am făcut	U krye
+Greșeli: %1	Gabime: %1
+Terminat. Greșeli: %1 din %2 pași	Përfundoi. Gabime: %1 nga %2 hapa
+Pasul %1 din %2	Hapi %1 nga %2
+ghidul nu există: {}	udhëzuesi nuk ekziston: {}
+fișierul nu poate fi citit	skedari nuk lexohet
+lipsește argumentul {}	mungon argumenti {}
+ghidul respectă politica	udhëzuesi i përmbahet politikës
+unealtă necunoscută: {}	mjet i panjohur: {}
+regulă de pronunție nevalidă la linia {}: {}	rregull i pavlefshëm shqiptimi në rreshtin {}: {}
+istoricul ghidului nu poate fi citit	historiku i udhëzuesit nuk lexohet
+istoricul este stricat la versiunea {}; nu adaug peste el	historiku është i thyer te versioni {}; nuk shtoj asgjë mbi të
+ghidul nu s-a schimbat față de ultima versiune	udhëzuesi nuk ka ndryshuar që nga versioni i fundit

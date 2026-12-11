@@ -20,7 +20,7 @@ pub enum Engine {
     Say,
 }
 
-fn on_path(name: &str) -> Option<PathBuf> {
+pub(crate) fn on_path(name: &str) -> Option<PathBuf> {
     let paths = std::env::var_os("PATH")?;
     std::env::split_paths(&paths).map(|d| d.join(name)).find(|p| p.is_file())
 }
@@ -64,6 +64,7 @@ pub fn voice_for(engine: Engine, lang: &str) -> Option<&'static str> {
 /// Sintetizează `text` într-un WAV.
 pub fn synth(engine: Engine, bin: &Path, lang: &str, text: &str, out: &Path) -> Result<()> {
     let voice = voice_for(engine, lang).ok_or_else(|| anyhow!("{}", tr!("motorul de voce nu are voce pentru limba „{}”", lang)))?;
+    let text = crate::pronounce::apply(text, &crate::pronounce::current());
     let text: String = text.chars().filter(|c| !c.is_control()).take(400).collect();
     if text.trim().is_empty() {
         bail!("{}", tr!("replică goală"));

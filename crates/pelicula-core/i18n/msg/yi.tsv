@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	די טעקע האָט זיך געביט�
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} באַשטעטיקונגען אָפּגעוואָרפֿן (בייז אָדער פֿון נישט־פֿאַרטרויטע שליסלען)
 sunt {} aprobări valide, se cer cel puțin {}	עס זענען דאָ {} גילטיקע באַשטעטיקונגען, מען דאַרף מינדסטנס {}
 prag atins: {} aprobări valide din {} cerute	שוועל דערגרייכט: {} גילטיקע באַשטעטיקונגען פֿון {} פֿאַרלאַנגטע
+{} pași interactivi	{} אינטעראקטיווע שריט
+manifest nesemnat: {}	ניט־אונטערגעשריבענער מאַניפעסט: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	אונטערגעשריבן מיט c2patool; פאַר דער פֿאַרשפּרייטונג פּרוּווט דעם רעזולטאַט מיט c2patool
+semnătura amprentei {} nu este validă; o recalculez	די אונטערשריפֿט פֿון דעם פֿינגערפּרינט {} איז נישט גילטיק; איך רעכן עס איבער
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} פֿון {} אינפֿאָרמאַטיווע פֿריימען פֿון דעם אָריגינאַל געפֿינען זיך אין דער קאָפּיע ({}%), פֿאַרשיבונג {} סעק
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	צו ווייניק פֿריימען מיט אינהאַלט ({}): כמעט ליידיקע עקראַנען אָדער מיט ווייניק טעקסט לאָזן זיך נישט אונטערשיידן לויט פֿינגערפּרינט; מען קען נישט באַשליסן
+probabil o copie; este un indiciu, nu o dovadă	מסתּמא אַ קאָפּיע; דאָס איז אַן אָנווייַז, נישט קיין באַווײַז
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	זעט נישט אויס ווי אַ קאָפּיע (אונטער {}% אָדער ווייניקער ווי {} צוגעפּאַסטע פֿריימען)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	קיין שריט האָט נישט קיין עטיקעט געלייענט פֿון עקראַן; דער לעבעדיקער פֿירער האָט נישט וואָס צו פֿאַרפֿאָלגן
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	איך פֿאַרפֿאָלג {} שריט לויט דעם וואָס מען זעט אויפֿן עקראַן; האַלט אָפּ מיט Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	דער פֿירער איז געענדיקט
+{} lipsuri de accesibilitate	{} חסרונות אין צוטריטלעכקייט
+nicio lipsă structurală de accesibilitate	קיין סטרוקטורעלע חסרונות אין צוטריטלעכקייט
+versiunea {} salvată ({} pași)	ווערסיע {} געראַטעוועט ({} שריט)
+lanțul este stricat la versiunea {}	די קייט איז צעבראָכן ביי ווערסיע {}
+lanțul de versiuni este întreg ({} versiuni)	די קייט פֿון ווערסיעס איז גאַנץ ({} ווערסיעס)
+versiunea {} nu există	ווערסיע {} עקזיסטירט נישט
+versiunea {} marcată ca publicată	ווערסיע {} באַצייכנט ווי פֿאַרעפֿנטלעכט
+lipsește atributul lang pe <html>	דער אַטריבוט lang פֿעלט אויף <html>
+lipsește titlul paginii (<title>)	דער טיטל פֿון דער זײַט (<title>) פֿעלט
+lipsește titlul principal (<h1>)	דער הויפּט־טיטל (<h1>) פֿעלט
+lipsește meta viewport (pagina nu se adaptează pe telefon)	דער meta viewport־טאַג פֿעלט (די זײַט פּאַסט זיך נישט צו טעלעפֿאָנען)
+imaginea {} nu are text alternativ (alt)	בילד {} האָט נישט קיין אַלטערנאַטיוון טעקסט (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool איז נישט אינסטאַלירט; דער מאַניפעסט איז נישט אונטערגעשריבן געוואָרן
+lipsește certificatul (--cert); manifestul nu a fost semnat	דער סערטיפֿיקאַט (--cert) פֿעלט; דער מאַניפעסט איז נישט אונטערגעשריבן געוואָרן
+există deja: {}	עקזיסטירט שוין: {}
+c2patool a eșuat: {}	c2patool איז דורכגעפֿאַלן: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	דער שריט פֿון מוסטערונג דאַרף זײַן לכל־הפּחות 0,1 סעקונדע
+ffmpeg nu a putut citi clipul	ffmpeg האָט נישט געקענט לייענען דעם קליפּ
+clipul nu are cadre de eșantionat	דער קליפּ האָט נישט קיין פֿריימען צו מוסטערן
+amprenta nu poate fi citită	דער פֿינגערפּרינט לאָזט זיך נישט לייענען
+nu există pași pentru demo	עס זענען נישטאָ שריט פֿאַרן דעמאָ
+Apăsați pe locul potrivit din imagine.	קליקט אויפֿן ריכטיקן אָרט אין בילד.
+Am făcut	געטאָן
+Greșeli: %1	טעותים: %1
+Terminat. Greșeli: %1 din %2 pași	פֿאַרענדיקט. טעותים: %1 פֿון %2 שריט
+Pasul %1 din %2	שריט %1 פֿון %2
+ghidul nu există: {}	דער פֿירער עקזיסטירט נישט: {}
+fișierul nu poate fi citit	די טעקע לאָזט זיך נישט לייענען
+lipsește argumentul {}	דער אַרגומענט {} פֿעלט
+ghidul respectă politica	דער פֿירער טרעפֿט די פּאָליטיק
+unealtă necunoscută: {}	אומבאַקאַנטער געצייג: {}
+regulă de pronunție nevalidă la linia {}: {}	אומגילטיקע אויסשפּראַך־כּלל אין שורה {}: {}
+istoricul ghidului nu poate fi citit	די היסטאָריע פֿון פֿירער לאָזט זיך נישט לייענען
+istoricul este stricat la versiunea {}; nu adaug peste el	די היסטאָריע איז צעבראָכן ביי ווערסיע {}; איך לייג גאָרנישט צו אויבן
+ghidul nu s-a schimbat față de ultima versiune	דער פֿירער האָט זיך נישט געביטן זײַט דער לעצטער ווערסיע

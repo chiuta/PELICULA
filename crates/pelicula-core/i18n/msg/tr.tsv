@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	dosya onaylardan sonra değişti
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} onay reddedildi (bozuk veya güvenilmeyen anahtarlardan)
 sunt {} aprobări valide, se cer cel puțin {}	{} geçerli onay var, en az {} gerekli
 prag atins: {} aprobări valide din {} cerute	eşiğe ulaşıldı: istenen {} onaydan {} geçerli onay
+{} pași interactivi	{} etkileşimli adım
+manifest nesemnat: {}	imzasız bildirim: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	c2patool ile imzalandı; dağıtmadan önce sonucu c2patool ile denetleyin
+semnătura amprentei {} nu este validă; o recalculez	{} parmak izinin imzası geçerli değil; yeniden hesaplıyorum
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	Orijinalin {} bilgilendirici karesinden {} tanesi kopyada bulundu (%{}), kayma {} sn
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	içerikli kare sayısı çok az ({}): neredeyse boş veya az metinli ekranlar parmak iziyle ayırt edilemez; karar verilemiyor
+probabil o copie; este un indiciu, nu o dovadă	büyük olasılıkla bir kopya; bu bir ipucudur, kanıt değildir
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	kopya gibi görünmüyor (%{} altında veya {} eşleşen kareden az)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	hiçbir adımın ekrandan okunmuş bir etiketi yok; canlı kılavuzun izleyecek bir şeyi yok
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	ekranda görünene göre {} adım izleniyor; Ctrl+C ile durdurun
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	kılavuz sona erdi
+{} lipsuri de accesibilitate	{} erişilebilirlik eksiği
+nicio lipsă structurală de accesibilitate	yapısal erişilebilirlik eksiği yok
+versiunea {} salvată ({} pași)	{} sürümü kaydedildi ({} adım)
+lanțul este stricat la versiunea {}	zincir {} sürümünde kopuk
+lanțul de versiuni este întreg ({} versiuni)	sürüm zinciri sağlam ({} sürüm)
+versiunea {} nu există	{} sürümü yok
+versiunea {} marcată ca publicată	{} sürümü yayımlandı olarak işaretlendi
+lipsește atributul lang pe <html>	<html> üzerinde lang özniteliği eksik
+lipsește titlul paginii (<title>)	sayfa başlığı (<title>) eksik
+lipsește titlul principal (<h1>)	ana başlık (<h1>) eksik
+lipsește meta viewport (pagina nu se adaptează pe telefon)	viewport meta etiketi eksik (sayfa telefonlara uyum sağlamıyor)
+imaginea {} nu are text alternativ (alt)	{} numaralı görselin alternatif metni (alt) yok
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool kurulu değil; bildirim imzalanmadı
+lipsește certificatul (--cert); manifestul nu a fost semnat	sertifika (--cert) eksik; bildirim imzalanmadı
+există deja: {}	zaten var: {}
+c2patool a eșuat: {}	c2patool başarısız oldu: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	örnekleme adımı en az 0,1 saniye olmalıdır
+ffmpeg nu a putut citi clipul	ffmpeg klibi okuyamadı
+clipul nu are cadre de eșantionat	klipte örneklenecek kare yok
+amprenta nu poate fi citită	parmak izi okunamıyor
+nu există pași pentru demo	demo için adım yok
+Apăsați pe locul potrivit din imagine.	Görselde doğru yere tıklayın.
+Am făcut	Yaptım
+Greșeli: %1	Hatalar: %1
+Terminat. Greșeli: %1 din %2 pași	Bitti. Hatalar: %1 / %2 adım
+Pasul %1 din %2	Adım %1 / %2
+ghidul nu există: {}	kılavuz yok: {}
+fișierul nu poate fi citit	dosya okunamıyor
+lipsește argumentul {}	{} bağımsız değişkeni eksik
+ghidul respectă politica	kılavuz ilkeye uyuyor
+unealtă necunoscută: {}	bilinmeyen araç: {}
+regulă de pronunție nevalidă la linia {}: {}	{}. satırda geçersiz telaffuz kuralı: {}
+istoricul ghidului nu poate fi citit	kılavuz geçmişi okunamıyor
+istoricul este stricat la versiunea {}; nu adaug peste el	geçmiş {} sürümünde kopuk; üzerine ekleme yapmıyorum
+ghidul nu s-a schimbat față de ultima versiune	kılavuz son sürümden beri değişmedi

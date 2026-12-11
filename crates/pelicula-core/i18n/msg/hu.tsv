@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	a fájl a jóváhagyások után megválto
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} jóváhagyás elutasítva (sérült vagy nem megbízható kulcsról)
 sunt {} aprobări valide, se cer cel puțin {}	{} érvényes jóváhagyás van, legalább {} kell
 prag atins: {} aprobări valide din {} cerute	küszöb elérve: {} érvényes jóváhagyás a megkövetelt {} közül
+{} pași interactivi	{} interaktív lépés
+manifest nesemnat: {}	aláíratlan jegyzék: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	c2patoollal aláírva; terjesztés előtt ellenőrizze az eredményt c2patoollal
+semnătura amprentei {} nu este validă; o recalculez	a(z) {} ujjlenyomat aláírása érvénytelen; újraszámolom
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	Az eredeti {} információt hordozó képkockájából {} megtalálható a másolatban ({}%), eltolás {} mp
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	túl kevés tartalmas képkocka ({}): a szinte üres vagy kevés szöveget tartalmazó képernyők ujjlenyomattal nem különböztethetők meg; nem lehet dönteni
+probabil o copie; este un indiciu, nu o dovadă	valószínűleg másolat; ez jelzés, nem bizonyíték
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	nem tűnik másolatnak ({}% alatt, vagy kevesebb mint {} egyező képkocka)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	egyik lépésnek sincs a képernyőről leolvasott címkéje; az élő útmutatónak nincs mit követnie
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	{} lépés követése a képernyőn látható alapján; leállítás: Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	az útmutató véget ért
+{} lipsuri de accesibilitate	{} akadálymentességi hiányosság
+nicio lipsă structurală de accesibilitate	nincs szerkezeti akadálymentességi hiányosság
+versiunea {} salvată ({} pași)	a(z) {}. verzió elmentve ({} lépés)
+lanțul este stricat la versiunea {}	a lánc a(z) {}. verziónál megszakadt
+lanțul de versiuni este întreg ({} versiuni)	a verziólánc ép ({} verzió)
+versiunea {} nu există	a(z) {}. verzió nem létezik
+versiunea {} marcată ca publicată	a(z) {}. verzió közzétettnek jelölve
+lipsește atributul lang pe <html>	hiányzik a lang attribútum a <html> elemről
+lipsește titlul paginii (<title>)	hiányzik az oldal címe (<title>)
+lipsește titlul principal (<h1>)	hiányzik a főcím (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	hiányzik a viewport meta címke (az oldal nem alkalmazkodik a telefonokhoz)
+imaginea {} nu are text alternativ (alt)	a(z) {}. képnek nincs alternatív szövege (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	a c2patool nincs telepítve; a jegyzék nincs aláírva
+lipsește certificatul (--cert); manifestul nu a fost semnat	hiányzik a tanúsítvány (--cert); a jegyzék nincs aláírva
+există deja: {}	már létezik: {}
+c2patool a eșuat: {}	a c2patool hibával leállt: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	a mintavételi lépésnek legalább 0,1 másodpercesnek kell lennie
+ffmpeg nu a putut citi clipul	az ffmpeg nem tudta beolvasni a klipet
+clipul nu are cadre de eșantionat	a klipben nincs mintavételezhető képkocka
+amprenta nu poate fi citită	az ujjlenyomat nem olvasható
+nu există pași pentru demo	nincsenek lépések a demóhoz
+Apăsați pe locul potrivit din imagine.	Kattintson a kép megfelelő helyére.
+Am făcut	Kész
+Greșeli: %1	Hibák: %1
+Terminat. Greșeli: %1 din %2 pași	Vége. Hibák: %1 a(z) %2 lépésből
+Pasul %1 din %2	%1. lépés / %2
+ghidul nu există: {}	az útmutató nem létezik: {}
+fișierul nu poate fi citit	a fájl nem olvasható
+lipsește argumentul {}	hiányzó argumentum: {}
+ghidul respectă politica	az útmutató megfelel a szabályzatnak
+unealtă necunoscută: {}	ismeretlen eszköz: {}
+regulă de pronunție nevalidă la linia {}: {}	érvénytelen kiejtési szabály a(z) {}. sorban: {}
+istoricul ghidului nu poate fi citit	az útmutató előzményei nem olvashatók
+istoricul este stricat la versiunea {}; nu adaug peste el	az előzmények a(z) {}. verziónál megszakadtak; nem fűzök hozzá semmit
+ghidul nu s-a schimbat față de ultima versiune	az útmutató az utolsó verzió óta nem változott

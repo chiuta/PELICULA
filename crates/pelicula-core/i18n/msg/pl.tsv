@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	plik zmienił się po zatwierdzeniach
 {} aprobări respinse (stricate sau de la chei neîncrezute)	odrzucono zatwierdzeń: {} (uszkodzone lub z niezaufanych kluczy)
 sunt {} aprobări valide, se cer cel puțin {}	ważnych zatwierdzeń: {}, wymagane co najmniej {}
 prag atins: {} aprobări valide din {} cerute	próg osiągnięty: ważnych zatwierdzeń {} z wymaganych {}
+{} pași interactivi	{} kroków interaktywnych
+manifest nesemnat: {}	niepodpisany manifest: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	podpisano za pomocą c2patool; przed rozpowszechnieniem sprawdź wynik w c2patool
+semnătura amprentei {} nu este validă; o recalculez	podpis odcisku {} jest nieprawidłowy; przeliczam go ponownie
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} z {} informacyjnych klatek oryginału znaleziono w kopii ({}%), przesunięcie {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	zbyt mało klatek z treścią ({}): niemal puste ekrany lub ekrany z niewielką ilością tekstu nie dają się odróżnić odciskiem; nie można rozstrzygnąć
+probabil o copie; este un indiciu, nu o dovadă	prawdopodobnie kopia; to wskazówka, a nie dowód
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	nie wygląda na kopię (poniżej {}% lub mniej niż {} pasujących klatek)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	żaden krok nie ma etykiety odczytanej z ekranu; przewodnik na żywo nie ma czego śledzić
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	śledzę {} kroków według tego, co widać na ekranie; zatrzymaj skrótem Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	przewodnik dobiegł końca
+{} lipsuri de accesibilitate	{} braków w dostępności
+nicio lipsă structurală de accesibilitate	brak strukturalnych braków w dostępności
+versiunea {} salvată ({} pași)	zapisano wersję {} ({} kroków)
+lanțul este stricat la versiunea {}	łańcuch jest przerwany w wersji {}
+lanțul de versiuni este întreg ({} versiuni)	łańcuch wersji jest nienaruszony ({} wersji)
+versiunea {} nu există	wersja {} nie istnieje
+versiunea {} marcată ca publicată	wersję {} oznaczono jako opublikowaną
+lipsește atributul lang pe <html>	brakuje atrybutu lang w <html>
+lipsește titlul paginii (<title>)	brakuje tytułu strony (<title>)
+lipsește titlul principal (<h1>)	brakuje nagłówka głównego (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	brakuje znacznika meta viewport (strona nie dostosowuje się do telefonów)
+imaginea {} nu are text alternativ (alt)	obraz {} nie ma tekstu alternatywnego (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool nie jest zainstalowany; manifest nie został podpisany
+lipsește certificatul (--cert); manifestul nu a fost semnat	brakuje certyfikatu (--cert); manifest nie został podpisany
+există deja: {}	już istnieje: {}
+c2patool a eșuat: {}	c2patool zakończył się błędem: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	krok próbkowania musi wynosić co najmniej 0,1 sekundy
+ffmpeg nu a putut citi clipul	ffmpeg nie mógł odczytać klipu
+clipul nu are cadre de eșantionat	klip nie ma klatek do próbkowania
+amprenta nu poate fi citită	odcisku nie można odczytać
+nu există pași pentru demo	brak kroków dla dema
+Apăsați pe locul potrivit din imagine.	Kliknij właściwe miejsce na obrazie.
+Am făcut	Zrobione
+Greșeli: %1	Błędy: %1
+Terminat. Greșeli: %1 din %2 pași	Zakończono. Błędy: %1 z %2 kroków
+Pasul %1 din %2	Krok %1 z %2
+ghidul nu există: {}	przewodnik nie istnieje: {}
+fișierul nu poate fi citit	pliku nie można odczytać
+lipsește argumentul {}	brakuje argumentu {}
+ghidul respectă politica	przewodnik spełnia politykę
+unealtă necunoscută: {}	nieznane narzędzie: {}
+regulă de pronunție nevalidă la linia {}: {}	nieprawidłowa reguła wymowy w wierszu {}: {}
+istoricul ghidului nu poate fi citit	historii przewodnika nie można odczytać
+istoricul este stricat la versiunea {}; nu adaug peste el	historia jest przerwana w wersji {}; nic na niej nie dopisuję
+ghidul nu s-a schimbat față de ultima versiune	przewodnik nie zmienił się od ostatniej wersji

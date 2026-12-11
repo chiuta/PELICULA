@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	tabella post approbationes mutata est
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} approbationes reiectae (corruptae vel a clavibus non fidis)
 sunt {} aprobări valide, se cer cel puțin {}	approbationes validae sunt {}, saltem {} requiruntur
 prag atins: {} aprobări valide din {} cerute	limen attactum: approbationes validae {} ex {} requisitis
+{} pași interactivi	{} gradus interactivi
+manifest nesemnat: {}	manifestum non signatum: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	signatum per c2patool; ante distributionem eventum per c2patool inspice
+semnătura amprentei {} nu este validă; o recalculez	subscriptio digitalis {} non valet; iterum computo
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} ex {} tabulis informativis exemplaris in exemplo inveniuntur ({}%), dislocatio {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	nimis paucae tabulae cum contentu ({}): tabulae fere vacuae vel parum textus habentes digito distingui non possunt; decernere non licet
+probabil o copie; este un indiciu, nu o dovadă	verisimiliter exemplum; indicium est, non probatio
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	exemplum non videtur (infra {}% vel pauciores quam {} tabulae congruentes)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	nullus gradus titulum e tabula lectum habet; ductor vivus nihil sequendum habet
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	{} gradus sequor secundum id quod in tabula apparet; Ctrl+C sistit
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	ductor finitus est
+{} lipsuri de accesibilitate	{} defectus accessibilitatis
+nicio lipsă structurală de accesibilitate	nulli defectus structurales accessibilitatis
+versiunea {} salvată ({} pași)	versio {} servata ({} gradus)
+lanțul este stricat la versiunea {}	catena ad versionem {} rupta est
+lanțul de versiuni este întreg ({} versiuni)	catena versionum integra est ({} versiones)
+versiunea {} nu există	versio {} non exstat
+versiunea {} marcată ca publicată	versio {} ut edita notata
+lipsește atributul lang pe <html>	attributum lang in <html> deest
+lipsește titlul paginii (<title>)	titulus paginae (<title>) deest
+lipsește titlul principal (<h1>)	titulus principalis (<h1>) deest
+lipsește meta viewport (pagina nu se adaptează pe telefon)	meta viewport deest (pagina telephonis se non accommodat)
+imaginea {} nu are text alternativ (alt)	imago {} textum alternum (alt) non habet
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool non est installatum; manifestum non est signatum
+lipsește certificatul (--cert); manifestul nu a fost semnat	testimonium (--cert) deest; manifestum non est signatum
+există deja: {}	iam exstat: {}
+c2patool a eșuat: {}	c2patool defecit: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	gradus exempli capiendi saltem 0,1 secundae esse debet
+ffmpeg nu a putut citi clipul	ffmpeg tabulam legere non potuit
+clipul nu are cadre de eșantionat	tabula nullas imagines ad exempla capienda habet
+amprenta nu poate fi citită	digitus legi non potest
+nu există pași pentru demo	nulli gradus ad demonstrationem sunt
+Apăsați pe locul potrivit din imagine.	Locum rectum in imagine preme.
+Am făcut	Factum
+Greșeli: %1	Errores: %1
+Terminat. Greșeli: %1 din %2 pași	Peractum. Errores: %1 ex %2 gradibus
+Pasul %1 din %2	Gradus %1 ex %2
+ghidul nu există: {}	ductor non exstat: {}
+fișierul nu poate fi citit	tabella legi non potest
+lipsește argumentul {}	argumentum {} deest
+ghidul respectă politica	ductor regulae satisfacit
+unealtă necunoscută: {}	instrumentum ignotum: {}
+regulă de pronunție nevalidă la linia {}: {}	regula pronuntiationis non valida in linea {}: {}
+istoricul ghidului nu poate fi citit	historia ductoris legi non potest
+istoricul este stricat la versiunea {}; nu adaug peste el	historia ad versionem {} rupta est; nihil superaddo
+ghidul nu s-a schimbat față de ultima versiune	ductor ab ultima versione non mutatus est

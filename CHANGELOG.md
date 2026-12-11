@@ -2,6 +2,18 @@
 
 ## Nepublicat
 
+### Încă opt funcții (din a cincea recenzie comparativă)
+- `--pronuntie FIȘIER` (global) și `pronuntie.txt` din dosarul de date: dicționar de pronunție (`termen = pronunție`) aplicat textului înainte de voce (narare, dublaj, audiodescriere). Doar cuvinte întregi, fără deosebire între litere mari și mici.
+- `guide-hotspot`: demo interactiv într-un HTML; cititorul apasă pe imagine locul clicului (zona NU e încadrată), greșelile se numără, pașii cu tastă cer „Am făcut”. Verificat în Chrome (clic greșit, apoi corecte).
+- `guide-versions snapshot|history|show|publish|diff`: instantanee ale textului pașilor legate prin hash SHA-256 (`<clip>.versiuni.json`); o versiune veche modificată se vede cu numărul ei. Marcajul „publicat” nu intră în hash.
+- `guide-access`: verifică o pagină HTML (lang, title, h1, viewport, alt la imagini), ieșire cu eroare pentru CI. Paginile generate (ghid, quiz, ramuri, demo) au acum `lang` și `dir`. Nu verifică contrastul și nu înlocuiește un cititor de ecran.
+- `c2pa-manifest`: scrie `<clip>.c2pa.json` pentru `c2patool` și, dacă e instalat și s-a dat `--cert`, îl rulează. PELICULA NU implementează C2PA și NU semnează singură; `c2patool` nu a putut fi încercat în mediul de test, deci doar definiția a fost verificată.
+- `fingerprint` și `match-copy`: amprentă perceptuală (dHash 17×16, o amprentă semnată Ed25519) și căutare a unei copii cu decalaj. Măsurat: pe un clip bogat în imagine, copia redusă la jumătate și recodată se regăsește 12/12, o copie tăiată 9/12, clipuri fără legătură 0/12. LIMITĂ: ecranele cu puțin text dau amprente aproape identice între clipuri diferite (2 biți diferență din 256), de aceea cadrele sărace nu se numără și, dacă nu rămân destule, comanda spune că nu poate decide.
+- `mcp`: server MCP local, doar citire, pe stdin/stdout (`list_guides`, `get_guide`, `check_policy`); numele cerut trebuie să fie un `*.ghid*.html` din dosarul dat. Verificat cu mesaje JSON-RPC reale, nu cu un client MCP real.
+- `coach`: ghid în direct pe ecranul real (OCR la câteva secunde) care spune la ce pas ați ajuns; nu mișcă mouse-ul. Verificat pe un ecran Xvfb cu Chrome; pașii fără etichetă se sar.
+- GUI: butoanele „Demo interactiv” și „Amprentă perceptuală”.
+- Textele de ajutor (`--help`) ale comenzilor noi nu sunt traduse încă în celelalte limbi; mesajele de rulare sunt traduse în toate cele 27.
+
 ### Încă opt funcții (din a patra recenzie comparativă)
 
 - `guide-quiz`: quiz HTML din pașii ghidului („după pasul X, ce urmează?”), scor local, fără model de limbă.

@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	датотека се променила 
 {} aprobări respinse (stricate sau de la chei neîncrezute)	одбијено одобрења: {} (оштећена или са неповерених кључева)
 sunt {} aprobări valide, se cer cel puțin {}	важећих одобрења: {}, потребно најмање {}
 prag atins: {} aprobări valide din {} cerute	праг достигнут: важећих одобрења {} од тражених {}
+{} pași interactivi	{} интерактивних корака
+manifest nesemnat: {}	непотписани манифест: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	потписано помоћу c2patool; пре дистрибуције проверите резултат помоћу c2patool
+semnătura amprentei {} nu este validă; o recalculez	потпис отиска {} није важећи; поново га рачунам
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} од {} информативних кадрова оригинала пронађено је у копији ({}%), помак {} с
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	премало кадрова са садржајем ({}): готово празни екрани или екрани са мало текста не могу се разликовати отиском; није могуће одлучити
+probabil o copie; este un indiciu, nu o dovadă	вероватно копија; то је наговештај, а не доказ
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	не изгледа као копија (испод {}% или мање од {} подударних кадрова)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	ниједан корак нема ознаку прочитану са екрана; живи водич нема шта да прати
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	пратим {} корака према ономе што се види на екрану; зауставите са Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	водич је завршен
+{} lipsuri de accesibilitate	{} пропуста у приступачности
+nicio lipsă structurală de accesibilitate	нема структурних пропуста у приступачности
+versiunea {} salvată ({} pași)	верзија {} сачувана ({} корака)
+lanțul este stricat la versiunea {}	ланац је прекинут у верзији {}
+lanțul de versiuni este întreg ({} versiuni)	ланац верзија је нетакнут ({} верзија)
+versiunea {} nu există	верзија {} не постоји
+versiunea {} marcată ca publicată	верзија {} означена је као објављена
+lipsește atributul lang pe <html>	на <html> недостаје атрибут lang
+lipsește titlul paginii (<title>)	недостаје наслов странице (<title>)
+lipsește titlul principal (<h1>)	недостаје главни наслов (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	недостаје мета ознака viewport (страница се не прилагођава телефонима)
+imaginea {} nu are text alternativ (alt)	слика {} нема алтернативни текст (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool није инсталиран; манифест није потписан
+lipsește certificatul (--cert); manifestul nu a fost semnat	недостаје сертификат (--cert); манифест није потписан
+există deja: {}	већ постоји: {}
+c2patool a eșuat: {}	c2patool није успео: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	корак узорковања мора бити најмање 0,1 секунда
+ffmpeg nu a putut citi clipul	ffmpeg није могао да прочита снимак
+clipul nu are cadre de eșantionat	снимак нема кадрова за узорковање
+amprenta nu poate fi citită	отисак се не може прочитати
+nu există pași pentru demo	нема корака за демо
+Apăsați pe locul potrivit din imagine.	Кликните на право место на слици.
+Am făcut	Готово
+Greșeli: %1	Грешке: %1
+Terminat. Greșeli: %1 din %2 pași	Завршено. Грешке: %1 од %2 корака
+Pasul %1 din %2	Корак %1 од %2
+ghidul nu există: {}	водич не постоји: {}
+fișierul nu poate fi citit	датотека се не може прочитати
+lipsește argumentul {}	недостаје аргумент {}
+ghidul respectă politica	водич испуњава правила
+unealtă necunoscută: {}	непознат алат: {}
+regulă de pronunție nevalidă la linia {}: {}	неважеће правило изговора у реду {}: {}
+istoricul ghidului nu poate fi citit	историја водича не може да се прочита
+istoricul este stricat la versiunea {}; nu adaug peste el	историја је прекинута у верзији {}; не додајем ништа преко ње
+ghidul nu s-a schimbat față de ultima versiune	водич се није променио од последње верзије

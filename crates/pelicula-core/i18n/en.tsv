@@ -233,3 +233,5 @@ policy_btn	Check policy
 cosign_btn	Approve (co-sign)
 verify_cosign_btn	Verify approvals
 heal_btn	Heal guide
+hotspot_btn	Interactive demo
+fingerprint_btn	Perceptual fingerprint

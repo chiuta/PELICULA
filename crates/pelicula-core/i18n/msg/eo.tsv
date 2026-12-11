@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	la dosiero ŝanĝiĝis post la aprobaj
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} aprobaj rifuzitaj (difektitaj aŭ de nefidindaj ŝlosiloj)
 sunt {} aprobări valide, se cer cel puțin {}	estas {} validaj aprobaj, almenaŭ {} necesas
 prag atins: {} aprobări valide din {} cerute	sojlo atingita: {} validaj aprobaj el {} postulataj
+{} pași interactivi	{} interagaj paŝoj
+manifest nesemnat: {}	nesubskribita manifesto: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	subskribita per c2patool; kontrolu la rezulton per c2patool antaŭ distribuo
+semnătura amprentei {} nu este validă; o recalculez	la subskribo de la fingrspuro {} ne validas; mi rekalkulas ĝin
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} el {} informaj kadroj de la originalo troviĝas en la kopio ({}%), movo {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	tro malmultaj kadroj kun enhavo ({}): preskaŭ malplenaj ekranoj aŭ ekranoj kun malmulte da teksto ne distingeblas per fingrospuro; ne eblas decidi
+probabil o copie; este un indiciu, nu o dovadă	verŝajne kopio; tio estas indiko, ne pruvo
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	ne ŝajnas kopio (sub {}% aŭ malpli ol {} kongruaj kadroj)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	neniu paŝo havas etikedon legitan de la ekrano; la viva gvidilo havas nenion por sekvi
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	mi sekvas {} paŝojn laŭ tio, kio aperas sur la ekrano; haltigu per Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	la gvidilo finiĝis
+{} lipsuri de accesibilitate	{} mankoj de alirebleco
+nicio lipsă structurală de accesibilitate	neniu struktura manko de alirebleco
+versiunea {} salvată ({} pași)	versio {} konservita ({} paŝoj)
+lanțul este stricat la versiunea {}	la ĉeno rompiĝis ĉe versio {}
+lanțul de versiuni este întreg ({} versiuni)	la ĉeno de versioj estas sendifekta ({} versioj)
+versiunea {} nu există	versio {} ne ekzistas
+versiunea {} marcată ca publicată	versio {} markita kiel publikigita
+lipsește atributul lang pe <html>	mankas la atributo lang ĉe <html>
+lipsește titlul paginii (<title>)	mankas la titolo de la paĝo (<title>)
+lipsește titlul principal (<h1>)	mankas la ĉeftitolo (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	mankas la meta-etikedo viewport (la paĝo ne adaptiĝas al telefonoj)
+imaginea {} nu are text alternativ (alt)	la bildo {} ne havas alternativan tekston (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool ne estas instalita; la manifesto ne estis subskribita
+lipsește certificatul (--cert); manifestul nu a fost semnat	mankas la atestilo (--cert); la manifesto ne estis subskribita
+există deja: {}	jam ekzistas: {}
+c2patool a eșuat: {}	c2patool malsukcesis: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	la specimenpaŝo devas esti almenaŭ 0,1 sekundo
+ffmpeg nu a putut citi clipul	ffmpeg ne povis legi la filmeton
+clipul nu are cadre de eșantionat	la filmeto ne havas kadrojn por specimenado
+amprenta nu poate fi citită	la fingrospuro ne legeblas
+nu există pași pentru demo	ne ekzistas paŝoj por la demonstraĵo
+Apăsați pe locul potrivit din imagine.	Alklaku la ĝustan lokon en la bildo.
+Am făcut	Farite
+Greșeli: %1	Eraroj: %1
+Terminat. Greșeli: %1 din %2 pași	Finite. Eraroj: %1 el %2 paŝoj
+Pasul %1 din %2	Paŝo %1 el %2
+ghidul nu există: {}	la gvidilo ne ekzistas: {}
+fișierul nu poate fi citit	la dosiero ne legeblas
+lipsește argumentul {}	mankas argumento {}
+ghidul respectă politica	la gvidilo plenumas la politikon
+unealtă necunoscută: {}	nekonata ilo: {}
+regulă de pronunție nevalidă la linia {}: {}	nevalida prononcregulo en linio {}: {}
+istoricul ghidului nu poate fi citit	la historio de la gvidilo ne legeblas
+istoricul este stricat la versiunea {}; nu adaug peste el	la historio rompiĝis ĉe versio {}; mi aldonas nenion supre
+ghidul nu s-a schimbat față de ultima versiune	la gvidilo ne ŝanĝiĝis ekde la lasta versio

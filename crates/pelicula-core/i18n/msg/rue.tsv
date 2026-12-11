@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	файл ся змінив по схва�
 {} aprobări respinse (stricate sau de la chei neîncrezute)	одкінуто схвалень: {} (пошкодженых або од нєдовіреных ключів)
 sunt {} aprobări valide, se cer cel puțin {}	платных схвалень: {}, потребне найменше {}
 prag atins: {} aprobări valide din {} cerute	порог досягнутый: платных схвалень {} з потребных {}
+{} pași interactivi	{} інтерактівных кроків
+manifest nesemnat: {}	непідписаный маніфест: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	підписано через c2patool; перед росшырёваньом перевірьте резултат через c2patool
+semnătura amprentei {} nu este validă; o recalculez	підпис одтиска {} не є дїйсный; перераховую го
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} зо {} інформатівных кадрів орігіналу найдено в копії ({}%), посув {} с
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	замало кадрів зо змістом ({}): майже порожнї екраны або екраны з малом кількостёв тексту ся не дадут розликшыти одтиском; рішыти ся не дашть
+probabil o copie; este un indiciu, nu o dovadă	імовірно копія; то є підказка, не доказ
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	не выглядать як копія (під {}% або меней як {} збіжных кадрів)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	ниякый крок не мать мітку, прочітану з екрана; жывому проводникови ніч слїдувати
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	слїдую {} кроків подля того, што видно на екрані; зуставте через Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	проводник скінчів
+{} lipsuri de accesibilitate	{} проґалин в доступности
+nicio lipsă structurală de accesibilitate	структурных проґалин в доступности нема
+versiunea {} salvată ({} pași)	верзія {} збережена ({} кроків)
+lanțul este stricat la versiunea {}	ланцюг є перерваный на верзії {}
+lanțul de versiuni este întreg ({} versiuni)	ланцюг верзій є цїлый ({} верзій)
+versiunea {} nu există	верзія {} не іствує
+versiunea {} marcată ca publicată	верзія {} познаменана як опубліцёвана
+lipsește atributul lang pe <html>	на <html> бракує атрібуту lang
+lipsește titlul paginii (<title>)	бракує назвы сторінкы (<title>)
+lipsește titlul principal (<h1>)	бракує главного заголовка (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	бракує мета-тагу viewport (сторінка ся не придоставує телефонам)
+imaginea {} nu are text alternativ (alt)	образ {} не мать алтернатівный текст (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool не є інсталёваный; маніфест не быв підписаный
+lipsește certificatul (--cert); manifestul nu a fost semnat	бракує сертіфікату (--cert); маніфест не быв підписаный
+există deja: {}	уж іствує: {}
+c2patool a eșuat: {}	c2patool не втїв: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	крок выбору мусить быти мінімално 0,1 секунды
+ffmpeg nu a putut citi clipul	ffmpeg не міг прочітати кліп
+clipul nu are cadre de eșantionat	кліп не мать кадры на выбір
+amprenta nu poate fi citită	одтиск ся не дасть прочітати
+nu există pași pentru demo	нема кроків про демо
+Apăsați pe locul potrivit din imagine.	Клікните на властне місце на образі.
+Am făcut	Зроблено
+Greșeli: %1	Ошибкы: %1
+Terminat. Greșeli: %1 din %2 pași	Скінчене. Ошибкы: %1 зо %2 кроків
+Pasul %1 din %2	Крок %1 зо %2
+ghidul nu există: {}	проводник не іствує: {}
+fișierul nu poate fi citit	файл ся не дасть прочітати
+lipsește argumentul {}	бракує арґументу {}
+ghidul respectă politica	проводник одповідать політіцї
+unealtă necunoscută: {}	незнамый інштрумент: {}
+regulă de pronunție nevalidă la linia {}: {}	неплатне правило выговору в рядку {}: {}
+istoricul ghidului nu poate fi citit	історія проводника ся не дасть прочітати
+istoricul este stricat la versiunea {}; nu adaug peste el	історія є перервана на верзії {}; нич не додаю наверх
+ghidul nu s-a schimbat față de ultima versiune	проводник ся не змінив од остатной верзії

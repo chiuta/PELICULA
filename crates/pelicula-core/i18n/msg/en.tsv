@@ -660,3 +660,50 @@ fișierul s-a schimbat după aprobări	the file changed after the approvals
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} approvals rejected (corrupted or from untrusted keys)
 sunt {} aprobări valide, se cer cel puțin {}	there are {} valid approvals, at least {} are required
 prag atins: {} aprobări valide din {} cerute	threshold reached: {} valid approvals out of {} required
+{} pași interactivi	{} interactive steps
+manifest nesemnat: {}	unsigned manifest: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	signed with c2patool; check the result with c2patool before distributing it
+semnătura amprentei {} nu este validă; o recalculez	the signature of fingerprint {} is not valid; recomputing it
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} of {} informative frames of the original are found in the copy ({}%), offset {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	too few frames with content ({}): near-empty screens or screens with little text cannot be told apart by fingerprint; cannot decide
+probabil o copie; este un indiciu, nu o dovadă	probably a copy; this is a hint, not proof
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	does not look like a copy (below {}% or fewer than {} matching frames)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	no step has a label read from the screen; the live guide has nothing to follow
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	following {} steps by what appears on screen; stop with Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	the guide has ended
+{} lipsuri de accesibilitate	{} accessibility gaps
+nicio lipsă structurală de accesibilitate	no structural accessibility gaps
+versiunea {} salvată ({} pași)	version {} saved ({} steps)
+lanțul este stricat la versiunea {}	the chain is broken at version {}
+lanțul de versiuni este întreg ({} versiuni)	the version chain is intact ({} versions)
+versiunea {} nu există	version {} does not exist
+versiunea {} marcată ca publicată	version {} marked as published
+lipsește atributul lang pe <html>	the lang attribute is missing on <html>
+lipsește titlul paginii (<title>)	the page title (<title>) is missing
+lipsește titlul principal (<h1>)	the main heading (<h1>) is missing
+lipsește meta viewport (pagina nu se adaptează pe telefon)	the viewport meta tag is missing (the page does not adapt to phones)
+imaginea {} nu are text alternativ (alt)	image {} has no alternative text (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool is not installed; the manifest was not signed
+lipsește certificatul (--cert); manifestul nu a fost semnat	the certificate (--cert) is missing; the manifest was not signed
+există deja: {}	already exists: {}
+c2patool a eșuat: {}	c2patool failed: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	the sampling step must be at least 0.1 seconds
+ffmpeg nu a putut citi clipul	ffmpeg could not read the clip
+clipul nu are cadre de eșantionat	the clip has no frames to sample
+amprenta nu poate fi citită	the fingerprint cannot be read
+nu există pași pentru demo	there are no steps for the demo
+Apăsați pe locul potrivit din imagine.	Click the right place in the image.
+Am făcut	Done
+Greșeli: %1	Mistakes: %1
+Terminat. Greșeli: %1 din %2 pași	Finished. Mistakes: %1 out of %2 steps
+Pasul %1 din %2	Step %1 of %2
+ghidul nu există: {}	guide does not exist: {}
+fișierul nu poate fi citit	the file cannot be read
+lipsește argumentul {}	missing argument {}
+ghidul respectă politica	the guide complies with the policy
+unealtă necunoscută: {}	unknown tool: {}
+regulă de pronunție nevalidă la linia {}: {}	invalid pronunciation rule at line {}: {}
+istoricul ghidului nu poate fi citit	the guide history cannot be read
+istoricul este stricat la versiunea {}; nu adaug peste el	the history is broken at version {}; not adding on top of it
+ghidul nu s-a schimbat față de ultima versiune	the guide has not changed since the last version

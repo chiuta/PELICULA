@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	die Datei hat sich nach den Freigaben ge�
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} Freigaben abgelehnt (beschädigt oder von nicht vertrauten Schlüsseln)
 sunt {} aprobări valide, se cer cel puțin {}	es gibt {} gültige Freigaben, mindestens {} sind nötig
 prag atins: {} aprobări valide din {} cerute	Schwelle erreicht: {} gültige Freigaben von {} verlangten
+{} pași interactivi	{} interaktive Schritte
+manifest nesemnat: {}	nicht signiertes Manifest: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	mit c2patool signiert; prüfen Sie das Ergebnis vor der Weitergabe mit c2patool
+semnătura amprentei {} nu este validă; o recalculez	die Signatur des Fingerabdrucks {} ist ungültig; ich berechne ihn neu
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} von {} aussagekräftigen Bildern des Originals finden sich in der Kopie ({} %), Versatz {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	zu wenige Bilder mit Inhalt ({}): fast leere oder textarme Bildschirme lassen sich per Fingerabdruck nicht unterscheiden; keine Entscheidung möglich
+probabil o copie; este un indiciu, nu o dovadă	wahrscheinlich eine Kopie; das ist ein Hinweis, kein Beweis
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	sieht nicht nach einer Kopie aus (unter {} % oder weniger als {} übereinstimmende Bilder)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	kein Schritt hat eine vom Bildschirm gelesene Beschriftung; die Live-Anleitung hat nichts zu verfolgen
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	verfolge {} Schritte anhand des Bildschirminhalts; mit Strg+C beenden
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	die Anleitung ist beendet
+{} lipsuri de accesibilitate	{} Barrierefreiheitsmängel
+nicio lipsă structurală de accesibilitate	keine strukturellen Barrierefreiheitsmängel
+versiunea {} salvată ({} pași)	Version {} gespeichert ({} Schritte)
+lanțul este stricat la versiunea {}	die Kette ist bei Version {} gebrochen
+lanțul de versiuni este întreg ({} versiuni)	die Versionskette ist intakt ({} Versionen)
+versiunea {} nu există	Version {} existiert nicht
+versiunea {} marcată ca publicată	Version {} als veröffentlicht markiert
+lipsește atributul lang pe <html>	das Attribut lang fehlt in <html>
+lipsește titlul paginii (<title>)	der Seitentitel (<title>) fehlt
+lipsește titlul principal (<h1>)	die Hauptüberschrift (<h1>) fehlt
+lipsește meta viewport (pagina nu se adaptează pe telefon)	das Meta-Tag viewport fehlt (die Seite passt sich nicht an Telefone an)
+imaginea {} nu are text alternativ (alt)	Bild {} hat keinen Alternativtext (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool ist nicht installiert; das Manifest wurde nicht signiert
+lipsește certificatul (--cert); manifestul nu a fost semnat	das Zertifikat (--cert) fehlt; das Manifest wurde nicht signiert
+există deja: {}	existiert bereits: {}
+c2patool a eșuat: {}	c2patool ist fehlgeschlagen: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	die Abtastschrittweite muss mindestens 0,1 Sekunden betragen
+ffmpeg nu a putut citi clipul	ffmpeg konnte den Clip nicht lesen
+clipul nu are cadre de eșantionat	der Clip hat keine Bilder zum Abtasten
+amprenta nu poate fi citită	der Fingerabdruck ist nicht lesbar
+nu există pași pentru demo	es gibt keine Schritte für die Demo
+Apăsați pe locul potrivit din imagine.	Klicken Sie auf die richtige Stelle im Bild.
+Am făcut	Erledigt
+Greșeli: %1	Fehler: %1
+Terminat. Greșeli: %1 din %2 pași	Fertig. Fehler: %1 von %2 Schritten
+Pasul %1 din %2	Schritt %1 von %2
+ghidul nu există: {}	Anleitung nicht vorhanden: {}
+fișierul nu poate fi citit	die Datei ist nicht lesbar
+lipsește argumentul {}	Argument {} fehlt
+ghidul respectă politica	die Anleitung entspricht der Richtlinie
+unealtă necunoscută: {}	unbekanntes Werkzeug: {}
+regulă de pronunție nevalidă la linia {}: {}	ungültige Aussprachregel in Zeile {}: {}
+istoricul ghidului nu poate fi citit	der Verlauf der Anleitung ist nicht lesbar
+istoricul este stricat la versiunea {}; nu adaug peste el	der Verlauf ist bei Version {} gebrochen; ich füge nichts darauf hinzu
+ghidul nu s-a schimbat față de ultima versiune	die Anleitung hat sich seit der letzten Version nicht geändert

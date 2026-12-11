@@ -1308,6 +1308,29 @@ impl App {
                                     finish_job(&s, dst)
                                 });
                             }
+                            if ui.button(t("hotspot_btn")).clicked() {
+                                let (s, p) = (self.s.clone(), path.clone());
+                                self.run_job(ctx, move || {
+                                    let ff = ffmpeg::locate(&s)?;
+                                    let (c, k) = guide_events(&p)?;
+                                    let r = pelicula_core::guide::render_steps_marked(&ff, &p, &c, &k, (0.0, 0.0), &[], false)?;
+                                    let (Some((w, h)), _) = pelicula_core::post::probe_streams(&ff, &p) else {
+                                        anyhow::bail!("{}", tr!("nu pot afla dimensiunea clipului"))
+                                    };
+                                    let its = pelicula_core::hotspot::items(&r.steps, &r.rendered, (f64::from(w), f64::from(h)), (0.0, 0.0));
+                                    let title = p.file_stem().and_then(|n| n.to_str()).unwrap_or("?").to_string();
+                                    let dst = pelicula_core::post::derived(&p, "demo", "html");
+                                    pelicula_core::config::write_atomic(&dst, pelicula_core::hotspot::html(&title, &its)?.as_bytes())?;
+                                    finish_job(&s, dst)
+                                });
+                            }
+                            if ui.button(t("fingerprint_btn")).clicked() {
+                                let (s, p) = (self.s.clone(), path.clone());
+                                self.run_job(ctx, move || {
+                                    let dst = pelicula_core::fingerprint::make_default(&ffmpeg::locate(&s)?, &p, 1.0)?;
+                                    finish_job(&s, dst)
+                                });
+                            }
                             if ui.button(t("scorm_btn")).clicked() {
                                 let (s, p) = (self.s.clone(), path.clone());
                                 self.run_job(ctx, move || {

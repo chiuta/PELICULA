@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	datoteka se promijenila nakon odobrenja
 {} aprobări respinse (stricate sau de la chei neîncrezute)	odbijeno odobrenja: {} (oštećena ili od nepouzdanih ključeva)
 sunt {} aprobări valide, se cer cel puțin {}	važećih odobrenja: {}, potrebno je najmanje {}
 prag atins: {} aprobări valide din {} cerute	prag dosegnut: važećih odobrenja {} od traženih {}
+{} pași interactivi	{} interaktivnih koraka
+manifest nesemnat: {}	nepotpisani manifest: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	potpisano pomoću c2patool; prije distribucije provjerite rezultat pomoću c2patool
+semnătura amprentei {} nu este validă; o recalculez	potpis otiska {} nije valjan; ponovno ga izračunavam
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} od {} informativnih kadrova originala pronađeno je u kopiji ({} %), pomak {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	premalo kadrova sa sadržajem ({}): gotovo prazni zasloni ili zasloni s malo teksta ne mogu se razlikovati otiskom; nije moguće odlučiti
+probabil o copie; este un indiciu, nu o dovadă	vjerojatno kopija; to je naznaka, a ne dokaz
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	ne izgleda kao kopija (ispod {} % ili manje od {} podudarnih kadrova)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	nijedan korak nema oznaku pročitanu sa zaslona; živi vodič nema što pratiti
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	pratim {} koraka prema onome što se vidi na zaslonu; zaustavite s Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	vodič je završen
+{} lipsuri de accesibilitate	{} propusta u pristupačnosti
+nicio lipsă structurală de accesibilitate	nema strukturnih propusta u pristupačnosti
+versiunea {} salvată ({} pași)	verzija {} spremljena ({} koraka)
+lanțul este stricat la versiunea {}	lanac je prekinut u verziji {}
+lanțul de versiuni este întreg ({} versiuni)	lanac verzija je netaknut ({} verzija)
+versiunea {} nu există	verzija {} ne postoji
+versiunea {} marcată ca publicată	verzija {} označena je kao objavljena
+lipsește atributul lang pe <html>	na <html> nedostaje atribut lang
+lipsește titlul paginii (<title>)	nedostaje naslov stranice (<title>)
+lipsește titlul principal (<h1>)	nedostaje glavni naslov (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	nedostaje meta oznaka viewport (stranica se ne prilagođava telefonima)
+imaginea {} nu are text alternativ (alt)	slika {} nema alternativni tekst (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool nije instaliran; manifest nije potpisan
+lipsește certificatul (--cert); manifestul nu a fost semnat	nedostaje certifikat (--cert); manifest nije potpisan
+există deja: {}	već postoji: {}
+c2patool a eșuat: {}	c2patool nije uspio: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	korak uzorkovanja mora biti najmanje 0,1 sekunda
+ffmpeg nu a putut citi clipul	ffmpeg nije mogao pročitati isječak
+clipul nu are cadre de eșantionat	isječak nema kadrova za uzorkovanje
+amprenta nu poate fi citită	otisak se ne može pročitati
+nu există pași pentru demo	nema koraka za demo
+Apăsați pe locul potrivit din imagine.	Kliknite na pravo mjesto na slici.
+Am făcut	Gotovo
+Greșeli: %1	Pogreške: %1
+Terminat. Greșeli: %1 din %2 pași	Završeno. Pogreške: %1 od %2 koraka
+Pasul %1 din %2	Korak %1 od %2
+ghidul nu există: {}	vodič ne postoji: {}
+fișierul nu poate fi citit	datoteka se ne može pročitati
+lipsește argumentul {}	nedostaje argument {}
+ghidul respectă politica	vodič ispunjava pravila
+unealtă necunoscută: {}	nepoznat alat: {}
+regulă de pronunție nevalidă la linia {}: {}	nevaljano pravilo izgovora u retku {}: {}
+istoricul ghidului nu poate fi citit	povijest vodiča ne može se pročitati
+istoricul este stricat la versiunea {}; nu adaug peste el	povijest je prekinuta u verziji {}; ništa ne dodajem povrh nje
+ghidul nu s-a schimbat față de ultima versiune	vodič se nije promijenio od zadnje verzije

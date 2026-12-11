@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	файлът е променен след
 {} aprobări respinse (stricate sau de la chei neîncrezute)	отхвърлени одобрения: {} (повредени или от недоверени ключове)
 sunt {} aprobări valide, se cer cel puțin {}	валидни одобрения: {}, изискват се поне {}
 prag atins: {} aprobări valide din {} cerute	прагът е достигнат: валидни одобрения {} от изискваните {}
+{} pași interactivi	{} интерактивни стъпки
+manifest nesemnat: {}	неподписан манифест: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	подписано с c2patool; преди разпространение проверете резултата с c2patool
+semnătura amprentei {} nu este validă; o recalculez	подписът на отпечатъка {} не е валиден; преизчислявам го
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} от {} информативни кадъра на оригинала са намерени в копието ({}%), отместване {} с
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	твърде малко кадри със съдържание ({}): почти празни екрани или екрани с малко текст не могат да се различат по отпечатък; не може да се реши
+probabil o copie; este un indiciu, nu o dovadă	вероятно копие; това е указание, а не доказателство
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	не прилича на копие (под {}% или по-малко от {} съвпадащи кадъра)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	нито една стъпка няма етикет, прочетен от екрана; живото ръководство няма какво да следи
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	следя {} стъпки по това, което се вижда на екрана; спрете с Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	ръководството приключи
+{} lipsuri de accesibilitate	{} пропуска в достъпността
+nicio lipsă structurală de accesibilitate	няма структурни пропуски в достъпността
+versiunea {} salvată ({} pași)	версия {} е запазена ({} стъпки)
+lanțul este stricat la versiunea {}	веригата е прекъсната във версия {}
+lanțul de versiuni este întreg ({} versiuni)	веригата от версии е цяла ({} версии)
+versiunea {} nu există	версия {} не съществува
+versiunea {} marcată ca publicată	версия {} е отбелязана като публикувана
+lipsește atributul lang pe <html>	липсва атрибутът lang на <html>
+lipsește titlul paginii (<title>)	липсва заглавието на страницата (<title>)
+lipsește titlul principal (<h1>)	липсва основното заглавие (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	липсва мета етикетът viewport (страницата не се адаптира към телефони)
+imaginea {} nu are text alternativ (alt)	изображение {} няма алтернативен текст (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool не е инсталиран; манифестът не е подписан
+lipsește certificatul (--cert); manifestul nu a fost semnat	липсва сертификатът (--cert); манифестът не е подписан
+există deja: {}	вече съществува: {}
+c2patool a eșuat: {}	c2patool се провали: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	стъпката на семплиране трябва да е поне 0,1 секунди
+ffmpeg nu a putut citi clipul	ffmpeg не успя да прочете клипа
+clipul nu are cadre de eșantionat	клипът няма кадри за семплиране
+amprenta nu poate fi citită	отпечатъкът не може да бъде прочетен
+nu există pași pentru demo	няма стъпки за демото
+Apăsați pe locul potrivit din imagine.	Щракнете на правилното място в изображението.
+Am făcut	Готово
+Greșeli: %1	Грешки: %1
+Terminat. Greșeli: %1 din %2 pași	Завършено. Грешки: %1 от %2 стъпки
+Pasul %1 din %2	Стъпка %1 от %2
+ghidul nu există: {}	ръководството не съществува: {}
+fișierul nu poate fi citit	файлът не може да бъде прочетен
+lipsește argumentul {}	липсва аргумент {}
+ghidul respectă politica	ръководството отговаря на политиката
+unealtă necunoscută: {}	неизвестен инструмент: {}
+regulă de pronunție nevalidă la linia {}: {}	невалидно правило за произношение на ред {}: {}
+istoricul ghidului nu poate fi citit	историята на ръководството не може да бъде прочетена
+istoricul este stricat la versiunea {}; nu adaug peste el	историята е прекъсната във версия {}; не добавям нищо отгоре
+ghidul nu s-a schimbat față de ultima versiune	ръководството не се е променило от последната версия

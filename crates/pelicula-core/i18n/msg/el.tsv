@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	το αρχείο άλλαξε μετά �
 {} aprobări respinse (stricate sau de la chei neîncrezute)	απορρίφθηκαν {} εγκρίσεις (κατεστραμμένες ή από μη αξιόπιστα κλειδιά)
 sunt {} aprobări valide, se cer cel puțin {}	υπάρχουν {} έγκυρες εγκρίσεις, απαιτούνται τουλάχιστον {}
 prag atins: {} aprobări valide din {} cerute	το όριο επιτεύχθηκε: {} έγκυρες εγκρίσεις από τις {} που απαιτούνται
+{} pași interactivi	{} διαδραστικά βήματα
+manifest nesemnat: {}	ανυπόγραφο δηλωτικό: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	υπογράφηκε με το c2patool· ελέγξτε το αποτέλεσμα με το c2patool πριν από τη διανομή
+semnătura amprentei {} nu este validă; o recalculez	η υπογραφή του αποτυπώματος {} δεν είναι έγκυρη· το υπολογίζω ξανά
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} από {} κρίσιμα καρέ του πρωτοτύπου βρέθηκαν στο αντίγραφο ({}%), μετατόπιση {} δ
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	πολύ λίγα καρέ με περιεχόμενο ({}): σχεδόν κενές οθόνες ή οθόνες με λίγο κείμενο δεν ξεχωρίζουν με αποτύπωμα· δεν είναι δυνατή η απόφαση
+probabil o copie; este un indiciu, nu o dovadă	πιθανόν αντίγραφο· είναι ένδειξη, όχι απόδειξη
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	δεν μοιάζει με αντίγραφο (κάτω από {}% ή λιγότερα από {} καρέ που ταιριάζουν)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	κανένα βήμα δεν έχει ετικέτα διαβασμένη από την οθόνη· ο ζωντανός οδηγός δεν έχει τι να παρακολουθήσει
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	παρακολουθώ {} βήματα βάσει όσων φαίνονται στην οθόνη· διακοπή με Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	ο οδηγός ολοκληρώθηκε
+{} lipsuri de accesibilitate	{} κενά προσβασιμότητας
+nicio lipsă structurală de accesibilitate	κανένα δομικό κενό προσβασιμότητας
+versiunea {} salvată ({} pași)	η έκδοση {} αποθηκεύτηκε ({} βήματα)
+lanțul este stricat la versiunea {}	η αλυσίδα έχει σπάσει στην έκδοση {}
+lanțul de versiuni este întreg ({} versiuni)	η αλυσίδα εκδόσεων είναι άθικτη ({} εκδόσεις)
+versiunea {} nu există	η έκδοση {} δεν υπάρχει
+versiunea {} marcată ca publicată	η έκδοση {} επισημάνθηκε ως δημοσιευμένη
+lipsește atributul lang pe <html>	λείπει το χαρακτηριστικό lang στο <html>
+lipsește titlul paginii (<title>)	λείπει ο τίτλος της σελίδας (<title>)
+lipsește titlul principal (<h1>)	λείπει ο κύριος τίτλος (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	λείπει η ετικέτα meta viewport (η σελίδα δεν προσαρμόζεται στα κινητά)
+imaginea {} nu are text alternativ (alt)	η εικόνα {} δεν έχει εναλλακτικό κείμενο (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	το c2patool δεν είναι εγκατεστημένο· το δηλωτικό δεν υπογράφηκε
+lipsește certificatul (--cert); manifestul nu a fost semnat	λείπει το πιστοποιητικό (--cert)· το δηλωτικό δεν υπογράφηκε
+există deja: {}	υπάρχει ήδη: {}
+c2patool a eșuat: {}	το c2patool απέτυχε: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	το βήμα δειγματοληψίας πρέπει να είναι τουλάχιστον 0,1 δευτερόλεπτα
+ffmpeg nu a putut citi clipul	το ffmpeg δεν μπόρεσε να διαβάσει το κλιπ
+clipul nu are cadre de eșantionat	το κλιπ δεν έχει καρέ για δειγματοληψία
+amprenta nu poate fi citită	το αποτύπωμα δεν μπορεί να διαβαστεί
+nu există pași pentru demo	δεν υπάρχουν βήματα για το demo
+Apăsați pe locul potrivit din imagine.	Κάντε κλικ στο σωστό σημείο της εικόνας.
+Am făcut	Έγινε
+Greșeli: %1	Λάθη: %1
+Terminat. Greșeli: %1 din %2 pași	Ολοκληρώθηκε. Λάθη: %1 από %2 βήματα
+Pasul %1 din %2	Βήμα %1 από %2
+ghidul nu există: {}	ο οδηγός δεν υπάρχει: {}
+fișierul nu poate fi citit	το αρχείο δεν μπορεί να διαβαστεί
+lipsește argumentul {}	λείπει το όρισμα {}
+ghidul respectă politica	ο οδηγός συμμορφώνεται με την πολιτική
+unealtă necunoscută: {}	άγνωστο εργαλείο: {}
+regulă de pronunție nevalidă la linia {}: {}	μη έγκυρος κανόνας προφοράς στη γραμμή {}: {}
+istoricul ghidului nu poate fi citit	το ιστορικό του οδηγού δεν μπορεί να διαβαστεί
+istoricul este stricat la versiunea {}; nu adaug peste el	το ιστορικό έχει σπάσει στην έκδοση {}· δεν προσθέτω τίποτα από πάνω
+ghidul nu s-a schimbat față de ultima versiune	ο οδηγός δεν έχει αλλάξει από την τελευταία έκδοση

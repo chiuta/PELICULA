@@ -20,8 +20,33 @@ use std::time::Duration;
 #[derive(Parser)]
 #[command(name = "pelicula", version, about = "PELICULA — înregistrare de ecran, capturi adnotate și partajare auto-găzduită")]
 struct Cli {
+    /// Dicționar de pronunție pentru voce (rânduri „termen = pronunție”), folosit la narațiune, dublaj și audiodescriere
+    #[arg(long, global = true)]
+    pronuntie: Option<PathBuf>,
     #[command(subcommand)]
     cmd: Cmd,
+}
+
+#[derive(Subcommand)]
+enum VersionsAct {
+    /// Salvează pașii de acum ca versiune nouă
+    Snapshot {
+        item: String,
+        #[arg(long, default_value = "")]
+        nota: String,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Arată versiunile și verifică lanțul de hash-uri
+    History { item: String },
+    /// Arată pașii unei versiuni
+    Show { item: String, n: u32 },
+    /// Marchează o versiune ca publicată
+    Publish { item: String, n: u32 },
+    /// Diferențele de text între două versiuni
+    Diff { item: String, a: u32, b: u32 },
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -439,6 +464,72 @@ enum Cmd {
         /// Limbi tesseract pentru etichete (se poate repeta)
         #[arg(long = "ocr")]
         ocr: Vec<String>,
+    },
+    /// Demo interactiv: cititorul trebuie să apese pe imagine locul clicului din fiecare pas; numără greșelile
+    GuideHotspot {
+        item: String,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+    },
+    /// Scrie manifestul de proveniență C2PA (<clip>.c2pa.json) și, cu c2patool și un certificat, îl semnează în clip
+    C2paManifest {
+        item: String,
+        /// Certificatul și cheia pentru c2patool
+        #[arg(long)]
+        cert: Option<PathBuf>,
+        /// Clipul a fost montat/editat
+        #[arg(long)]
+        editat: bool,
+    },
+    /// Amprentă perceptuală semnată a clipului (<clip>.amprenta.json), rezistentă la recodare și redimensionare
+    Fingerprint {
+        item: String,
+        /// Secunde între eșantioane
+        #[arg(long, default_value_t = 1.0)]
+        pas: f64,
+    },
+    /// Arată ce parte din clipul ORIGINAL se regăsește în COPIE (după amprentă); ieșire cu eroare dacă nu e o copie
+    MatchCopy {
+        original: String,
+        copie: String,
+        /// Câte eșantioane de decalaj se caută, în ambele sensuri
+        #[arg(long, default_value_t = 30)]
+        decalaj: i32,
+        /// Secunde între eșantioane (aceeași valoare ca la `fingerprint`)
+        #[arg(long, default_value_t = 1.0)]
+        pas: f64,
+    },
+    /// Server MCP local, doar pentru citire (stdin/stdout): un asistent AI poate lista, citi și verifica ghidurile dintr-un dosar
+    Mcp {
+        /// Dosarul cu ghiduri (*.ghid*.html)
+        #[arg(long, default_value = ".")]
+        dir: PathBuf,
+    },
+    /// Ghid în direct: citește ecranul (OCR) și spune la ce pas ați ajuns, după etichetele din clip; nu mișcă mouse-ul
+    Coach {
+        item: String,
+        /// Afișajul X11 (altfel $DISPLAY)
+        #[arg(long)]
+        display: Option<String>,
+        #[arg(long, default_value = "0,0")]
+        origin: String,
+        #[arg(long = "lang")]
+        langs: Vec<String>,
+        /// Secunde între citirile ecranului
+        #[arg(long, default_value_t = 1.5)]
+        interval: f64,
+        /// Se oprește singur după atâtea secunde
+        #[arg(long, default_value_t = 900.0)]
+        timeout: f64,
+    },
+    /// Verifică accesibilitatea unei pagini HTML (limbă, titlu, h1, alt la imagini, viewport); ieșire cu eroare la lipsuri
+    GuideAccess { fisier: PathBuf },
+    /// Istoricul ghidului: instantanee legate prin hash (snapshot, history, show, publish, diff)
+    GuideVersions {
+        #[command(subcommand)]
+        act: VersionsAct,
     },
     /// Pachet SCORM 1.2 (ZIP) cu ghidul și un quiz care raportează scorul unui LMS
     GuideScorm {
@@ -1377,6 +1468,9 @@ fn help_strings(cmd: &clap::Command, out: &mut Vec<String>) {
 
 fn run() -> Result<()> {
     let cli = Cli::from_arg_matches(&localize(Cli::command()).get_matches()).unwrap_or_else(|e| e.exit());
+    if let Some(p) = &cli.pronuntie {
+        pelicula_core::pronounce::load_file(p)?;
+    }
     let settings = Settings::load();
     match cli.cmd {
         Cmd::Record(a) => record(a)?,
@@ -1841,6 +1935,167 @@ fn run() -> Result<()> {
                 Err(e) => {
                     eprintln!("{}", tr!("fără voce: {}; textul audiodescrierii a fost scris oricum", e));
                     println!("{}", txt.display());
+                }
+            }
+        }
+        Cmd::GuideHotspot { item, origin, langs } => {
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = parse_origin(&origin)?;
+            let (c, k) = guide_events(&src)?;
+            let r = pelicula_core::guide::render_steps_marked(&ff, &src, &c, &k, (ox, oy), &langs, false)?;
+            if !r.ocr {
+                eprintln!("{}", tr!("tesseract lipsește: pașii nu au etichete, iar datele sensibile de pe cadre NU sunt acoperite"));
+            }
+            let (Some((w, h)), _) = post::probe_streams(&ff, &src) else { bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
+            let its = pelicula_core::hotspot::items(&r.steps, &r.rendered, (f64::from(w), f64::from(h)), (ox, oy));
+            let title = src.file_stem().and_then(|s| s.to_str()).unwrap_or("?").to_string();
+            let dst = pelicula_core::post::derived(&src, "demo", "html");
+            pelicula_core::config::write_atomic(&dst, pelicula_core::hotspot::html(&title, &its)?.as_bytes())?;
+            pelicula_core::config::restrict(&dst);
+            eprintln!("{}", tr!("{} pași interactivi", its.len()));
+            finish(dst, &settings)?
+        }
+        Cmd::C2paManifest { item, cert, editat } => {
+            let src = resolve_item(&item)?;
+            let title = src.file_stem().and_then(|s| s.to_str()).unwrap_or("?").to_string();
+            let (dp, s) = pelicula_core::c2pa::run(&src, &title, env!("CARGO_PKG_VERSION"), editat, cert.as_deref())?;
+            println!("{}", dp.display());
+            match s {
+                pelicula_core::c2pa::Signed::DefinitionOnly(why) => eprintln!("{}", tr!("manifest nesemnat: {}", why)),
+                pelicula_core::c2pa::Signed::Done(p) => {
+                    eprintln!("{}", tr!("semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui"));
+                    println!("{}", p.display());
+                }
+            }
+        }
+        Cmd::Fingerprint { item, pas } => {
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let p = pelicula_core::fingerprint::make_default(&ff, &src, pas)?;
+            println!("{}", p.display());
+        }
+        Cmd::MatchCopy { original, copie, decalaj, pas: step } => {
+            use pelicula_core::fingerprint as fp;
+            let (a, b) = (resolve_item(&original)?, resolve_item(&copie)?);
+            let ff = ffmpeg::locate(&settings)?;
+            let load = |clip: &Path| -> Result<Vec<[u8; 32]>> {
+                let f = fp::path_for(clip);
+                if f.is_file() {
+                    let (h, pas, ok) = fp::load(&f)?;
+                    if !ok {
+                        eprintln!("{}", tr!("semnătura amprentei {} nu este validă; o recalculez", f.display()));
+                    } else if (pas - step).abs() < 1e-9 {
+                        return Ok(h);
+                    }
+                }
+                fp::hashes(&ff, clip, step)
+            };
+            let m = fp::align(&load(&a)?, &load(&b)?, decalaj);
+            let pct = format!("{:.0}", m.ratio() * 100.0);
+            let sec = format!("{:.1}", f64::from(m.decalaj) * step);
+            println!("{}", tr!("{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s", m.potrivite, m.informative, pct, sec));
+            if m.undecidable() {
+                bail!(
+                    "{}",
+                    tr!(
+                        "prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide",
+                        m.informative
+                    )
+                );
+            }
+            if m.is_copy() {
+                println!("{}", tr!("probabil o copie; este un indiciu, nu o dovadă"));
+            } else {
+                bail!("{}", tr!("nu pare o copie (sub {}% sau sub {} cadre potrivite)", format!("{:.0}", fp::MIN_RATIO * 100.0), fp::MIN_MATCHES));
+            }
+        }
+        Cmd::Mcp { dir } => {
+            let stdin = std::io::stdin();
+            pelicula_core::mcp::serve(&dir, stdin.lock(), std::io::stdout().lock())?;
+        }
+        Cmd::Coach { item, display, origin, langs, interval, timeout } => {
+            use pelicula_core::coach::{Coach, Event};
+            let src = resolve_item(&item)?;
+            let ff = ffmpeg::locate(&settings)?;
+            let (ox, oy) = parse_origin(&origin)?;
+            let display =
+                display.or_else(|| std::env::var("DISPLAY").ok()).ok_or_else(|| anyhow!("{}", tr!("lipsește afișajul X11 (--display sau $DISPLAY)")))?;
+            let (c, k) = guide_events(&src)?;
+            let steps = pelicula_core::guide::step_labels(&ff, &src, &c, &k, (ox, oy), &langs)?;
+            let labelled: Vec<(String, String)> =
+                steps.iter().filter_map(|(s, l)| l.as_ref().map(|l| (l.clone(), pelicula_core::guide::step_text(s, Some(l))))).collect();
+            if labelled.is_empty() {
+                bail!("{}", tr!("niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic"));
+            }
+            let total = labelled.len();
+            eprintln!("{}", tr!("urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C", total));
+            let lang = if langs.is_empty() { "eng".to_string() } else { langs.join("+") };
+            let mut coach = Coach::new(labelled);
+            let start = std::time::Instant::now();
+            let pause = Duration::from_secs_f64(interval.clamp(0.3, 30.0));
+            while !coach.finished() && start.elapsed().as_secs_f64() < timeout {
+                let words = pelicula_core::guide::live_words(&ff, &display, &lang)?;
+                for e in coach.update(&words) {
+                    match e {
+                        Event::Show(i, t) => println!("{}", tr!("[{}/{}] {}", i + 1, total, t)),
+                        Event::Advance(..) => {}
+                        Event::Done => println!("{}", tr!("ghidul s-a încheiat")),
+                    }
+                }
+                std::thread::sleep(pause);
+            }
+        }
+        Cmd::GuideAccess { fisier } => {
+            let html = std::fs::read_to_string(&fisier).map_err(|_| anyhow!("{}", tr!("fișierul nu există: {}", fisier.display())))?;
+            let v = pelicula_core::access::lint(&html);
+            for x in &v {
+                println!("{x}");
+            }
+            if !v.is_empty() {
+                bail!("{}", tr!("{} lipsuri de accesibilitate", v.len()));
+            }
+            println!("{}", tr!("nicio lipsă structurală de accesibilitate"));
+        }
+        Cmd::GuideVersions { act } => {
+            use pelicula_core::versions as ver;
+            match act {
+                VersionsAct::Snapshot { item, nota, origin, langs } => {
+                    let src = resolve_item(&item)?;
+                    let texts = step_texts_of(&src, &origin, &langs, &settings)?;
+                    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+                    let n = ver::snapshot(&src, &texts, &nota, now)?;
+                    println!("{}", tr!("versiunea {} salvată ({} pași)", n, texts.len()));
+                }
+                VersionsAct::History { item } => {
+                    let src = resolve_item(&item)?;
+                    let h = ver::load(&src)?;
+                    for v in &h.versiuni {
+                        println!("{}\t{}\t{}\t{}\t{}", v.n, v.creat, v.pasi.len(), if v.publicat { "*" } else { "" }, v.nota);
+                    }
+                    if let Some(n) = ver::first_broken(&h) {
+                        bail!("{}", tr!("lanțul este stricat la versiunea {}", n));
+                    }
+                    println!("{}", tr!("lanțul de versiuni este întreg ({} versiuni)", h.versiuni.len()));
+                }
+                VersionsAct::Show { item, n } => {
+                    let h = ver::load(&resolve_item(&item)?)?;
+                    let v = h.versiuni.iter().find(|v| v.n == n).ok_or_else(|| anyhow!("{}", tr!("versiunea {} nu există", n)))?;
+                    for (i, p) in v.pasi.iter().enumerate() {
+                        println!("{}. {p}", i + 1);
+                    }
+                }
+                VersionsAct::Publish { item, n } => {
+                    ver::publish(&resolve_item(&item)?, n)?;
+                    println!("{}", tr!("versiunea {} marcată ca publicată", n));
+                }
+                VersionsAct::Diff { item, a, b } => {
+                    let h = ver::load(&resolve_item(&item)?)?;
+                    let get =
+                        |n: u32| h.versiuni.iter().find(|v| v.n == n).map(|v| v.pasi.clone()).ok_or_else(|| anyhow!("{}", tr!("versiunea {} nu există", n)));
+                    for (c, t) in ver::diff(&get(a)?, &get(b)?) {
+                        println!("{c} {t}");
+                    }
                 }
             }
         }

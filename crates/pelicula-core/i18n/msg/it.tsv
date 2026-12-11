@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	il file è cambiato dopo le approvazioni
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} approvazioni respinte (danneggiate o di chiavi non fidate)
 sunt {} aprobări valide, se cer cel puțin {}	ci sono {} approvazioni valide, ne servono almeno {}
 prag atins: {} aprobări valide din {} cerute	soglia raggiunta: {} approvazioni valide su {} richieste
+{} pași interactivi	{} passaggi interattivi
+manifest nesemnat: {}	manifesto non firmato: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	firmato con c2patool; verificate il risultato con c2patool prima di distribuirlo
+semnătura amprentei {} nu este validă; o recalculez	la firma dell’impronta {} non è valida; la ricalcolo
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} su {} fotogrammi informativi dell’originale si ritrovano nella copia ({}%), scarto {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	troppo pochi fotogrammi con contenuto ({}): le schermate quasi vuote o con poco testo non si distinguono con l’impronta; impossibile decidere
+probabil o copie; este un indiciu, nu o dovadă	probabilmente una copia; è un indizio, non una prova
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	non sembra una copia (sotto il {}% o meno di {} fotogrammi corrispondenti)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	nessun passaggio ha un’etichetta letta dallo schermo; la guida dal vivo non ha nulla da seguire
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	seguo {} passaggi in base a ciò che appare sullo schermo; fermate con Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	la guida è terminata
+{} lipsuri de accesibilitate	{} lacune di accessibilità
+nicio lipsă structurală de accesibilitate	nessuna lacuna strutturale di accessibilità
+versiunea {} salvată ({} pași)	versione {} salvata ({} passaggi)
+lanțul este stricat la versiunea {}	la catena è interrotta alla versione {}
+lanțul de versiuni este întreg ({} versiuni)	la catena delle versioni è integra ({} versioni)
+versiunea {} nu există	la versione {} non esiste
+versiunea {} marcată ca publicată	versione {} contrassegnata come pubblicata
+lipsește atributul lang pe <html>	manca l’attributo lang su <html>
+lipsește titlul paginii (<title>)	manca il titolo della pagina (<title>)
+lipsește titlul principal (<h1>)	manca il titolo principale (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	manca il meta viewport (la pagina non si adatta ai telefoni)
+imaginea {} nu are text alternativ (alt)	l’immagine {} non ha testo alternativo (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool non è installato; il manifesto non è stato firmato
+lipsește certificatul (--cert); manifestul nu a fost semnat	manca il certificato (--cert); il manifesto non è stato firmato
+există deja: {}	esiste già: {}
+c2patool a eșuat: {}	c2patool non è riuscito: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	il passo di campionamento deve essere di almeno 0,1 secondi
+ffmpeg nu a putut citi clipul	ffmpeg non è riuscito a leggere il clip
+clipul nu are cadre de eșantionat	il clip non ha fotogrammi da campionare
+amprenta nu poate fi citită	l’impronta non può essere letta
+nu există pași pentru demo	non ci sono passaggi per la demo
+Apăsați pe locul potrivit din imagine.	Fate clic nel punto giusto dell’immagine.
+Am făcut	Fatto
+Greșeli: %1	Errori: %1
+Terminat. Greșeli: %1 din %2 pași	Terminato. Errori: %1 su %2 passaggi
+Pasul %1 din %2	Passaggio %1 di %2
+ghidul nu există: {}	la guida non esiste: {}
+fișierul nu poate fi citit	il file non può essere letto
+lipsește argumentul {}	argomento mancante {}
+ghidul respectă politica	la guida rispetta la politica
+unealtă necunoscută: {}	strumento sconosciuto: {}
+regulă de pronunție nevalidă la linia {}: {}	regola di pronuncia non valida alla riga {}: {}
+istoricul ghidului nu poate fi citit	la cronologia della guida non può essere letta
+istoricul este stricat la versiunea {}; nu adaug peste el	la cronologia è interrotta alla versione {}; non aggiungo nulla sopra
+ghidul nu s-a schimbat față de ultima versiune	la guida non è cambiata dall’ultima versione

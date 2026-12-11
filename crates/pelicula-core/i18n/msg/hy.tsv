@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	ֆայլը փոխվել է հաստատո
 {} aprobări respinse (stricate sau de la chei neîncrezute)	մերժվել է {} հաստատում (վնասված կամ անվստահելի բանալիներից)
 sunt {} aprobări valide, se cer cel puțin {}	վավեր հաստատումներ՝ {}, պահանջվում է առնվազն {}
 prag atins: {} aprobări valide din {} cerute	շեմին հասել է. վավեր հաստատումներ՝ {} պահանջվող {}-ից
+{} pași interactivi	{} ինտերակտիվ քայլ
+manifest nesemnat: {}	չստորագրված մանիֆեստ՝ {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	ստորագրված է c2patool-ով․ տարածելուց առաջ ստուգեք արդյունքը c2patool-ով
+semnătura amprentei {} nu este validă; o recalculez	{} մատնահետքի ստորագրությունը վավեր չէ․ վերահաշվարկում եմ
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	բնօրինակի {} տեղեկատվական կադրերից {}-ը գտնվել է պատճենում ({}%), տեղաշարժ՝ {} վ
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	բովանդակությամբ կադրերը շատ քիչ են ({})․ գրեթե դատարկ կամ քիչ տեքստով էկրանները մատնահետքով չեն տարբերվում․ հնարավոր չէ որոշել
+probabil o copie; este un indiciu, nu o dovadă	հավանաբար պատճեն է․ սա ակնարկ է, ոչ թե ապացույց
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	պատճենի նման չէ ({}%-ից ցածր կամ {}-ից պակաս համընկնող կադր)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	ոչ մի քայլ չունի էկրանից կարդացված պիտակ․ կենդանի ուղեցույցը հետևելու բան չունի
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	հետևում եմ {} քայլի՝ ըստ էկրանին երևացողի․ կանգնեցրեք Ctrl+C-ով
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	ուղեցույցն ավարտվեց
+{} lipsuri de accesibilitate	{} հասանելիության բացթողում
+nicio lipsă structurală de accesibilitate	կառուցվածքային հասանելիության բացթողումներ չկան
+versiunea {} salvată ({} pași)	{} տարբերակը պահպանվեց ({} քայլ)
+lanțul este stricat la versiunea {}	շղթան խզված է {} տարբերակում
+lanțul de versiuni este întreg ({} versiuni)	տարբերակների շղթան անվնաս է ({} տարբերակ)
+versiunea {} nu există	{} տարբերակը գոյություն չունի
+versiunea {} marcată ca publicată	{} տարբերակը նշվեց որպես հրապարակված
+lipsește atributul lang pe <html>	<html>-ում բացակայում է lang հատկանիշը
+lipsește titlul paginii (<title>)	բացակայում է էջի վերնագիրը (<title>)
+lipsește titlul principal (<h1>)	բացակայում է գլխավոր վերնագիրը (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	բացակայում է meta viewport պիտակը (էջը չի հարմարվում հեռախոսներին)
+imaginea {} nu are text alternativ (alt)	{} պատկերը այլընտրանքային տեքստ (alt) չունի
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool-ը տեղադրված չէ․ մանիֆեստը չստորագրվեց
+lipsește certificatul (--cert); manifestul nu a fost semnat	բացակայում է վկայականը (--cert)․ մանիֆեստը չստորագրվեց
+există deja: {}	արդեն կա՝ {}
+c2patool a eșuat: {}	c2patool-ը ձախողվեց՝ {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	ընտրանքի քայլը պետք է լինի առնվազն 0,1 վայրկյան
+ffmpeg nu a putut citi clipul	ffmpeg-ը չկարողացավ կարդալ տեսահոլովակը
+clipul nu are cadre de eșantionat	տեսահոլովակում ընտրանքի համար կադրեր չկան
+amprenta nu poate fi citită	մատնահետքը հնարավոր չէ կարդալ
+nu există pași pentru demo	ցուցադրության համար քայլեր չկան
+Apăsați pe locul potrivit din imagine.	Սեղմեք պատկերի ճիշտ տեղում։
+Am făcut	Արված է
+Greșeli: %1	Սխալներ՝ %1
+Terminat. Greșeli: %1 din %2 pași	Ավարտվեց։ Սխալներ՝ %1 %2 քայլից
+Pasul %1 din %2	Քայլ %1՝ %2-ից
+ghidul nu există: {}	ուղեցույցը գոյություն չունի՝ {}
+fișierul nu poate fi citit	ֆայլը հնարավոր չէ կարդալ
+lipsește argumentul {}	բացակայում է {} արգումենտը
+ghidul respectă politica	ուղեցույցը համապատասխանում է քաղաքականությանը
+unealtă necunoscută: {}	անհայտ գործիք՝ {}
+regulă de pronunție nevalidă la linia {}: {}	արտասանության անվավեր կանոն {} տողում՝ {}
+istoricul ghidului nu poate fi citit	ուղեցույցի պատմությունը հնարավոր չէ կարդալ
+istoricul este stricat la versiunea {}; nu adaug peste el	պատմությունը խզված է {} տարբերակում․ վրան ոչինչ չեմ ավելացնում
+ghidul nu s-a schimbat față de ultima versiune	ուղեցույցը չի փոխվել վերջին տարբերակից հետո

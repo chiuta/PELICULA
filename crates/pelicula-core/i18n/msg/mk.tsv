@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	датотеката се промени�
 {} aprobări respinse (stricate sau de la chei neîncrezute)	одбиени одобрувања: {} (оштетени или од недоверливи клучеви)
 sunt {} aprobări valide, se cer cel puțin {}	важечки одобрувања: {}, потребни се најмалку {}
 prag atins: {} aprobări valide din {} cerute	прагот е достигнат: важечки одобрувања {} од бараните {}
+{} pași interactivi	{} интерактивни чекори
+manifest nesemnat: {}	непотпишан манифест: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	потпишано со c2patool; пред дистрибуција проверете го резултатот со c2patool
+semnătura amprentei {} nu este validă; o recalculez	потписот на отпечатокот {} не е важечки; повторно го пресметувам
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} од {} информативни кадри на оригиналот се пронајдени во копијата ({}%), поместување {} с
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	премалку кадри со содржина ({}): речиси празните екрани или екраните со малку текст не можат да се разликуваат по отпечаток; не може да се одлучи
+probabil o copie; este un indiciu, nu o dovadă	веројатно копија; тоа е навестување, а не доказ
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	не личи на копија (под {}% или помалку од {} совпаднати кадри)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	ниту еден чекор нема ознака прочитана од екранот; живиот водич нема што да следи
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	следам {} чекори според тоа што се гледа на екранот; запрете со Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	водичот заврши
+{} lipsuri de accesibilitate	{} пропусти во пристапноста
+nicio lipsă structurală de accesibilitate	нема структурни пропусти во пристапноста
+versiunea {} salvată ({} pași)	верзијата {} е зачувана ({} чекори)
+lanțul este stricat la versiunea {}	синџирот е прекинат кај верзијата {}
+lanțul de versiuni este întreg ({} versiuni)	синџирот на верзии е недопрен ({} верзии)
+versiunea {} nu există	верзијата {} не постои
+versiunea {} marcată ca publicată	верзијата {} е означена како објавена
+lipsește atributul lang pe <html>	на <html> недостасува атрибутот lang
+lipsește titlul paginii (<title>)	недостасува насловот на страницата (<title>)
+lipsește titlul principal (<h1>)	недостасува главниот наслов (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	недостасува мета ознаката viewport (страницата не се прилагодува на телефони)
+imaginea {} nu are text alternativ (alt)	сликата {} нема алтернативен текст (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool не е инсталиран; манифестот не е потпишан
+lipsește certificatul (--cert); manifestul nu a fost semnat	недостасува сертификатот (--cert); манифестот не е потпишан
+există deja: {}	веќе постои: {}
+c2patool a eșuat: {}	c2patool не успеа: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	чекорот на земање примероци мора да биде најмалку 0,1 секунда
+ffmpeg nu a putut citi clipul	ffmpeg не можеше да го прочита клипот
+clipul nu are cadre de eșantionat	клипот нема кадри за земање примероци
+amprenta nu poate fi citită	отпечатокот не може да се прочита
+nu există pași pentru demo	нема чекори за демото
+Apăsați pe locul potrivit din imagine.	Кликнете на вистинското место на сликата.
+Am făcut	Готово
+Greșeli: %1	Грешки: %1
+Terminat. Greșeli: %1 din %2 pași	Завршено. Грешки: %1 од %2 чекори
+Pasul %1 din %2	Чекор %1 од %2
+ghidul nu există: {}	водичот не постои: {}
+fișierul nu poate fi citit	датотеката не може да се прочита
+lipsește argumentul {}	недостасува аргументот {}
+ghidul respectă politica	водичот ги исполнува правилата
+unealtă necunoscută: {}	непозната алатка: {}
+regulă de pronunție nevalidă la linia {}: {}	неважечко правило за изговор во редот {}: {}
+istoricul ghidului nu poate fi citit	историјата на водичот не може да се прочита
+istoricul este stricat la versiunea {}; nu adaug peste el	историјата е прекината кај верзијата {}; не додавам ништо врз неа
+ghidul nu s-a schimbat față de ultima versiune	водичот не се променил од последната верзија

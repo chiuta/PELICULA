@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	soubor se po schváleních změnil
 {} aprobări respinse (stricate sau de la chei neîncrezute)	zamítnutých schválení: {} (poškozená nebo od nedůvěryhodných klíčů)
 sunt {} aprobări valide, se cer cel puțin {}	platných schválení: {}, vyžaduje se alespoň {}
 prag atins: {} aprobări valide din {} cerute	práh dosažen: platných schválení {} z požadovaných {}
+{} pași interactivi	{} interaktivních kroků
+manifest nesemnat: {}	nepodepsaný manifest: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	podepsáno pomocí c2patool; před šířením zkontrolujte výsledek pomocí c2patool
+semnătura amprentei {} nu este validă; o recalculez	podpis otisku {} není platný; počítám ho znovu
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} z {} informativních snímků originálu se našlo v kopii ({} %), posun {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	příliš málo snímků s obsahem ({}): téměř prázdné obrazovky nebo obrazovky s malým množstvím textu nelze otiskem rozlišit; nelze rozhodnout
+probabil o copie; este un indiciu, nu o dovadă	pravděpodobně kopie; je to nápověda, nikoli důkaz
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	nevypadá to na kopii (pod {} % nebo méně než {} shodných snímků)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	žádný krok nemá štítek přečtený z obrazovky; živý průvodce nemá co sledovat
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	sleduji {} kroků podle toho, co je vidět na obrazovce; zastavte pomocí Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	průvodce skončil
+{} lipsuri de accesibilitate	{} nedostatků v přístupnosti
+nicio lipsă structurală de accesibilitate	žádné strukturální nedostatky v přístupnosti
+versiunea {} salvată ({} pași)	verze {} uložena ({} kroků)
+lanțul este stricat la versiunea {}	řetězec je přerušen ve verzi {}
+lanțul de versiuni este întreg ({} versiuni)	řetězec verzí je neporušený ({} verzí)
+versiunea {} nu există	verze {} neexistuje
+versiunea {} marcată ca publicată	verze {} označena jako zveřejněná
+lipsește atributul lang pe <html>	na <html> chybí atribut lang
+lipsește titlul paginii (<title>)	chybí název stránky (<title>)
+lipsește titlul principal (<h1>)	chybí hlavní nadpis (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	chybí meta značka viewport (stránka se nepřizpůsobí telefonům)
+imaginea {} nu are text alternativ (alt)	obrázek {} nemá alternativní text (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool není nainstalován; manifest nebyl podepsán
+lipsește certificatul (--cert); manifestul nu a fost semnat	chybí certifikát (--cert); manifest nebyl podepsán
+există deja: {}	již existuje: {}
+c2patool a eșuat: {}	c2patool selhal: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	krok vzorkování musí být alespoň 0,1 sekundy
+ffmpeg nu a putut citi clipul	ffmpeg nemohl přečíst klip
+clipul nu are cadre de eșantionat	klip nemá snímky ke vzorkování
+amprenta nu poate fi citită	otisk nelze přečíst
+nu există pași pentru demo	pro ukázku nejsou žádné kroky
+Apăsați pe locul potrivit din imagine.	Klikněte na správné místo v obrázku.
+Am făcut	Hotovo
+Greșeli: %1	Chyby: %1
+Terminat. Greșeli: %1 din %2 pași	Dokončeno. Chyby: %1 z %2 kroků
+Pasul %1 din %2	Krok %1 z %2
+ghidul nu există: {}	průvodce neexistuje: {}
+fișierul nu poate fi citit	soubor nelze přečíst
+lipsește argumentul {}	chybí argument {}
+ghidul respectă politica	průvodce splňuje zásady
+unealtă necunoscută: {}	neznámý nástroj: {}
+regulă de pronunție nevalidă la linia {}: {}	neplatné pravidlo výslovnosti na řádku {}: {}
+istoricul ghidului nu poate fi citit	historii průvodce nelze přečíst
+istoricul este stricat la versiunea {}; nu adaug peste el	historie je přerušena ve verzi {}; nic na ni nepřidávám
+ghidul nu s-a schimbat față de ultima versiune	průvodce se od poslední verze nezměnil

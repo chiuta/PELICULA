@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	le fichier a changé après les approbati
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} approbations rejetées (corrompues ou de clés non fiables)
 sunt {} aprobări valide, se cer cel puțin {}	il y a {} approbations valides, au moins {} sont requises
 prag atins: {} aprobări valide din {} cerute	seuil atteint : {} approbations valides sur {} requises
+{} pași interactivi	{} étapes interactives
+manifest nesemnat: {}	manifeste non signé : {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	signé avec c2patool ; vérifiez le résultat avec c2patool avant de le diffuser
+semnătura amprentei {} nu este validă; o recalculez	la signature de l’empreinte {} n’est pas valide ; je la recalcule
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} images informatives sur {} de l’original se retrouvent dans la copie ({} %), décalage {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	trop peu d’images avec du contenu ({}) : les écrans presque vides ou avec peu de texte ne se distinguent pas par l’empreinte ; impossible de décider
+probabil o copie; este un indiciu, nu o dovadă	probablement une copie ; c’est un indice, pas une preuve
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	ne ressemble pas à une copie (moins de {} % ou moins de {} images concordantes)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	aucune étape n’a d’étiquette lue à l’écran ; le guide en direct n’a rien à suivre
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	suivi de {} étapes d’après ce qui s’affiche à l’écran ; arrêtez avec Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	le guide est terminé
+{} lipsuri de accesibilitate	{} lacunes d’accessibilité
+nicio lipsă structurală de accesibilitate	aucune lacune structurelle d’accessibilité
+versiunea {} salvată ({} pași)	version {} enregistrée ({} étapes)
+lanțul este stricat la versiunea {}	la chaîne est rompue à la version {}
+lanțul de versiuni este întreg ({} versiuni)	la chaîne des versions est intacte ({} versions)
+versiunea {} nu există	la version {} n’existe pas
+versiunea {} marcată ca publicată	version {} marquée comme publiée
+lipsește atributul lang pe <html>	l’attribut lang est absent de <html>
+lipsește titlul paginii (<title>)	le titre de la page (<title>) est absent
+lipsește titlul principal (<h1>)	le titre principal (<h1>) est absent
+lipsește meta viewport (pagina nu se adaptează pe telefon)	la balise meta viewport est absente (la page ne s’adapte pas aux téléphones)
+imaginea {} nu are text alternativ (alt)	l’image {} n’a pas de texte alternatif (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool n’est pas installé ; le manifeste n’a pas été signé
+lipsește certificatul (--cert); manifestul nu a fost semnat	le certificat (--cert) est absent ; le manifeste n’a pas été signé
+există deja: {}	existe déjà : {}
+c2patool a eșuat: {}	c2patool a échoué : {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	le pas d’échantillonnage doit être d’au moins 0,1 seconde
+ffmpeg nu a putut citi clipul	ffmpeg n’a pas pu lire le clip
+clipul nu are cadre de eșantionat	le clip n’a pas d’images à échantillonner
+amprenta nu poate fi citită	l’empreinte est illisible
+nu există pași pentru demo	il n’y a pas d’étapes pour la démo
+Apăsați pe locul potrivit din imagine.	Cliquez au bon endroit de l’image.
+Am făcut	Fait
+Greșeli: %1	Erreurs : %1
+Terminat. Greșeli: %1 din %2 pași	Terminé. Erreurs : %1 sur %2 étapes
+Pasul %1 din %2	Étape %1 sur %2
+ghidul nu există: {}	le guide n’existe pas : {}
+fișierul nu poate fi citit	le fichier est illisible
+lipsește argumentul {}	argument manquant {}
+ghidul respectă politica	le guide respecte la politique
+unealtă necunoscută: {}	outil inconnu : {}
+regulă de pronunție nevalidă la linia {}: {}	règle de prononciation non valide à la ligne {} : {}
+istoricul ghidului nu poate fi citit	l’historique du guide est illisible
+istoricul este stricat la versiunea {}; nu adaug peste el	l’historique est rompu à la version {} ; je n’ajoute rien par-dessus
+ghidul nu s-a schimbat față de ultima versiune	le guide n’a pas changé depuis la dernière version

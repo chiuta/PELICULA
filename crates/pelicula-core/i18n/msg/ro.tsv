@@ -660,3 +660,50 @@ fișierul s-a schimbat după aprobări	fișierul s-a schimbat după aprobări
 {} aprobări respinse (stricate sau de la chei neîncrezute)	{} aprobări respinse (stricate sau de la chei neîncrezute)
 sunt {} aprobări valide, se cer cel puțin {}	sunt {} aprobări valide, se cer cel puțin {}
 prag atins: {} aprobări valide din {} cerute	prag atins: {} aprobări valide din {} cerute
+{} pași interactivi	{} pași interactivi
+manifest nesemnat: {}	manifest nesemnat: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui
+semnătura amprentei {} nu este validă; o recalculez	semnătura amprentei {} nu este validă; o recalculez
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide
+probabil o copie; este un indiciu, nu o dovadă	probabil o copie; este un indiciu, nu o dovadă
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	nu pare o copie (sub {}% sau sub {} cadre potrivite)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	ghidul s-a încheiat
+{} lipsuri de accesibilitate	{} lipsuri de accesibilitate
+nicio lipsă structurală de accesibilitate	nicio lipsă structurală de accesibilitate
+versiunea {} salvată ({} pași)	versiunea {} salvată ({} pași)
+lanțul este stricat la versiunea {}	lanțul este stricat la versiunea {}
+lanțul de versiuni este întreg ({} versiuni)	lanțul de versiuni este întreg ({} versiuni)
+versiunea {} nu există	versiunea {} nu există
+versiunea {} marcată ca publicată	versiunea {} marcată ca publicată
+lipsește atributul lang pe <html>	lipsește atributul lang pe <html>
+lipsește titlul paginii (<title>)	lipsește titlul paginii (<title>)
+lipsește titlul principal (<h1>)	lipsește titlul principal (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	lipsește meta viewport (pagina nu se adaptează pe telefon)
+imaginea {} nu are text alternativ (alt)	imaginea {} nu are text alternativ (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool nu este instalat; manifestul nu a fost semnat
+lipsește certificatul (--cert); manifestul nu a fost semnat	lipsește certificatul (--cert); manifestul nu a fost semnat
+există deja: {}	există deja: {}
+c2patool a eșuat: {}	c2patool a eșuat: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	pasul de eșantionare trebuie să fie cel puțin 0,1 secunde
+ffmpeg nu a putut citi clipul	ffmpeg nu a putut citi clipul
+clipul nu are cadre de eșantionat	clipul nu are cadre de eșantionat
+amprenta nu poate fi citită	amprenta nu poate fi citită
+nu există pași pentru demo	nu există pași pentru demo
+Apăsați pe locul potrivit din imagine.	Apăsați pe locul potrivit din imagine.
+Am făcut	Am făcut
+Greșeli: %1	Greșeli: %1
+Terminat. Greșeli: %1 din %2 pași	Terminat. Greșeli: %1 din %2 pași
+Pasul %1 din %2	Pasul %1 din %2
+ghidul nu există: {}	ghidul nu există: {}
+fișierul nu poate fi citit	fișierul nu poate fi citit
+lipsește argumentul {}	lipsește argumentul {}
+ghidul respectă politica	ghidul respectă politica
+unealtă necunoscută: {}	unealtă necunoscută: {}
+regulă de pronunție nevalidă la linia {}: {}	regulă de pronunție nevalidă la linia {}: {}
+istoricul ghidului nu poate fi citit	istoricul ghidului nu poate fi citit
+istoricul este stricat la versiunea {}; nu adaug peste el	istoricul este stricat la versiunea {}; nu adaug peste el
+ghidul nu s-a schimbat față de ultima versiune	ghidul nu s-a schimbat față de ultima versiune

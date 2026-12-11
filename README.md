@@ -67,6 +67,7 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 - **Încă opt**: `bundle` (pachet cu lista a ce nu s-a făcut), `ramp` (viteză adaptivă), `seal` + `verify-chain` (lanț de blocuri semnat), `guide --check` (ghid verificat pe ecran viu), `describe` și `narrate` (descriere WebVTT și voce locală), curba de reținere în `stats`, `record-safe` (acoperire la sursă, Linux/X11). Limite în CHANGELOG.
 - **Încă opt (a treia rundă)**: `guide --check --junit`, `verifica.html` în pachet, `audit-redact`, `guide-diff`, `anchor` / `verify-anchor` (RFC 3161), `dub` (subtitrări și voce în mai multe limbi), `record-safe --seif` + `restore-safe`, `guide-branch` (ghid interactiv cu ramuri). Limite în CHANGELOG.
 - **Încă opt (a patra rundă)**: `guide-quiz`, `guide-policy`, `audio-description`, `guide-scorm`, `guide-track` + `heatmap`, `guide --check --raport` + `guide-heal`, `cosign-key` / `cosign` / `verify-cosign`; butoane în GUI pentru ele (fără `heatmap`). Limite în CHANGELOG.
+- **Încă opt (a cincea rundă)**: `--pronuntie`, `guide-hotspot`, `guide-versions`, `guide-access`, `c2pa-manifest`, `fingerprint` + `match-copy`, `mcp`, `coach`; butoane în GUI pentru demo și amprentă. Limite în CHANGELOG.
 
 ### Limbi (alpha.5)
 

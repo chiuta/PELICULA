@@ -661,3 +661,50 @@ fișierul s-a schimbat după aprobări	файл змінився після сх
 {} aprobări respinse (stricate sau de la chei neîncrezute)	відхилено схвалень: {} (пошкоджені або від недовірених ключів)
 sunt {} aprobări valide, se cer cel puțin {}	дійсних схвалень: {}, потрібно щонайменше {}
 prag atins: {} aprobări valide din {} cerute	поріг досягнуто: дійсних схвалень {} із потрібних {}
+{} pași interactivi	{} інтерактивних кроків
+manifest nesemnat: {}	непідписаний маніфест: {}
+semnat cu c2patool; verificați rezultatul cu c2patool înainte de a-l distribui	підписано за допомогою c2patool; перед поширенням перевірте результат через c2patool
+semnătura amprentei {} nu este validă; o recalculez	підпис відбитка {} недійсний; перераховую його
+{} din {} cadre informative ale originalului se regăsesc în copie ({}%), decalaj {} s	{} із {} інформативних кадрів оригіналу знайдено в копії ({}%), зсув {} с
+prea puține cadre cu conținut ({}): ecranele aproape goale sau cu puțin text nu pot fi deosebite după amprentă; nu pot decide	замало кадрів зі вмістом ({}): майже порожні екрани або екрани з малою кількістю тексту не розрізнити за відбитком; ухвалити рішення неможливо
+probabil o copie; este un indiciu, nu o dovadă	імовірно, копія; це підказка, а не доказ
+nu pare o copie (sub {}% sau sub {} cadre potrivite)	не схоже на копію (нижче {}% або менше ніж {} збіжних кадрів)
+niciun pas nu are etichetă citită de pe ecran; ghidul în direct nu poate urmări nimic	жоден крок не має мітки, прочитаної з екрана; живому посібнику нічого відстежувати
+urmăresc {} pași după ce se vede pe ecran; opriți cu Ctrl+C	відстежую {} кроків за тим, що видно на екрані; зупиніть за допомогою Ctrl+C
+[{}/{}] {}	[{}/{}] {}
+ghidul s-a încheiat	посібник завершено
+{} lipsuri de accesibilitate	{} прогалин у доступності
+nicio lipsă structurală de accesibilitate	структурних прогалин у доступності немає
+versiunea {} salvată ({} pași)	версію {} збережено ({} кроків)
+lanțul este stricat la versiunea {}	ланцюжок порушено на версії {}
+lanțul de versiuni este întreg ({} versiuni)	ланцюжок версій цілий ({} версій)
+versiunea {} nu există	версії {} не існує
+versiunea {} marcată ca publicată	версію {} позначено як опубліковану
+lipsește atributul lang pe <html>	на <html> відсутній атрибут lang
+lipsește titlul paginii (<title>)	відсутній заголовок сторінки (<title>)
+lipsește titlul principal (<h1>)	відсутній головний заголовок (<h1>)
+lipsește meta viewport (pagina nu se adaptează pe telefon)	відсутній мета-тег viewport (сторінка не пристосовується до телефонів)
+imaginea {} nu are text alternativ (alt)	зображення {} не має альтернативного тексту (alt)
+c2patool nu este instalat; manifestul nu a fost semnat	c2patool не встановлено; маніфест не підписано
+lipsește certificatul (--cert); manifestul nu a fost semnat	відсутній сертифікат (--cert); маніфест не підписано
+există deja: {}	уже існує: {}
+c2patool a eșuat: {}	c2patool завершився помилкою: {}
+pasul de eșantionare trebuie să fie cel puțin 0,1 secunde	крок вибірки має бути не меншим за 0,1 секунди
+ffmpeg nu a putut citi clipul	ffmpeg не зміг прочитати кліп
+clipul nu are cadre de eșantionat	у кліпі немає кадрів для вибірки
+amprenta nu poate fi citită	відбиток неможливо прочитати
+nu există pași pentru demo	немає кроків для демо
+Apăsați pe locul potrivit din imagine.	Клацніть потрібне місце на зображенні.
+Am făcut	Зроблено
+Greșeli: %1	Помилки: %1
+Terminat. Greșeli: %1 din %2 pași	Завершено. Помилки: %1 із %2 кроків
+Pasul %1 din %2	Крок %1 із %2
+ghidul nu există: {}	посібника не існує: {}
+fișierul nu poate fi citit	файл неможливо прочитати
+lipsește argumentul {}	бракує аргументу {}
+ghidul respectă politica	посібник відповідає політиці
+unealtă necunoscută: {}	невідомий інструмент: {}
+regulă de pronunție nevalidă la linia {}: {}	недійсне правило вимови в рядку {}: {}
+istoricul ghidului nu poate fi citit	історію посібника неможливо прочитати
+istoricul este stricat la versiunea {}; nu adaug peste el	історію порушено на версії {}; нічого не додаю поверх
+ghidul nu s-a schimbat față de ultima versiune	посібник не змінювався з останньої версії
