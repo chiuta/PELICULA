@@ -1155,6 +1155,43 @@ impl App {
                                 finish_job(&s, pelicula_core::search::index_path(&p))
                             });
                         }
+                        if item.kind == ItemKind::Video && ui.button(t("ramp_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                let actions: Vec<f64> = pelicula_input::load(&p.with_extension("evenimente.json"))
+                                    .map(|ev| {
+                                        ev.iter()
+                                            .filter(|e| !matches!(e.kind, pelicula_input::InputKind::Move { .. }))
+                                            .map(|e| e.t_ms as f64 / 1000.0)
+                                            .collect()
+                                    })
+                                    .unwrap_or_default();
+                                let r = pelicula_core::ramp::run(&ffmpeg::locate(&s)?, &p, &actions, 2.0, 4.0)?;
+                                match r.dst {
+                                    Some(d) => finish_job(&s, d),
+                                    None => anyhow::bail!("{}", pelicula_core::tr!("nu am găsit porțiuni nemișcate de accelerat")),
+                                }
+                            });
+                        }
+                        if ui.button(t("seal_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || finish_job(&s, pelicula_core::chain::seal(&p, pelicula_core::chain::DEFAULT_BLOCK)?));
+                        }
+                        if item.kind == ItemKind::Video && ui.button(t("describe_btn")).clicked() {
+                            let (s, p) = (self.s.clone(), path.clone());
+                            self.run_job(ctx, move || {
+                                let ff = ffmpeg::locate(&s)?;
+                                let idx = pelicula_core::search::build(&ff, &p, 2.0, &[])?;
+                                let cues = pelicula_core::describe::cues(&idx.frames, &[]);
+                                if cues.is_empty() {
+                                    anyhow::bail!("{}", pelicula_core::tr!("nu am găsit nimic de descris"));
+                                }
+                                let vtt = post::derived(&p, "descriere", "vtt");
+                                let dur = pelicula_core::ffmpeg::probe_duration(&ff, &p).unwrap_or(0.0);
+                                pelicula_core::config::write_atomic(&vtt, pelicula_core::describe::webvtt(&cues, dur).as_bytes())?;
+                                finish_job(&s, vtt)
+                            });
+                        }
                         if ui.button(t("sign_btn")).clicked() {
                             let (s, p) = (self.s.clone(), path.clone());
                             self.run_job(ctx, move || finish_job(&s, pelicula_core::provenance::sign(&p, &[])?));

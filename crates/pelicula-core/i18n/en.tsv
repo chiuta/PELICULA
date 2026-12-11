@@ -208,3 +208,6 @@ guide_btn	Guide
 index_btn	Index
 sign_btn	Sign
 deny_windows	Blocked windows (comma-separated)
+ramp_btn	Adaptive speed
+seal_btn	Seal
+describe_btn	Describe
