@@ -494,64 +494,64 @@ transfer încheiat	η μεταφορά ολοκληρώθηκε
 oferta a expirat fără transfer	η προσφορά έληξε χωρίς μεταφορά
 releul a refuzat oferta (id deja folosit sau releu plin)	ο αναμεταδότης απέρριψε την προσφορά (το αναγνωριστικό χρησιμοποιείται ήδη ή ο αναμεταδότης είναι γεμάτος)
 Releu pe portul {} (Ctrl+C îl oprește).	Αναμεταδότης στη θύρα {} (το Ctrl+C τον σταματά).
-lipsește afișajul X11 (--display sau $DISPLAY)	X11 display missing (--display or $DISPLAY)
-pasul {}: așteptam „{}”, am găsit „{}”	step {}: expected "{}", found "{}"
-nimic	nothing
-ghidul nu mai corespunde interfeței ({} abatere)	the guide no longer matches the interface ({} deviation)
-ghid verificat: {} pași potriviți, {} clicuri redate	guide checked: {} steps matched, {} clicks replayed
-{} porțiuni accelerate: {} s → {} s	{} sped-up parts: {} s → {} s
-nu am găsit porțiuni nemișcate de accelerat	no still parts found to speed up
-dimensiune invalidă „{}”; forma este LĂȚIMExÎNĂLȚIME	invalid size "{}"; the form is WIDTHxHEIGHT
-Înregistrez cu acoperire la sursă (întârziere de câteva secunde). Ctrl+C oprește.	Recording with redaction at the source (a few seconds of delay). Ctrl+C stops.
-{} cadre, {} zone acoperite, {} cadre complet negre	{} frames, {} zones covered, {} fully black frames
-acoperirea datelor sensibile	covering sensitive data
-nu s-a cerut (--redact): clipul poate conține date sensibile	not requested (--redact): the clip may contain sensitive data
-cale invalidă	invalid path
-clipul	the clip
-ghid pas cu pas	step-by-step guide
-etichetele pașilor	step labels
-tesseract lipsește	tesseract is missing
-indexul textului de pe ecran	index of the on-screen text
-descrierea (WebVTT)	description (WebVTT)
-nu am găsit nimic de descris	nothing found to describe
-transcrierea	the transcript
-împachetat cu pelicula bundle	packaged with pelicula bundle
-proveniența semnată	signed provenance
-lanțul de blocuri semnat	signed block chain
-omis: {} ({})	omitted: {} ({})
-nu am găsit nimic de descris (fără text pe ecran și fără clicuri)	nothing found to describe (no on-screen text and no clicks)
-{} replici de descriere	{} description cues
-{} replici citite	{} cues read aloud
-intact: {} blocuri, lanțul semnat se potrivește	intact: {} blocks, the signed chain matches
-lanț rupt: primul bloc diferit este {} (de la octetul {})	broken chain: the first differing block is {} (from byte {})
-lungime schimbată: sigilat {} octeți, acum {}	length changed: sealed {} bytes, now {}
-jurnalul înlănțuit a fost alterat sau nu este valid	the chained journal was altered or is not valid
-Curba de reținere (intervale de {} s, {} vizionări):	Retention curve (intervals of {} s, {} views):
-curba de reținere apare de la {} vizionări (sub prag nu se arată)	the retention curve appears from {} views (below that it is not shown)
-Pachet PELICULA: {}	PELICULA bundle: {}
-Nimic omis: toți pașii s-au făcut.	Nothing omitted: all steps were done.
-ATENȚIE, ce NU s-a făcut:	WARNING, what was NOT done:
-Conținut:	Contents:
-dimensiunea blocului trebuie să fie între 4 KiB și 64 MiB	the block size must be between 4 KiB and 64 MiB
-fișierul este gol	the file is empty
-nu pot citi {}: {}	cannot read {}: {}
-jurnalul înlănțuit nu este valid	the chained journal is not valid
-Pe ecran: {}	On screen: {}
-Ecranul se schimbă complet: {}	The screen changes completely: {}
-Text nou: {}	New text: {}
-Clic la {}% din lățime, {}% din înălțime	Click at {}% of the width, {}% of the height
-Clic dreapta la {}% din lățime, {}% din înălțime	Right-click at {}% of the width, {}% of the height
-Se apasă {}	Pressing {}
-verificarea cere tesseract (OCR), care nu este instalat	the check needs tesseract (OCR), which is not installed
-motorul de voce nu are voce pentru limba „{}”	the voice engine has no voice for the language "{}"
-replică goală	empty line
-motorul de voce a eșuat: {}	the voice engine failed: {}
-nu găsesc un motor de voce local (espeak-ng, espeak sau `say`); instalați unul	no local voice engine found (espeak-ng, espeak or `say`); install one
-nu am nicio replică de citit	there is no line to read
-factorul de accelerare trebuie să fie între 1,5 și 16	the speed-up factor must be between 1.5 and 16
-pauza minimă trebuie să fie între 0,5 și 600 de secunde	the minimum pause must be between 0.5 and 600 seconds
-cadru de dimensiune greșită	frame of the wrong size
-tesseract a eșuat	tesseract failed
-tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	tesseract is not installed; without it nothing can be covered, so I am not recording
-fps trebuie să fie între 1 și 30	fps must be between 1 and 30
-codificarea a eșuat sau nu s-a captat niciun cadru	encoding failed or no frame was captured
+lipsește afișajul X11 (--display sau $DISPLAY)	λείπει η οθόνη X11 (--display ή $DISPLAY)
+pasul {}: așteptam „{}”, am găsit „{}”	βήμα {}: αναμενόταν «{}», βρέθηκε «{}»
+nimic	τίποτα
+ghidul nu mai corespunde interfeței ({} abatere)	ο οδηγός δεν αντιστοιχεί πια στη διεπαφή ({} απόκλιση)
+ghid verificat: {} pași potriviți, {} clicuri redate	ο οδηγός επαληθεύτηκε: ταιριάζουν {} βήματα, αναπαράχθηκαν {} κλικ
+{} porțiuni accelerate: {} s → {} s	{} επιταχυνόμενα τμήματα: {} δ → {} δ
+nu am găsit porțiuni nemișcate de accelerat	δεν βρέθηκαν ακίνητα τμήματα προς επιτάχυνση
+dimensiune invalidă „{}”; forma este LĂȚIMExÎNĂLȚIME	μη έγκυρο μέγεθος «{}»· η μορφή είναι ΠΛΑΤΟΣxΥΨΟΣ
+Înregistrez cu acoperire la sursă (întârziere de câteva secunde). Ctrl+C oprește.	Εγγραφή με απόκρυψη στην πηγή (καθυστέρηση λίγων δευτερολέπτων). Το Ctrl+C σταματά.
+{} cadre, {} zone acoperite, {} cadre complet negre	{} καρέ, {} ζώνες καλύφθηκαν, {} εντελώς μαύρα καρέ
+acoperirea datelor sensibile	απόκρυψη ευαίσθητων δεδομένων
+nu s-a cerut (--redact): clipul poate conține date sensibile	δεν ζητήθηκε (--redact): το βίντεο μπορεί να περιέχει ευαίσθητα δεδομένα
+cale invalidă	μη έγκυρη διαδρομή
+clipul	το βίντεο
+ghid pas cu pas	οδηγός βήμα προς βήμα
+etichetele pașilor	ετικέτες βημάτων
+tesseract lipsește	λείπει το tesseract
+indexul textului de pe ecran	ευρετήριο του κειμένου της οθόνης
+descrierea (WebVTT)	περιγραφή (WebVTT)
+nu am găsit nimic de descris	δεν βρέθηκε τίποτα προς περιγραφή
+transcrierea	η απομαγνητοφώνηση
+împachetat cu pelicula bundle	πακεταρίστηκε με pelicula bundle
+proveniența semnată	υπογεγραμμένη προέλευση
+lanțul de blocuri semnat	υπογεγραμμένη αλυσίδα μπλοκ
+omis: {} ({})	παραλείφθηκε: {} ({})
+nu am găsit nimic de descris (fără text pe ecran și fără clicuri)	δεν βρέθηκε τίποτα προς περιγραφή (ούτε κείμενο στην οθόνη ούτε κλικ)
+{} replici de descriere	{} γραμμές περιγραφής
+{} replici citite	{} γραμμές διαβάστηκαν
+intact: {} blocuri, lanțul semnat se potrivește	άθικτο: {} μπλοκ, η υπογεγραμμένη αλυσίδα ταιριάζει
+lanț rupt: primul bloc diferit este {} (de la octetul {})	σπασμένη αλυσίδα: το πρώτο διαφορετικό μπλοκ είναι το {} (από το byte {})
+lungime schimbată: sigilat {} octeți, acum {}	το μήκος άλλαξε: σφραγίστηκαν {} byte, τώρα {}
+jurnalul înlănțuit a fost alterat sau nu este valid	το αλυσιδωτό ημερολόγιο τροποποιήθηκε ή δεν είναι έγκυρο
+Curba de reținere (intervale de {} s, {} vizionări):	Καμπύλη διατήρησης (διαστήματα {} δ, {} προβολές):
+curba de reținere apare de la {} vizionări (sub prag nu se arată)	η καμπύλη διατήρησης εμφανίζεται από {} προβολές (κάτω από αυτό δεν εμφανίζεται)
+Pachet PELICULA: {}	Πακέτο PELICULA: {}
+Nimic omis: toți pașii s-au făcut.	Δεν παραλείφθηκε τίποτα: έγιναν όλα τα βήματα.
+ATENȚIE, ce NU s-a făcut:	ΠΡΟΣΟΧΗ, τι ΔΕΝ έγινε:
+Conținut:	Περιεχόμενο:
+dimensiunea blocului trebuie să fie între 4 KiB și 64 MiB	το μέγεθος του μπλοκ πρέπει να είναι από 4 KiB έως 64 MiB
+fișierul este gol	το αρχείο είναι κενό
+nu pot citi {}: {}	δεν είναι δυνατή η ανάγνωση του {}: {}
+jurnalul înlănțuit nu este valid	το αλυσιδωτό ημερολόγιο δεν είναι έγκυρο
+Pe ecran: {}	Στην οθόνη: {}
+Ecranul se schimbă complet: {}	Η οθόνη αλλάζει εντελώς: {}
+Text nou: {}	Νέο κείμενο: {}
+Clic la {}% din lățime, {}% din înălțime	Κλικ στο {}% του πλάτους, {}% του ύψους
+Clic dreapta la {}% din lățime, {}% din înălțime	Δεξί κλικ στο {}% του πλάτους, {}% του ύψους
+Se apasă {}	Πατιέται το {}
+verificarea cere tesseract (OCR), care nu este instalat	ο έλεγχος απαιτεί tesseract (OCR), που δεν είναι εγκατεστημένο
+motorul de voce nu are voce pentru limba „{}”	η μηχανή φωνής δεν έχει φωνή για τη γλώσσα «{}»
+replică goală	κενή γραμμή
+motorul de voce a eșuat: {}	η μηχανή φωνής απέτυχε: {}
+nu găsesc un motor de voce local (espeak-ng, espeak sau `say`); instalați unul	δεν βρέθηκε τοπική μηχανή φωνής (espeak-ng, espeak ή `say`)· εγκαταστήστε μία
+nu am nicio replică de citit	δεν υπάρχει γραμμή προς ανάγνωση
+factorul de accelerare trebuie să fie între 1,5 și 16	ο συντελεστής επιτάχυνσης πρέπει να είναι από 1,5 έως 16
+pauza minimă trebuie să fie între 0,5 și 600 de secunde	η ελάχιστη παύση πρέπει να είναι από 0,5 έως 600 δευτερόλεπτα
+cadru de dimensiune greșită	καρέ λάθος μεγέθους
+tesseract a eșuat	το tesseract απέτυχε
+tesseract nu este instalat; fără el nu se poate acoperi nimic, deci nu înregistrez	το tesseract δεν είναι εγκατεστημένο· χωρίς αυτό δεν μπορεί να καλυφθεί τίποτα, γι' αυτό δεν εγγράφω
+fps trebuie să fie între 1 și 30	τα fps πρέπει να είναι από 1 έως 30
+codificarea a eșuat sau nu s-a captat niciun cadru	η κωδικοποίηση απέτυχε ή δεν καταγράφηκε κανένα καρέ

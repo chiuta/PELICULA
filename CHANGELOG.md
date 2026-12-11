@@ -11,7 +11,7 @@
   - `pelicula narrate`: pașii ghidului citiți cu un motor de voce local (espeak-ng, espeak, `say`) și amestecați în clip; refuză limbile fără voce (rmy, crh, yi, rue). **Conducta a rulat doar cu un ciot de probă în loc de voce reală**: în mediul de test nu există niciun motor TTS.
   - Curba de reținere în `pelicula stats` (intervale de 10 s, doar de la 5 vizionări). Serverul avea deja vizionări și vizitatori; se adaugă intervalele redate.
   - `pelicula record-safe`: captură X11 în memorie, OCR pe eșantioane, zone sensibile înnegrite înainte de codificare; cadrele brute nu ating discul (imaginile ajung la tesseract pe stdin). Reduce riscul, nu îl elimină: text care apare între două eșantioane (~0,6 s la 5 fps) sau pe care OCR nu-l citește scapă; fără sunet; doar Linux/X11. Cu OCR rămas în urmă, cadrele ies complet negre. Verificat pe Xvfb: e-mailul nu se mai citește în clip, meniul rămâne.
-  - Mesajele noi (61) sunt traduse în română, engleză, franceză, germană, spaniolă, italiană și portugheză; **în celelalte 20 de limbi apar în engleză** până vor fi traduse.
+  - Mesajele noi (61) sunt traduse în toate cele 27 de limbi (traduceri automate; cele mai slabe rămân rmy, crh, yi, rue, eo, la).
 - **Opt funcții noi** (din recenzia comparativă):
   - `compact --score N` / `--crf N`: alege CRF-ul cel mai mare care atinge scorul pe 1–3 fragmente (căutare binară). **Verificat doar cu SSIM**: FFmpeg-ul din mediul de test nu are libvmaf, deci calea VMAF nu a rulat niciodată; fără libvmaf se folosește SSIM și se avertizează.
   - `record --deny-window TEXT` (și `deny_windows` în setări): pune înregistrarea în pauză cât fereastra activă conține textul (titlu sau clasă) și o reia singură. Verificat pe X11 (Xvfb); codul pentru Windows și macOS nu a fost rulat.
