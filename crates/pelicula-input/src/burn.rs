@@ -99,7 +99,9 @@ mod tests {
     fn programul_simplu_ramane_pentru_path() {
         assert_eq!(resolve_program(Path::new("ffmpeg")).unwrap(), Path::new("ffmpeg"));
         assert!(resolve_program(Path::new("bin/ffmpeg")).unwrap().is_absolute());
-        assert_eq!(resolve_program(Path::new("/usr/bin/ffmpeg")).unwrap(), Path::new("/usr/bin/ffmpeg"));
+        // pe Windows `/usr/bin/…` nu e absolută (lipsește litera de unitate)
+        let abs = std::env::temp_dir().join("ffmpeg");
+        assert_eq!(resolve_program(&abs).unwrap(), abs);
     }
 
     #[test]
