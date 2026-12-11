@@ -392,6 +392,14 @@ enum Cmd {
         host: Option<std::net::IpAddr>,
         #[arg(long, default_value_t = 0)]
         port: u16,
+        /// Oferă printr-un releu (adresă:port) în loc să deschidă un port aici
+        #[arg(long)]
+        relay: Option<std::net::SocketAddr>,
+    },
+    /// Pornește un releu pentru bilete (pentru părți fără port deschis); vede doar octeți criptați
+    Relay {
+        #[arg(long, default_value_t = 7878)]
+        port: u16,
     },
     /// Descarcă un fișier cu un bilet primit de la `pelicula ticket`
     Fetch {
@@ -1444,16 +1452,24 @@ fn run() -> Result<()> {
                 Verdict::BadManifest => bail!("{}", tr!("manifestul a fost alterat sau nu este valid")),
             }
         }
-        Cmd::Ticket { item, minutes, host, port } => {
+        Cmd::Ticket { item, minutes, host, port, relay } => {
             let src = resolve_item(&item)?;
-            let o = pelicula_core::ticket::offer(&src, host, port)?;
+            let o = match relay {
+                Some(r) => pelicula_core::ticket::offer_via_relay(&src, r)?,
+                None => pelicula_core::ticket::offer(&src, host, port)?,
+            };
             println!("{}", o.ticket.render());
-            eprintln!("{}", tr!("Oferta e deschisă {} min, pentru o singură descărcare. Transferul e criptat. Ctrl+C o închide.", minutes.clamp(1, 240)));
+            eprintln!("{}", tr!("Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.", minutes.clamp(1, 240)));
             if o.serve(std::time::Duration::from_secs(minutes.clamp(1, 240) * 60))? {
                 eprintln!("{}", tr!("transfer încheiat"));
             } else {
                 eprintln!("{}", tr!("oferta a expirat fără transfer"));
             }
+        }
+        Cmd::Relay { port } => {
+            let l = std::net::TcpListener::bind(("0.0.0.0", port))?;
+            eprintln!("{}", tr!("Releu pe portul {} (Ctrl+C îl oprește).", l.local_addr()?.port()));
+            pelicula_core::relay::run(l, None)?;
         }
         Cmd::Fetch { ticket, dest, name } => {
             let t = pelicula_core::ticket::Ticket::parse(&ticket)?;

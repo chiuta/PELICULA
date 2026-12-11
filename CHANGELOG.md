@@ -10,7 +10,7 @@
   - `pelicula index` + `find`: căutare în textul de pe ecran al clipurilor (OCR); cuvintele sensibile nu intră în index.
   - `zoom --voice`: apropie și la „aici”, „look here” etc. din narațiune.
   - `pelicula sign` / `verify`: amprentă SHA-256 și pași declarați, semnate Ed25519 cu o cheie locală. **Nu este C2PA** și nu dovedește autorul.
-  - `pelicula ticket` / `fetch`: transfer direct, o singură descărcare, cu amprentă verificată. Criptat (ChaCha20-Poly1305, cheie din secretul biletului); fără NAT traversal.
+  - `pelicula ticket` / `fetch`: transfer direct, o singură descărcare, cu amprentă verificată. Criptat (ChaCha20-Poly1305, cheie din secretul biletului). `pelicula relay` + `ticket --relay ADRESĂ:PORT` pentru părți fără port deschis: releul vede doar octeți criptați; nu există hole punching și niciun releu public, releul trebuie pornit de cineva pe o adresă accesibilă (verificat doar local, între procese pe aceeași mașină).
   Interfața grafică: butoane „Ghid”, „Indexează”, „Semnează” și câmpul „Ferestre interzise” în Setări (compilate și testate prin teste de paritate; butoanele nu au fost apăsate într-o sesiune grafică reală).
   Mesajele noi sunt traduse în toate cele 27 de limbi (AI-asistat, fără verificare nativă).
 

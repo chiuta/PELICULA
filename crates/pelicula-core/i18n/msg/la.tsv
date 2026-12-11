@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	manifestum mutatum est aut validum n
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Oblatio {} min aperta, ad unam tantum descarcationem. Ctrl+C eam claudit.
 transfer încheiat	translatio perfecta
 oferta a expirat fără transfer	oblatio sine translatione exspiravit
+releul a refuzat oferta (id deja folosit sau releu plin)	relais oblationem recusavit (id iam usum aut relais plenum)
+Releu pe portul {} (Ctrl+C îl oprește).	Relais in porta {} (Ctrl+C eum sistit).

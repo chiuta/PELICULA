@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	маніфест ся змінив �
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Понука отворена {} хв, на єдно звантажіня. Ctrl+C ю затварят.
 transfer încheiat	передача скінчена
 oferta a expirat fără transfer	понука выпрала без передачі
+releul a refuzat oferta (id deja folosit sau releu plin)	ретранслятор одкинув понуку (ідентіфікатор уж є або ретранслятор повный)
+Releu pe portul {} (Ctrl+C îl oprește).	Ретранслятор на порту {} (Ctrl+C го затварят).

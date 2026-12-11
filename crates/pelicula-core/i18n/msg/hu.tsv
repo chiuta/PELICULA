@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	a jegyzéket módosították, vagy �
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Az ajánlat {} percig nyitva áll, egyetlen letöltésre. A Ctrl+C bezárja.
 transfer încheiat	az átvitel befejeződött
 oferta a expirat fără transfer	az ajánlat átvitel nélkül lejárt
+releul a refuzat oferta (id deja folosit sau releu plin)	a közvetítő elutasította az ajánlatot (az azonosító foglalt vagy a közvetítő tele van)
+Releu pe portul {} (Ctrl+C îl oprește).	Közvetítő a(z) {} porton (a Ctrl+C leállítja).

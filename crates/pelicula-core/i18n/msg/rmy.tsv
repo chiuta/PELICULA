@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	o manifesto si paruvdo vaj na lačho
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	I oferta si putardi {} minute, pala jekh descărcare. Ctrl+C phandel la.
 transfer încheiat	transfer agorisardo
 oferta a expirat fără transfer	i oferta agorisardas bi transfer
+releul a refuzat oferta (id deja folosit sau releu plin)	o relei na lija i ofertă (o id si dejă phandlo vaj o relei si pherdo)
+Releu pe portul {} (Ctrl+C îl oprește).	Relei pe porta {} (Ctrl+C ačhavel les).

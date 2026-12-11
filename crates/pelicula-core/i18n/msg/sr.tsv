@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	манифест је измењен
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Понуда је отворена {} мин, за једно преузимање. Ctrl+C је затвара.
 transfer încheiat	пренос завршен
 oferta a expirat fără transfer	понуда је истекла без преноса
+releul a refuzat oferta (id deja folosit sau releu plin)	релеј је одбио понуду (идентификатор је већ у употреби или је релеј пун)
+Releu pe portul {} (Ctrl+C îl oprește).	Релеј на порту {} (Ctrl+C га зауставља).

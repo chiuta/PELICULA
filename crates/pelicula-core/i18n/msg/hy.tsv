@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	մանիֆեստը փոփոխվել 
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Առաջարկը բաց է {} րոպե, մեկ ներբեռնման համար։ Ctrl+C-ն փակում է այն։
 transfer încheiat	փոխանցումն ավարտվեց
 oferta a expirat fără transfer	առաջարկը ժամկետանց եղավ առանց փոխանցման
+releul a refuzat oferta (id deja folosit sau releu plin)	ռելեն մերժեց առաջարկը (նույնացուցիչն արդեն օգտագործվում է կամ ռելեն լի է)
+Releu pe portul {} (Ctrl+C îl oprește).	Ռելե {} պորտում (Ctrl+C-ն կանգնեցնում է այն)։

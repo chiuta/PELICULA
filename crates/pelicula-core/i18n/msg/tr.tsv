@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	bildirim değiştirilmiş veya geçe
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Teklif {} dk açık, tek indirme için. Ctrl+C kapatır.
 transfer încheiat	aktarım tamamlandı
 oferta a expirat fără transfer	teklif aktarım olmadan zaman aşımına uğradı
+releul a refuzat oferta (id deja folosit sau releu plin)	aktarıcı teklifi reddetti (kimlik zaten kullanımda veya aktarıcı dolu)
+Releu pe portul {} (Ctrl+C îl oprește).	Aktarıcı {} bağlantı noktasında (Ctrl+C durdurur).

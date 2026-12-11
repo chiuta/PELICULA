@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	la manifesto estis ŝanĝita aŭ ne 
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Oferto malfermita {} min, por unu elŝuto. Ctrl+C fermas ĝin.
 transfer încheiat	transigo finita
 oferta a expirat fără transfer	la oferto eksvalidiĝis sen transigo
+releul a refuzat oferta (id deja folosit sau releu plin)	la relajso rifuzis la oferton (id jam uzata aŭ relajso plena)
+Releu pe portul {} (Ctrl+C îl oprește).	Relajso ĉe pordo {} (Ctrl+C haltigas ĝin).

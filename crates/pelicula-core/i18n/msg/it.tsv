@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	il manifesto è stato alterato o non
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Offerta aperta per {} min, per un solo download. Ctrl+C la chiude.
 transfer încheiat	trasferimento completato
 oferta a expirat fără transfer	l'offerta è scaduta senza trasferimento
+releul a refuzat oferta (id deja folosit sau releu plin)	il relay ha rifiutato l'offerta (id già in uso o relay pieno)
+Releu pe portul {} (Ctrl+C îl oprește).	Relay sulla porta {} (Ctrl+C lo ferma).

@@ -6,8 +6,10 @@
 //!
 //! Transferul este criptat (ChaCha20-Poly1305, bucăți de 64 KiB cu nonce numărat) cu o cheie derivată din secretul din
 //! bilet, care nu trece niciodată prin rețea: cine ascultă rețeaua nu vede fișierul, dar cine are biletul îl poate
-//! descărca. Limite, spuse deschis: NU traversează NAT și nu folosește relee; merge în aceeași rețea locală sau cu un
-//! port deschis/redirecționat. Nu ascunde faptul că are loc un transfer. Integritatea e verificată: amprenta SHA-256 din bilet
+//! descărca. Direct, merge în aceeași rețea locală sau cu un port deschis/redirecționat. Dacă niciuna dintre părți nu poate primi
+//! conexiuni (NAT), biletul se poate oferi printr-un releu propriu (`pelicula relay`, bilet `pelicula+relay://`):
+//! releul vede doar octeți criptați. Nu există hole punching și nu există un releu public; releul trebuie pornit de
+//! cineva, pe o adresă accesibilă. Nu se ascunde faptul că are loc un transfer. Integritatea e verificată: amprenta SHA-256 din bilet
 //! trebuie să coincidă cu fișierul primit, altfel fișierul se șterge. Cine are biletul poate descărca fișierul o dată.
 
 use crate::tr;
@@ -40,23 +42,33 @@ pub struct Ticket {
     /// Secretul din bilet (32 de octeți, hex): din el se derivă jetonul trimis și cheia de criptare, care nu se trimite.
     pub token: String,
     pub sha256: String,
+    /// `true`: `addr` este un releu (`pelicula relay`), nu calculatorul care oferă fișierul.
+    pub relay: bool,
 }
 
 impl Ticket {
     fn proof(&self) -> String {
         derive("jeton", &self.token).iter().map(|b| format!("{b:02x}")).collect()
     }
+    /// Identificatorul de împerechere la releu: derivat din secret, dar fără să îl dezvăluie.
+    fn rendezvous(&self) -> String {
+        derive("releu", &self.token)[..16].iter().map(|b| format!("{b:02x}")).collect()
+    }
     fn cipher(&self) -> ChaCha20Poly1305 {
         ChaCha20Poly1305::new(Key::from_slice(&derive("cheie", &self.token)))
     }
 
     pub fn render(&self) -> String {
-        format!("pelicula://{}/{}#{}", self.addr, self.token, self.sha256)
+        format!("{}://{}/{}#{}", if self.relay { "pelicula+relay" } else { "pelicula" }, self.addr, self.token, self.sha256)
     }
 
     pub fn parse(s: &str) -> Result<Ticket> {
         let bad = || anyhow!("{}", tr!("bilet invalid; forma este pelicula://adresă:port/jeton#amprentă"));
-        let rest = s.trim().strip_prefix("pelicula://").ok_or_else(bad)?;
+        let s = s.trim();
+        let (relay, rest) = match s.strip_prefix("pelicula+relay://") {
+            Some(r) => (true, r),
+            None => (false, s.strip_prefix("pelicula://").ok_or_else(bad)?),
+        };
         let (addr, rest) = rest.split_once('/').ok_or_else(bad)?;
         let (token, sha) = rest.split_once('#').ok_or_else(bad)?;
         let addr: SocketAddr = addr.parse().map_err(|_| bad())?;
@@ -64,7 +76,7 @@ impl Ticket {
         if !hex(token, 64) || !hex(sha, 64) {
             return Err(bad());
         }
-        Ok(Ticket { addr, token: token.to_ascii_lowercase(), sha256: sha.to_ascii_lowercase() })
+        Ok(Ticket { addr, token: token.to_ascii_lowercase(), sha256: sha.to_ascii_lowercase(), relay })
     }
 }
 
@@ -85,6 +97,7 @@ pub struct Offer {
     pub ticket: Ticket,
     file: PathBuf,
     size: u64,
+    relay: Option<SocketAddr>,
 }
 
 /// Pregătește oferta: calculează amprenta, deschide portul (0 = oricare) și generează jetonul.
@@ -94,10 +107,70 @@ pub fn offer(file: &Path, host: Option<IpAddr>, port: u16) -> Result<Offer> {
     let listener = TcpListener::bind(SocketAddr::new(if host.is_loopback() { host } else { IpAddr::V4(Ipv4Addr::UNSPECIFIED) }, port))?;
     let addr = SocketAddr::new(host, listener.local_addr()?.port());
     listener.set_nonblocking(true)?;
-    Ok(Offer { listener, ticket: Ticket { addr, token: crate::random_hex(32), sha256 }, file: file.to_path_buf(), size })
+    Ok(Offer { listener, ticket: Ticket { addr, token: crate::random_hex(32), sha256, relay: false }, file: file.to_path_buf(), size, relay: None })
+}
+
+/// Oferă prin releu: nu deschide niciun port; se conectează în afară la `relay`.
+pub fn offer_via_relay(file: &Path, relay: SocketAddr) -> Result<Offer> {
+    let mut o = offer(file, Some(IpAddr::V4(Ipv4Addr::LOCALHOST)), 0)?;
+    o.ticket.addr = relay;
+    o.ticket.relay = true;
+    o.relay = Some(relay);
+    Ok(o)
 }
 
 impl Offer {
+    /// Tratează o conexiune: `Some(true)` transfer reușit, `Some(false)` eșuat după autentificare, `None` jeton greșit.
+    fn session(&self, s: &mut TcpStream) -> Result<Option<bool>> {
+        s.set_read_timeout(Some(Duration::from_secs(5)))?;
+        s.set_write_timeout(Some(Duration::from_secs(30)))?;
+        let mut line = String::new();
+        // Linia de salut e mărginită: nu citim mai mult de 128 de octeți.
+        if BufReader::new((&*s).take(128)).read_line(&mut line).is_err() {
+            return Ok(None);
+        }
+        let ok = line.trim().strip_prefix(MAGIC).map(str::trim).is_some_and(|t| ct_eq(t, &self.ticket.proof()));
+        if !ok {
+            let _ = s.write_all(b"NO\n");
+            return Ok(None);
+        }
+        let mut f = std::fs::File::open(&self.file)?;
+        s.write_all(format!("OK {}\n", self.size).as_bytes())?;
+        Ok(Some(self.send(&mut f, s).is_ok() && s.flush().is_ok()))
+    }
+
+    fn serve_relay(&self, relay: SocketAddr, end: Instant) -> Result<bool> {
+        let mut bad = 0;
+        while Instant::now() < end && bad < MAX_BAD {
+            let Ok(mut s) = TcpStream::connect_timeout(&relay, Duration::from_secs(10)) else {
+                std::thread::sleep(Duration::from_secs(2));
+                continue;
+            };
+            s.write_all(format!("RELAY {} OFFER\n", self.ticket.rendezvous()).as_bytes())?;
+            // Așteaptă „PAIRED”, cel mult până la expirare.
+            let left = end.saturating_duration_since(Instant::now()).max(Duration::from_secs(1));
+            s.set_read_timeout(Some(left))?;
+            let mut hello = String::new();
+            // Octet cu octet: după „PAIRED” poate sosi imediat linia de salut a descărcătorului, care nu trebuie înghițită.
+            let mut b = [0u8; 1];
+            while hello.len() < 16 && matches!(s.read(&mut b), Ok(1)) && b[0] != b'\n' {
+                hello.push(b[0] as char);
+            }
+            if hello.trim() != "PAIRED" {
+                if hello.trim() == "NO" {
+                    bail!("{}", tr!("releul a refuzat oferta (id deja folosit sau releu plin)"));
+                }
+                continue;
+            }
+            match self.session(&mut s)? {
+                Some(true) => return Ok(true),
+                Some(false) => {}
+                None => bad += 1,
+            }
+        }
+        Ok(false)
+    }
+
     fn send(&self, f: &mut std::fs::File, s: &mut TcpStream) -> Result<()> {
         let c = self.ticket.cipher();
         let mut buf = vec![0u8; CHUNK];
@@ -124,6 +197,9 @@ impl Offer {
     /// Așteaptă un descărcător cu jetonul bun, cel mult `wait`. `Ok(true)` = transfer reușit.
     pub fn serve(self, wait: Duration) -> Result<bool> {
         let end = Instant::now() + wait;
+        if let Some(relay) = self.relay {
+            return self.serve_relay(relay, end);
+        }
         let mut bad = 0;
         while Instant::now() < end && bad < MAX_BAD {
             let (mut s, _) = match self.listener.accept() {
@@ -135,25 +211,11 @@ impl Offer {
                 Err(e) => return Err(e.into()),
             };
             s.set_nonblocking(false)?;
-            s.set_read_timeout(Some(Duration::from_secs(5)))?;
-            s.set_write_timeout(Some(Duration::from_secs(30)))?;
-            let mut line = String::new();
-            // Linia de salut e mărginită: nu citim mai mult de 128 de octeți.
-            if BufReader::new((&s).take(128)).read_line(&mut line).is_err() {
-                bad += 1;
-                continue;
-            }
-            let ok = line.trim().strip_prefix(MAGIC).map(str::trim).is_some_and(|t| ct_eq(t, &self.ticket.proof()));
-            if !ok {
-                let _ = s.write_all(b"NO\n");
-                bad += 1;
-                continue;
-            }
-            let mut f = std::fs::File::open(&self.file)?;
-            s.write_all(format!("OK {}\n", self.size).as_bytes())?;
-            if self.send(&mut f, &mut s).is_ok() && s.flush().is_ok() {
+            match self.session(&mut s)? {
                 // Jetonul se consumă numai la transfer încheiat; un client căzut la jumătate poate relua.
-                return Ok(true);
+                Some(true) => return Ok(true),
+                Some(false) => {}
+                None => bad += 1,
             }
         }
         Ok(false)
@@ -169,6 +231,9 @@ pub fn fetch(ticket: &Ticket, dest: &Path, name: &str) -> Result<PathBuf> {
     let mut s =
         TcpStream::connect_timeout(&ticket.addr, Duration::from_secs(10)).map_err(|e| anyhow!("{}", tr!("nu mă pot conecta la {}: {}", ticket.addr, e)))?;
     s.set_read_timeout(Some(Duration::from_secs(30)))?;
+    if ticket.relay {
+        s.write_all(format!("RELAY {} FETCH\n", ticket.rendezvous()).as_bytes())?;
+    }
     s.write_all(format!("{MAGIC} {}\n", ticket.proof()).as_bytes())?;
     let mut r = BufReader::new(s);
     let mut head = String::new();
@@ -238,7 +303,7 @@ mod tests {
 
     #[test]
     fn ticket_text_round_trips_and_rejects_garbage() {
-        let t = Ticket { addr: "192.168.1.5:4000".parse().unwrap(), token: "a".repeat(64), sha256: "b".repeat(64) };
+        let t = Ticket { addr: "192.168.1.5:4000".parse().unwrap(), token: "a".repeat(64), sha256: "b".repeat(64), relay: false };
         assert_eq!(Ticket::parse(&t.render()).unwrap(), t);
         assert_eq!(Ticket::parse(&format!("  {}  ", t.render().to_uppercase().replace("PELICULA://", "pelicula://"))).unwrap().addr, t.addr);
         for bad in [
@@ -298,6 +363,30 @@ mod tests {
         let c = t.cipher();
         let len = u32::from_be_bytes(bad[..4].try_into().unwrap()) as usize;
         assert!(c.decrypt(Nonce::from_slice(&nonce(0)), &bad[4..4 + len]).is_err());
+    }
+
+    #[test]
+    fn transfer_through_a_relay_when_neither_side_listens() {
+        let body: Vec<u8> = (0..150_000u32).map(|i| (i % 241) as u8).collect();
+        let (d, p) = setup(&body);
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let relay = l.local_addr().unwrap();
+        let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let st = stop.clone();
+        let rh = std::thread::spawn(move || crate::relay::run(l, Some(st)).unwrap());
+        let o = offer_via_relay(&p, relay).unwrap();
+        let t = o.ticket.clone();
+        assert!(t.render().starts_with("pelicula+relay://"));
+        assert_eq!(Ticket::parse(&t.render()).unwrap(), t);
+        let h = std::thread::spawn(move || o.serve(Duration::from_secs(20)).unwrap());
+        std::thread::sleep(Duration::from_millis(300));
+        let dest = d.path().join("rx");
+        std::fs::create_dir(&dest).unwrap();
+        let got = fetch(&t, &dest, "c.mp4").unwrap();
+        assert_eq!(std::fs::read(&got).unwrap(), body);
+        assert!(h.join().unwrap());
+        stop.store(true, std::sync::atomic::Ordering::SeqCst);
+        rh.join().unwrap();
     }
 
     #[test]

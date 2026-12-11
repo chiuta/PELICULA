@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	το μανιφέστο τροποπ
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Η προσφορά είναι ανοιχτή {} λεπτά, για μία λήψη. Το Ctrl+C την κλείνει.
 transfer încheiat	η μεταφορά ολοκληρώθηκε
 oferta a expirat fără transfer	η προσφορά έληξε χωρίς μεταφορά
+releul a refuzat oferta (id deja folosit sau releu plin)	ο αναμεταδότης απέρριψε την προσφορά (το αναγνωριστικό χρησιμοποιείται ήδη ή ο αναμεταδότης είναι γεμάτος)
+Releu pe portul {} (Ctrl+C îl oprește).	Αναμεταδότης στη θύρα {} (το Ctrl+C τον σταματά).

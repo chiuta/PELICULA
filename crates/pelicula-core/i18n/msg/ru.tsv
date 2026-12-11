@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	манифест изменён ил
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Предложение открыто {} мин, для одной загрузки. Ctrl+C закрывает его.
 transfer încheiat	передача завершена
 oferta a expirat fără transfer	предложение истекло без передачи
+releul a refuzat oferta (id deja folosit sau releu plin)	ретранслятор отклонил предложение (идентификатор уже занят или ретранслятор переполнен)
+Releu pe portul {} (Ctrl+C îl oprește).	Ретранслятор на порту {} (Ctrl+C останавливает его).

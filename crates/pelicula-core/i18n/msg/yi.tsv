@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	דער מאַניפֿעסט איז �
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	דער פֿאָרשלאָג איז אָפֿן {} מינוט, פֿאַר איין אַראָפּלאָד. Ctrl+C פֿאַרמאַכט אים.
 transfer încheiat	איבערגאַבע פֿאַרענדיקט
 oferta a expirat fără transfer	דער פֿאָרשלאָג איז אָפּגעלאָפֿן אָן אַן איבערגאַבע
+releul a refuzat oferta (id deja folosit sau releu plin)	דער רעלע האָט אָפּגעוואָרפֿן דעם פֿאָרשלאָג (די ID איז שוין פֿאַרנומען אָדער דער רעלע איז פֿול)
+Releu pe portul {} (Ctrl+C îl oprește).	רעלע אויף פּאָרט {} (Ctrl+C שטעלט אים אָפּ).

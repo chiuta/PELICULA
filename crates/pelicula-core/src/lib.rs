@@ -27,6 +27,7 @@ pub mod provenance;
 pub mod qr;
 pub mod recorder;
 pub mod redact;
+pub mod relay;
 pub mod scene;
 pub mod screens;
 pub mod screenshot;

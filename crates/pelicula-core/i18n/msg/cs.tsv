@@ -492,3 +492,5 @@ manifestul a fost alterat sau nu este valid	manifest byl změněn nebo není pla
 Oferta e deschisă {} min, pentru o singură descărcare. Ctrl+C o închide.	Nabídka je otevřená {} min, pro jediné stažení. Ctrl+C ji zavře.
 transfer încheiat	přenos dokončen
 oferta a expirat fără transfer	nabídka vypršela bez přenosu
+releul a refuzat oferta (id deja folosit sau releu plin)	přenosový uzel nabídku odmítl (id je již použito nebo je uzel plný)
+Releu pe portul {} (Ctrl+C îl oprește).	Přenosový uzel na portu {} (Ctrl+C jej zastaví).
