@@ -1,6 +1,6 @@
 # Jurnal de modificări
 
-## Nepublicat
+## 0.1.0-alpha.9 — 2026-12-12
 
 - Audit, runda 2: antetul seifului `redactlive` este validat (dimensiuni și fps), iar coordonatele zonelor nu mai pot depăși i32.
 - Audit, runda 2: `c2pa-manifest` pasa lui `c2patool` CALEA certificatului în `C2PA_PRIVATE_KEY` (care cere conținutul cheii) și, fără cheie, `c2patool` ar fi folosit certificatul de TEST inclus în el. Acum cere `--cert` și `--cheie` (PEM, ES256) și le dă prin definiția de semnare scrisă într-un dosar privat temporar.

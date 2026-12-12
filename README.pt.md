@@ -11,7 +11,7 @@ ferramentas do género «grava o meu ecrã e envia já uma ligação». A difere
 essencial: a ligação aponta para **o seu próprio computador ou servidor**, e não
 para a nuvem de outra pessoa.
 
-> Estado: `0.1.0-alpha.8`. Verificado de ponta a ponta em Linux/X11. O código
+> Estado: `0.1.0-alpha.9`. Verificado de ponta a ponta em Linux/X11. O código
 > para Windows e macOS está escrito e testado com testes unitários, mas **ainda
 > não foi executado em máquinas reais**; veja [Limitações conhecidas](#limitações-conhecidas).
 

@@ -11,7 +11,7 @@ temiz oda (clean-room) yöntemiyle, sıfırdan yazılmış bir uygulamasıdır. 
 fark: bağlantı, başkasının bulutuna değil **sizin kendi bilgisayarınıza veya
 sunucunuza** işaret eder.
 
-> Durum: `0.1.0-alpha.8`. Linux/X11 üzerinde uçtan uca doğrulandı. Windows ve
+> Durum: `0.1.0-alpha.9`. Linux/X11 üzerinde uçtan uca doğrulandı. Windows ve
 > macOS kod yolları yazıldı ve birim testlerinden geçti ancak **henüz gerçek
 > makinelerde çalıştırılmadı** — bkz. [Bilinen sınırlamalar](#bilinen-sınırlamalar).
 
