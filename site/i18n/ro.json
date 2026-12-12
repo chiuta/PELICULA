@@ -92,5 +92,6 @@
   "new_h": "Nou în alpha.6: ghiduri și dovezi",
   "audit_d": "Versiunea 0.1.0-alpha.8 vine după un audit de securitate adversarial: verificare strictă a semnăturilor la cosemnături, sare nouă a cheii la fiecare transfer cu bilet, limite pe releu, frână la ghicirea parolei pentru linkurile partajate și acoperire mai completă a IBAN-urilor și parolelor.",
   "dl_h": "Descarcă PELICULA",
-  "dl_all": "Toate fișierele și sumele de control"
+  "dl_all": "Toate fișierele și sumele de control",
+  "film_h": "Vezi-o în 30 de secunde"
 }

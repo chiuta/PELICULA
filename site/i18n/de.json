@@ -92,5 +92,6 @@
   "new_h": "Neu in alpha.6: Anleitungen und Nachweise",
   "audit_d": "Version 0.1.0-alpha.8 folgt auf ein adversariales Sicherheitsaudit: strenge Signaturprüfung bei Mitsignaturen, ein neues Schlüssel-Salt bei jeder Ticket-Übertragung, Limits am Relay, Brute-Force-Schutz für geteilte Links und vollständigere Schwärzung von IBANs und Passwörtern.",
   "dl_h": "PELICULA herunterladen",
-  "dl_all": "Alle Dateien und Prüfsummen"
+  "dl_all": "Alle Dateien und Prüfsummen",
+  "film_h": "In 30 Sekunden erleben"
 }

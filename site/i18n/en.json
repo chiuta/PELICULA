@@ -92,5 +92,6 @@
   "new_h": "New in alpha.6: guides and proof",
   "audit_d": "Version 0.1.0-alpha.8 follows an adversarial security audit: strict signature checking for co-signatures, a fresh key salt for every ticket transfer, limits on the relay, brute-force protection for shared links, and more complete redaction of IBANs and passwords.",
   "dl_h": "Download PELICULA",
-  "dl_all": "All files and checksums"
+  "dl_all": "All files and checksums",
+  "film_h": "See it in 30 seconds"
 }

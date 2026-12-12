@@ -92,5 +92,6 @@
   "new_h": "Nowość w alpha.6: przewodniki i dowody",
   "audit_d": "Wersja 0.1.0-alpha.8 powstała po antagonistycznym audycie bezpieczeństwa: ścisła weryfikacja podpisów przy współpodpisach, nowa sól klucza przy każdym transferze z biletem, limity na przekaźniku, ochrona przed zgadywaniem hasła dla udostępnianych linków oraz pełniejsze maskowanie numerów IBAN i haseł.",
   "dl_h": "Pobierz PELICULA",
-  "dl_all": "Wszystkie pliki i sumy kontrolne"
+  "dl_all": "Wszystkie pliki i sumy kontrolne",
+  "film_h": "Zobacz w 30 sekund"
 }

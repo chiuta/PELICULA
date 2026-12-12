@@ -82,6 +82,17 @@ h1,h2,h3,p{margin:0}a{color:inherit}
 .sub{margin-top:1.1rem;max-width:40ch;color:var(--ink2)}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .btn{display:inline-flex;align-items:center;gap:.55rem;min-height:3rem;max-width:100%;padding:.7rem 1.3rem;border-radius:8px;font:650 1rem/1.2 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.dlbar{margin-top:1.6rem;padding:1rem;border:1px solid var(--line);border-radius:12px;background:rgba(7,24,42,.55);backdrop-filter:blur(4px)}
+.dlbar h2{margin:0 0 .7rem;font:700 .8rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.6rem,1fr));gap:.6rem}
+.dls a{display:flex;flex-direction:column;gap:.15rem;padding:.7rem .8rem;border-radius:10px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink2);background:rgba(234,243,251,.04);transition:transform .15s,border-color .15s,background .15s}
+.dls a:hover,.dls a:focus-visible{transform:translateY(-2px);border-color:var(--sun);background:rgba(255,201,51,.1)}
+.dls a:first-child{background:var(--sun);border-color:var(--sun);color:#0b2038}
+.dls b{font:700 1.05rem/1.1 var(--sans);display:flex;align-items:center;gap:.45rem}.dls b svg{width:1.2rem;height:1.2rem;flex:none}
+.dlnote{margin:.7rem 0 0;font:500 .85rem/1.3 var(--sans);color:var(--ink2)}.dlnote a{color:inherit}
+.dls small{font:500 .78rem/1.2 var(--sans);opacity:.8}
+.filmbox{max-width:68rem;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.6);background:#041320}
+.filmbox video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .btn svg{width:1.15rem;height:1.15rem;flex:none}
 .btn-sun{background:var(--sun);color:#0b2038}.btn-sun:hover{background:var(--sun2)}
 .btn-line{border-color:var(--ink2);color:var(--ink);background:transparent}.btn-line:hover{border-color:var(--ink);background:rgba(234,243,251,.08)}
@@ -170,6 +181,15 @@ def _load_latest():
 LATEST = _load_latest()
 LATEST_TAG = LATEST.get("tag", "")
 
+ICO = {'linux': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c-2.5 0-3 2.6-3 5 0 1.5-.8 2.5-1.8 4C6 13.7 5 15.5 5 17c0 1.7 1.2 2.5 3 2.5h8c1.8 0 3-.8 3-2.5 0-1.5-1-3.3-2.2-5C16.8 10.5 16 9.5 16 8c0-2.4-.5-5-4-5z"/></svg>', 'windows': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v6.5H3zM11.5 4.4 21 3v8h-9.5zM3 12h7.5v6.5L3 17.5zM11.5 12H21v8l-9.5-1.4z"/></svg>', 'apple': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7 2-1.100 2.7-2.200c.9-1.300 1.200-2.500 1.200-2.600-.100 0-2.900-1.100-2-3.400zM14.200 6c.6-.8 1-1.800.9-2.800-.9 0-2 .6-2.600 1.400-.6.7-1.100 1.700-.9 2.700 1 .1 2-.5 2.600-1.300z"/></svg>', 'android': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17V10a7 7 0 0 1 14 0v7zM8 4 6.500 2M16 4l1.500-2"/><circle cx="9.500" cy="11" r=".8" fill="currentColor"/><circle cx="14.500" cy="11" r=".8" fill="currentColor"/></svg>'}
+
+
+def tile(key, icon, name, fmt):
+    a = LATEST.get("assets", {}).get(key)
+    href = a["url"] if a else REPO + "/releases"
+    size = f" · {round(a['size'] / 1048576)} MiB" if a else ""
+    return f'<a href="{href}"><b>{ICO[icon]}{name}</b><small>{fmt}{size}</small></a>'
+
 
 def dl(key, label):
     """Buton de descărcare: fișierul exact din ultima lansare (site/latest.json), altfel pagina lansării."""
@@ -202,7 +222,7 @@ function set(c,push){
   $$('[data-al]').forEach(function(e){var v=d[e.getAttribute('data-al')];if(v!==undefined)e.setAttribute('aria-label',v)});
   $$('.langs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('hreflang')===c?'true':'false')});
   document.title=d.meta_title;$('meta[name=description]').setAttribute('content',d.meta_desc);
-  show(step);tick();shot();
+  show(step);tick();shot();var fv=$('#film-v');if(fv){var fs=PRE+'film/'+c+'.mp4';if(fv.getAttribute('src')!==fs){fv.setAttribute('src',fs);fv.setAttribute('poster',PRE+'film/'+c+'.webp');fv.setAttribute('aria-label',d.film_h)}}
   try{localStorage.setItem('pelicula-lang',c)}catch(e){}
   if(push){try{history.replaceState(null,'','?lang='+c)}catch(e){}}
 }
@@ -339,7 +359,7 @@ def render(code, fixed):
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     sh = lambda s: "sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()
     csp = (f"default-src 'none'; style-src '{sh(CSS)}'; script-src '{sh(JS)}' '{sh(blob)}'; "
-           "img-src 'self' data:; base-uri 'none'; form-action 'none'")
+           "img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'")
     icon = "data:image/svg+xml," + "".join(c if c.isalnum() else f"%{ord(c):02X}" for c in
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#07182a"/><circle cx="32" cy="32" r="20" fill="none" stroke="#eaf3fb" stroke-width="4"/><circle cx="32" cy="19" r="5" fill="#ffc933"/><circle cx="43" cy="38" r="5" fill="#eaf3fb"/><circle cx="21" cy="38" r="5" fill="#eaf3fb"/></svg>')
     return f"""<!doctype html>
@@ -379,6 +399,16 @@ def render(code, fixed):
 <a class="btn btn-line" href="#how" data-i="cta_install">{t("cta_install")}</a>
 <a class="btn btn-line" href="{REPO}/releases" data-i="cta_releases">{t("cta_releases")}</a>
 </div>
+<div class="dlbar" role="group" aria-labelledby="dlbar-h">
+<h2 id="dlbar-h" data-i="dl_h">{t("dl_h")}</h2>
+<div class="dls">
+{tile("linux-appimage","linux","Linux","AppImage")}
+{tile("windows-zip","windows","Windows","zip")}
+{tile("macos-dmg","apple","macOS","dmg · arm64")}
+{tile("android-apk","android","Android","APK")}
+</div>
+<p class="dlnote">{LATEST_TAG} · <a href="#download" data-i="dl_all">{t("dl_all")}</a></p>
+</div>
 </div>
 <div class="plate" role="group" aria-labelledby="plate-h">
 <p class="sr" id="plate-h" data-i="plate_h">{t("plate_h")}</p>
@@ -396,6 +426,12 @@ def render(code, fixed):
 </div>
 </header>
 <main id="main">
+<section id="film">
+<div class="wrap">
+<h2 class="h2" data-i="film_h">{t("film_h")}</h2>
+<div class="filmbox"><video id="film-v" controls preload="none" playsinline poster="{pre}film/{code}.webp" src="{pre}film/{code}.mp4" aria-label="{html.escape(t("film_h"))}"></video></div>
+</div>
+</section>
 <section>
 <div class="wrap">
 <h2 class="h2" data-i="prom_h">{t("prom_h")}</h2>

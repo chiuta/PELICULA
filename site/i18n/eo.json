@@ -92,5 +92,6 @@
   "new_h": "Nova en alpha.6: gvidiloj kaj pruvoj",
   "audit_d": "Versio 0.1.0-alpha.8 sekvas post kontraŭula sekureca revizio: severa kontrolo de subskriboj ĉe kunsubskriboj, nova ŝlosila salo ĉe ĉiu transdono per bileto, limigoj ĉe la relajso, protekto kontraŭ diveno de pasvorto por komunigitaj ligiloj kaj pli plena kaŝado de IBAN-oj kaj pasvortoj.",
   "dl_h": "Elŝuti PELICULA",
-  "dl_all": "Ĉiuj dosieroj kaj kontrolsumoj"
+  "dl_all": "Ĉiuj dosieroj kaj kontrolsumoj",
+  "film_h": "Vidu ĝin en 30 sekundoj"
 }

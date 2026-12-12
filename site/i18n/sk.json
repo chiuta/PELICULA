@@ -92,5 +92,6 @@
   "new_h": "Novinka v alpha.6: sprievodcovia a dôkazy",
   "audit_d": "Verzia 0.1.0-alpha.8 nasleduje po adverzárnom bezpečnostnom audite: prísna kontrola podpisov pri spolupodpisoch, nová soľ kľúča pri každom prenose cez tiket, limity na relé, ochrana proti hádaniu hesla pre zdieľané odkazy a úplnejšie zakrytie čísel IBAN a hesiel.",
   "dl_h": "Stiahnuť PELICULA",
-  "dl_all": "Všetky súbory a kontrolné súčty"
+  "dl_all": "Všetky súbory a kontrolné súčty",
+  "film_h": "Pozrite si to za 30 sekúnd"
 }

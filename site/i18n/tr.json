@@ -92,5 +92,6 @@
   "new_h": "alpha.6’da yeni: rehberler ve kanıtlar",
   "audit_d": "Sürüm 0.1.0-alpha.8, hasımsal bir güvenlik denetiminin ardından geliyor: ortak imzalarda sıkı imza doğrulaması, her bilet aktarımında yeni bir anahtar tuzu, aktarıcıda sınırlar, paylaşılan bağlantılar için kaba kuvvet koruması ve IBAN numaralarının ile parolaların daha eksiksiz maskelenmesi.",
   "dl_h": "PELICULA'yı indir",
-  "dl_all": "Tüm dosyalar ve sağlama toplamları"
+  "dl_all": "Tüm dosyalar ve sağlama toplamları",
+  "film_h": "30 saniyede görün"
 }

@@ -92,5 +92,6 @@
   "new_h": "Novo u alpha.6: vodiči i dokazi",
   "audit_d": "Verzija 0.1.0-alpha.8 slijedi nakon suparničke sigurnosne revizije: stroga provjera potpisa kod supotpisa, nova sol ključa pri svakom prijenosu putem karte, ograničenja na releju, zaštita od pogađanja lozinke za dijeljene poveznice i potpunije skrivanje IBAN-ova i lozinki.",
   "dl_h": "Preuzmi PELICULA",
-  "dl_all": "Sve datoteke i kontrolni zbrojevi"
+  "dl_all": "Sve datoteke i kontrolni zbrojevi",
+  "film_h": "Pogledajte u 30 sekundi"
 }

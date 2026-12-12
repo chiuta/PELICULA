@@ -2,6 +2,7 @@
 
 ## 0.1.0-alpha.9 — 2026-12-12
 
+- Pagina de prezentare: butoane de descărcare pe platforme chiar în prima secțiune și film demonstrativ de ~30 s în fiecare din cele 27 de limbi (`site/film.py` îl randează din pagina reală și din capturile de ecran).
 - Primire de la telefon: o încărcare încheiată putea fi suprascrisă de o alta cu același nume (cursă la redenumire; găsită de CI). Acum fișierul final nu se suprascrie niciodată.
 - Audit, runda 2: antetul seifului `redactlive` este validat (dimensiuni și fps), iar coordonatele zonelor nu mai pot depăși i32.
 - Audit, runda 2: `c2pa-manifest` pasa lui `c2patool` CALEA certificatului în `C2PA_PRIVATE_KEY` (care cere conținutul cheii) și, fără cheie, `c2patool` ar fi folosit certificatul de TEST inclus în el. Acum cere `--cert` și `--cheie` (PEM, ES256) și le dă prin definiția de semnare scrisă într-un dosar privat temporar.
