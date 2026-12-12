@@ -13,7 +13,7 @@ SRC = (ROOT.parent / "crates/pelicula-core/src/i18n.rs").read_text(encoding="utf
 CODES = re.findall(r'\("([a-z]{2,3})", "[^"]+"\),', SRC.split("pub const LANGS")[1].split("];")[0])
 RTL = {"yi"}
 REPO = "https://github.com/chiuta/PELICULA"
-FEATURES2 = ["guide", "proof", "coach"]
+FEATURES2 = ["guide", "proof", "coach", "marker"]
 FEATURES = ["record", "share", "privacy", "annotate", "scenes", "highlight", "edit", "native"]
 
 ICONS = {
@@ -26,6 +26,7 @@ ICONS = {
     "edit": '<path d="M6 34h36"/><path d="M14 24V12M34 36V22"/><path d="M24 34V16"/><circle cx="14" cy="28" r="3"/><circle cx="34" cy="28" r="3"/>',
     "guide": '<rect x="7" y="6" width="26" height="36" rx="3"/><path d="M13 15h14M13 22h14M13 29h8"/><path d="m30 33 4 4 8-9"/>',
     "proof": '<path d="M24 5 8 11v12c0 10 7 17 16 20 9-3 16-10 16-20V11z"/><circle cx="24" cy="23" r="5"/><path d="M24 28v6"/>',
+    "marker": '<path d="m10 36 4-9 18-18 5 5-18 18z"/><path d="m28 13 5 5M8 41h32"/>',
     "coach": '<rect x="6" y="9" width="36" height="24" rx="3"/><path d="M18 41h12M24 33v8"/><path d="m16 21 5 5 11-10"/>',
     "native": '<path d="M24 5 41 14.5v19L24 43 7 33.5v-19z"/><path d="M24 24 41 14.5M24 24 7 14.5M24 24v19"/>',
 }

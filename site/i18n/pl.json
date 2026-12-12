@@ -93,5 +93,7 @@
   "audit_d": "Wersja 0.1.0-alpha.8 powstała po antagonistycznym audycie bezpieczeństwa: ścisła weryfikacja podpisów przy współpodpisach, nowa sól klucza przy każdym transferze z biletem, limity na przekaźniku, ochrona przed zgadywaniem hasła dla udostępnianych linków oraz pełniejsze maskowanie numerów IBAN i haseł.",
   "dl_h": "Pobierz PELICULA",
   "dl_all": "Wszystkie pliki i sumy kontrolne",
-  "film_h": "Zobacz w 30 sekund"
+  "film_h": "Zobacz w 30 sekund",
+  "f_marker_t": "Marker na ekranie",
+  "f_marker_d": "Zamroź ekran i rysuj bezpośrednio po nim: pióro, zakreślacz, strzałki, kształty, znacznik wyboru, tekst, lupa i powiększenie, z nieograniczonym cofaniem. Zapisz PNG, skopiuj lub wydrukuj; z wiersza poleceń: pelicula marker."
 }

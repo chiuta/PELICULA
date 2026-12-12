@@ -93,5 +93,7 @@
   "audit_d": "0.1.0-alpha.8 sürümi hasımcasına bir emniyet denetlevinden soñ çıqtı: ortaq imzalarda qatiy imza teşkerüvi, her bilet aktarımında yañı anahtar tuzu, aktarıcıda cheklemeler, paylaşılğan bağlantılar içün qaba küç qorçalavı ve IBAN'larnıñ ve parollarnıñ daha tam gizlenüvi.",
   "dl_h": "PELICULA'nı yükle",
   "dl_all": "Bütün dosyalar ve teşkerüv cem'leri",
-  "film_h": "30 saniyede kör"
+  "film_h": "30 saniyede kör",
+  "f_marker_t": "Ekran işaretleyici",
+  "f_marker_d": "Ekrannı donduringiz ve oña toğrudan çizingiz: qalem, vurğulayıcı, oqlar, şekiller, tasdıq işareti, metin, büyütküç ve yaqınlaştırma, çekşiz keri alma ile. PNG olaraq saqlañız, kopiyalañız yaki basıñız; komanda satırından: pelicula marker."
 }

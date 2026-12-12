@@ -93,5 +93,7 @@
   "audit_d": "Verze 0.1.0-alpha.8 následuje po adverzním bezpečnostním auditu: přísná kontrola podpisů u spolupodpisů, nová sůl klíče při každém přenosu pomocí lístku, limity na relé, ochrana proti hádání hesla u sdílených odkazů a úplnější zakrývání čísel IBAN a hesel.",
   "dl_h": "Stáhnout PELICULA",
   "dl_all": "Všechny soubory a kontrolní součty",
-  "film_h": "Podívejte se za 30 sekund"
+  "film_h": "Podívejte se za 30 sekund",
+  "f_marker_t": "Značkovač na obrazovce",
+  "f_marker_d": "Zmrazte obrazovku a kreslete přímo na ni: pero, zvýrazňovač, šipky, tvary, zatržítko, text, lupa a přiblížení, s neomezeným vrácením kroků. Uložte PNG, kopírujte nebo tiskněte; z příkazového řádku: pelicula marker."
 }

@@ -93,5 +93,7 @@
   "audit_d": "O verzia 0.1.0-alpha.8 avel palal jekh audit e surakhatuneskoro: strikto dikhipen e semnaturenqo ko kosemnaturi, neve sal e ćhavesko kaj sakone bileteski bićhalďi, limiti ko relé, arakhipen kaj o zoralo pobućharipen e paroliako kaj e ćhidne linkuri thaj maj but garuvipen e IBAN-enqo thaj e parolenqo.",
   "dl_h": "Pherav PELICULA",
   "dl_all": "Sa o fajlurja thaj e kontrolna sumi",
-  "film_h": "Dikh les ando 30 sekundi"
+  "film_h": "Dikh les ando 30 sekundi",
+  "f_marker_t": "Markeri pe ekrano",
+  "f_marker_d": "Phag o ekrano thaj ang ço pe leste: penna, markeri, shipa, forme, semno, tekst, lupa thaj zoom, bi limitako anulišagi. Ikali PNG, kopirin vaj printin; andar i komanda: pelicula marker."
 }

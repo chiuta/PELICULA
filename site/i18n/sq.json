@@ -93,5 +93,7 @@
   "audit_d": "Versioni 0.1.0-alpha.8 vjen pas një auditimi sigurie kundërshtar: verifikim i rreptë i nënshkrimeve te bashkënënshkrimet, kripë e re çelësi për çdo transferim me biletë, kufizime në rele, mbrojtje nga hamendësimi i fjalëkalimit për lidhjet e ndara dhe fshehje më e plotë e IBAN-eve dhe fjalëkalimeve.",
   "dl_h": "Shkarko PELICULA",
   "dl_all": "Të gjithë skedarët dhe shumat e kontrollit",
-  "film_h": "Shikojeni në 30 sekonda"
+  "film_h": "Shikojeni në 30 sekonda",
+  "f_marker_t": "Shënues në ekran",
+  "f_marker_d": "Ngrije ekranin dhe vizato drejtpërdrejt mbi të: laps, theksues, shigjeta, forma, shenjë vlerësimi, tekst, lupë dhe zmadhim, me zhbërje të pakufizuar. Ruaje si PNG, kopjoje ose printoje; nga linja e komandës: pelicula marker."
 }

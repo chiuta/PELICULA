@@ -93,5 +93,7 @@
   "audit_d": "Versiunea 0.1.0-alpha.8 vine după un audit de securitate adversarial: verificare strictă a semnăturilor la cosemnături, sare nouă a cheii la fiecare transfer cu bilet, limite pe releu, frână la ghicirea parolei pentru linkurile partajate și acoperire mai completă a IBAN-urilor și parolelor.",
   "dl_h": "Descarcă PELICULA",
   "dl_all": "Toate fișierele și sumele de control",
-  "film_h": "Vezi-o în 30 de secunde"
+  "film_h": "Vezi-o în 30 de secunde",
+  "f_marker_t": "Marker pe ecran",
+  "f_marker_d": "Îngheață ecranul și desenezi direct pe el: creion, evidențiator, săgeți, forme, bifă, text, lupă și zoom, cu anulare nelimitată. Salvezi PNG, copiezi sau tipărești; din linia de comandă: pelicula marker."
 }

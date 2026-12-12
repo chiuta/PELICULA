@@ -93,5 +93,7 @@
   "audit_d": "A versão 0.1.0-alpha.8 segue-se a uma auditoria de segurança adversarial: verificação rigorosa de assinaturas nas cossignaturas, novo sal de chave em cada transferência com bilhete, limites no relay, proteção contra força bruta nos links partilhados e ocultação mais completa de IBANs e palavras-passe.",
   "dl_h": "Baixar PELICULA",
   "dl_all": "Todos os arquivos e somas de verificação",
-  "film_h": "Veja em 30 segundos"
+  "film_h": "Veja em 30 segundos",
+  "f_marker_t": "Marcador no ecrã",
+  "f_marker_d": "Congele o ecrã e desenhe diretamente sobre ele: caneta, marcador de texto, setas, formas, visto, texto, lupa e zoom, com anulação ilimitada. Guarde um PNG, copie ou imprima; na linha de comandos: pelicula marker."
 }

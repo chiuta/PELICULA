@@ -93,5 +93,7 @@
   "audit_d": "A 0.1.0-alpha.8 verzió egy ellenséges szemléletű biztonsági audit nyomán készült: szigorú aláírás-ellenőrzés az együttes aláírásoknál, új kulcssó minden jegyes átvitelnél, korlátok a közvetítőn, nyers erő elleni védelem a megosztott hivatkozásoknál, valamint az IBAN-ok és jelszavak teljesebb kitakarása.",
   "dl_h": "PELICULA letöltése",
   "dl_all": "Minden fájl és ellenőrző összeg",
-  "film_h": "Nézd meg 30 másodpercben"
+  "film_h": "Nézd meg 30 másodpercben",
+  "f_marker_t": "Képernyőjelölő",
+  "f_marker_d": "Fagyaszd be a képernyőt, és rajzolj közvetlenül rá: toll, szövegkiemelő, nyilak, alakzatok, pipa, szöveg, nagyító és zoom, korlátlan visszavonással. Mentés PNG-ként, másolás vagy nyomtatás; parancssorból: pelicula marker."
 }

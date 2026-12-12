@@ -93,5 +93,7 @@
   "audit_d": "Versio 0.1.0-alpha.8 sekvas post kontraŭula sekureca revizio: severa kontrolo de subskriboj ĉe kunsubskriboj, nova ŝlosila salo ĉe ĉiu transdono per bileto, limigoj ĉe la relajso, protekto kontraŭ diveno de pasvorto por komunigitaj ligiloj kaj pli plena kaŝado de IBAN-oj kaj pasvortoj.",
   "dl_h": "Elŝuti PELICULA",
   "dl_all": "Ĉiuj dosieroj kaj kontrolsumoj",
-  "film_h": "Vidu ĝin en 30 sekundoj"
+  "film_h": "Vidu ĝin en 30 sekundoj",
+  "f_marker_t": "Ekrana markilo",
+  "f_marker_d": "Frostigu la ekranon kaj desegnu rekte sur ĝi: skribilo, markilo, sagoj, formoj, kontrolsigno, teksto, lupeo kaj zomo, kun senlima malfaro. Konservu PNG, kopiu aŭ presu; el la komandlinio: pelicula marker."
 }

@@ -2,7 +2,8 @@
 """Scrie site/latest.json din ultima lansare publică (rulați după fiecare lansare, apoi `python3 site/build.py`)."""
 import json, pathlib, re, subprocess
 # alpha-urile sunt „prerelease”, iar /releases/latest nu le numără: luăm cea mai nouă lansare publică din listă
-j = next(r for r in json.loads(subprocess.check_output(["gh", "api", "repos/chiuta/PELICULA/releases"])) if not r["draft"])
+ver = lambda r: tuple(int(x) for x in re.findall(r"\d+", r["tag_name"]))
+j = max((r for r in json.loads(subprocess.check_output(["gh", "api", "repos/chiuta/PELICULA/releases"])) if not r["draft"]), key=ver)
 rules = {
     "linux-appimage": r"\.AppImage$", "linux-targz": r"linux.*\.tar\.gz$", "windows-zip": r"^PELICULA-v.*windows.*\.zip$",
     "windows-portable": r"^PELICULAPortable.*\.zip$", "macos-dmg": r"\.dmg$", "android-apk": r"\.apk$",

@@ -93,5 +93,7 @@
   "audit_d": "Version 0.1.0-alpha.8 follows an adversarial security audit: strict signature checking for co-signatures, a fresh key salt for every ticket transfer, limits on the relay, brute-force protection for shared links, and more complete redaction of IBANs and passwords.",
   "dl_h": "Download PELICULA",
   "dl_all": "All files and checksums",
-  "film_h": "See it in 30 seconds"
+  "film_h": "See it in 30 seconds",
+  "f_marker_t": "On-screen marker",
+  "f_marker_d": "Freeze the screen and draw right on it: pen, highlighter, arrows, shapes, check mark, text, magnifier and zoom, with unlimited undo. Save a PNG, copy or print; from the command line: pelicula marker."
 }

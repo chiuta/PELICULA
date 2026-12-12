@@ -93,5 +93,7 @@
   "audit_d": "Verzija 0.1.0-alpha.8 slijedi nakon suparničke sigurnosne revizije: stroga provjera potpisa kod supotpisa, nova sol ključa pri svakom prijenosu putem karte, ograničenja na releju, zaštita od pogađanja lozinke za dijeljene poveznice i potpunije skrivanje IBAN-ova i lozinki.",
   "dl_h": "Preuzmi PELICULA",
   "dl_all": "Sve datoteke i kontrolni zbrojevi",
-  "film_h": "Pogledajte u 30 sekundi"
+  "film_h": "Pogledajte u 30 sekundi",
+  "f_marker_t": "Oznaka na zaslonu",
+  "f_marker_d": "Zamrznite zaslon i crtajte izravno po njemu: olovka, marker, strelice, oblici, kvačica, tekst, povećalo i zumiranje, uz neograničeno poništavanje. Spremite PNG, kopirajte ili ispišite; iz naredbenog retka: pelicula marker."
 }

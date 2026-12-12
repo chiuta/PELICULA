@@ -93,5 +93,7 @@
   "audit_d": "La version 0.1.0-alpha.8 fait suite à un audit de sécurité adversarial : vérification stricte des signatures pour les cosignatures, nouveau sel de clé à chaque transfert par ticket, limites sur le relais, protection contre la force brute pour les liens partagés, et masquage plus complet des IBAN et des mots de passe.",
   "dl_h": "Télécharger PELICULA",
   "dl_all": "Tous les fichiers et sommes de contrôle",
-  "film_h": "Voir en 30 secondes"
+  "film_h": "Voir en 30 secondes",
+  "f_marker_t": "Marqueur d'écran",
+  "f_marker_d": "Figez l'écran et dessinez directement dessus : stylo, surligneur, flèches, formes, coche, texte, loupe et zoom, avec annulation illimitée. Enregistrez en PNG, copiez ou imprimez ; en ligne de commande : pelicula marker."
 }

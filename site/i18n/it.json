@@ -93,5 +93,7 @@
   "audit_d": "La versione 0.1.0-alpha.8 segue un audit di sicurezza avversariale: verifica rigorosa delle firme per le cofirme, un nuovo salt della chiave a ogni trasferimento con ticket, limiti sul relay, protezione dagli attacchi a forza bruta per i link condivisi e oscuramento più completo di IBAN e password.",
   "dl_h": "Scarica PELICULA",
   "dl_all": "Tutti i file e i checksum",
-  "film_h": "Guardala in 30 secondi"
+  "film_h": "Guardala in 30 secondi",
+  "f_marker_t": "Evidenziatore sullo schermo",
+  "f_marker_d": "Blocca lo schermo e disegna direttamente sopra: penna, evidenziatore, frecce, forme, segno di spunta, testo, lente e zoom, con annullamento illimitato. Salva un PNG, copia o stampa; da riga di comando: pelicula marker."
 }
