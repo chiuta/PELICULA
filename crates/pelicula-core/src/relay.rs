@@ -233,6 +233,8 @@ mod tests {
             held.push(o);
             std::thread::sleep(Duration::from_millis(30));
         }
+        // fiecare ofertă se înregistrează într-un fir propriu: pe un sistem lent, a opta poate întârzia
+        std::thread::sleep(Duration::from_millis(1500));
         let mut extra = TcpStream::connect(addr).unwrap();
         extra.write_all(format!("RELAY {:032x} OFFER\n", 999).as_bytes()).unwrap();
         extra.set_read_timeout(Some(Duration::from_secs(20))).unwrap();
