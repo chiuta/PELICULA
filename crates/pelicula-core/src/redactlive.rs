@@ -33,7 +33,7 @@ pub struct Rect {
 pub fn blackout(frame: &mut [u8], w: usize, h: usize, rects: &[Rect]) {
     for r in rects {
         let (x0, y0) = (r.x.max(0) as usize, r.y.max(0) as usize);
-        let (x1, y1) = (((r.x + r.w).max(0) as usize).min(w), ((r.y + r.h).max(0) as usize).min(h));
+        let (x1, y1) = ((r.x.saturating_add(r.w).max(0) as usize).min(w), (r.y.saturating_add(r.h).max(0) as usize).min(h));
         if x0 >= x1 {
             continue;
         }
@@ -70,7 +70,7 @@ impl Pipeline {
 
     fn save_crop(&mut self, frame: u64, f: &[u8], r: &Rect) {
         let (x0, y0) = (r.x.max(0), r.y.max(0));
-        let (x1, y1) = ((r.x + r.w).min(self.w as i32), (r.y + r.h).min(self.h as i32));
+        let (x1, y1) = (r.x.saturating_add(r.w).min(self.w as i32), r.y.saturating_add(r.h).min(self.h as i32));
         if x0 >= x1 || y0 >= y1 {
             return;
         }
@@ -434,6 +434,13 @@ mod tests {
         q.add_sample(0, vec![Rect { x: 1, y: 0, w: 2, h: 1 }]);
         q.drain(true);
         assert!(q.take_crops().is_empty());
+    }
+
+    #[test]
+    fn extreme_rects_do_not_overflow() {
+        let mut f = vec![7u8; 4 * 4 * 3];
+        blackout(&mut f, 4, 4, &[Rect { x: i32::MAX, y: 0, w: i32::MAX, h: 2 }, Rect { x: 2, y: i32::MIN, w: i32::MAX, h: i32::MAX }]);
+        assert!(f[..3].iter().all(|b| *b == 7));
     }
 
     #[test]

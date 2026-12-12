@@ -178,6 +178,9 @@ impl Reader {
         }
         let u = |i: usize| u32::from_le_bytes(head[i..i + 4].try_into().unwrap());
         (r.w, r.h, r.fps) = (u(4), u(8), u(12));
+        if r.w == 0 || r.h == 0 || r.w > 16384 || r.h > 16384 || r.fps == 0 || r.fps > 1000 {
+            bail!("{}", tr!("seiful este deteriorat sau trunchiat"));
+        }
         Ok(r)
     }
 
@@ -257,7 +260,7 @@ pub fn paste(frame: &mut [u8], fw: usize, fh: usize, c: &Crop) {
         if y < 0 || y >= fh as i64 {
             continue;
         }
-        let (x0, x1) = ((c.x as i64).max(0), ((c.x + c.w) as i64).min(fw as i64));
+        let (x0, x1) = ((c.x as i64).max(0), (c.x as i64 + c.w as i64).min(fw as i64));
         if x0 >= x1 {
             continue;
         }
