@@ -52,7 +52,7 @@ jobs:
           mkdir -p dist/Data
           dist/PELICULA-"$v"-x86_64.AppImage --appimage-extract-and-run cli doctor | grep -F "$PWD/dist/Data"
           scripts/package-dmg.sh --plist-only "$v" > /dev/null
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: pelicula-${{ matrix.os }}
           path: |
