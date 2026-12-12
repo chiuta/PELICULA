@@ -24,7 +24,7 @@ jobs:
           python3 site/build.py --strict
           git diff --exit-code site || { echo "site/ nu este la zi: rulați python3 site/build.py"; exit 1; }
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deployment
