@@ -86,6 +86,10 @@ fn reserve(settings: &Settings, stem: &str, ext: &str) -> Result<(PathBuf, PathB
         let prefix = if k == 0 { format!("telefon_{stem}") } else { format!("telefon_{stem}_{k}") };
         let dst = settings.new_output_path(&prefix, ext)?;
         let part = dst.with_extension(format!("{ext}.part"));
+        // Destinația finală poate exista deja de la o încărcare încheiată (numele .part dispare la redenumire).
+        if dst.exists() {
+            continue;
+        }
         let mut o = std::fs::OpenOptions::new();
         o.write(true).create_new(true);
         #[cfg(unix)]
@@ -243,7 +247,9 @@ fn handle(mut req: Request, token: &str, settings: &Settings, quota: &AtomicU64,
             let ok = copy_until(&mut req.as_reader().take(declared), &mut file, stop, deadline).and_then(|n| file.sync_all().map(|()| n));
             drop(file);
             match ok {
-                Ok(n) if n == declared && std::fs::rename(&part, &dst).is_ok() => {
+                // `hard_link` nu suprascrie niciodată un fișier existent (spre deosebire de `rename`).
+                Ok(n) if n == declared && std::fs::hard_link(&part, &dst).is_ok() => {
+                    let _ = std::fs::remove_file(&part);
                     crate::config::restrict(&dst);
                     if let Ok(mut r) = received.lock() {
                         r.push(dst);
