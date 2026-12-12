@@ -90,5 +90,7 @@
   "f_coach_t": "Live-Anleitung und lokaler KI-Zugriff",
   "f_coach_d": "Der Coach liest Ihren echten Bildschirm und sagt, bei welchem Schritt Sie sind; ein lokaler MCP-Server, nur lesend, lässt einen KI-Assistenten Ihre Anleitungen lesen, ohne dass sie Ihren Rechner verlassen.",
   "new_h": "Neu in alpha.6: Anleitungen und Nachweise",
-  "audit_d": "Version 0.1.0-alpha.8 folgt auf ein adversariales Sicherheitsaudit: strenge Signaturprüfung bei Mitsignaturen, ein neues Schlüssel-Salt bei jeder Ticket-Übertragung, Limits am Relay, Brute-Force-Schutz für geteilte Links und vollständigere Schwärzung von IBANs und Passwörtern."
+  "audit_d": "Version 0.1.0-alpha.8 folgt auf ein adversariales Sicherheitsaudit: strenge Signaturprüfung bei Mitsignaturen, ein neues Schlüssel-Salt bei jeder Ticket-Übertragung, Limits am Relay, Brute-Force-Schutz für geteilte Links und vollständigere Schwärzung von IBANs und Passwörtern.",
+  "dl_h": "PELICULA herunterladen",
+  "dl_all": "Alle Dateien und Prüfsummen"
 }

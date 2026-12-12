@@ -76,6 +76,8 @@ Nagraj procedurę raz. PELICULA zamieni ją w przewodnik krok po kroku, quiz, in
 
 🔒 Wersja 0.1.0-alpha.8 powstała po antagonistycznym audycie bezpieczeństwa: ścisła weryfikacja podpisów przy współpodpisach, nowa sól klucza przy każdym transferze z biletem, limity na przekaźniku, ochrona przed zgadywaniem hasła dla udostępnianych linków oraz pełniejsze maskowanie numerów IBAN i haseł.
 
+⬇️ [Pobierz PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Języki (alpha.5)
 
 Interfejs, ten README i strona prezentacyjna są dostępne w 27 językach:

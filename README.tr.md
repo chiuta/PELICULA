@@ -80,6 +80,8 @@ Bir işlemi bir kez kaydedin. PELICULA onu adım adım rehbere, sınava, etkile�
 
 🔒 Sürüm 0.1.0-alpha.8, hasımsal bir güvenlik denetiminin ardından geliyor: ortak imzalarda sıkı imza doğrulaması, her bilet aktarımında yeni bir anahtar tuzu, aktarıcıda sınırlar, paylaşılan bağlantılar için kaba kuvvet koruması ve IBAN numaralarının ile parolaların daha eksiksiz maskelenmesi.
 
+⬇️ [PELICULA'yı indir](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Diller (alpha.5)
 
 Arayüz, bu README ve tanıtım sayfası 27 dilde mevcuttur: ro, en, fr, it, es,

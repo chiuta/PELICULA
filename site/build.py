@@ -160,6 +160,26 @@ section{padding:5.5rem 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sc{transition:none}}
 """
 
+def _load_latest():
+    p = pathlib.Path(__file__).with_name("latest.json")
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return {"tag": "", "assets": {}}
+
+
+LATEST = _load_latest()
+LATEST_TAG = LATEST.get("tag", "")
+
+
+def dl(key, label):
+    """Buton de descărcare: fișierul exact din ultima lansare (site/latest.json), altfel pagina lansării."""
+    a = LATEST.get("assets", {}).get(key)
+    cls = "btn-sun" if key == "linux-appimage" else "btn-line"
+    if a:
+        return f'<a class="btn {cls}" href="{a["url"]}" title="{a["name"]} · {round(a["size"] / 1048576)} MiB">{label}</a>'
+    return f'<a class="btn {cls}" href="{REPO}/releases">{label}</a>'
+
+
 JS = """
 (function(){
 var D=JSON.parse(document.getElementById('d').textContent),C=Object.keys(D),RTL=["yi"],H=document.documentElement,PRE=H.getAttribute('data-pre')||'';
@@ -419,6 +439,21 @@ def render(code, fixed):
 <div class="shotbox"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><code>PELICULA</code></div>
 <img id="shot" src="{pre}img/{code}_record.webp" alt="{t("shot_record")}" width="1040" height="430" loading="lazy"></div>
 </div>
+</div>
+</section>
+<section id="download">
+<div class="wrap">
+<h2 class="h2" data-i="dl_h">{t("dl_h")}</h2>
+<div class="cta" id="dl-buttons">
+{dl("linux-appimage","Linux · AppImage")}
+{dl("linux-targz","Linux · tar.gz")}
+{dl("windows-zip","Windows · zip")}
+{dl("windows-portable","Windows · Portable")}
+{dl("macos-dmg","macOS · dmg")}
+{dl("android-apk","Android · APK")}
+<a class="btn btn-line" href="{REPO}/releases" data-i="dl_all">{t("dl_all")}</a>
+</div>
+<p class="lead">{LATEST_TAG}</p>
 </div>
 </section>
 <section id="how">

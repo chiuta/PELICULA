@@ -79,6 +79,8 @@ Registru proceduron nur unufoje. PELICULA igas ĝin paŝ-post-paŝa gvidilo, kvi
 
 🔒 Versio 0.1.0-alpha.8 sekvas post kontraŭula sekureca revizio: severa kontrolo de subskriboj ĉe kunsubskriboj, nova ŝlosila salo ĉe ĉiu transdono per bileto, limigoj ĉe la relajso, protekto kontraŭ diveno de pasvorto por komunigitaj ligiloj kaj pli plena kaŝado de IBAN-oj kaj pasvortoj.
 
+⬇️ [Elŝuti PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Lingvoj (alpha.5)
 
 La interfaco, ĉi tiu README kaj la prezenta paĝo ekzistas en 27 lingvoj:

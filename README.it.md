@@ -82,6 +82,8 @@ Registrate una procedura una sola volta. PELICULA la trasforma in guida passo pa
 
 🔒 La versione 0.1.0-alpha.8 segue un audit di sicurezza avversariale: verifica rigorosa delle firme per le cofirme, un nuovo salt della chiave a ogni trasferimento con ticket, limiti sul relay, protezione dagli attacchi a forza bruta per i link condivisi e oscuramento più completo di IBAN e password.
 
+⬇️ [Scarica PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Lingue (alpha.5)
 
 L'interfaccia, questo README e la pagina di presentazione esistono in 27 lingue:

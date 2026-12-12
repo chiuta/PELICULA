@@ -1,0 +1,35 @@
+{
+ "tag": "v0.1.0-alpha.8",
+ "assets": {
+  "linux-appimage": {
+   "name": "PELICULA-0.1.0-alpha.8-x86_64.AppImage",
+   "url": "https://github.com/chiuta/PELICULA/releases/download/v0.1.0-alpha.8/PELICULA-0.1.0-alpha.8-x86_64.AppImage",
+   "size": 12839416
+  },
+  "linux-targz": {
+   "name": "PELICULA-v0.1.0-alpha.8-linux-x86_64.tar.gz",
+   "url": "https://github.com/chiuta/PELICULA/releases/download/v0.1.0-alpha.8/PELICULA-v0.1.0-alpha.8-linux-x86_64.tar.gz",
+   "size": 13013595
+  },
+  "windows-zip": {
+   "name": "PELICULA-v0.1.0-alpha.8-windows-x86_64.zip",
+   "url": "https://github.com/chiuta/PELICULA/releases/download/v0.1.0-alpha.8/PELICULA-v0.1.0-alpha.8-windows-x86_64.zip",
+   "size": 11180136
+  },
+  "windows-portable": {
+   "name": "PELICULAPortable_0.1.0-alpha.8.zip",
+   "url": "https://github.com/chiuta/PELICULA/releases/download/v0.1.0-alpha.8/PELICULAPortable_0.1.0-alpha.8.zip",
+   "size": 11217679
+  },
+  "macos-dmg": {
+   "name": "PELICULA-0.1.0-alpha.8-macos-arm64.dmg",
+   "url": "https://github.com/chiuta/PELICULA/releases/download/v0.1.0-alpha.8/PELICULA-0.1.0-alpha.8-macos-arm64.dmg",
+   "size": 12337802
+  },
+  "android-apk": {
+   "name": "PELICULA-v0.1.0-alpha.8-android.apk",
+   "url": "https://github.com/chiuta/PELICULA/releases/download/v0.1.0-alpha.8/PELICULA-v0.1.0-alpha.8-android.apk",
+   "size": 2191925
+  }
+ }
+}

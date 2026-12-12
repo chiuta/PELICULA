@@ -78,6 +78,8 @@ Regjistroni një procedurë vetëm një herë. PELICULA e kthen në udhëzues ha
 
 🔒 Versioni 0.1.0-alpha.8 vjen pas një auditimi sigurie kundërshtar: verifikim i rreptë i nënshkrimeve te bashkënënshkrimet, kripë e re çelësi për çdo transferim me biletë, kufizime në rele, mbrojtje nga hamendësimi i fjalëkalimit për lidhjet e ndara dhe fshehje më e plotë e IBAN-eve dhe fjalëkalimeve.
 
+⬇️ [Shkarko PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Gjuhët (alpha.5)
 
 Ndërfaqja, ky README dhe faqja e prezantimit ekzistojnë në 27 gjuhë:

@@ -84,6 +84,8 @@ Grave um procedimento uma só vez. O PELICULA transforma-o em guia passo a passo
 
 🔒 A versão 0.1.0-alpha.8 segue-se a uma auditoria de segurança adversarial: verificação rigorosa de assinaturas nas cossignaturas, novo sal de chave em cada transferência com bilhete, limites no relay, proteção contra força bruta nos links partilhados e ocultação mais completa de IBANs e palavras-passe.
 
+⬇️ [Baixar PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Idiomas (alpha.5)
 
 A interface, este README e a página de apresentação existem em 27 idiomas: ro,

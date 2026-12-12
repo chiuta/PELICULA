@@ -79,6 +79,8 @@ Snimite postupak jednom. PELICULA ga pretvara u vodič korak po korak, kviz, int
 
 🔒 Verzija 0.1.0-alpha.8 slijedi nakon suparničke sigurnosne revizije: stroga provjera potpisa kod supotpisa, nova sol ključa pri svakom prijenosu putem karte, ograničenja na releju, zaštita od pogađanja lozinke za dijeljene poveznice i potpunije skrivanje IBAN-ova i lozinki.
 
+⬇️ [Preuzmi PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Jezici (alpha.5)
 
 Sučelje, ovaj README i stranica za predstavljanje postoje na 27 jezika:

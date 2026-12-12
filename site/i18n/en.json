@@ -90,5 +90,7 @@
   "f_coach_t": "Live guide and local AI access",
   "f_coach_d": "The coach reads your real screen and says which step you are on; a local, read-only MCP server lets an AI assistant read your guides without them leaving your computer.",
   "new_h": "New in alpha.6: guides and proof",
-  "audit_d": "Version 0.1.0-alpha.8 follows an adversarial security audit: strict signature checking for co-signatures, a fresh key salt for every ticket transfer, limits on the relay, brute-force protection for shared links, and more complete redaction of IBANs and passwords."
+  "audit_d": "Version 0.1.0-alpha.8 follows an adversarial security audit: strict signature checking for co-signatures, a fresh key salt for every ticket transfer, limits on the relay, brute-force protection for shared links, and more complete redaction of IBANs and passwords.",
+  "dl_h": "Download PELICULA",
+  "dl_all": "All files and checksums"
 }

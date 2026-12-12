@@ -80,6 +80,8 @@ Zapisin jekh procedura dojekh data. PELICULA kerel la ghid pașo-pașo, quiz, in
 
 🔒 O verzia 0.1.0-alpha.8 avel palal jekh audit e surakhatuneskoro: strikto dikhipen e semnaturenqo ko kosemnaturi, neve sal e ćhavesko kaj sakone bileteski bićhalďi, limiti ko relé, arakhipen kaj o zoralo pobućharipen e paroliako kaj e ćhidne linkuri thaj maj but garuvipen e IBAN-enqo thaj e parolenqo.
 
+⬇️ [Pherav PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Čhiba (alpha.5)
 
 O interfejso, kadava README thaj i pagina e sikaviposqi si ande 27 čhiba:

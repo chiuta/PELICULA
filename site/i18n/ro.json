@@ -90,5 +90,7 @@
   "f_coach_t": "Ghid în direct și acces local pentru IA",
   "f_coach_d": "Coach-ul citește ecranul real și spune la ce pas ați ajuns; un server MCP local, doar pentru citire, lasă un asistent AI să vă citească ghidurile fără ca ele să plece de pe calculator.",
   "new_h": "Nou în alpha.6: ghiduri și dovezi",
-  "audit_d": "Versiunea 0.1.0-alpha.8 vine după un audit de securitate adversarial: verificare strictă a semnăturilor la cosemnături, sare nouă a cheii la fiecare transfer cu bilet, limite pe releu, frână la ghicirea parolei pentru linkurile partajate și acoperire mai completă a IBAN-urilor și parolelor."
+  "audit_d": "Versiunea 0.1.0-alpha.8 vine după un audit de securitate adversarial: verificare strictă a semnăturilor la cosemnături, sare nouă a cheii la fiecare transfer cu bilet, limite pe releu, frână la ghicirea parolei pentru linkurile partajate și acoperire mai completă a IBAN-urilor și parolelor.",
+  "dl_h": "Descarcă PELICULA",
+  "dl_all": "Toate fișierele și sumele de control"
 }

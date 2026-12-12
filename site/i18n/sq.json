@@ -90,5 +90,7 @@
   "f_coach_t": "Udhëzues i drejtpërdrejtë dhe qasje lokale për IA-në",
   "f_coach_d": "Trajneri lexon ekranin tuaj real dhe thotë në cilin hap jeni; një server lokal MCP vetëm për lexim e lë një asistent IA të lexojë udhëzuesit tuaj pa dalë nga kompjuteri.",
   "new_h": "E reja në alpha.6: udhëzues dhe prova",
-  "audit_d": "Versioni 0.1.0-alpha.8 vjen pas një auditimi sigurie kundërshtar: verifikim i rreptë i nënshkrimeve te bashkënënshkrimet, kripë e re çelësi për çdo transferim me biletë, kufizime në rele, mbrojtje nga hamendësimi i fjalëkalimit për lidhjet e ndara dhe fshehje më e plotë e IBAN-eve dhe fjalëkalimeve."
+  "audit_d": "Versioni 0.1.0-alpha.8 vjen pas një auditimi sigurie kundërshtar: verifikim i rreptë i nënshkrimeve te bashkënënshkrimet, kripë e re çelësi për çdo transferim me biletë, kufizime në rele, mbrojtje nga hamendësimi i fjalëkalimit për lidhjet e ndara dhe fshehje më e plotë e IBAN-eve dhe fjalëkalimeve.",
+  "dl_h": "Shkarko PELICULA",
+  "dl_all": "Të gjithë skedarët dhe shumat e kontrollit"
 }

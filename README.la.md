@@ -77,6 +77,8 @@ Proceduram semel inscribe. PELICULA eam in ductorem gradatim, quaestionarium, de
 
 🔒 Versio 0.1.0-alpha.8 sequitur auditum securitatis adversarium: severa subscriptionum probatio in cosubscriptionibus, novus clavis sal in omni translatione per tesseram, limites in relais, tutela contra coniecturam tesserae verbi pro nexibus communicatis, et plenior IBAN et tesserarum verborum occultatio.
 
+⬇️ [PELICULA depone](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Linguae (alpha.5)
 
 Interfacies, hoc README et pagina praesentationis in 27 linguis exstant:

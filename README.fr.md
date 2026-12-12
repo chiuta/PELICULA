@@ -81,6 +81,8 @@ Enregistrez une procédure une seule fois. PELICULA en fait un guide pas à pas,
 
 🔒 La version 0.1.0-alpha.8 fait suite à un audit de sécurité adversarial : vérification stricte des signatures pour les cosignatures, nouveau sel de clé à chaque transfert par ticket, limites sur le relais, protection contre la force brute pour les liens partagés, et masquage plus complet des IBAN et des mots de passe.
 
+⬇️ [Télécharger PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Langues (alpha.5)
 
 L'interface, ce README et la page de présentation existent en 27 langues :

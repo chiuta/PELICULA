@@ -79,6 +79,8 @@ Nahrajte postup jednou. PELICULA z něj udělá průvodce krok za krokem, kvíz,
 
 🔒 Verze 0.1.0-alpha.8 následuje po adverzním bezpečnostním auditu: přísná kontrola podpisů u spolupodpisů, nová sůl klíče při každém přenosu pomocí lístku, limity na relé, ochrana proti hádání hesla u sdílených odkazů a úplnější zakrývání čísel IBAN a hesel.
 
+⬇️ [Stáhnout PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Jazyky (alpha.5)
 
 Rozhraní, toto README i prezentační stránka existují ve 27 jazycích:

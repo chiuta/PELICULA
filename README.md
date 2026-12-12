@@ -82,6 +82,8 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 
 🔒 Versiunea 0.1.0-alpha.8 vine după un audit de securitate adversarial: verificare strictă a semnăturilor la cosemnături, sare nouă a cheii la fiecare transfer cu bilet, limite pe releu, frână la ghicirea parolei pentru linkurile partajate și acoperire mai completă a IBAN-urilor și parolelor.
 
+⬇️ [Descarcă PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Limbi (alpha.5)
 
 Interfața, acest README și pagina de prezentare există în 27 de limbi: ro, en,

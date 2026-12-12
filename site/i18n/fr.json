@@ -90,5 +90,7 @@
   "f_coach_t": "Guide en direct et accès local pour l’IA",
   "f_coach_d": "Le coach lit votre écran réel et indique l’étape où vous en êtes ; un serveur MCP local, en lecture seule, laisse un assistant IA lire vos guides sans qu’ils quittent votre ordinateur.",
   "new_h": "Nouveau dans alpha.6 : guides et preuves",
-  "audit_d": "La version 0.1.0-alpha.8 fait suite à un audit de sécurité adversarial : vérification stricte des signatures pour les cosignatures, nouveau sel de clé à chaque transfert par ticket, limites sur le relais, protection contre la force brute pour les liens partagés, et masquage plus complet des IBAN et des mots de passe."
+  "audit_d": "La version 0.1.0-alpha.8 fait suite à un audit de sécurité adversarial : vérification stricte des signatures pour les cosignatures, nouveau sel de clé à chaque transfert par ticket, limites sur le relais, protection contre la force brute pour les liens partagés, et masquage plus complet des IBAN et des mots de passe.",
+  "dl_h": "Télécharger PELICULA",
+  "dl_all": "Tous les fichiers et sommes de contrôle"
 }

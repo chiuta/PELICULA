@@ -70,6 +70,8 @@ Bir işni bir kere yazıñız. PELICULA onı adım-adım rehberge, sınavğa, et
 
 🔒 0.1.0-alpha.8 sürümi hasımcasına bir emniyet denetlevinden soñ çıqtı: ortaq imzalarda qatiy imza teşkerüvi, her bilet aktarımında yañı anahtar tuzu, aktarıcıda cheklemeler, paylaşılğan bağlantılar içün qaba küç qorçalavı ve IBAN'larnıñ ve parollarnıñ daha tam gizlenüvi.
 
+⬇️ [PELICULA'nı yükle](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Tiller (alpha.5)
 
 Interfeys, bu README ve tanıştıruv saifesi 27 tilde bar:

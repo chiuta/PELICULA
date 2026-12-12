@@ -90,5 +90,7 @@
   "f_coach_t": "Guida dal vivo e accesso locale per l’IA",
   "f_coach_d": "Il coach legge lo schermo reale e dice a che passaggio siete; un server MCP locale, di sola lettura, permette a un assistente IA di leggere le vostre guide senza che lascino il computer.",
   "new_h": "Novità in alpha.6: guide e prove",
-  "audit_d": "La versione 0.1.0-alpha.8 segue un audit di sicurezza avversariale: verifica rigorosa delle firme per le cofirme, un nuovo salt della chiave a ogni trasferimento con ticket, limiti sul relay, protezione dagli attacchi a forza bruta per i link condivisi e oscuramento più completo di IBAN e password."
+  "audit_d": "La versione 0.1.0-alpha.8 segue un audit di sicurezza avversariale: verifica rigorosa delle firme per le cofirme, un nuovo salt della chiave a ogni trasferimento con ticket, limiti sul relay, protezione dagli attacchi a forza bruta per i link condivisi e oscuramento più completo di IBAN e password.",
+  "dl_h": "Scarica PELICULA",
+  "dl_all": "Tutti i file e i checksum"
 }

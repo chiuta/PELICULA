@@ -50,6 +50,8 @@ Vegyen fel egy eljárást egyszer. A PELICULA lépésről lépésre útmutatóv�
 
 🔒 A 0.1.0-alpha.8 verzió egy ellenséges szemléletű biztonsági audit nyomán készült: szigorú aláírás-ellenőrzés az együttes aláírásoknál, új kulcssó minden jegyes átvitelnél, korlátok a közvetítőn, nyers erő elleni védelem a megosztott hivatkozásoknál, valamint az IBAN-ok és jelszavak teljesebb kitakarása.
 
+⬇️ [PELICULA letöltése](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Nyelvek (alpha.5)
 
 A felület, ez a README és a bemutatóoldal 27 nyelven érhető el: ro, en, fr, it, es, pt, de, hu, valamint az alpha.5-ben hozzáadott, Románia nemzeti kisebbségeinek nyelvei – uk, rmy, tr, crh, ru, sr (cirill), sk, bg, hr, el, yi (jobbról balra), cs, pl, hy, rue, sq, mk –, továbbá az eszperantó (eo) és a latin (la). A grafikus felület beágyazza a DejaVu Sans betűtípust, hogy az örmény és a jiddis minden rendszeren megjelenjen.

@@ -90,5 +90,7 @@
   "f_coach_t": "Dzivo ghid thaj lokalno drom le AI-eske",
   "f_coach_d": "O coach citil o chacho ekrano thaj phenel pe savo pașo sal; jekh lokalno MCP server numa le citimaske mukhel jekhe AI-ajutoritoreske te citil le ghiduria bi te džan avri katar o kompjuteri.",
   "new_h": "Nevo ando alpha.6: ghiduria thaj dovade",
-  "audit_d": "O verzia 0.1.0-alpha.8 avel palal jekh audit e surakhatuneskoro: strikto dikhipen e semnaturenqo ko kosemnaturi, neve sal e ćhavesko kaj sakone bileteski bićhalďi, limiti ko relé, arakhipen kaj o zoralo pobućharipen e paroliako kaj e ćhidne linkuri thaj maj but garuvipen e IBAN-enqo thaj e parolenqo."
+  "audit_d": "O verzia 0.1.0-alpha.8 avel palal jekh audit e surakhatuneskoro: strikto dikhipen e semnaturenqo ko kosemnaturi, neve sal e ćhavesko kaj sakone bileteski bićhalďi, limiti ko relé, arakhipen kaj o zoralo pobućharipen e paroliako kaj e ćhidne linkuri thaj maj but garuvipen e IBAN-enqo thaj e parolenqo.",
+  "dl_h": "Pherav PELICULA",
+  "dl_all": "Sa o fajlurja thaj e kontrolna sumi"
 }

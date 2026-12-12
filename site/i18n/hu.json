@@ -90,5 +90,7 @@
   "f_coach_t": "Élő útmutató és helyi AI-hozzáférés",
   "f_coach_d": "A coach a valódi képernyőjét olvassa, és megmondja, melyik lépésnél tart; egy helyi, csak olvasható MCP-kiszolgáló lehetővé teszi, hogy egy AI-asszisztens elolvassa az útmutatóit anélkül, hogy azok elhagynák a gépét.",
   "new_h": "Újdonság az alpha.6-ban: útmutatók és bizonyítékok",
-  "audit_d": "A 0.1.0-alpha.8 verzió egy ellenséges szemléletű biztonsági audit nyomán készült: szigorú aláírás-ellenőrzés az együttes aláírásoknál, új kulcssó minden jegyes átvitelnél, korlátok a közvetítőn, nyers erő elleni védelem a megosztott hivatkozásoknál, valamint az IBAN-ok és jelszavak teljesebb kitakarása."
+  "audit_d": "A 0.1.0-alpha.8 verzió egy ellenséges szemléletű biztonsági audit nyomán készült: szigorú aláírás-ellenőrzés az együttes aláírásoknál, új kulcssó minden jegyes átvitelnél, korlátok a közvetítőn, nyers erő elleni védelem a megosztott hivatkozásoknál, valamint az IBAN-ok és jelszavak teljesebb kitakarása.",
+  "dl_h": "PELICULA letöltése",
+  "dl_all": "Minden fájl és ellenőrző összeg"
 }

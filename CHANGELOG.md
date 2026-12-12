@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- Pagina de prezentare și README-urile (27 de limbi): secțiune „Descarcă” cu legături directe pe platforme (Linux AppImage și tar.gz, Windows zip și Portable, macOS dmg, Android APK). Legăturile vin din `site/latest.json`; după fiecare lansare rulați `python3 site/latest.py && python3 site/build.py`. (`/releases/latest` nu merge pentru versiunile alpha, care sunt „prerelease”.)
+
 ## 0.1.0-alpha.8 — 2026-12-11
 
 Audit adversarial (11 dec 2026), reparat:

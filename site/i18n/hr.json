@@ -90,5 +90,7 @@
   "f_coach_t": "Vodič uživo i lokalni pristup za AI",
   "f_coach_d": "Coach čita vaš stvarni zaslon i kaže na kojem ste koraku; lokalni MCP poslužitelj samo za čitanje omogućuje AI asistentu da čita vaše vodiče bez da napuste računalo.",
   "new_h": "Novo u alpha.6: vodiči i dokazi",
-  "audit_d": "Verzija 0.1.0-alpha.8 slijedi nakon suparničke sigurnosne revizije: stroga provjera potpisa kod supotpisa, nova sol ključa pri svakom prijenosu putem karte, ograničenja na releju, zaštita od pogađanja lozinke za dijeljene poveznice i potpunije skrivanje IBAN-ova i lozinki."
+  "audit_d": "Verzija 0.1.0-alpha.8 slijedi nakon suparničke sigurnosne revizije: stroga provjera potpisa kod supotpisa, nova sol ključa pri svakom prijenosu putem karte, ograničenja na releju, zaštita od pogađanja lozinke za dijeljene poveznice i potpunije skrivanje IBAN-ova i lozinki.",
+  "dl_h": "Preuzmi PELICULA",
+  "dl_all": "Sve datoteke i kontrolni zbrojevi"
 }

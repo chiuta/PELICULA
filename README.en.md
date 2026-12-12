@@ -76,6 +76,8 @@ Record a procedure once. PELICULA turns it into a step-by-step guide, a quiz, an
 
 🔒 Version 0.1.0-alpha.8 follows an adversarial security audit: strict signature checking for co-signatures, a fresh key salt for every ticket transfer, limits on the relay, brute-force protection for shared links, and more complete redaction of IBANs and passwords.
 
+⬇️ [Download PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Languages (alpha.5)
 
 The interface, this README and the presentation page exist in 27 languages:

@@ -50,6 +50,8 @@ Nehmen Sie ein Verfahren einmal auf. PELICULA macht daraus eine Schritt-für-Sch
 
 🔒 Version 0.1.0-alpha.8 folgt auf ein adversariales Sicherheitsaudit: strenge Signaturprüfung bei Mitsignaturen, ein neues Schlüssel-Salt bei jeder Ticket-Übertragung, Limits am Relay, Brute-Force-Schutz für geteilte Links und vollständigere Schwärzung von IBANs und Passwörtern.
 
+⬇️ [PELICULA herunterladen](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
 ### Sprachen (alpha.5)
 
 Die Oberfläche, diese README und die Präsentationsseite gibt es in 27 Sprachen: ro, en, fr, it, es, pt, de, hu und, neu in alpha.5, die Sprachen der nationalen Minderheiten Rumäniens – uk, rmy, tr, crh, ru, sr (kyrillisch), sk, bg, hr, el, yi (von rechts nach links), cs, pl, hy, rue, sq, mk – sowie Esperanto (eo) und Latein (la). Die GUI bettet die Schriftart DejaVu Sans ein, damit Armenisch und Jiddisch auf jedem System dargestellt werden.

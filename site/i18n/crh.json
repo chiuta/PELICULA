@@ -90,5 +90,7 @@
   "f_coach_t": "Canlı rehber ve yapay zekâ içün yerli erişim",
   "f_coach_d": "Koç aqiqiy ekranıñıznı oqur ve qaysı adımda olğanıñıznı ayta; faqat oqumaq içün yerli MCP serveri yapay zekâ yardımcısına rehberlerinizni kompyuterinizden çıqarmadan oqumağa imkân bere.",
   "new_h": "alpha.6’da yañı: rehberler ve isbatlar",
-  "audit_d": "0.1.0-alpha.8 sürümi hasımcasına bir emniyet denetlevinden soñ çıqtı: ortaq imzalarda qatiy imza teşkerüvi, her bilet aktarımında yañı anahtar tuzu, aktarıcıda cheklemeler, paylaşılğan bağlantılar içün qaba küç qorçalavı ve IBAN'larnıñ ve parollarnıñ daha tam gizlenüvi."
+  "audit_d": "0.1.0-alpha.8 sürümi hasımcasına bir emniyet denetlevinden soñ çıqtı: ortaq imzalarda qatiy imza teşkerüvi, her bilet aktarımında yañı anahtar tuzu, aktarıcıda cheklemeler, paylaşılğan bağlantılar içün qaba küç qorçalavı ve IBAN'larnıñ ve parollarnıñ daha tam gizlenüvi.",
+  "dl_h": "PELICULA'nı yükle",
+  "dl_all": "Bütün dosyalar ve teşkerüv cem'leri"
 }

@@ -90,5 +90,7 @@
   "f_coach_t": "Živý průvodce a místní přístup pro AI",
   "f_coach_d": "Kouč čte vaši skutečnou obrazovku a říká, v jakém kroku jste; místní MCP server jen pro čtení umožní asistentovi AI číst vaše průvodce, aniž by opustili váš počítač.",
   "new_h": "Novinka v alpha.6: průvodci a důkazy",
-  "audit_d": "Verze 0.1.0-alpha.8 následuje po adverzním bezpečnostním auditu: přísná kontrola podpisů u spolupodpisů, nová sůl klíče při každém přenosu pomocí lístku, limity na relé, ochrana proti hádání hesla u sdílených odkazů a úplnější zakrývání čísel IBAN a hesel."
+  "audit_d": "Verze 0.1.0-alpha.8 následuje po adverzním bezpečnostním auditu: přísná kontrola podpisů u spolupodpisů, nová sůl klíče při každém přenosu pomocí lístku, limity na relé, ochrana proti hádání hesla u sdílených odkazů a úplnější zakrývání čísel IBAN a hesel.",
+  "dl_h": "Stáhnout PELICULA",
+  "dl_all": "Všechny soubory a kontrolní součty"
 }
