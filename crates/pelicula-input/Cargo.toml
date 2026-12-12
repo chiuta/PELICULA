@@ -16,7 +16,7 @@ serde_json.workspace = true
 tempfile = "3"
 
 [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
-x11rb = { version = "0.13", features = ["xinput", "xtest"] }
+x11rb = { version = "0.14", features = ["xinput", "xtest"] }
 
 [target.'cfg(all(unix, not(target_os = "macos")))'.dev-dependencies]
-x11rb = { version = "0.13", features = ["xinput", "xtest"] }
+x11rb = { version = "0.14", features = ["xinput", "xtest"] }
