@@ -45,7 +45,7 @@ CNRED = see en ar ee dee
 | `anchor` / `verify-anchor` | âncora de tempo RFC 3161 numa autoridade externa (são enviados 32 bytes) |
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | aprovação de várias pessoas, cada uma com a sua chave |
 | `fingerprint` + `match-copy original copy` | uma impressão percetual que reconhece uma cópia recodificada ou reduzida |
-| `c2pa-manifest a1b2 [--cert c.pem]` | escreve a definição C2PA e executa `c2patool` se estiver instalado |
+| `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | escreve a definição C2PA e executa `c2patool` se estiver instalado |
 
 **Limites.** A impressão não consegue decidir em ecrãs quase vazios ou com pouco texto: nas medições, dois guias diferentes tinham impressões que diferiam em 2 bits de 256, por isso essas imagens não contam e o comando diz que não consegue decidir. Um resultado «cópia» é um indício, não uma prova. `c2pa-manifest` não assina por si só e não foi experimentada com `c2patool`. A cossignatura prova que as mesmas chaves assinaram este ficheiro, não quem está por trás de uma chave.
 

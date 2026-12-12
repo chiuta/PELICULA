@@ -45,7 +45,7 @@ CNRED = see en ar ee dee
 | `anchor` / `verify-anchor` | kotwica czasu RFC 3161 u zewnętrznego organu (wysyłane jest 32 bajty) |
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | zatwierdzenie przez kilka osób, każda własnym kluczem |
 | `fingerprint` + `match-copy original copy` | odcisk percepcyjny rozpoznający ponownie zakodowaną lub pomniejszoną kopię |
-| `c2pa-manifest a1b2 [--cert c.pem]` | zapisuje definicję C2PA i uruchamia `c2patool`, jeśli jest zainstalowany |
+| `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | zapisuje definicję C2PA i uruchamia `c2patool`, jeśli jest zainstalowany |
 
 **Ograniczenia.** Odcisk nie potrafi rozstrzygać na prawie pustych ekranach lub z małą ilością tekstu: w pomiarach dwa różne przewodniki miały odciski różniące się o 2 bity z 256, więc takie klatki nie są liczone, a polecenie mówi, że nie może rozstrzygnąć. Wynik „kopia” jest wskazówką, nie dowodem. `c2pa-manifest` sama nie podpisuje i nie była wypróbowana z `c2patool`. Współpodpis dowodzi, że ten plik podpisały te same klucze, nie tego, kto stoi za kluczem.
 

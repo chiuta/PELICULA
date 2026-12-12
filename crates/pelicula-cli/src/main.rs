@@ -476,9 +476,12 @@ enum Cmd {
     /// Scrie manifestul de proveniență C2PA (<clip>.c2pa.json) și, cu c2patool și un certificat, îl semnează în clip
     C2paManifest {
         item: String,
-        /// Certificatul și cheia pentru c2patool
+        /// Lanțul de certificate (PEM, ES256) pentru c2patool
         #[arg(long)]
         cert: Option<PathBuf>,
+        /// Cheia privată (PEM) pentru c2patool
+        #[arg(long)]
+        cheie: Option<PathBuf>,
         /// Clipul a fost montat/editat
         #[arg(long)]
         editat: bool,
@@ -1956,10 +1959,10 @@ fn run() -> Result<()> {
             eprintln!("{}", tr!("{} pași interactivi", its.len()));
             finish(dst, &settings)?
         }
-        Cmd::C2paManifest { item, cert, editat } => {
+        Cmd::C2paManifest { item, cert, cheie, editat } => {
             let src = resolve_item(&item)?;
             let title = src.file_stem().and_then(|s| s.to_str()).unwrap_or("?").to_string();
-            let (dp, s) = pelicula_core::c2pa::run(&src, &title, env!("CARGO_PKG_VERSION"), editat, cert.as_deref())?;
+            let (dp, s) = pelicula_core::c2pa::run(&src, &title, env!("CARGO_PKG_VERSION"), editat, cert.as_deref(), cheie.as_deref())?;
             println!("{}", dp.display());
             match s {
                 pelicula_core::c2pa::Signed::DefinitionOnly(why) => eprintln!("{}", tr!("manifest nesemnat: {}", why)),

@@ -45,7 +45,7 @@ CNRED = see en ar ee dee
 | `anchor` / `verify-anchor` | spirancë kohe RFC 3161 te një autoritet i jashtëm (dërgohen 32 bajte) |
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | miratim nga disa persona, secili me çelësin e vet |
 | `fingerprint` + `match-copy original copy` | një gjurmë perceptuese që njeh një kopje të rikoduar ose të zvogëluar |
-| `c2pa-manifest a1b2 [--cert c.pem]` | shkruan përkufizimin C2PA dhe nis `c2patool` nëse është i instaluar |
+| `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | shkruan përkufizimin C2PA dhe nis `c2patool` nëse është i instaluar |
 
 **Kufijtë.** Gjurma nuk mund të vendosë në ekrane pothuajse bosh ose me pak tekst: në matje, dy udhëzues të ndryshëm kishin gjurma që ndryshonin me 2 bite nga 256, ndaj kuadro të tilla nuk numërohen dhe komanda thotë se nuk mund të vendosë. Rezultati «kopje» është një tregues, jo provë. `c2pa-manifest` nuk nënshkruan vetë dhe nuk është provuar me `c2patool`. Bashkënënshkrimi provon që të njëjtët çelësa e nënshkruan këtë skedar, jo kush qëndron pas një çelësi.
 

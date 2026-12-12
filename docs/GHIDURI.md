@@ -46,7 +46,7 @@ IMI = i em i
 | `anchor` / `verify-anchor` | ancoră de timp RFC 3161 la o autoritate externă (se trimit 32 de octeți) |
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | aprobare de mai multe persoane; fiecare cu cheia ei |
 | `fingerprint` + `match-copy original copie` | amprentă perceptuală care recunoaște o copie recodată sau redusă |
-| `c2pa-manifest a1b2 [--cert c.pem]` | scrie definiția C2PA și, dacă `c2patool` e instalat, îl rulează |
+| `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | scrie definiția C2PA și, dacă `c2patool` e instalat, îl rulează |
 
 **Limite.** Amprenta nu poate decide pe ecrane aproape goale sau cu puțin text: în măsurători, două ghiduri diferite aveau amprente care diferă prin 2 biți din 256, de aceea astfel de cadre nu se numără și comanda spune „nu pot decide”. Un rezultat „copie” este un indiciu, nu o dovadă. `c2pa-manifest` nu semnează singură și nu a fost încercată cu `c2patool`. Cosemnarea dovedește că aceleași chei au semnat acest fișier, nu cine este persoana din spatele cheii.
 

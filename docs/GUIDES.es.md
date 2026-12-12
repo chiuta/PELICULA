@@ -45,7 +45,7 @@ CNRED = see en ar ee dee
 | `anchor` / `verify-anchor` | ancla de tiempo RFC 3161 en una autoridad externa (se envían 32 bytes) |
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | aprobación de varias personas, cada una con su propia clave |
 | `fingerprint` + `match-copy original copy` | una huella perceptual que reconoce una copia recodificada o reducida |
-| `c2pa-manifest a1b2 [--cert c.pem]` | escribe la definición C2PA y ejecuta `c2patool` si está instalado |
+| `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | escribe la definición C2PA y ejecuta `c2patool` si está instalado |
 
 **Límites.** La huella no puede decidir en pantallas casi vacías o con poco texto: en las mediciones, dos guías distintas tenían huellas que diferían en 2 bits de 256, por eso esos fotogramas no se cuentan y el comando dice que no puede decidir. Un resultado «copia» es un indicio, no una prueba. `c2pa-manifest` no firma por sí sola y no se ha probado con `c2patool`. La cofirma prueba que las mismas claves firmaron este archivo, no quién está detrás de una clave.
 

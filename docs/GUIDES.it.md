@@ -45,7 +45,7 @@ CNRED = see en ar ee dee
 | `anchor` / `verify-anchor` | ancoraggio temporale RFC 3161 presso un’autorità esterna (vengono inviati 32 byte) |
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | approvazione da parte di più persone, ciascuna con la propria chiave |
 | `fingerprint` + `match-copy original copy` | un’impronta percettiva che riconosce una copia ricodificata o ridotta |
-| `c2pa-manifest a1b2 [--cert c.pem]` | scrive la definizione C2PA ed esegue `c2patool` se installato |
+| `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | scrive la definizione C2PA ed esegue `c2patool` se installato |
 
 **Limiti.** L’impronta non può decidere su schermi quasi vuoti o con poco testo: nelle misurazioni, due guide diverse avevano impronte che differivano di 2 bit su 256, perciò quei fotogrammi non si contano e il comando dice che non può decidere. Un risultato «copia» è un indizio, non una prova. `c2pa-manifest` non firma da sola e non è stata provata con `c2patool`. La cofirma prova che le stesse chiavi hanno firmato questo file, non chi c’è dietro una chiave.
 

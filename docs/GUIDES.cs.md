@@ -45,7 +45,7 @@ CNRED = see en ar ee dee
 | `anchor` / `verify-anchor` | časová kotva RFC 3161 u externí autority (odesílá se 32 bajtů) |
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | schválení více lidmi, každým vlastním klíčem |
 | `fingerprint` + `match-copy original copy` | percepční otisk, který pozná překódovanou nebo zmenšenou kopii |
-| `c2pa-manifest a1b2 [--cert c.pem]` | zapíše definici C2PA a spustí `c2patool`, je-li nainstalován |
+| `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | zapíše definici C2PA a spustí `c2patool`, je-li nainstalován |
 
 **Omezení.** Otisk nedokáže rozhodnout na téměř prázdných obrazovkách nebo s málem textu: při měření měly dva různí průvodci otisky lišící se o 2 bity z 256, proto se takové snímky nepočítají a příkaz řekne, že nemůže rozhodnout. Výsledek „kopie“ je indicie, ne důkaz. `c2pa-manifest` sama nepodepisuje a nebyla vyzkoušena s `c2patool`. Spolupodpis dokládá, že tento soubor podepsaly tytéž klíče, ne kdo za klíčem stojí.
 

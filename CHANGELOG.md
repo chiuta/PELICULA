@@ -2,6 +2,7 @@
 
 ## Nepublicat
 
+- Audit, runda 2: `c2pa-manifest` pasa lui `c2patool` CALEA certificatului în `C2PA_PRIVATE_KEY` (care cere conținutul cheii) și, fără cheie, `c2patool` ar fi folosit certificatul de TEST inclus în el. Acum cere `--cert` și `--cheie` (PEM, ES256) și le dă prin definiția de semnare scrisă într-un dosar privat temporar.
 - Pagina de prezentare și README-urile (27 de limbi): secțiune „Descarcă” cu legături directe pe platforme (Linux AppImage și tar.gz, Windows zip și Portable, macOS dmg, Android APK). Legăturile vin din `site/latest.json`; după fiecare lansare rulați `python3 site/latest.py && python3 site/build.py`. (`/releases/latest` nu merge pentru versiunile alpha, care sunt „prerelease”.)
 
 ## 0.1.0-alpha.8 — 2026-12-11

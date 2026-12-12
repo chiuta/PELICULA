@@ -45,7 +45,7 @@ CNRED = see en ar ee dee
 | `anchor` / `verify-anchor` | ancora temporis RFC 3161 apud auctoritatem externam (32 octeti mittuntur) |
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | approbatio a pluribus hominibus, quisque clave sua |
 | `fingerprint` + `match-copy original copy` | vestigium perceptuale quod exemplar recodificatum vel imminutum agnoscit |
-| `c2pa-manifest a1b2 [--cert c.pem]` | definitionem C2PA scribit et `c2patool` currit si installatum est |
+| `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | definitionem C2PA scribit et `c2patool` currit si installatum est |
 
 **Fines.** Vestigium in tabulis paene vacuis vel textu paucis decernere non potest: in mensuris duo duces diversi vestigia habuerunt quae 2 bitis ex 256 differebant, itaque tales imagines non numerantur et mandatum se decernere non posse dicit. Eventus «exemplar» indicium est, non probatio. `c2pa-manifest` per se non subscribit neque cum `c2patool` temptatum est. Consubscriptio probat easdem claves hanc tabulam subscripsisse, non quis post clavem stet.
 
