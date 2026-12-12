@@ -13,6 +13,11 @@ SRC = (ROOT.parent / "crates/pelicula-core/src/i18n.rs").read_text(encoding="utf
 CODES = re.findall(r'\("([a-z]{2,3})", "[^"]+"\),', SRC.split("pub const LANGS")[1].split("];")[0])
 RTL = {"yi"}
 REPO = "https://github.com/chiuta/PELICULA"
+# Adresa publică a site-ului (site/CNAME) și codurile og:locale cunoscute; limbile fără cod (crh, rmy, rue) nu primesc og:locale.
+BASE = "https://" + (ROOT / "CNAME").read_text(encoding="utf8").strip() + "/"
+OG_LOCALE = {"ro": "ro_RO", "en": "en_US", "fr": "fr_FR", "it": "it_IT", "es": "es_ES", "pt": "pt_PT", "de": "de_DE", "hu": "hu_HU",
+             "uk": "uk_UA", "ru": "ru_RU", "bg": "bg_BG", "sr": "sr_RS", "mk": "mk_MK", "pl": "pl_PL", "cs": "cs_CZ", "sk": "sk_SK",
+             "hr": "hr_HR", "sq": "sq_AL", "el": "el_GR", "hy": "hy_AM", "tr": "tr_TR", "eo": "eo_EO", "la": "la_VA", "yi": "yi_DE"}
 FEATURES2 = ["guide", "proof", "coach", "marker"]
 FEATURES = ["record", "share", "privacy", "annotate", "scenes", "highlight", "edit", "native"]
 
@@ -363,6 +368,20 @@ def render(code, fixed):
            "img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'")
     icon = "data:image/svg+xml," + "".join(c if c.isalnum() else f"%{ord(c):02X}" for c in
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#07182a"/><circle cx="32" cy="32" r="20" fill="none" stroke="#eaf3fb" stroke-width="4"/><circle cx="32" cy="19" r="5" fill="#ffc933"/><circle cx="43" cy="38" r="5" fill="#eaf3fb"/><circle cx="21" cy="38" r="5" fill="#eaf3fb"/></svg>')
+    # Pentru motoarele de căutare și pentru previzualizările din rețele: adresă canonică, variantele pe limbi
+    # (fiecare limbă are adresa ei), Open Graph și date structurate. Sunt doar etichete: CSP-ul nu se schimbă.
+    url = BASE + (f"{code}/" if fixed else "")
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{c}/">' for c in CODES)
+    locale = f'\n<meta property="og:locale" content="{OG_LOCALE[code]}">' if code in OG_LOCALE else ""
+    shot = f"{BASE}img/{code}_record.webp"
+    ld = json.dumps({
+        "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PELICULA",
+        "description": d["meta_desc"], "url": url, "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Linux, Windows, macOS", "inLanguage": code if fixed else CODES,
+        "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "license": REPO + "/blob/main/LICENSE", "codeRepository": REPO, "image": shot,
+        "author": {"@type": "Person", "name": "Alexandru-Ionuț Chiuță", "alternateName": "Alexio", "url": "https://chiuta.ro/"},
+    }, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="{code}" dir="{dir_}" data-pre="{pre}"{' data-fixed="1"' if fixed else ''}>
 <head>
@@ -372,6 +391,20 @@ def render(code, fixed):
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <title>{t("meta_title")}</title>
 <meta name="description" content="{t("meta_desc")}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="{url}">
+{alternates}
+<link rel="alternate" hreflang="x-default" href="{BASE}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PELICULA">
+<meta property="og:title" content="{t("meta_title")}">
+<meta property="og:description" content="{t("meta_desc")}">
+<meta property="og:url" content="{url}">{locale}
+<meta property="og:image" content="{shot}">
+<meta property="og:image:width" content="1040">
+<meta property="og:image:height" content="700">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
 <link rel="icon" href="{icon}">
 <style>{CSS}</style>
 </head>
@@ -548,4 +581,8 @@ def render(code, fixed):
 for c in CODES:
     (ROOT / c).mkdir(exist_ok=True)
     (ROOT / c / "index.html").write_text(render(c, True), encoding="utf8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf8")
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{BASE}{p}</loc></url>\n" for p in [""] + [c + "/" for c in CODES]) + "</urlset>\n", encoding="utf8")
 print("pagini:", len(CODES) + 1)

@@ -1,5 +1,10 @@
 # Jurnal de modificări
 
+## Nepublicat
+
+- Pagina de prezentare (`site/build.py`): adresă canonică, variantele pe limbi (`hreflang`, fiecare limbă are adresa ei), Open Graph cu captura de ecran a limbii, `twitter:card`, politică de referrer și date structurate `SoftwareApplication`; `robots.txt` și `sitemap.xml` generate odată cu paginile.
+- CI: acțiunile GitHub sunt fixate pe SHA-ul complet al versiunii folosite.
+
 ## 0.1.0-alpha.10 — 2026-12-12
 
 - Marker de ecran (funcțiile unui marker de ecran, scrise clean-room din descrierea publică): fila „Captură” → „Marker pe ecran înghețat” (sau `pelicula marker`) îngheață ecranul și deschide o fereastră pe tot ecranul cu creion, evidențiator, linie, săgeată, dreptunghi, elipsă (umplute opțional), bifă, text, radieră, 8 culori, grosime, anulare/refacere, ștergere totală (reversibilă), zoom pe 6 niveluri, lupă, Shift pentru 45°/pătrat, salvare PNG, clipboard și tipărire. `pelicula marker-render imagine note.json ieșire.png` aplică adnotările fără interfață. Crate nou `pelicula-marker`; texte în 27 de limbi.
