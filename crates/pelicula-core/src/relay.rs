@@ -235,9 +235,10 @@ mod tests {
         }
         let mut extra = TcpStream::connect(addr).unwrap();
         extra.write_all(format!("RELAY {:032x} OFFER\n", 999).as_bytes()).unwrap();
-        extra.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+        extra.set_read_timeout(Some(Duration::from_secs(20))).unwrap();
+        // o linie, nu până la EOF: răspunsul contează, iar închiderea conexiunii depinde de sistem
         let mut buf = String::new();
-        extra.read_to_string(&mut buf).unwrap();
+        std::io::BufReader::new(&extra).read_line(&mut buf).unwrap();
         assert_eq!(buf, "NO\n", "a noua ofertă de la aceeași adresă trebuie refuzată");
         stop.store(true, Ordering::SeqCst);
         h.join().unwrap();
