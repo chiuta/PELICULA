@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | több ember jóváhagyása, mindegyiké a saját kulcsával |
 | `fingerprint` + `match-copy original copy` | észlelési ujjlenyomat, amely felismeri az újrakódolt vagy lekicsinyített másolatot |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | megírja a C2PA-meghatározást, és ha telepítve van, futtatja a `c2patool`-t |
+| `marker` | befagyasztja a képernyőt, és lehetővé teszi a rajzolást rajta (toll, szövegkiemelő, alakzatok, pipa, szöveg, radír, nagyító, nagyítás; mentés, vágólap, nyomtatás) |
+| `marker-render in.png note.json out.png` | egy JSON-fájl jegyzeteit ráhelyezi egy képre, felület nélkül |
 
 **Korlátok.** Az ujjlenyomat szinte üres vagy kevés szöveget tartalmazó képernyőkön nem tud dönteni: a mérésekben két különböző útmutató ujjlenyomata 256 bitből 2 bitben tért el, ezért az ilyen képkockákat nem számítja be, és a parancs kimondja, hogy nem tud dönteni. A „másolat” eredmény jelzés, nem bizonyíték. A `c2pa-manifest` önmagában nem ír alá, és `c2patool`-lal nem próbáltuk ki. A társaláírás azt bizonyítja, hogy ugyanazok a kulcsok írták alá ezt a fájlt, nem azt, hogy ki áll egy kulcs mögött.
 

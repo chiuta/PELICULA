@@ -235,3 +235,28 @@ verify_cosign_btn	Provjeri odobrenja
 heal_btn	Popravi vodič
 hotspot_btn	Interaktivni demo
 fingerprint_btn	Perceptivni otisak
+mk_open	Marker na zamrznutom zaslonu
+mk_pen	Olovka
+mk_hl	Isticalo
+mk_line	Crta
+mk_arrow	Strelica
+mk_rect	Pravokutnik
+mk_ellipse	Elipsa
+mk_check	Kvačica
+mk_text	Tekst
+mk_eraser	Gumica
+mk_width	Debljina
+mk_fill	Ispuna
+mk_undo	Poništi
+mk_redo	Ponovi
+mk_trash	Obriši sve
+mk_lens	Povećalo
+mk_copy	Kopiraj
+mk_save	Spremi
+mk_print	Ispiši
+mk_close	Zatvori
+mk_saved	Spremljeno:
+mk_copied	Kopirano u međuspremnik
+mk_printing	Poslano pisaču
+mk_error	Pogreška
+mk_type	Tipkajte, Enter potvrđuje

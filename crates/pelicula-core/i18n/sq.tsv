@@ -235,3 +235,28 @@ verify_cosign_btn	Verifiko miratimet
 heal_btn	Ndrysho udhëzuesin
 hotspot_btn	Demo interaktive
 fingerprint_btn	Gjurmë perceptuale
+mk_open	Shënues në ekran të ngrirë
+mk_pen	Stilolaps
+mk_hl	Theksues
+mk_line	Vijë
+mk_arrow	Shigjetë
+mk_rect	Drejtkëndësh
+mk_ellipse	Elipsë
+mk_check	Shenjë vërtetimi
+mk_text	Tekst
+mk_eraser	Gomë
+mk_width	Trashësia
+mk_fill	Mbushur
+mk_undo	Zhbëj
+mk_redo	Ribëj
+mk_trash	Pastro gjithçka
+mk_lens	Lupë
+mk_copy	Kopjo
+mk_save	Ruaj
+mk_print	Printo
+mk_close	Mbyll
+mk_saved	U ruajt:
+mk_copied	U kopjua në kujtesën e fragmenteve
+mk_printing	U dërgua te printeri
+mk_error	Gabim
+mk_type	Shkruaj, Enter konfirmon

@@ -235,3 +235,28 @@ verify_cosign_btn	Провери ги одобрувањата
 heal_btn	Поправи го водичот
 hotspot_btn	Интерактивно демо
 fingerprint_btn	Перцептивен отпечаток
+mk_open	Маркер на замрзнат екран
+mk_pen	Пенкало
+mk_hl	Нагласувач
+mk_line	Линија
+mk_arrow	Стрелка
+mk_rect	Правоаголник
+mk_ellipse	Елипса
+mk_check	Штиклирање
+mk_text	Текст
+mk_eraser	Гума
+mk_width	Дебелина
+mk_fill	Исполнето
+mk_undo	Врати
+mk_redo	Повтори
+mk_trash	Избриши сè
+mk_lens	Лупа
+mk_copy	Копирај
+mk_save	Зачувај
+mk_print	Печати
+mk_close	Затвори
+mk_saved	Зачувано:
+mk_copied	Копирано во привремената меморија
+mk_printing	Испратено до печатачот
+mk_error	Грешка
+mk_type	Пишувајте, Enter потврдува

@@ -235,3 +235,28 @@ verify_cosign_btn	קאָנטראָלירן באַשטעטיקונגען
 heal_btn	פֿאַרריכטן דעם פֿירער
 hotspot_btn	אינטעראַקטיווער דעמאָ
 fingerprint_btn	פּערצעפּטועלער פֿינגערפּרינט
+mk_open	מאַרקער אויף אַן אײַנגעפֿרוירענעם עקראַן
+mk_pen	פֿעדער
+mk_hl	הויכליכטער
+mk_line	ליניע
+mk_arrow	פֿײַל
+mk_rect	רעכטעק
+mk_ellipse	עליפּס
+mk_check	האָק
+mk_text	טעקסט
+mk_eraser	גומע
+mk_width	ברײט
+mk_fill	אָנגעפֿילט
+mk_undo	אָפּמאַכן
+mk_redo	מאַך נאָך אַ מאָל
+mk_trash	לעש אַלץ
+mk_lens	פֿאַרגרעסער־גלאָז
+mk_copy	קאָפּיר
+mk_save	היט אָפּ
+mk_print	דרוק
+mk_close	פֿאַרמאַך
+mk_saved	אָפּגעהיט:
+mk_copied	אָפּגעקאָפּירט אין קליפּבאָרד
+mk_printing	געשיקט צום דרוקער
+mk_error	גרײַז
+mk_type	שרײַב, Enter באַשטעטיקט

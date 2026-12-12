@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | aprovação de várias pessoas, cada uma com a sua chave |
 | `fingerprint` + `match-copy original copy` | uma impressão percetual que reconhece uma cópia recodificada ou reduzida |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | escreve a definição C2PA e executa `c2patool` se estiver instalado |
+| `marker` | congela o ecrã e permite desenhar sobre ele (caneta, marcador, formas, visto, texto, borracha, lupa, zoom; guardar, área de transferência, imprimir) |
+| `marker-render in.png note.json out.png` | aplica a uma imagem as anotações de um ficheiro JSON, sem a interface |
 
 **Limites.** A impressão não consegue decidir em ecrãs quase vazios ou com pouco texto: nas medições, dois guias diferentes tinham impressões que diferiam em 2 bits de 256, por isso essas imagens não contam e o comando diz que não consegue decidir. Um resultado «cópia» é um indício, não uma prova. `c2pa-manifest` não assina por si só e não foi experimentada com `c2patool`. A cossignatura prova que as mesmas chaves assinaram este ficheiro, não quem está por trás de uma chave.
 

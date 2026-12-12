@@ -235,3 +235,28 @@ verify_cosign_btn	Перевірити схвалення
 heal_btn	Полагодити посібник
 hotspot_btn	Інтерактивне демо
 fingerprint_btn	Перцептивний відбиток
+mk_open	Маркер на завмерлому екрані
+mk_pen	Перо
+mk_hl	Маркер
+mk_line	Лінія
+mk_arrow	Стрілка
+mk_rect	Прямокутник
+mk_ellipse	Еліпс
+mk_check	Галочка
+mk_text	Текст
+mk_eraser	Гумка
+mk_width	Товщина
+mk_fill	Заливка
+mk_undo	Скасувати
+mk_redo	Повторити
+mk_trash	Очистити все
+mk_lens	Лупа
+mk_copy	Копіювати
+mk_save	Зберегти
+mk_print	Друкувати
+mk_close	Закрити
+mk_saved	Збережено:
+mk_copied	Скопійовано до буфера обміну
+mk_printing	Надіслано на принтер
+mk_error	Помилка
+mk_type	Введіть, Enter підтверджує

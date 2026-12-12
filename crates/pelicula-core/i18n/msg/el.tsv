@@ -836,3 +836,9 @@ Numele fișierului primit	Το όνομα του αρχείου που λήφθ�
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Λήψη αρχείων από κινητό: εμφανίζει κωδικό QR και το κινητό (από το πρόγραμμα περιήγησης) στέλνει εγγραφές στον φάκελο PELICULA
 Cât durează sesiunea, în minute	Πόσο διαρκεί η συνεδρία, σε λεπτά
 Limita totală de primit, în MiB	Συνολικό όριο λήψης, σε MiB
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	Μαρκαδόρος οθόνης: παγώνει την οθόνη και σας επιτρέπει να σχεδιάζετε πάνω της (ξεκινά τη γραφική διεπαφή)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	Εφαρμόζει τις σημειώσεις από ένα αρχείο JSON πάνω σε μια εικόνα, χωρίς διεπαφή (για αυτοματοποίηση)
+Imaginea de bază (PNG sau JPEG)	Η βασική εικόνα (PNG ή JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	Το αρχείο σημειώσεων (JSON, όπως το παράγει το `pelicula_marker::Document`)
+Imaginea rezultată (PNG)	Η εικόνα που προκύπτει (PNG)
+nu pot porni interfața grafică ({})	δεν είναι δυνατή η εκκίνηση της γραφικής διεπαφής ({})

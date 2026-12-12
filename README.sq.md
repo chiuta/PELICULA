@@ -10,7 +10,7 @@ PELICULA është një zbatim "clean-room", i shkruar nga e para, i kategorisë s
 mjeteve "regjistro ekranin tim dhe dërgo menjëherë një lidhje". Dallimi kryesor:
 lidhja çon te **kompjuteri ose serveri juaj**, jo te reja kompjuterike e dikujt tjetër.
 
-> Gjendja: `0.1.0-alpha.9`. E verifikuar nga fillimi në fund në Linux/X11. Rrugët e
+> Gjendja: `0.1.0-alpha.10`. E verifikuar nga fillimi në fund në Linux/X11. Rrugët e
 > kodit për Windows dhe macOS janë shkruar dhe testuar njësi për njësi, por **nuk
 > janë ekzekutuar ende në makina reale** — shihni [Kufizime të njohura](#kufizime-të-njohura).
 

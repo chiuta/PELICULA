@@ -836,3 +836,9 @@ Numele fișierului primit	Emri i skedarit të marrë
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Merr skedarë nga një telefon: shfaq një kod QR dhe telefoni (nga shfletuesi) dërgon regjistrimet në dosjen PELICULA
 Cât durează sesiunea, în minute	Sa zgjat seanca, në minuta
 Limita totală de primit, în MiB	Kufiri i përgjithshëm i marrjes, në MiB
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	Shënuesi i ekranit: e ngrin ekranin dhe të lejon të vizatosh mbi të (nis ndërfaqen grafike)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	Aplikon shënimet nga një skedar JSON mbi një imazh, pa ndërfaqe (për automatizim)
+Imaginea de bază (PNG sau JPEG)	Imazhi bazë (PNG ose JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	Skedari i shënimeve (JSON, siç e prodhon `pelicula_marker::Document`)
+Imaginea rezultată (PNG)	Imazhi që rezulton (PNG)
+nu pot porni interfața grafică ({})	ndërfaqja grafike nuk niset ({})

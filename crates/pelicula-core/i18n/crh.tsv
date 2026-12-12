@@ -235,3 +235,28 @@ verify_cosign_btn	Tasdıqlarnı tekşer
 heal_btn	Rehberni tüzet
 hotspot_btn	İnteraktiv demo
 fingerprint_btn	Qavrayış parmaq izi
+mk_open	Doñdurılğan ekranda işaretleyici
+mk_pen	Kalem
+mk_hl	Ayırıp kösterici
+mk_line	Çizgi
+mk_arrow	Oq
+mk_rect	Tüz törtkün
+mk_ellipse	Elips
+mk_check	Tasdıq işareti
+mk_text	Metin
+mk_eraser	Silgi
+mk_width	Qalınlıq
+mk_fill	Tolduruv
+mk_undo	Soñkisini ilgeri al
+mk_redo	Yañıdan yap
+mk_trash	Episini sil
+mk_lens	Büyüteç
+mk_copy	Kopiyala
+mk_save	Saqla
+mk_print	Basıp çıqar
+mk_close	Qapat
+mk_saved	Saqlandı:
+mk_copied	Panoğa kopiyalandı
+mk_printing	Printerge yollandı
+mk_error	Hata
+mk_type	Yazıñız, Enter tasdıqlay

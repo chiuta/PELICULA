@@ -1,5 +1,9 @@
 # Jurnal de modificări
 
+## 0.1.0-alpha.10 — 2026-12-12
+
+- Marker de ecran (funcțiile unui marker de ecran, scrise clean-room din descrierea publică): fila „Captură” → „Marker pe ecran înghețat” (sau `pelicula marker`) îngheață ecranul și deschide o fereastră pe tot ecranul cu creion, evidențiator, linie, săgeată, dreptunghi, elipsă (umplute opțional), bifă, text, radieră, 8 culori, grosime, anulare/refacere, ștergere totală (reversibilă), zoom pe 6 niveluri, lupă, Shift pentru 45°/pătrat, salvare PNG, clipboard și tipărire. `pelicula marker-render imagine note.json ieșire.png` aplică adnotările fără interfață. Crate nou `pelicula-marker`; texte în 27 de limbi.
+
 ## 0.1.0-alpha.9 — 2026-12-12
 
 - Pagina de prezentare: butoane de descărcare pe platforme chiar în prima secțiune și film demonstrativ de ~30 s în fiecare din cele 27 de limbi (`site/film.py` îl randează din pagina reală și din capturile de ecran).

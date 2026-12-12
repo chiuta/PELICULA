@@ -235,3 +235,28 @@ verify_cosign_btn	Ověřit schválení
 heal_btn	Opravit návod
 hotspot_btn	Interaktivní ukázka
 fingerprint_btn	Percepční otisk
+mk_open	Popisovač na zamrzlé obrazovce
+mk_pen	Pero
+mk_hl	Zvýrazňovač
+mk_line	Čára
+mk_arrow	Šipka
+mk_rect	Obdélník
+mk_ellipse	Elipsa
+mk_check	Zatržítko
+mk_text	Text
+mk_eraser	Guma
+mk_width	Tloušťka
+mk_fill	Vyplnit
+mk_undo	Zpět
+mk_redo	Znovu
+mk_trash	Smazat vše
+mk_lens	Lupa
+mk_copy	Kopírovat
+mk_save	Uložit
+mk_print	Tisk
+mk_close	Zavřít
+mk_saved	Uloženo:
+mk_copied	Zkopírováno do schránky
+mk_printing	Odesláno na tiskárnu
+mk_error	Chyba
+mk_type	Pište, Enter potvrdí

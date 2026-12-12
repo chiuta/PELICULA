@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | miratim nga disa persona, secili me çelësin e vet |
 | `fingerprint` + `match-copy original copy` | një gjurmë perceptuese që njeh një kopje të rikoduar ose të zvogëluar |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | shkruan përkufizimin C2PA dhe nis `c2patool` nëse është i instaluar |
+| `marker` | ngrin ekranin dhe ju lejon të vizatoni mbi të (laps, theksues, forma, shenjë vizë, tekst, gomë, lupë, zmadhim; ruajtje, kujtesa e kopjimit, printim) |
+| `marker-render in.png note.json out.png` | zbaton shënimet nga një skedar JSON mbi një figurë, pa ndërfaqe |
 
 **Kufijtë.** Gjurma nuk mund të vendosë në ekrane pothuajse bosh ose me pak tekst: në matje, dy udhëzues të ndryshëm kishin gjurma që ndryshonin me 2 bite nga 256, ndaj kuadro të tilla nuk numërohen dhe komanda thotë se nuk mund të vendosë. Rezultati «kopje» është një tregues, jo provë. `c2pa-manifest` nuk nënshkruan vetë dhe nuk është provuar me `c2patool`. Bashkënënshkrimi provon që të njëjtët çelësa e nënshkruan këtë skedar, jo kush qëndron pas një çelësi.
 

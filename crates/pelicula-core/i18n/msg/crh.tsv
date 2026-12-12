@@ -836,3 +836,9 @@ Numele fișierului primit	Alınğan dosyanıñ adı
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Telefondan dosyalar ala: QR kod köstere ve telefon (tarayıcıdan) qaydlarnı PELICULA bukletine yibere
 Cât durează sesiunea, în minute	Seansnıñ ne qadar devam etkeni, daqiqa ile
 Limita totală de primit, în MiB	MiB ile umumiy qabul etüv limiti
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	Ekran markeri: ekrannı toktatır ve üzerine resim çizmege imkân bere (grafik arayüznü açar)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	JSON faylındaki añlatmalarnı resim üzerine arayüzsiz tatbiq etir (avtomatizatsiya içün)
+Imaginea de bază (PNG sau JPEG)	Esas resim (PNG yaki JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	Añlatmalar dosyası (JSON, `pelicula_marker::Document` yaratqanı kibi)
+Imaginea rezultată (PNG)	Ortaya çıqqan resim (PNG)
+nu pot porni interfața grafică ({})	grafik arayüznü açalmayman ({})

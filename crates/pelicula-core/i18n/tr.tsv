@@ -235,3 +235,28 @@ verify_cosign_btn	Onayları doğrula
 heal_btn	Rehberi onar
 hotspot_btn	Etkileşimli demo
 fingerprint_btn	Algısal parmak izi
+mk_open	Dondurulmuş ekranda işaretleyici
+mk_pen	Kalem
+mk_hl	Vurgulayıcı
+mk_line	Çizgi
+mk_arrow	Ok
+mk_rect	Dikdörtgen
+mk_ellipse	Elips
+mk_check	Onay işareti
+mk_text	Metin
+mk_eraser	Silgi
+mk_width	Kalınlık
+mk_fill	Dolgu
+mk_undo	Geri al
+mk_redo	Yinele
+mk_trash	Tümünü temizle
+mk_lens	Büyüteç
+mk_copy	Kopyala
+mk_save	Kaydet
+mk_print	Yazdır
+mk_close	Kapat
+mk_saved	Kaydedildi:
+mk_copied	Panoya kopyalandı
+mk_printing	Yazıcıya gönderildi
+mk_error	Hata
+mk_type	Yazın, Enter onaylar

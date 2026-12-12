@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | her biri kendi anahtarıyla birkaç kişinin onayı |
 | `fingerprint` + `match-copy original copy` | yeniden kodlanmış ya da küçültülmüş bir kopyayı tanıyan algısal parmak izi |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | C2PA tanımını yazar ve kuruluysa `c2patool`’u çalıştırır |
+| `marker` | ekranı dondurur ve üzerine çizim yapmanızı sağlar (kalem, vurgulayıcı, şekiller, onay işareti, metin, silgi, büyüteç, yakınlaştırma; kaydet, pano, yazdır) |
+| `marker-render in.png note.json out.png` | bir JSON dosyasındaki ek açıklamaları arayüz olmadan bir görsele uygular |
 
 **Sınırlar.** Parmak izi, neredeyse boş ya da az metinli ekranlarda karar veremez: ölçümlerde iki farklı kılavuzun parmak izleri 256 bitte 2 bit farklıydı; bu yüzden bu tür kareler sayılmaz ve komut karar veremediğini söyler. “Kopya” sonucu bir ipucudur, kanıt değildir. `c2pa-manifest` kendi başına imzalamaz ve `c2patool` ile denenmedi. Ortak imza, bu dosyayı aynı anahtarların imzaladığını kanıtlar; bir anahtarın arkasında kimin durduğunu değil.
 

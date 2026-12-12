@@ -235,3 +235,28 @@ verify_cosign_btn	Verifică aprobările
 heal_btn	Repară ghidul
 hotspot_btn	Demo interactiv
 fingerprint_btn	Amprentă perceptuală
+mk_open	Marker pe ecran înghețat
+mk_pen	Creion
+mk_hl	Evidențiator
+mk_line	Linie
+mk_arrow	Săgeată
+mk_rect	Dreptunghi
+mk_ellipse	Elipsă
+mk_check	Bifă
+mk_text	Text
+mk_eraser	Radieră
+mk_width	Grosime
+mk_fill	Umplut
+mk_undo	Anulează
+mk_redo	Refă
+mk_trash	Șterge tot
+mk_lens	Lupă
+mk_copy	Copiază
+mk_save	Salvează
+mk_print	Tipărește
+mk_close	Închide
+mk_saved	Salvat:
+mk_copied	Copiat în clipboard
+mk_printing	Trimis la imprimantă
+mk_error	Eroare
+mk_type	Scrie, Enter confirmă

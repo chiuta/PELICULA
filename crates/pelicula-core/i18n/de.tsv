@@ -235,3 +235,28 @@ verify_cosign_btn	Freigaben prüfen
 heal_btn	Anleitung reparieren
 hotspot_btn	Interaktive Demo
 fingerprint_btn	Wahrnehmungs-Fingerabdruck
+mk_open	Markierung auf eingefrorenem Bildschirm
+mk_pen	Stift
+mk_hl	Textmarker
+mk_line	Linie
+mk_arrow	Pfeil
+mk_rect	Rechteck
+mk_ellipse	Ellipse
+mk_check	Häkchen
+mk_text	Text
+mk_eraser	Radierer
+mk_width	Stärke
+mk_fill	Gefüllt
+mk_undo	Rückgängig
+mk_redo	Wiederholen
+mk_trash	Alles löschen
+mk_lens	Lupe
+mk_copy	Kopieren
+mk_save	Speichern
+mk_print	Drucken
+mk_close	Schließen
+mk_saved	Gespeichert:
+mk_copied	In die Zwischenablage kopiert
+mk_printing	An den Drucker gesendet
+mk_error	Fehler
+mk_type	Tippen, Enter bestätigt

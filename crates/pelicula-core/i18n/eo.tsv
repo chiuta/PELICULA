@@ -235,3 +235,28 @@ verify_cosign_btn	Kontroli aprobojn
 heal_btn	Ripari la gvidilon
 hotspot_btn	Interaga demonstraĵo
 fingerprint_btn	Perceptebla fingrospuro
+mk_open	Markilo sur frostigita ekrano
+mk_pen	Plumo
+mk_hl	Reliefigilo
+mk_line	Linio
+mk_arrow	Sago
+mk_rect	Ortangulo
+mk_ellipse	Elipso
+mk_check	Kontrolsigno
+mk_text	Teksto
+mk_eraser	Skrapgumo
+mk_width	Larĝo
+mk_fill	Plenigita
+mk_undo	Malfari
+mk_redo	Refari
+mk_trash	Forigi ĉion
+mk_lens	Lenso
+mk_copy	Kopii
+mk_save	Konservi
+mk_print	Presi
+mk_close	Fermi
+mk_saved	Konservita:
+mk_copied	Kopiita al la poŝo
+mk_printing	Sendita al la presilo
+mk_error	Eraro
+mk_type	Tajpu, Enter konfirmas

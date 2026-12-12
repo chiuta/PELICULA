@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | Freigabe durch mehrere Personen, jede mit ihrem eigenen Schlüssel |
 | `fingerprint` + `match-copy original copy` | ein Wahrnehmungs-Fingerabdruck, der eine neu kodierte oder verkleinerte Kopie erkennt |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | schreibt die C2PA-Definition und startet `c2patool`, falls installiert |
+| `marker` | friert den Bildschirm ein und lässt darauf zeichnen (Stift, Textmarker, Formen, Häkchen, Text, Radierer, Lupe, Zoom; Speichern, Zwischenablage, Drucken) |
+| `marker-render in.png note.json out.png` | überträgt Anmerkungen aus einer JSON-Datei auf ein Bild, ohne die Oberfläche |
 
 **Grenzen.** Der Fingerabdruck kann bei fast leeren oder textarmen Bildschirmen nicht entscheiden: In Messungen unterschieden sich die Fingerabdrücke zweier verschiedener Anleitungen um 2 von 256 Bits, deshalb zählen solche Bilder nicht und der Befehl sagt, dass er nicht entscheiden kann. Ein Ergebnis „Kopie“ ist ein Hinweis, kein Beweis. `c2pa-manifest` signiert nicht selbst und wurde nicht mit `c2patool` ausprobiert. Die Mitsignatur belegt, dass dieselben Schlüssel diese Datei signiert haben, nicht wer hinter einem Schlüssel steht.
 

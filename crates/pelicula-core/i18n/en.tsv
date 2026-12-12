@@ -235,3 +235,28 @@ verify_cosign_btn	Verify approvals
 heal_btn	Heal guide
 hotspot_btn	Interactive demo
 fingerprint_btn	Perceptual fingerprint
+mk_open	Marker on a frozen screen
+mk_pen	Pen
+mk_hl	Highlighter
+mk_line	Line
+mk_arrow	Arrow
+mk_rect	Rectangle
+mk_ellipse	Ellipse
+mk_check	Check mark
+mk_text	Text
+mk_eraser	Eraser
+mk_width	Width
+mk_fill	Fill
+mk_undo	Undo
+mk_redo	Redo
+mk_trash	Clear all
+mk_lens	Magnifier
+mk_copy	Copy
+mk_save	Save
+mk_print	Print
+mk_close	Close
+mk_saved	Saved:
+mk_copied	Copied to the clipboard
+mk_printing	Sent to the printer
+mk_error	Error
+mk_type	Type, Enter to confirm

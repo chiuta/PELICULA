@@ -235,3 +235,28 @@ verify_cosign_btn	Έλεγχος εγκρίσεων
 heal_btn	Επιδιόρθωση οδηγού
 hotspot_btn	Διαδραστικό demo
 fingerprint_btn	Αντιληπτικό αποτύπωμα
+mk_open	Μαρκαδόρος σε παγωμένη οθόνη
+mk_pen	Στυλό
+mk_hl	Μαρκαδόρος επισήμανσης
+mk_line	Γραμμή
+mk_arrow	Βέλος
+mk_rect	Ορθογώνιο
+mk_ellipse	Έλλειψη
+mk_check	Σημάδι επιλογής
+mk_text	Κείμενο
+mk_eraser	Γόμα
+mk_width	Πάχος
+mk_fill	Γέμισμα
+mk_undo	Αναίρεση
+mk_redo	Επανάληψη
+mk_trash	Εκκαθάριση όλων
+mk_lens	Μεγεθυντικός φακός
+mk_copy	Αντιγραφή
+mk_save	Αποθήκευση
+mk_print	Εκτύπωση
+mk_close	Κλείσιμο
+mk_saved	Αποθηκεύτηκε:
+mk_copied	Αντιγράφηκε στο πρόχειρο
+mk_printing	Στάλθηκε στον εκτυπωτή
+mk_error	Σφάλμα
+mk_type	Πληκτρολογήστε, το Enter επιβεβαιώνει

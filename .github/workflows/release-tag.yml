@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Eticheta (ex. v0.1.0-alpha.9)"
+        description: "Eticheta (ex. v0.1.0-alpha.10)"
         required: true
-        default: "v0.1.0-alpha.9"
+        default: "v0.1.0-alpha.10"
 permissions:
   contents: write
   actions: write

@@ -836,3 +836,9 @@ Numele fișierului primit	Nomen fasciculi accepti
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Fasciculos e telephono accipit: codicem QR ostendit, et telephonum (e navigatro) registrationes in scrinium PELICULA mittit
 Cât durează sesiunea, în minute	Quam diu sessio duret, in minutis
 Limita totală de primit, în MiB	Terminus totalis accipiendi, in MiB
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	Index screni: screnum congelat et in eo pingere sinit (interfaciem graphicam incipit)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	Adnotationes ex tabella JSON in imaginem imponit, sine interfacie (ad automationem)
+Imaginea de bază (PNG sau JPEG)	Imago fundamentalis (PNG vel JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	Tabella adnotationum (JSON, qualem `pelicula_marker::Document` producit)
+Imaginea rezultată (PNG)	Imago resultans (PNG)
+nu pot porni interfața grafică ({})	interfacies graphica incipi non potest ({})

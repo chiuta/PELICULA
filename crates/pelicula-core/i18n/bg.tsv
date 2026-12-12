@@ -235,3 +235,28 @@ verify_cosign_btn	Провери одобренията
 heal_btn	Поправи ръководството
 hotspot_btn	Интерактивно демо
 fingerprint_btn	Перцептивен отпечатък
+mk_open	Маркер върху замразен екран
+mk_pen	Молив
+mk_hl	Маркер за открояване
+mk_line	Линия
+mk_arrow	Стрелка
+mk_rect	Правоъгълник
+mk_ellipse	Елипса
+mk_check	Отметка
+mk_text	Текст
+mk_eraser	Гумичка
+mk_width	Дебелина
+mk_fill	Запълване
+mk_undo	Отмени
+mk_redo	Повтори
+mk_trash	Изчисти всичко
+mk_lens	Лупа
+mk_copy	Копирай
+mk_save	Запази
+mk_print	Отпечатай
+mk_close	Затвори
+mk_saved	Запазено:
+mk_copied	Копирано в клипборда
+mk_printing	Изпратено към принтера
+mk_error	Грешка
+mk_type	Пишете, Enter потвърждава

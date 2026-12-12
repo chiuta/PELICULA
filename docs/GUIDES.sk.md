@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | schválenie viacerými ľuďmi, každým vlastným kľúčom |
 | `fingerprint` + `match-copy original copy` | percepčný odtlačok, ktorý spozná prekódovanú alebo zmenšenú kópiu |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | zapíše definíciu C2PA a spustí `c2patool`, ak je nainštalovaný |
+| `marker` | zmrazí obrazovku a umožní na ňu kresliť (pero, zvýrazňovač, tvary, značka zaškrtnutia, text, guma, lupa, priblíženie; uloženie, schránka, tlač) |
+| `marker-render in.png note.json out.png` | použije poznámky zo súboru JSON na obrázok, bez rozhrania |
 
 **Obmedzenia.** Odtlačok nevie rozhodnúť na takmer prázdnych obrazovkách alebo s malým množstvom textu: pri meraniach mali dvaja rôzni sprievodcovia odtlačky líšiace sa o 2 bity z 256, preto sa takéto snímky nepočítajú a príkaz povie, že nevie rozhodnúť. Výsledok „kópia“ je náznak, nie dôkaz. `c2pa-manifest` sama nepodpisuje a nebola vyskúšaná s `c2patool`. Spolupodpis dokazuje, že tento súbor podpísali tie isté kľúče, nie to, kto stojí za kľúčom.
 

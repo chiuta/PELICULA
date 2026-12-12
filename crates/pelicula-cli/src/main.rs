@@ -473,6 +473,17 @@ enum Cmd {
         #[arg(long = "lang")]
         langs: Vec<String>,
     },
+    /// Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)
+    Marker,
+    /// Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)
+    MarkerRender {
+        /// Imaginea de bază (PNG sau JPEG)
+        imagine: PathBuf,
+        /// Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)
+        note: PathBuf,
+        /// Imaginea rezultată (PNG)
+        iesire: PathBuf,
+    },
     /// Scrie manifestul de proveniență C2PA (<clip>.c2pa.json) și, cu c2patool și un certificat, îl semnează în clip
     C2paManifest {
         item: String,
@@ -1958,6 +1969,23 @@ fn run() -> Result<()> {
             pelicula_core::config::restrict(&dst);
             eprintln!("{}", tr!("{} pași interactivi", its.len()));
             finish(dst, &settings)?
+        }
+        Cmd::Marker => {
+            let name = if cfg!(windows) { "pelicula-gui.exe" } else { "pelicula-gui" };
+            let sibling = std::env::current_exe().ok().and_then(|e| e.parent().map(|d| d.join(name))).filter(|p| p.is_file());
+            let exe = sibling.unwrap_or_else(|| PathBuf::from(name));
+            std::process::Command::new(&exe)
+                .args(["--marker", "--delay", "300"])
+                .spawn()
+                .with_context(|| tr!("nu pot porni interfața grafică ({})", exe.display()))?;
+        }
+        Cmd::MarkerRender { imagine, note, iesire } => {
+            let base = image::open(&imagine)?.to_rgba8();
+            let mut doc = pelicula_marker::Document::from_json(&std::fs::read_to_string(&note)?)?;
+            doc.width = base.width();
+            doc.height = base.height();
+            std::fs::write(&iesire, pelicula_marker::render_to_png(&base, &doc)?)?;
+            println!("{}", iesire.display());
         }
         Cmd::C2paManifest { item, cert, cheie, editat } => {
             let src = resolve_item(&item)?;

@@ -235,3 +235,28 @@ verify_cosign_btn	Verificar aprovações
 heal_btn	Reparar o guia
 hotspot_btn	Demonstração interativa
 fingerprint_btn	Impressão digital perceptual
+mk_open	Marcador no ecrã congelado
+mk_pen	Lápis
+mk_hl	Marcador de texto
+mk_line	Linha
+mk_arrow	Seta
+mk_rect	Retângulo
+mk_ellipse	Elipse
+mk_check	Visto
+mk_text	Texto
+mk_eraser	Borracha
+mk_width	Espessura
+mk_fill	Preenchido
+mk_undo	Desfazer
+mk_redo	Refazer
+mk_trash	Limpar tudo
+mk_lens	Lupa
+mk_copy	Copiar
+mk_save	Guardar
+mk_print	Imprimir
+mk_close	Fechar
+mk_saved	Guardado:
+mk_copied	Copiado para a área de transferência
+mk_printing	Enviado para a impressora
+mk_error	Erro
+mk_type	Escreva, Enter confirma

@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | pasandipe katar buteder manusha, sako peska chavesa |
 | `fingerprint` + `match-copy original copy` | percepcijaki vodo so pindzharel jekh nevo-kodimo vaj zhutimo kopijo |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | ramol e C2PA definicija thaj putrel `c2patool` te si instalirime |
+| `marker` | tharavel o ekrano thaj mukhel te chitines pe leste (kalamo, markero, formi, semno, tekst, gumi, lupa, zoom; zapisin, clipboard, printin) |
+| `marker-render in.png note.json out.png` | thovel pe jekh chitro le anotaciji andar jekh JSON fajli, bi interfejso |
 
 **Limiti.** E vodo na dzhanel te phagel pe ande ekrane kotar chuchi vaj kotar cini tekst: ande merenge duj alag ghidurya sas le vodi so differinas pe 2 bita katar 256, vi kodolesa kadre na si genime thaj e komanda phenel kaj na dzhanel. Jekh rezultato „kopija“ si semno, na dokazo. `c2pa-manifest` korkori na potpisinel thaj na si probime le `c2patool`-esa. O ko-potpiso dokazinel kaj o isto kheji potpisisardine kado fajli, na ko si pala o chavo.
 

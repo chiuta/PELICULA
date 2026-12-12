@@ -1,0 +1,24 @@
+[package]
+name = "pelicula-marker"
+description = "Markerul de ecran din PELICULA: îngheață ecranul și desenează peste el (creion, evidențiator, forme, text, lupă, zoom)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[features]
+# Fereastra de editare (egui). Fără ea, crate-ul are doar modelul și rasterizarea, fără dependențe grafice.
+gui = ["dep:eframe", "dep:arboard"]
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true
+tiny-skia = "0.11"
+ab_glyph = "0.2"
+epaint_default_fonts = "0.31"
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"], optional = true }
+arboard = { version = "3", optional = true }

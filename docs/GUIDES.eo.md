@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | aprobo de pluraj homoj, ĉiu per sia propra ŝlosilo |
 | `fingerprint` + `match-copy original copy` | perceptebla fingrospuro kiu rekonas rekodigitan aŭ malgrandigitan kopion |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | skribas la C2PA-difinon kaj lanĉas `c2patool` se ĝi estas instalita |
+| `marker` | frostigas la ekranon kaj lasas desegni sur ĝi (plumo, markilo, formoj, kontrolmarko, teksto, skrapgumo, lenso, zomo; konservo, tondejo, presado) |
+| `marker-render in.png note.json out.png` | aplikas notojn el JSON-dosiero sur bildon, sen interfaco |
 
 **Limoj.** La fingrospuro ne povas decidi sur preskaŭ malplenaj aŭ malmulte tekstaj ekranoj: en mezuroj du malsamaj gvidiloj havis fingrospurojn diferencantajn je 2 bitoj el 256, tial tiaj kadroj ne estas kalkulataj kaj la komando diras ke ĝi ne povas decidi. Rezulto «kopio» estas indiko, ne pruvo. `c2pa-manifest` ne subskribas mem kaj ne estis provita per `c2patool`. Kunsubskribo pruvas ke samaj ŝlosiloj subskribis ĉi tiun dosieron, ne kiu staras malantaŭ ŝlosilo.
 

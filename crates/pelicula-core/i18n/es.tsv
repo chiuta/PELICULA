@@ -235,3 +235,28 @@ verify_cosign_btn	Verificar aprobaciones
 heal_btn	Reparar la guía
 hotspot_btn	Demo interactiva
 fingerprint_btn	Huella perceptual
+mk_open	Marcador sobre pantalla congelada
+mk_pen	Lápiz
+mk_hl	Resaltador
+mk_line	Línea
+mk_arrow	Flecha
+mk_rect	Rectángulo
+mk_ellipse	Elipse
+mk_check	Marca de verificación
+mk_text	Texto
+mk_eraser	Borrador
+mk_width	Grosor
+mk_fill	Relleno
+mk_undo	Deshacer
+mk_redo	Rehacer
+mk_trash	Borrar todo
+mk_lens	Lupa
+mk_copy	Copiar
+mk_save	Guardar
+mk_print	Imprimir
+mk_close	Cerrar
+mk_saved	Guardado:
+mk_copied	Copiado al portapapeles
+mk_printing	Enviado a la impresora
+mk_error	Error
+mk_type	Escribir, Intro para confirmar

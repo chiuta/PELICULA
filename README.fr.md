@@ -11,7 +11,7 @@ catégorie d'outils du type « j'enregistre mon écran et j'envoie un lien aussi
 La différence essentielle : le lien pointe vers **votre propre ordinateur ou
 serveur**, et non vers le cloud de quelqu'un d'autre.
 
-> Statut : `0.1.0-alpha.9`. Vérifié de bout en bout sous Linux/X11. Les chemins
+> Statut : `0.1.0-alpha.10`. Vérifié de bout en bout sous Linux/X11. Les chemins
 > de code pour Windows et macOS sont écrits et couverts par des tests unitaires,
 > mais **n'ont pas encore été exécutés sur de vraies machines** — voir
 > [Limites connues](#limites-connues).

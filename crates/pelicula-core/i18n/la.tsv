@@ -235,3 +235,28 @@ verify_cosign_btn	Approbationes proba
 heal_btn	Ductum refice
 hotspot_btn	Demonstratio interactiva
 fingerprint_btn	Digitus perceptivus
+mk_open	Stilus in tabula congelata
+mk_pen	Calamus
+mk_hl	Illustrator
+mk_line	Linea
+mk_arrow	Sagitta
+mk_rect	Rectangulum
+mk_ellipse	Ellipsis
+mk_check	Nota probationis
+mk_text	Textus
+mk_eraser	Radula
+mk_width	Latitudo
+mk_fill	Impletum
+mk_undo	Infectum fac
+mk_redo	Itera
+mk_trash	Dele omnia
+mk_lens	Lens
+mk_copy	Exscribe
+mk_save	Serva
+mk_print	Imprime
+mk_close	Claude
+mk_saved	Servatum:
+mk_copied	In tabulam exscriptam exscriptum
+mk_printing	Ad impressorem missum
+mk_error	Error
+mk_type	Scribe, Enter confirmat

@@ -836,3 +836,9 @@ Numele fișierului primit	A kapott fájl neve
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Fájlokat fogad telefonról: QR-kódot mutat, és a telefon (a böngészőből) felvételeket küld a PELICULA mappába
 Cât durează sesiunea, în minute	A munkamenet időtartama percben
 Limita totală de primit, în MiB	Az összes fogadható adat korlátja MiB-ban
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	Képernyőjelölő: lefagyasztja a képernyőt, és lehetővé teszi a rajzolást rá (elindítja a grafikus felületet)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	Egy JSON-fájl jegyzeteit alkalmazza egy képre, felület nélkül (automatizáláshoz)
+Imaginea de bază (PNG sau JPEG)	Az alapkép (PNG vagy JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	A jegyzetfájl (JSON, ahogy a `pelicula_marker::Document` előállítja)
+Imaginea rezultată (PNG)	Az eredményül kapott kép (PNG)
+nu pot porni interfața grafică ({})	a grafikus felület nem indítható ({})

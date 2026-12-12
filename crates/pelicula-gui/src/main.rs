@@ -20,7 +20,26 @@ use std::sync::mpsc::{channel, Receiver};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+/// `pelicula-gui --marker [--delay MS]`: captează ecranul și deschide markerul peste captura înghețată.
+fn run_marker(args: &[String]) -> Result<(), String> {
+    let settings = Settings::load();
+    let delay = args.iter().position(|a| a == "--delay").and_then(|i| args.get(i + 1)).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
+    std::thread::sleep(Duration::from_millis(delay.min(10_000)));
+    let img = screenshot::capture(&settings, &Target::FullScreen, false).map_err(|e| e.to_string())?;
+    let lang = settings.language.clone();
+    let tr: pelicula_marker::app::Labels = Box::new(move |k| i18n::t_ui(&lang, k).to_string());
+    pelicula_marker::app::run(img, tr, settings.output_dir.clone()).map_err(|e| e.to_string())
+}
+
 fn main() -> eframe::Result<()> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--marker") {
+        if let Err(e) = run_marker(&args) {
+            eprintln!("{e}");
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default().with_inner_size([1040.0, 700.0]).with_min_inner_size([760.0, 480.0]).with_title("PELICULA"),
         ..Default::default()
@@ -860,6 +879,13 @@ impl App {
             }
             if ui.button(t("shot_delay")).clicked() {
                 self.grab(ctx, Target::FullScreen, Duration::from_secs(3), None);
+            }
+            if ui.button(format!("🖍 {}", t("mk_open"))).clicked() {
+                // procesul marker captează după ce fereastra principală s-a ascuns
+                ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
+                if let Ok(exe) = std::env::current_exe() {
+                    let _ = std::process::Command::new(exe).args(["--marker", "--delay", "900"]).spawn();
+                }
             }
             if ui.button(t("shot_region")).clicked() {
                 self.grab(ctx, Target::FullScreen, Duration::ZERO, Some(Purpose::ShotRegion));

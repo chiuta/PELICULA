@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | approval by several people, each with their own key |
 | `fingerprint` + `match-copy original copy` | a perceptual fingerprint that recognises a re-encoded or downscaled copy |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | writes the C2PA definition and runs `c2patool` if installed |
+| `marker` | freezes the screen and lets you draw on it (pen, highlighter, shapes, check mark, text, eraser, magnifier, zoom; save, clipboard, print) |
+| `marker-render in.png note.json out.png` | applies annotations from a JSON file onto an image, without the interface |
 
 **Limits.** The fingerprint cannot decide on near-empty or low-text screens: in measurements, two different guides had fingerprints differing by 2 bits of 256, so such frames are not counted and the command says it cannot decide. A "copy" result is a hint, not proof. `c2pa-manifest` does not sign by itself and was not tried with `c2patool`. Co-signing proves that the same keys signed this file, not who stands behind a key.
 

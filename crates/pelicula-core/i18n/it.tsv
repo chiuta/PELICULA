@@ -235,3 +235,28 @@ verify_cosign_btn	Verifica le approvazioni
 heal_btn	Ripara la guida
 hotspot_btn	Demo interattiva
 fingerprint_btn	Impronta percettiva
+mk_open	Pennarello su schermo bloccato
+mk_pen	Penna
+mk_hl	Evidenziatore
+mk_line	Linea
+mk_arrow	Freccia
+mk_rect	Rettangolo
+mk_ellipse	Ellisse
+mk_check	Spunta
+mk_text	Testo
+mk_eraser	Gomma
+mk_width	Spessore
+mk_fill	Pieno
+mk_undo	Annulla
+mk_redo	Ripeti
+mk_trash	Cancella tutto
+mk_lens	Lente
+mk_copy	Copia
+mk_save	Salva
+mk_print	Stampa
+mk_close	Chiudi
+mk_saved	Salvato:
+mk_copied	Copiato negli appunti
+mk_printing	Inviato alla stampante
+mk_error	Errore
+mk_type	Scrivi, Invio conferma

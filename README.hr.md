@@ -10,7 +10,7 @@ PELICULA je „clean-room” implementacija od nule za kategoriju alata „snimi
 i odmah pošalji poveznicu”. Ključna razlika: poveznica vodi na **vaše vlastito
 računalo ili poslužitelj**, a ne u tuđi oblak.
 
-> Stanje: `0.1.0-alpha.9`. Provjereno od početka do kraja na Linux/X11. Putovi
+> Stanje: `0.1.0-alpha.10`. Provjereno od početka do kraja na Linux/X11. Putovi
 > koda za Windows i macOS napisani su i testirani jediničnim testovima, ali
 > **još nisu pokrenuti na stvarnim računalima** — vidi [Poznata ograničenja](#poznata-ograničenja).
 

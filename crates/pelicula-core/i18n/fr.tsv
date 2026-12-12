@@ -235,3 +235,28 @@ verify_cosign_btn	Vérifier les approbations
 heal_btn	Réparer le guide
 hotspot_btn	Démo interactive
 fingerprint_btn	Empreinte perceptuelle
+mk_open	Marqueur sur écran figé
+mk_pen	Crayon
+mk_hl	Surligneur
+mk_line	Ligne
+mk_arrow	Flèche
+mk_rect	Rectangle
+mk_ellipse	Ellipse
+mk_check	Coche
+mk_text	Texte
+mk_eraser	Gomme
+mk_width	Épaisseur
+mk_fill	Rempli
+mk_undo	Annuler
+mk_redo	Rétablir
+mk_trash	Tout effacer
+mk_lens	Loupe
+mk_copy	Copier
+mk_save	Enregistrer
+mk_print	Imprimer
+mk_close	Fermer
+mk_saved	Enregistré :
+mk_copied	Copié dans le presse-papiers
+mk_printing	Envoyé à l'imprimante
+mk_error	Erreur
+mk_type	Saisir, Entrée valide

@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | er biri öz açqıçı ile birqaç kişiniñ tasdiqı |
 | `fingerprint` + `match-copy original copy` | qayta kodlanğan ya da kiçilengen nüshanı tanığan añlayış barmaq izi |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | C2PA tarifini yaza ve qurulğan olsa `c2patool` çalıştıra |
+| `marker` | ekrannı toqtata ve üstüne resim çizmege imkân bere (qalem, marker, şekiller, işaret, metin, silgi, büyütken, yaqınlaştıruv; saqlamaq, almaşuv bufer, basmaq) |
+| `marker-render in.png note.json out.png` | JSON dosyasındaki işaretlerni resimge, interfeyssiz, qoya |
 
 **Sınırlar.** Barmaq izi tamam boş ya da az metinli ekranlarda qarar bere bilmey: ölçümlerde eki ayrı rehberniñ barmaq izleri 256 bitten 2 bit ile ayrıla edi, bunıñ içün bu kadrlar sayılmay ve komanda qarar bere bilmegenini ayta. «Nüsha» netice işaret, isbat degil. `c2pa-manifest` kendi başına imzalamay ve `c2patool` ile sınalmadı. Berabar imza bu dosyanı o ki açqıçlar imzalağanını isbatlay, açqıçnıñ artında kim turğanını degil.
 

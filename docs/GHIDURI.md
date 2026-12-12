@@ -47,6 +47,8 @@ IMI = i em i
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | aprobare de mai multe persoane; fiecare cu cheia ei |
 | `fingerprint` + `match-copy original copie` | amprentă perceptuală care recunoaște o copie recodată sau redusă |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | scrie definiția C2PA și, dacă `c2patool` e instalat, îl rulează |
+| `marker` | îngheață ecranul și te lasă să desenezi pe el (creion, evidențiator, forme, bifă, text, radieră, lupă, zoom; salvare, clipboard, tipărire) |
+| `marker-render in.png note.json out.png` | aplică adnotările dintr-un JSON peste o imagine, fără interfață |
 
 **Limite.** Amprenta nu poate decide pe ecrane aproape goale sau cu puțin text: în măsurători, două ghiduri diferite aveau amprente care diferă prin 2 biți din 256, de aceea astfel de cadre nu se numără și comanda spune „nu pot decide”. Un rezultat „copie” este un indiciu, nu o dovadă. `c2pa-manifest` nu semnează singură și nu a fost încercată cu `c2patool`. Cosemnarea dovedește că aceleași chei au semnat acest fișier, nu cine este persoana din spatele cheii.
 

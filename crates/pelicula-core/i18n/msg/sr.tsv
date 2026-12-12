@@ -836,3 +836,9 @@ Numele fișierului primit	Назив примљене датотеке
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Прима датотеке са телефона: приказује QR код, а телефон (из прегледача) шаље снимке у фасциклу PELICULA
 Cât durează sesiunea, în minute	Колико траје сесија, у минутима
 Limita totală de primit, în MiB	Укупно ограничење пријема, у MiB
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	Маркер екрана: замрзава екран и омогућава цртање преко њега (покреће графички интерфејс)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	Примењује белешке из JSON датотеке на слику, без интерфејса (за аутоматизацију)
+Imaginea de bază (PNG sau JPEG)	Основна слика (PNG или JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	Датотека белешки (JSON, какву ствара `pelicula_marker::Document`)
+Imaginea rezultată (PNG)	Резултујућа слика (PNG)
+nu pot porni interfața grafică ({})	не могу да покренем графички интерфејс ({})

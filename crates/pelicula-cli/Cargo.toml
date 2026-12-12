@@ -13,6 +13,7 @@ name = "pelicula"
 path = "src/main.rs"
 
 [dependencies]
+pelicula-marker = { path = "../pelicula-marker" }
 pelicula-core = { path = "../pelicula-core" }
 pelicula-native = { path = "../pelicula-native" }
 pelicula-input = { path = "../pelicula-input" }

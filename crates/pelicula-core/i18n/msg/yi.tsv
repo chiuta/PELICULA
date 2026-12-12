@@ -836,3 +836,9 @@ Numele fișierului primit	דער נאָמען פֿון דער באַקומענע
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	באַקומט טעקעס פֿון אַ טעלעפֿאָן: ווײַזט אַ QR־קאָד, און דער טעלעפֿאָן (פֿון דעם בראַוזער) שיקט אויפֿנאַמען אין דער PELICULA־טעקע
 Cât durează sesiunea, în minute	ווי לאַנג די סעסיע דויערט, אין מינוטן
 Limita totală de primit, în MiB	גאַנצע באַקומען־גרענעץ, אין MiB
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	עקראַן־מאַרקירער: פֿרירט איין דעם עקראַן און לאָזט אײַך צייכענען אויף אים (עפֿנט דעם גראַפֿישן אינטערפֿייס)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	לייגט אָן די הערות פֿון אַ JSON־טעקע אויף אַ בילד, אָן אינטערפֿייס (פֿאַר אויטאָמאַטיזירונג)
+Imaginea de bază (PNG sau JPEG)	דאָס גרונט־בילד (PNG אָדער JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	די טעקע מיט הערות (JSON, ווי `pelicula_marker::Document` שאַפֿט עס)
+Imaginea rezultată (PNG)	דאָס רעזולטירנדיקע בילד (PNG)
+nu pot porni interfața grafică ({})	איך קען נישט עפֿענען דעם גראַפֿישן אינטערפֿייס ({})

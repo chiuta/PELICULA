@@ -10,7 +10,7 @@ PELICULA to napisana od zera implementacja typu „clean-room” dla kategorii
 narzędzi „nagraj mój ekran i od razu wyślij link”. Kluczowa różnica: link
 wskazuje na **Twój własny komputer lub serwer**, a nie na cudzą chmurę.
 
-> Stan: `0.1.0-alpha.9`. Zweryfikowane od początku do końca w systemie Linux/X11. Ścieżki
+> Stan: `0.1.0-alpha.10`. Zweryfikowane od początku do końca w systemie Linux/X11. Ścieżki
 > kodu dla Windows i macOS są napisane i przetestowane jednostkowo, ale **nie były jeszcze
 > uruchamiane na prawdziwych maszynach** — zobacz [Znane ograniczenia](#znane-ograniczenia).
 

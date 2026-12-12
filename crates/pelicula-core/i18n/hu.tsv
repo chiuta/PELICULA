@@ -235,3 +235,28 @@ verify_cosign_btn	Jóváhagyások ellenőrzése
 heal_btn	Útmutató javítása
 hotspot_btn	Interaktív demó
 fingerprint_btn	Észlelési ujjlenyomat
+mk_open	Jelölő a befagyasztott képernyőn
+mk_pen	Toll
+mk_hl	Kiemelő
+mk_line	Vonal
+mk_arrow	Nyíl
+mk_rect	Téglalap
+mk_ellipse	Ellipszis
+mk_check	Pipa
+mk_text	Szöveg
+mk_eraser	Radír
+mk_width	Vastagság
+mk_fill	Kitöltött
+mk_undo	Visszavonás
+mk_redo	Újra
+mk_trash	Összes törlése
+mk_lens	Nagyító
+mk_copy	Másolás
+mk_save	Mentés
+mk_print	Nyomtatás
+mk_close	Bezárás
+mk_saved	Mentve:
+mk_copied	A vágólapra másolva
+mk_printing	Elküldve a nyomtatóra
+mk_error	Hiba
+mk_type	Írjon, az Enter megerősíti

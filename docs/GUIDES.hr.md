@@ -46,6 +46,8 @@ CNRED = see en ar ee dee
 | `cosign-key`, `cosign --key k --name Ana`, `verify-cosign --prag 2` | odobrenje više osoba, svaka svojim ključem |
 | `fingerprint` + `match-copy original copy` | perceptivni otisak koji prepoznaje ponovno kodiranu ili smanjenu kopiju |
 | `c2pa-manifest a1b2 [--cert c.pem --cheie k.pem]` | piše definiciju C2PA i pokreće `c2patool` ako je instaliran |
+| `marker` | zamrzava zaslon i omogućuje crtanje po njemu (olovka, marker, oblici, kvačica, tekst, gumica, povećalo, zumiranje; spremanje, međuspremnik, ispis) |
+| `marker-render in.png note.json out.png` | primjenjuje bilješke iz datoteke JSON na sliku, bez sučelja |
 
 **Ograničenja.** Otisak ne može odlučiti na gotovo praznim zaslonima ili s malo teksta: u mjerenjima su dva različita vodiča imala otiske koji se razlikuju za 2 bita od 256, pa se takvi kadrovi ne broje i naredba kaže da ne može odlučiti. Rezultat „kopija“ je naznaka, a ne dokaz. `c2pa-manifest` sama ne potpisuje i nije isprobana s `c2patool`. Supotpis dokazuje da su isti ključevi potpisali ovu datoteku, a ne tko stoji iza ključa.
 

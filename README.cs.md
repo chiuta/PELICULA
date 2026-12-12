@@ -10,7 +10,7 @@ PELICULA je zcela nová implementace metodou „clean-room“ pro kategorii nás
 typu „nahraj obrazovku a hned pošli odkaz“. Zásadní rozdíl: odkaz vede
 na **váš vlastní počítač nebo server**, ne do cizího cloudu.
 
-> Stav: `0.1.0-alpha.9`. Ověřeno od začátku do konce na Linux/X11. Kód pro
+> Stav: `0.1.0-alpha.10`. Ověřeno od začátku do konce na Linux/X11. Kód pro
 > Windows a macOS je napsaný a otestovaný jednotkovými testy, ale **zatím nebyl
 > spuštěn na skutečných počítačích** — viz [Známá omezení](#známá-omezení).
 

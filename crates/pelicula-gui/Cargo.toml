@@ -16,6 +16,7 @@ path = "src/main.rs"
 pelicula-core = { path = "../pelicula-core" }
 pelicula-input = { path = "../pelicula-input" }
 pelicula-extras = { path = "../pelicula-extras" }
+pelicula-marker = { path = "../pelicula-marker", features = ["gui"] }
 anyhow.workspace = true
 image.workspace = true
 chrono.workspace = true

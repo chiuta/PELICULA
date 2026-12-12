@@ -836,3 +836,9 @@ Numele fișierului primit	Názov prijatého súboru
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Príjem súborov z telefónu: zobrazí QR kód a telefón (z prehliadača) pošle nahrávky do priečinka PELICULA
 Cât durează sesiunea, în minute	Ako dlho trvá relácia, v minútach
 Limita totală de primit, în MiB	Celkový limit príjmu v MiB
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	Značkovač obrazovky: zmrazí obrazovku a umožní kresliť na ňu (spustí grafické rozhranie)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	Aplikuje poznámky zo súboru JSON na obrázok bez rozhrania (na automatizáciu)
+Imaginea de bază (PNG sau JPEG)	Základný obrázok (PNG alebo JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	Súbor poznámok (JSON, ako ho vytvára `pelicula_marker::Document`)
+Imaginea rezultată (PNG)	Výsledný obrázok (PNG)
+nu pot porni interfața grafică ({})	nemožno spustiť grafické rozhranie ({})

@@ -235,3 +235,28 @@ verify_cosign_btn	Dikh e pačajipe
 heal_btn	Lačharav o ghido
 hotspot_btn	Interaktivno demo
 fingerprint_btn	Anglo le dikhipaske
+mk_open	Marker pe ekrano ačhardo
+mk_pen	Penkalo
+mk_hl	Ripirdo
+mk_line	Linija
+mk_arrow	Strela
+mk_rect	Dreptunghi
+mk_ellipse	Elipsa
+mk_check	Bifa
+mk_text	Teksto
+mk_eraser	Gumi
+mk_width	Gustimos
+mk_fill	Pherdo
+mk_undo	Čhin pale
+mk_redo	Kër pale
+mk_trash	Našav sa
+mk_lens	Lupa
+mk_copy	Kopiin
+mk_save	Zapisar
+mk_print	Tipar
+mk_close	Phand
+mk_saved	Zapisardo:
+mk_copied	Kopiimo ando clipboard
+mk_printing	Bičhado ki imprimanta
+mk_error	Ghalutni
+mk_type	Pisin, Enter pačal

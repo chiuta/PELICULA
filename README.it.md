@@ -11,7 +11,7 @@ strumenti del tipo «registro lo schermo e invio subito un link». La differenza
 fondamentale: il link punta al **tuo computer o al tuo server**, non al cloud di
 qualcun altro.
 
-> Stato: `0.1.0-alpha.9`. Verificato end to end su Linux/X11. I percorsi di
+> Stato: `0.1.0-alpha.10`. Verificato end to end su Linux/X11. I percorsi di
 > codice per Windows e macOS sono scritti e testati con unit test, ma **non sono
 > ancora stati eseguiti su macchine reali** — vedi
 > [Limitazioni note](#limitazioni-note).

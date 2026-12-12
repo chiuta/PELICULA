@@ -836,3 +836,9 @@ Numele fișierului primit	Имя полученного файла
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Принимает файлы с телефона: показывает QR-код, а телефон (из браузера) отправляет записи в папку PELICULA
 Cât durează sesiunea, în minute	Сколько длится сеанс, в минутах
 Limita totală de primit, în MiB	Общий лимит приёма, в МиБ
+Markerul de ecran: îngheață ecranul și desenează peste el (pornește interfața grafică)	Маркер экрана: замораживает экран и позволяет рисовать поверх него (запускает графический интерфейс)
+Aplică adnotările dintr-un fișier JSON peste o imagine, fără interfață (pentru automatizare)	Накладывает аннотации из JSON-файла на изображение без интерфейса (для автоматизации)
+Imaginea de bază (PNG sau JPEG)	Исходное изображение (PNG или JPEG)
+Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	Файл аннотаций (JSON, как его создаёт `pelicula_marker::Document`)
+Imaginea rezultată (PNG)	Итоговое изображение (PNG)
+nu pot porni interfața grafică ({})	не удаётся запустить графический интерфейс ({})

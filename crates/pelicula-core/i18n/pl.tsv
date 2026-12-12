@@ -235,3 +235,28 @@ verify_cosign_btn	Sprawdź zatwierdzenia
 heal_btn	Napraw przewodnik
 hotspot_btn	Interaktywne demo
 fingerprint_btn	Odcisk percepcyjny
+mk_open	Marker na zamrożonym ekranie
+mk_pen	Pióro
+mk_hl	Zakreślacz
+mk_line	Linia
+mk_arrow	Strzałka
+mk_rect	Prostokąt
+mk_ellipse	Elipsa
+mk_check	Znacznik wyboru
+mk_text	Tekst
+mk_eraser	Gumka
+mk_width	Grubość
+mk_fill	Wypełnienie
+mk_undo	Cofnij
+mk_redo	Ponów
+mk_trash	Wyczyść wszystko
+mk_lens	Lupa
+mk_copy	Kopiuj
+mk_save	Zapisz
+mk_print	Drukuj
+mk_close	Zamknij
+mk_saved	Zapisano:
+mk_copied	Skopiowano do schowka
+mk_printing	Wysłano do drukarki
+mk_error	Błąd
+mk_type	Pisz, Enter zatwierdza
