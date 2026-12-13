@@ -82,7 +82,7 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 
 🔒 Versiunea 0.1.0-alpha.8 vine după un audit de securitate adversarial: verificare strictă a semnăturilor la cosemnături, sare nouă a cheii la fiecare transfer cu bilet, limite pe releu, frână la ghicirea parolei pentru linkurile partajate și acoperire mai completă a IBAN-urilor și parolelor.
 
-⬇️ [Descarcă PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+⬇️ [Descarcă PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS (neverificate pe mașini reale) · Android și iOS (variante mobile, vezi [mobile/README.md](mobile/README.md); neverificate pe dispozitive reale)
 
 ### Limbi (alpha.5)
 
@@ -192,7 +192,12 @@ criptarea — este cod Rust propriu.
 
 ## Foaie de parcurs
 
-TLS integrat pentru partajare · compoziție liberă cu mai multe surse · captură Wayland prin PipeWire · sunet de sistem nativ pe Windows (WASAPI loopback) · scurtături globale native · evidențierea clicurilor și a tastelor apăsate · captură cu derulare · OCR pe capturi · editor de tăiere vizual · pachete PortableApps/AppImage/DMG · pagina de prezentare `pelicula.chiuta.ro`.
+Funcțiile din „Ce face” (inclusiv TLS integrat, scene, evidențierea clicurilor, captura cu derulare, OCR, editorul de tăiere, pachetele PortableApps/AppImage/DMG, scurtăturile globale și pagina `pelicula.chiuta.ro`) **sunt scrise în cod**; ce nu e verificat la rulare este spus în [Limitări cunoscute](#limitări-cunoscute). Ce rămâne de făcut:
+
+- rularea și validarea pe Windows și macOS reale, inclusiv sunetul de sistem (WASAPI, BlackHole) și pachetele DMG/PortableApps;
+- confirmarea căii Wayland (portal + GStreamer/PipeWire) și a scurtăturilor globale pe sisteme reale;
+- verificarea cu camere, microfoane și cameră virtuală reale, și a transcrierii cu un model whisper.cpp real;
+- revizuirea traducerilor de către vorbitori nativi.
 
 ## Licență și proveniență
 
