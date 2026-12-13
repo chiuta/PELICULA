@@ -106,7 +106,7 @@ impl Pipeline {
             if !ready && !overflow {
                 break;
             }
-            let (_, mut f) = self.frames.pop_front().unwrap();
+            let Some((_, mut f)) = self.frames.pop_front() else { break };
             if after.is_none() && before.is_none() || (!ready && overflow && after.is_none()) {
                 // nicio analiză care să acopere cadrul: ieșire complet neagră
                 if self.keep {

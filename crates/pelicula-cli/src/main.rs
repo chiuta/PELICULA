@@ -1265,6 +1265,7 @@ fn parse_origin(origin: &str) -> Result<(f64, f64)> {
     origin
         .split_once(',')
         .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .filter(|(x, y)| x.is_finite() && y.is_finite())
         .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))
 }
 
@@ -1636,6 +1637,7 @@ fn run() -> Result<()> {
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .filter(|(x, y)| x.is_finite() && y.is_finite())
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
             let (clicks, keys) = guide_events(&src)?;
             if check {
@@ -1754,6 +1756,7 @@ fn run() -> Result<()> {
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .filter(|(x, y)| x.is_finite() && y.is_finite())
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
             let (clicks, keys) = guide_events(&orig).unwrap_or_default();
             let r = pelicula_core::bundle::make(
@@ -1772,6 +1775,7 @@ fn run() -> Result<()> {
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .filter(|(x, y)| x.is_finite() && y.is_finite())
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
             let ff = ffmpeg::locate(&settings)?;
             let load = |item: &str| -> Result<Vec<(pelicula_core::guide::Step, Option<String>)>> {
@@ -1862,6 +1866,7 @@ fn run() -> Result<()> {
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .filter(|(x, y)| x.is_finite() && y.is_finite())
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
             let (clicks, keys) = guide_events(&src)?;
             let texts = pelicula_core::guide::step_texts(&ff, &src, &clicks, &keys, (ox, oy), &langs)?;
@@ -1875,6 +1880,7 @@ fn run() -> Result<()> {
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .filter(|(x, y)| x.is_finite() && y.is_finite())
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
             let mut recs = Vec::new();
             let mut first = None;
@@ -2249,6 +2255,7 @@ fn run() -> Result<()> {
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .filter(|(x, y)| x.is_finite() && y.is_finite())
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
             let (clicks, keys) = guide_events(&src)?;
             let steps = pelicula_core::guide::step_labels(&ff, &src, &clicks, &keys, (ox, oy), &ocr)?;
@@ -2266,6 +2273,7 @@ fn run() -> Result<()> {
             let (ox, oy) = origin
                 .split_once(',')
                 .and_then(|(a, b)| Some((a.trim().parse::<f64>().ok()?, b.trim().parse::<f64>().ok()?)))
+        .filter(|(x, y)| x.is_finite() && y.is_finite())
                 .ok_or_else(|| anyhow!("{}", tr!("origine invalidă „{}”; forma este X,Y", origin)))?;
             let events = pelicula_input::load(&events_path(&src))?;
             let pick = |want_move: bool| -> Vec<pelicula_core::zoom::Click> {
@@ -2721,5 +2729,11 @@ mod tests {
         assert!(secs_until("25:00", 0).is_err() && secs_until("acum", 0).is_err());
         assert_eq!(parse_region("10,20,640x480").unwrap(), Rect { x: 10, y: 20, w: 640, h: 480 });
         assert!(parse_region("10,20,1x1").is_err() && parse_region("zona").is_err());
+    }
+
+    #[test]
+    fn origin_must_be_finite() {
+        assert_eq!(parse_origin("1.5, -2").unwrap(), (1.5, -2.0));
+        assert!(parse_origin("nan,0").is_err() && parse_origin("0,inf").is_err() && parse_origin("1").is_err());
     }
 }

@@ -118,7 +118,7 @@ fn unescape(s: &'static str) -> &'static str {
         return s;
     }
     static CACHE: OnceLock<Mutex<HashMap<&'static str, &'static str>>> = OnceLock::new();
-    let mut c = CACHE.get_or_init(Default::default).lock().unwrap();
+    let mut c = CACHE.get_or_init(Default::default).lock().unwrap_or_else(|e| e.into_inner());
     c.entry(s).or_insert_with(|| Box::leak(s.replace("\\n", "\n").into_boxed_str()))
 }
 
@@ -130,7 +130,7 @@ pub fn t_ui(lang: &str, key: &'static str) -> &'static str {
         return s;
     }
     static CACHE: OnceLock<Mutex<HashMap<&'static str, &'static str>>> = OnceLock::new();
-    let mut c = CACHE.get_or_init(Default::default).lock().unwrap();
+    let mut c = CACHE.get_or_init(Default::default).lock().unwrap_or_else(|e| e.into_inner());
     c.entry(s).or_insert_with(|| Box::leak(visual_rtl(s).into_boxed_str()))
 }
 

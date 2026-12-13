@@ -142,7 +142,7 @@ pub fn run(listener: TcpListener, stop: Option<Arc<AtomicBool>>) -> Result<()> {
             let id = id.to_ascii_lowercase();
             match role {
                 "OFFER" => {
-                    let mut w = waiting.lock().unwrap();
+                    let mut w = waiting.lock().unwrap_or_else(|e| e.into_inner());
                     w.retain(|_, (_, t, _)| t.elapsed() < WAIT);
                     if w.len() >= MAX_WAITING || w.contains_key(&id) || w.values().filter(|(_, _, i)| *i == ip).count() >= MAX_PER_IP {
                         drop(w);
@@ -153,7 +153,7 @@ pub fn run(listener: TcpListener, stop: Option<Arc<AtomicBool>>) -> Result<()> {
                     w.insert(id, (s, Instant::now(), ip));
                 }
                 "FETCH" => {
-                    let offer = waiting.lock().unwrap().remove(&id);
+                    let offer = waiting.lock().unwrap_or_else(|e| e.into_inner()).remove(&id);
                     let Some((mut o, t, _)) = offer else {
                         let _ = s.write_all(b"NO\n");
                         return;
@@ -177,6 +177,19 @@ pub fn run(listener: TcpListener, stop: Option<Arc<AtomicBool>>) -> Result<()> {
 mod tests {
     use super::*;
     use std::io::{BufRead, BufReader};
+
+    #[test]
+    fn poisoned_waiting_map_stays_usable() {
+        let w: Waiting = Arc::new(Mutex::new(HashMap::new()));
+        let w2 = w.clone();
+        let _ = std::thread::spawn(move || {
+            let _g = w2.lock().unwrap();
+            panic!("otrăvește mutexul");
+        })
+        .join();
+        assert!(w.lock().is_err());
+        assert!(w.lock().unwrap_or_else(|e| e.into_inner()).is_empty());
+    }
 
     #[test]
     fn pairs_offer_and_fetch_and_refuses_unknown_ids() {

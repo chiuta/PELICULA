@@ -2,6 +2,8 @@
 
 ## Nepublicat
 
+- Robustețe: un mutex otrăvit (panică într-un fir) nu mai oprește releul pentru bilete și cache-ul de traduceri; `redactlive` nu mai intră în panică la coadă goală; `--origin` refuză valorile `nan`/`inf` (teste noi).
+
 - Pagina de prezentare (`site/build.py`): adresă canonică, variantele pe limbi (`hreflang`, fiecare limbă are adresa ei), Open Graph cu captura de ecran a limbii, `twitter:card`, politică de referrer și date structurate `SoftwareApplication`; `robots.txt` și `sitemap.xml` generate odată cu paginile.
 - CI: acțiunile GitHub sunt fixate pe SHA-ul complet al versiunii folosite.
 
