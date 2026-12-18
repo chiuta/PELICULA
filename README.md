@@ -206,3 +206,11 @@ proveniență și [NOTICE](NOTICE) pentru componentele terțe. Numele produselor
 altor firme sunt mărci ale deținătorilor lor și apar doar ca termen de comparație.
 
 Parte din familia de aplicații „fără frontiere” de pe [chiuta.ro](https://chiuta.ro).
+
+## Calitate și securitate
+
+Verificări rulate local (18 dec. 2026):
+
+- cargo fmt --check: ok; clippy și test: nerulate (depășire de timp în mediul de verificare).
+- `cargo audit`: nerulat (nu este instalat în mediul de verificare); dependențele sunt urmărite prin Dependabot.
+- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
