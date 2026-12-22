@@ -29,6 +29,7 @@ jobs:
       - name: AppImage (Linux)
         if: runner.os == 'Linux'
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.* /etc/apt/sources.list.d/*microsoft*
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends desktop-file-utils curl
           scripts/package-appimage.sh target/release "${GITHUB_REF_NAME#v}" dist
