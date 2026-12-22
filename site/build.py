@@ -140,7 +140,7 @@ section{padding:5.5rem 0}
 @media(min-width:64rem){.studio-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
 .tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem;padding:0;list-style:none}
 .tabs button{font:600 .9375rem var(--sans);min-height:2.6rem;padding:.4rem 1.1rem;border-radius:8px;border:1px solid var(--pline);background:transparent;color:var(--pink);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--pink);color:var(--paper);border-color:var(--pink)}
+.tabs button[aria-pressed="true"]{background:var(--pink);color:var(--paper);border-color:var(--pink)}
 .shotbox{border:1px solid var(--pline);border-radius:10px;overflow:hidden;box-shadow:0 30px 70px -35px rgba(5,20,40,.55);background:#1c1c1c;direction:ltr}
 .bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;background:#0f2a43;border-bottom:1px solid #24425f}
 .bar i{width:.65rem;height:.65rem;border-radius:50%;background:#2f5578}
@@ -236,7 +236,7 @@ $$('.langs a').forEach(function(a){a.addEventListener('click',function(e){e.prev
 $$('.steps button').forEach(function(b){b.addEventListener('click',function(){playing=false;show(+b.getAttribute('data-s'));tick()})});
 $('#play').addEventListener('click',function(){playing=!playing;tick()});
 $('#scrub').addEventListener('input',function(){playing=false;show(+this.value);tick()});
-$$('.tabs button').forEach(function(b){b.addEventListener('click',function(){tab=b.getAttribute('data-t');$$('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});shot()})});
+$$('.tabs button').forEach(function(b){b.addEventListener('click',function(){tab=b.getAttribute('data-t');$$('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});shot()})});
 $$('.copy').forEach(function(b){b.addEventListener('click',function(){
   var t=b.parentNode.textContent.replace(b.textContent,'').replace(/^\\s*\\$ /gm,'').trim();
   function ok(){var o=b.textContent;b.textContent=D[lang].copied;setTimeout(function(){b.textContent=D[lang].copy},1500)}
@@ -503,8 +503,8 @@ def render(code, fixed):
 </div>
 <div>
 <ul class="tabs" role="presentation">
-<li><button type="button" data-t="record" aria-selected="true" data-i="tab_record">{t("tab_record")}</button></li>
-<li><button type="button" data-t="settings" aria-selected="false" data-i="tab_settings">{t("tab_settings")}</button></li>
+<li><button type="button" data-t="record" aria-pressed="true" data-i="tab_record">{t("tab_record")}</button></li>
+<li><button type="button" data-t="settings" aria-pressed="false" data-i="tab_settings">{t("tab_settings")}</button></li>
 </ul>
 <div class="shotbox"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><code>PELICULA</code></div>
 <img id="shot" src="{pre}img/{code}_record.webp" alt="{t("shot_record")}" width="1040" height="430" loading="lazy"></div>
