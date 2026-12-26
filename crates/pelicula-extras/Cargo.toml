@@ -15,7 +15,7 @@ image.workspace = true
 tempfile = "3"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-x11rb = { version = "0.13", features = ["xtest"] }
+x11rb = { version = "0.14", features = ["xtest"] }
 
 [dev-dependencies]
 ab_glyph = "0.2"
