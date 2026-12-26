@@ -57,6 +57,7 @@
     <string name="save">Speichern</string>
     <string name="color">Farbe</string>
     <string name="thickness">Stärke</string>
+    <string name="update_check">Nach neuer Version suchen</string>
     <string name="m_perm_screen">Erlauben Sie die Bildschirmaufnahme, wenn Sie danach gefragt werden.</string>
     <string name="m_perm_mic">Erlauben Sie für den Ton den Zugriff auf das Mikrofon.</string>
     <string name="m_notif_title">PELICULA nimmt den Bildschirm auf</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Tippen Sie auf „Aufnahme starten“; der Bildschirm wird aufgenommen, bis Sie die Aufnahme über die Benachrichtigung beenden.</string>
     <string name="m_ios_broadcast">Gesamtes System aufnehmen (Broadcast-Erweiterung)</string>
     <string name="m_open_settings">Einstellungen öffnen</string>
+    <string name="m_update_note">Öffnet die Versionsseite auf github.com im Browser; GitHub sieht Ihre IP-Adresse.</string>
 </resources>

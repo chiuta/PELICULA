@@ -10,3 +10,4 @@ m_no_support	Ez a funkció nem érhető el ezen az eszközön.
 m_rec_hint	Koppintson a „Felvétel indítása” gombra; a képernyőt addig rögzíti, amíg le nem állítja az értesítésből.
 m_ios_broadcast	A teljes rendszer rögzítése (közvetítési bővítmény)
 m_open_settings	Beállítások megnyitása
+m_update_note	A böngészőben megnyitja a github.com kiadási oldalát; a GitHub látja az IP-címét.

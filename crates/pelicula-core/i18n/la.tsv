@@ -260,3 +260,8 @@ mk_copied	In tabulam exscriptam exscriptum
 mk_printing	Ad impressorem missum
 mk_error	Error
 mk_type	Scribe, Enter confirmat
+update_check	Versionem novam quaere
+update_note	— servitor quem appellamus; locum IP tuum videt. Nihil descarcatur.
+update_checking	Inquiritur…
+update_latest	Versionem novissimam habes.
+update_newer	Versio nova praesto est:

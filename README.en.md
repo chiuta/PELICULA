@@ -10,7 +10,7 @@ PELICULA is a clean-room, from-scratch implementation of the "record my screen
 and send a link straight away" category of tools. The key difference: the link
 points to **your own computer or server**, not to someone else's cloud.
 
-> Status: `0.1.0-alpha.10`. Verified end to end on Linux/X11. Windows and macOS
+> Status: `0.1.0-alpha.11`. Verified end to end on Linux/X11. Windows and macOS
 > code paths are written and unit-tested but **have not yet been run on real
 > machines** — see [Known limitations](#known-limitations).
 
@@ -77,6 +77,8 @@ Record a procedure once. PELICULA turns it into a step-by-step guide, a quiz, an
 🔒 Version 0.1.0-alpha.8 follows an adversarial security audit: strict signature checking for co-signatures, a fresh key salt for every ticket transfer, limits on the relay, brute-force protection for shared links, and more complete redaction of IBANs and passwords.
 
 ⬇️ [Download PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **New version:** `pelicula check-update` or the “Check for a new version” button in Settings. It contacts `api.github.com` (which sees your IP address) only when you ask, never at startup; nothing is downloaded or installed. On phones the button only opens the releases page in your browser.
 
 ### Languages (alpha.5)
 

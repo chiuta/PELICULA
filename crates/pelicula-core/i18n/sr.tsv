@@ -260,3 +260,8 @@ mk_copied	Копирано у клипборд
 mk_printing	Послато на штампач
 mk_error	Грешка
 mk_type	Куцајте, Enter потврђује
+update_check	Провери нову верзију
+update_note	— сервер са којим се повезујемо; види вашу IP адресу. Ништа се не преузима.
+update_checking	Провера…
+update_latest	Имате најновију верзију.
+update_newer	Доступна је нова верзија:

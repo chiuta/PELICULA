@@ -260,3 +260,8 @@ mk_copied	Скопіровано до буфера обміну
 mk_printing	Послано на тлачарку
 mk_error	Хыба
 mk_type	Пишіть, Enter потвердит
+update_check	Перевірити нову верзію
+update_note	— сервер, з котрым ся споюєме; видить вашу IP-адресу. Нич ся не звантажує.
+update_checking	Перевірюєме…
+update_latest	Маєте найновшу верзію.
+update_newer	Є нова верзія:

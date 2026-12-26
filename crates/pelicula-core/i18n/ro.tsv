@@ -260,3 +260,8 @@ mk_copied	Copiat în clipboard
 mk_printing	Trimis la imprimantă
 mk_error	Eroare
 mk_type	Scrie, Enter confirmă
+update_check	Caută versiune nouă
+update_note	— serverul contactat; vede adresa ta IP. Nu se descarcă nimic.
+update_checking	Se verifică…
+update_latest	Ai cea mai nouă versiune.
+update_newer	Există o versiune nouă:

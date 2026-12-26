@@ -10,7 +10,7 @@ PELICULA to napisana od zera implementacja typu „clean-room” dla kategorii
 narzędzi „nagraj mój ekran i od razu wyślij link”. Kluczowa różnica: link
 wskazuje na **Twój własny komputer lub serwer**, a nie na cudzą chmurę.
 
-> Stan: `0.1.0-alpha.10`. Zweryfikowane od początku do końca w systemie Linux/X11. Ścieżki
+> Stan: `0.1.0-alpha.11`. Zweryfikowane od początku do końca w systemie Linux/X11. Ścieżki
 > kodu dla Windows i macOS są napisane i przetestowane jednostkowo, ale **nie były jeszcze
 > uruchamiane na prawdziwych maszynach** — zobacz [Znane ograniczenia](#znane-ograniczenia).
 
@@ -77,6 +77,8 @@ Nagraj procedurę raz. PELICULA zamieni ją w przewodnik krok po kroku, quiz, in
 🔒 Wersja 0.1.0-alpha.8 powstała po antagonistycznym audycie bezpieczeństwa: ścisła weryfikacja podpisów przy współpodpisach, nowa sól klucza przy każdym transferze z biletem, limity na przekaźniku, ochrona przed zgadywaniem hasła dla udostępnianych linków oraz pełniejsze maskowanie numerów IBAN i haseł.
 
 ⬇️ [Pobierz PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nowa wersja:** `pelicula check-update` albo przycisk „Sprawdź nową wersję” w sekcji Ustawienia. Z `api.github.com` (który widzi twój adres IP) program łączy się tylko na twoje życzenie, nigdy przy starcie; niczego nie pobiera ani nie instaluje. W telefonie przycisk tylko otwiera stronę wydań w przeglądarce.
 
 ### Języki (alpha.5)
 

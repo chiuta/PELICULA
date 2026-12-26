@@ -10,7 +10,7 @@ PELICULA si jekh program kerdo katar o nulla (clean-room) vaš o lilvari
 „zapisar o ekrano thaj bićhal sigo jekh link”. I bari diferencia: o link
 dikhel ki **tiri korkori mašina vaj servero**, na ando nor e avrenqo.
 
-> Stato: `0.1.0-alpha.10`. Ladžardo dži ko agor pe Linux/X11. O kodo vaš Windows
+> Stato: `0.1.0-alpha.11`. Ladžardo dži ko agor pe Linux/X11. O kodo vaš Windows
 > thaj macOS si ramome thaj ladžardo pe tikne kotora, ali **ni jekhvar na si
 > ladžardo pe čačipaskere mašini** — dikh [Džande limiti](#džande-limiti).
 
@@ -81,6 +81,8 @@ Zapisin jekh procedura dojekh data. PELICULA kerel la ghid pașo-pașo, quiz, in
 🔒 O verzia 0.1.0-alpha.8 avel palal jekh audit e surakhatuneskoro: strikto dikhipen e semnaturenqo ko kosemnaturi, neve sal e ćhavesko kaj sakone bileteski bićhalďi, limiti ko relé, arakhipen kaj o zoralo pobućharipen e paroliako kaj e ćhidne linkuri thaj maj but garuvipen e IBAN-enqo thaj e parolenqo.
 
 ⬇️ [Pherav PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nevi versie:** `pelicula check-update` vaj o butono «Rod nevi versie» ande Alosaripe. `api.github.com` (savo dikhel tiri IP adresa) phuchel pes numaj kana mangles, na kana phagel pes; khanči či ladel thaj či instalil. Po telefono o butono numaj phagel i pagina le versiengi ando browseri.
 
 ### Čhiba (alpha.5)
 

@@ -55,6 +55,7 @@
 "save" = "Konservi";
 "color" = "Koloro";
 "thickness" = "Dikeco";
+"update_check" = "Serĉi novan version";
 "m_perm_screen" = "Permesu ekranan kapton kiam oni petas.";
 "m_perm_mic" = "Por sono, permesu aliron al la mikrofono.";
 "m_notif_title" = "PELICULA registras la ekranon";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Premu „Komenci registradon”; la ekrano registriĝas ĝis vi haltigos ĝin per la sciigo.";
 "m_ios_broadcast" = "Registri la tutan sistemon (elsenda etendaĵo)";
 "m_open_settings" = "Malfermi agordojn";
+"m_update_note" = "Malfermas en la retumilo la paĝon de eldonoj ĉe github.com; GitHub vidas vian IP-adreson.";

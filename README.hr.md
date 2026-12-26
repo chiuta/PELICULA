@@ -10,7 +10,7 @@ PELICULA je „clean-room” implementacija od nule za kategoriju alata „snimi
 i odmah pošalji poveznicu”. Ključna razlika: poveznica vodi na **vaše vlastito
 računalo ili poslužitelj**, a ne u tuđi oblak.
 
-> Stanje: `0.1.0-alpha.10`. Provjereno od početka do kraja na Linux/X11. Putovi
+> Stanje: `0.1.0-alpha.11`. Provjereno od početka do kraja na Linux/X11. Putovi
 > koda za Windows i macOS napisani su i testirani jediničnim testovima, ali
 > **još nisu pokrenuti na stvarnim računalima** — vidi [Poznata ograničenja](#poznata-ograničenja).
 
@@ -80,6 +80,8 @@ Snimite postupak jednom. PELICULA ga pretvara u vodič korak po korak, kviz, int
 🔒 Verzija 0.1.0-alpha.8 slijedi nakon suparničke sigurnosne revizije: stroga provjera potpisa kod supotpisa, nova sol ključa pri svakom prijenosu putem karte, ograničenja na releju, zaštita od pogađanja lozinke za dijeljene poveznice i potpunije skrivanje IBAN-ova i lozinki.
 
 ⬇️ [Preuzmi PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nova verzija:** `pelicula check-update` ili gumb „Provjeri novu verziju” u odjeljku Postavke. `api.github.com` (koji vidi vašu IP adresu) kontaktira se samo na vaš zahtjev, nikada pri pokretanju; ništa se ne preuzima niti instalira. Na telefonu gumb samo otvara stranicu izdanja u pregledniku.
 
 ### Jezici (alpha.5)
 

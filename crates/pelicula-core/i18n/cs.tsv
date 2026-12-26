@@ -260,3 +260,8 @@ mk_copied	Zkopírováno do schránky
 mk_printing	Odesláno na tiskárnu
 mk_error	Chyba
 mk_type	Pište, Enter potvrdí
+update_check	Zkontrolovat novou verzi
+update_note	— kontaktovaný server; vidí vaši IP adresu. Nic se nestahuje.
+update_checking	Kontroluje se…
+update_latest	Máte nejnovější verzi.
+update_newer	Je k dispozici nová verze:

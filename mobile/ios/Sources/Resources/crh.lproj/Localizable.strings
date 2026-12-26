@@ -55,6 +55,7 @@
 "save" = "Saqla";
 "color" = "Renk";
 "thickness" = "Qalınlıq";
+"update_check" = "Yañı versiya qıdır";
 "m_perm_screen" = "Soralğanda, ekran tutuvğa izin bergiz.";
 "m_perm_mic" = "Ses içün mikrofonğa kirmege izin bergiz.";
 "m_notif_title" = "PELICULA ekranı kaydete";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "„Kaydnı başla” tuşuna basıñız; ekran siz bildirüvden toqtatqanıñızğa qadar kaydetilir.";
 "m_ios_broadcast" = "Bütün sistemanı kaydet (yayın kengeytmesi)";
 "m_open_settings" = "Ayarlarnı aç";
+"m_update_note" = "Brauzerde github.com-nıñ versiyalar saifesini aça; GitHub IP adresiñizni köre.";

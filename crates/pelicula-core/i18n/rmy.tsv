@@ -260,3 +260,8 @@ mk_copied	Kopiimo ando clipboard
 mk_printing	Bičhado ki imprimanta
 mk_error	Ghalutni
 mk_type	Pisin, Enter pačal
+update_check	Rod nevi versie
+update_note	— o servero kaj phuchas; dikhel tiri IP adresa. Khanči či ladel pes.
+update_checking	Dikhel pes…
+update_latest	Si tut e maj nevi versie.
+update_newer	Si jekh nevi versie:

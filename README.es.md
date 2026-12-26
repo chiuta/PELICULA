@@ -11,7 +11,7 @@ de herramientas del tipo «graba mi pantalla y envía un enlace al instante». L
 diferencia clave: el enlace apunta a **tu propio ordenador o servidor**, no a la
 nube de otra persona.
 
-> Estado: `0.1.0-alpha.10`. Verificado de principio a fin en Linux/X11. El código
+> Estado: `0.1.0-alpha.11`. Verificado de principio a fin en Linux/X11. El código
 > de Windows y macOS está escrito y probado con pruebas unitarias, pero **aún no
 > se ha ejecutado en máquinas reales**; consulta [Limitaciones conocidas](#limitaciones-conocidas).
 
@@ -84,6 +84,8 @@ Grabe un procedimiento una sola vez. PELICULA lo convierte en guía paso a paso,
 🔒 La versión 0.1.0-alpha.8 sigue a una auditoría de seguridad adversarial: verificación estricta de firmas en las cofirmas, una sal de clave nueva en cada transferencia con ticket, límites en el relé, protección contra fuerza bruta en los enlaces compartidos y un ocultamiento más completo de los IBAN y las contraseñas.
 
 ⬇️ [Descargar PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nueva versión:** `pelicula check-update` o el botón «Buscar una nueva versión» en Ajustes. Contacta con `api.github.com` (que ve tu dirección IP) solo cuando tú lo pides, nunca al arrancar; no descarga ni instala nada. En el teléfono, el botón solo abre la página de versiones en el navegador.
 
 ### Idiomas (alpha.5)
 

@@ -260,3 +260,8 @@ mk_copied	Copiado para a área de transferência
 mk_printing	Enviado para a impressora
 mk_error	Erro
 mk_type	Escreva, Enter confirma
+update_check	Procurar nova versão
+update_note	— servidor contactado; vê o seu endereço IP. Nada é transferido.
+update_checking	A verificar…
+update_latest	Tem a versão mais recente.
+update_newer	Há uma nova versão disponível:

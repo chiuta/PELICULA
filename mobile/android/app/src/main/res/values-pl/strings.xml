@@ -57,6 +57,7 @@
     <string name="save">Zapisz</string>
     <string name="color">Kolor</string>
     <string name="thickness">Grubość</string>
+    <string name="update_check">Sprawdź nową wersję</string>
     <string name="m_perm_screen">Zezwól na przechwytywanie ekranu, gdy pojawi się prośba.</string>
     <string name="m_perm_mic">Aby nagrywać dźwięk, zezwól na dostęp do mikrofonu.</string>
     <string name="m_notif_title">PELICULA nagrywa ekran</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Naciśnij „Rozpocznij nagrywanie”; ekran jest nagrywany, dopóki nie zatrzymasz nagrywania w powiadomieniu.</string>
     <string name="m_ios_broadcast">Nagrywaj cały system (rozszerzenie transmisji)</string>
     <string name="m_open_settings">Otwórz ustawienia</string>
+    <string name="m_update_note">Otwiera w przeglądarce stronę wydań na github.com; GitHub widzi twój adres IP.</string>
 </resources>

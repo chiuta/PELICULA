@@ -55,6 +55,7 @@
 "save" = "Ruaj";
 "color" = "Ngjyra";
 "thickness" = "Trashësia";
+"update_check" = "Kontrollo për version të ri";
 "m_perm_screen" = "Lejo kapjen e ekranit kur të kërkohet.";
 "m_perm_mic" = "Për zërin, lejo qasjen te mikrofoni.";
 "m_notif_title" = "PELICULA po regjistron ekranin";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Shtyp „Nis regjistrimin”; ekrani regjistrohet derisa ta ndalosh nga njoftimi.";
 "m_ios_broadcast" = "Regjistro gjithë sistemin (shtesë transmetimi)";
 "m_open_settings" = "Hap cilësimet";
+"m_update_note" = "Hap në shfletues faqen e versioneve në github.com; GitHub sheh adresën tuaj IP.";

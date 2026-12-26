@@ -835,3 +835,8 @@ Numele fișierului primit	Numele fișierului primit
 Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA	Primește fișiere de pe telefon: arată un cod QR, iar telefonul (din browser) trimite înregistrări în folderul PELICULA
 Cât durează sesiunea, în minute	Cât durează sesiunea, în minute
 Limita totală de primit, în MiB	Limita totală de primit, în MiB
+Caută manual o versiune nouă (contactează api.github.com, care vede adresa ta IP; nu descarcă nimic)	Caută manual o versiune nouă (contactează api.github.com, care vede adresa ta IP; nu descarcă nimic)
+Se contactează {}; serverul vede adresa ta IP. Nu se descarcă și nu se instalează nimic.	Se contactează {}; serverul vede adresa ta IP. Nu se descarcă și nu se instalează nimic.
+nu am putut contacta {} (fără conexiune la internet?): {}	nu am putut contacta {} (fără conexiune la internet?): {}
+nu am găsit nicio versiune publicată	nu am găsit nicio versiune publicată
+răspuns neașteptat de la {}	răspuns neașteptat de la {}

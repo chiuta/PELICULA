@@ -57,6 +57,7 @@
     <string name="save">Guardar</string>
     <string name="color">Cor</string>
     <string name="thickness">Espessura</string>
+    <string name="update_check">Procurar nova versão</string>
     <string name="m_perm_screen">Permita a captura de ecrã quando for solicitado.</string>
     <string name="m_perm_mic">Para o som, permita o acesso ao microfone.</string>
     <string name="m_notif_title">A PELICULA está a gravar o ecrã</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Prima «Iniciar gravação»; o ecrã é gravado até o parar a partir da notificação.</string>
     <string name="m_ios_broadcast">Gravar todo o sistema (extensão de transmissão)</string>
     <string name="m_open_settings">Abrir definições</string>
+    <string name="m_update_note">Abre no navegador a página de versões do github.com; o GitHub vê o seu endereço IP.</string>
 </resources>

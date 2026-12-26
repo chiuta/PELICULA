@@ -842,3 +842,8 @@ Imaginea de bază (PNG sau JPEG)	A imagem de base (PNG ou JPEG)
 Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	O ficheiro de anotações (JSON, tal como o produz `pelicula_marker::Document`)
 Imaginea rezultată (PNG)	A imagem resultante (PNG)
 nu pot porni interfața grafică ({})	não é possível iniciar a interface gráfica ({})
+Caută manual o versiune nouă (contactează api.github.com, care vede adresa ta IP; nu descarcă nimic)	Procurar manualmente uma nova versão (contacta api.github.com, que vê o seu endereço IP; não transfere nada)
+Se contactează {}; serverul vede adresa ta IP. Nu se descarcă și nu se instalează nimic.	A contactar {}; o servidor vê o seu endereço IP. Nada é transferido nem instalado.
+nu am putut contacta {} (fără conexiune la internet?): {}	não foi possível contactar {} (sem ligação à internet?): {}
+nu am găsit nicio versiune publicată	não foi encontrada nenhuma versão publicada
+răspuns neașteptat de la {}	resposta inesperada de {}

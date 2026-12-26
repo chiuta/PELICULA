@@ -15,6 +15,9 @@ struct SettingsView: View {
                 Section(L.s("tab_about")) {
                     Text(L.s("about_text"))
                     Text(L.s("m_version") + ": " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"))
+                    // Aplicația nu face cereri în rețea: deschide pagina de lansări în browser, numai la apăsare.
+                    Link(L.s("update_check"), destination: URL(string: "https://github.com/chiuta/PELICULA/releases")!)
+                    Text(L.s("m_update_note")).font(.footnote).foregroundStyle(.secondary)
                 }
             }
             .navigationTitle(L.s("tab_settings"))

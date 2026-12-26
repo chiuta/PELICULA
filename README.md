@@ -10,7 +10,7 @@ PELICULA este o implementare *clean-room*, scrisă de la zero, a categoriei de
 programe „înregistrez ecranul și trimit imediat un link”. Diferența de fond:
 linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 
-> Stare: `0.1.0-alpha.10`. Verificat cap-coadă pe Linux/X11. Windows și macOS
+> Stare: `0.1.0-alpha.11`. Verificat cap-coadă pe Linux/X11. Windows și macOS
 > sunt scrise și acoperite de teste unitare, dar **nu au fost încă rulate pe
 > mașini reale** — vezi [Limitări cunoscute](#limitări-cunoscute).
 
@@ -83,6 +83,8 @@ linkul duce la **calculatorul sau serverul tău**, nu la norul altcuiva.
 🔒 Versiunea 0.1.0-alpha.8 vine după un audit de securitate adversarial: verificare strictă a semnăturilor la cosemnături, sare nouă a cheii la fiecare transfer cu bilet, limite pe releu, frână la ghicirea parolei pentru linkurile partajate și acoperire mai completă a IBAN-urilor și parolelor.
 
 ⬇️ [Descarcă PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS (neverificate pe mașini reale) · Android și iOS (variante mobile, vezi [mobile/README.md](mobile/README.md); neverificate pe dispozitive reale)
+
+🔎 **Versiune nouă:** `pelicula check-update` sau butonul „Caută versiune nouă” din Setări. Contactează `api.github.com` (care vede adresa IP) numai când cereți, nu la pornire; nu descarcă și nu instalează nimic. Pe telefon, butonul doar deschide pagina de lansări în browser.
 
 ### Limbi (alpha.5)
 

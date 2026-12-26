@@ -8,7 +8,7 @@
 
 PELICULA — "ekranımnı kayd et ve derhal link yolla" türündeki programlarnıñ clean-room usulında, bütünley noldan yapılğan bir amelge keçirilüvidir. Baş farq: link **öz kompyuteriñizge yaki serveriñizge** bara, başqasınıñ bulutına degil.
 
-> Alı: `0.1.0-alpha.10`. Linux/X11'de başından soñuna qadar tekşerilgen. Windows ve macOS
+> Alı: `0.1.0-alpha.11`. Linux/X11'de başından soñuna qadar tekşerilgen. Windows ve macOS
 > kod yolları yazılğan ve birim-sınavdan keçirilgen, amma **aqiqiy kompyuterlerde daa
 > çalıştırılmağan** — [Bilinğen kısıtlamalar](#bilinğen-kısıtlamalar) bölümine baqıñız.
 
@@ -71,6 +71,8 @@ Bir işni bir kere yazıñız. PELICULA onı adım-adım rehberge, sınavğa, et
 🔒 0.1.0-alpha.8 sürümi hasımcasına bir emniyet denetlevinden soñ çıqtı: ortaq imzalarda qatiy imza teşkerüvi, her bilet aktarımında yañı anahtar tuzu, aktarıcıda cheklemeler, paylaşılğan bağlantılar içün qaba küç qorçalavı ve IBAN'larnıñ ve parollarnıñ daha tam gizlenüvi.
 
 ⬇️ [PELICULA'nı yükle](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Yañı versiya:** `pelicula check-update` yaki Ayarlar içindeki “Yañı versiya qıdır” tuğmesi. `api.github.com` (IP adresiñizni köre) ile yalıñız siz istegende bağlanıla, açılışta asla; iç bir şey yüklenmey ve qurulmay. Telefonda tuğme yalıñız versiyalar saifesini brauzerde aça.
 
 ### Tiller (alpha.5)
 

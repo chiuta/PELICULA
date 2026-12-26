@@ -10,7 +10,7 @@ PELICULA je zcela nová implementace metodou „clean-room“ pro kategorii nás
 typu „nahraj obrazovku a hned pošli odkaz“. Zásadní rozdíl: odkaz vede
 na **váš vlastní počítač nebo server**, ne do cizího cloudu.
 
-> Stav: `0.1.0-alpha.10`. Ověřeno od začátku do konce na Linux/X11. Kód pro
+> Stav: `0.1.0-alpha.11`. Ověřeno od začátku do konce na Linux/X11. Kód pro
 > Windows a macOS je napsaný a otestovaný jednotkovými testy, ale **zatím nebyl
 > spuštěn na skutečných počítačích** — viz [Známá omezení](#známá-omezení).
 
@@ -80,6 +80,8 @@ Nahrajte postup jednou. PELICULA z něj udělá průvodce krok za krokem, kvíz,
 🔒 Verze 0.1.0-alpha.8 následuje po adverzním bezpečnostním auditu: přísná kontrola podpisů u spolupodpisů, nová sůl klíče při každém přenosu pomocí lístku, limity na relé, ochrana proti hádání hesla u sdílených odkazů a úplnější zakrývání čísel IBAN a hesel.
 
 ⬇️ [Stáhnout PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nová verze:** `pelicula check-update` nebo tlačítko „Zkontrolovat novou verzi“ v části Nastavení. `api.github.com` (který vidí vaši IP adresu) se kontaktuje jen na vaši žádost, nikdy při spuštění; nic se nestahuje ani neinstaluje. V telefonu tlačítko pouze otevře stránku vydání v prohlížeči.
 
 ### Jazyky (alpha.5)
 

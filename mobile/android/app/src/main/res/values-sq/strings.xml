@@ -57,6 +57,7 @@
     <string name="save">Ruaj</string>
     <string name="color">Ngjyra</string>
     <string name="thickness">Trashësia</string>
+    <string name="update_check">Kontrollo për version të ri</string>
     <string name="m_perm_screen">Lejo kapjen e ekranit kur të kërkohet.</string>
     <string name="m_perm_mic">Për zërin, lejo qasjen te mikrofoni.</string>
     <string name="m_notif_title">PELICULA po regjistron ekranin</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Shtyp „Nis regjistrimin”; ekrani regjistrohet derisa ta ndalosh nga njoftimi.</string>
     <string name="m_ios_broadcast">Regjistro gjithë sistemin (shtesë transmetimi)</string>
     <string name="m_open_settings">Hap cilësimet</string>
+    <string name="m_update_note">Hap në shfletues faqen e versioneve në github.com; GitHub sheh adresën tuaj IP.</string>
 </resources>

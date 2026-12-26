@@ -57,6 +57,7 @@
     <string name="save">היט אָפּ</string>
     <string name="color">קאָליר</string>
     <string name="thickness">דיקייט</string>
+    <string name="update_check">זוך אַ נײַע ווערסיע</string>
     <string name="m_perm_screen">דערלויב אָפּנעמען דעם עקראַן ווען מע בעט.</string>
     <string name="m_perm_mic">פֿאַר קלאַנג, דערלויב צוטריט צום מיקראָפֿאָן.</string>
     <string name="m_notif_title">PELICULA נעמט אויף דעם עקראַן</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">דריק אויף „הייב אָן דעם אויפֿנעם”; דער עקראַן ווערט אויפֿגענומען ביז דו האַלטסט אים אײַן פֿון דער מעלדונג.</string>
     <string name="m_ios_broadcast">נעם אויף די גאַנצע סיסטעם (אויסשטראַל־פֿאַרברייטערונג)</string>
     <string name="m_open_settings">עפֿן די אײַנשטעלונגען</string>
+    <string name="m_update_note">עפֿנט אין בראַוזער די זײַט פֿון די ווערסיעס אויף github.com; GitHub זעט אײַער IP־אַדרעס.</string>
 </resources>

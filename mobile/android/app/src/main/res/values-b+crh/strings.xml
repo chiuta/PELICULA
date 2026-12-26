@@ -57,6 +57,7 @@
     <string name="save">Saqla</string>
     <string name="color">Renk</string>
     <string name="thickness">Qalınlıq</string>
+    <string name="update_check">Yañı versiya qıdır</string>
     <string name="m_perm_screen">Soralğanda, ekran tutuvğa izin bergiz.</string>
     <string name="m_perm_mic">Ses içün mikrofonğa kirmege izin bergiz.</string>
     <string name="m_notif_title">PELICULA ekranı kaydete</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">„Kaydnı başla” tuşuna basıñız; ekran siz bildirüvden toqtatqanıñızğa qadar kaydetilir.</string>
     <string name="m_ios_broadcast">Bütün sistemanı kaydet (yayın kengeytmesi)</string>
     <string name="m_open_settings">Ayarlarnı aç</string>
+    <string name="m_update_note">Brauzerde github.com-nıñ versiyalar saifesini aça; GitHub IP adresiñizni köre.</string>
 </resources>

@@ -902,6 +902,8 @@ enum Cmd {
     Doctor,
     /// Arată setările și locul lor
     Config,
+    /// Caută manual o versiune nouă (contactează api.github.com, care vede adresa ta IP; nu descarcă nimic)
+    CheckUpdate,
 }
 
 fn parse_region(s: &str) -> Result<Rect> {
@@ -2636,6 +2638,7 @@ fn run() -> Result<()> {
             }
         }
         Cmd::Doctor => doctor(&settings),
+        Cmd::CheckUpdate => check_update()?,
         Cmd::Config => {
             println!("{}", Settings::path().display());
             let mut shown = settings.clone();
@@ -2652,6 +2655,18 @@ fn finish(path: PathBuf, settings: &Settings) -> Result<()> {
     let dur = ffmpeg::locate(settings).ok().and_then(|f| ffmpeg::probe_duration(&f, &path));
     Library::open_default().add(&path, dur)?;
     println!("{}", path.display());
+    Ok(())
+}
+
+/// `pelicula check-update`: singurul moment în care PELICULA întreabă un server străin, și numai la cerere.
+fn check_update() -> Result<()> {
+    use pelicula_core::update::{self, Outcome};
+    let lang = pelicula_core::msg::language();
+    eprintln!("{}", tr!("Se contactează {}; serverul vede adresa ta IP. Nu se descarcă și nu se instalează nimic.", update::HOST));
+    match update::check(pelicula_core::VERSION)? {
+        Outcome::Latest => println!("{}", pelicula_core::i18n::t(lang, "update_latest")),
+        Outcome::Newer(v) => println!("{} {v}\n{}", pelicula_core::i18n::t(lang, "update_newer"), update::RELEASES_PAGE),
+    }
     Ok(())
 }
 

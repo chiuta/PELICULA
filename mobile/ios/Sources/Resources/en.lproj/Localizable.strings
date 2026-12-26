@@ -55,6 +55,7 @@
 "save" = "Save";
 "color" = "Colour";
 "thickness" = "Thickness";
+"update_check" = "Check for a new version";
 "m_perm_screen" = "Allow screen capture when asked.";
 "m_perm_mic" = "For sound, allow microphone access.";
 "m_notif_title" = "PELICULA is recording the screen";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Press “Start recording”; the screen is recorded until you stop it from the notification.";
 "m_ios_broadcast" = "Record the whole system (broadcast extension)";
 "m_open_settings" = "Open settings";
+"m_update_note" = "Opens the releases page on github.com in your browser; GitHub sees your IP address.";

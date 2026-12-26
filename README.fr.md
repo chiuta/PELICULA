@@ -11,7 +11,7 @@ catégorie d'outils du type « j'enregistre mon écran et j'envoie un lien aussi
 La différence essentielle : le lien pointe vers **votre propre ordinateur ou
 serveur**, et non vers le cloud de quelqu'un d'autre.
 
-> Statut : `0.1.0-alpha.10`. Vérifié de bout en bout sous Linux/X11. Les chemins
+> Statut : `0.1.0-alpha.11`. Vérifié de bout en bout sous Linux/X11. Les chemins
 > de code pour Windows et macOS sont écrits et couverts par des tests unitaires,
 > mais **n'ont pas encore été exécutés sur de vraies machines** — voir
 > [Limites connues](#limites-connues).
@@ -82,6 +82,8 @@ Enregistrez une procédure une seule fois. PELICULA en fait un guide pas à pas,
 🔒 La version 0.1.0-alpha.8 fait suite à un audit de sécurité adversarial : vérification stricte des signatures pour les cosignatures, nouveau sel de clé à chaque transfert par ticket, limites sur le relais, protection contre la force brute pour les liens partagés, et masquage plus complet des IBAN et des mots de passe.
 
 ⬇️ [Télécharger PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nouvelle version :** `pelicula check-update` ou le bouton « Rechercher une nouvelle version » dans Réglages. `api.github.com` (qui voit votre adresse IP) n'est contacté qu'à votre demande, jamais au démarrage ; rien n'est téléchargé ni installé. Sur téléphone, le bouton ouvre seulement la page des versions dans le navigateur.
 
 ### Langues (alpha.5)
 

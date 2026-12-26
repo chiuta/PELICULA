@@ -260,3 +260,8 @@ mk_copied	Copiato negli appunti
 mk_printing	Inviato alla stampante
 mk_error	Errore
 mk_type	Scrivi, Invio conferma
+update_check	Cerca una nuova versione
+update_note	— server contattato; vede il tuo indirizzo IP. Non viene scaricato nulla.
+update_checking	Verifica in corso…
+update_latest	Hai l'ultima versione.
+update_newer	È disponibile una nuova versione:

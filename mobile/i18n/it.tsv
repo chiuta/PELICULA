@@ -10,3 +10,4 @@ m_no_support	Questa funzione non è disponibile su questo dispositivo.
 m_rec_hint	Premi «Avvia registrazione»; lo schermo viene registrato finché non lo interrompi dalla notifica.
 m_ios_broadcast	Registra tutto il sistema (estensione di trasmissione)
 m_open_settings	Apri impostazioni
+m_update_note	Apre nel browser la pagina delle versioni su github.com; GitHub vede il tuo indirizzo IP.

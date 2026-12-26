@@ -8,7 +8,7 @@
 
 PELICULA ist eine Clean-Room-Neuimplementierung von Grund auf für die Werkzeugkategorie „Bildschirm aufnehmen und sofort einen Link senden“. Der entscheidende Unterschied: Der Link zeigt auf **Ihren eigenen Rechner oder Server**, nicht auf die Cloud eines Dritten.
 
-> Status: `0.1.0-alpha.10`. Durchgängig unter Linux/X11 verifiziert. Die Codepfade für Windows und macOS sind geschrieben und per Unit-Test geprüft, **wurden aber noch nicht auf echten Rechnern ausgeführt** – siehe [Bekannte Einschränkungen](#bekannte-einschränkungen).
+> Status: `0.1.0-alpha.11`. Durchgängig unter Linux/X11 verifiziert. Die Codepfade für Windows und macOS sind geschrieben und per Unit-Test geprüft, **wurden aber noch nicht auf echten Rechnern ausgeführt** – siehe [Bekannte Einschränkungen](#bekannte-einschränkungen).
 
 ## Funktionen
 
@@ -51,6 +51,8 @@ Nehmen Sie ein Verfahren einmal auf. PELICULA macht daraus eine Schritt-für-Sch
 🔒 Version 0.1.0-alpha.8 folgt auf ein adversariales Sicherheitsaudit: strenge Signaturprüfung bei Mitsignaturen, ein neues Schlüssel-Salt bei jeder Ticket-Übertragung, Limits am Relay, Brute-Force-Schutz für geteilte Links und vollständigere Schwärzung von IBANs und Passwörtern.
 
 ⬇️ [PELICULA herunterladen](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Neue Version:** `pelicula check-update` oder die Schaltfläche „Nach neuer Version suchen“ unter Einstellungen. `api.github.com` (das Ihre IP-Adresse sieht) wird nur auf Ihren Wunsch kontaktiert, nie beim Start; es wird nichts heruntergeladen oder installiert. Auf dem Telefon öffnet die Schaltfläche nur die Versionsseite im Browser.
 
 ### Sprachen (alpha.5)
 

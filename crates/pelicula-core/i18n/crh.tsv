@@ -260,3 +260,8 @@ mk_copied	Panoğa kopiyalandı
 mk_printing	Printerge yollandı
 mk_error	Hata
 mk_type	Yazıñız, Enter tasdıqlay
+update_check	Yañı versiya qıdır
+update_note	— bağlanılğan server; IP adresiñizni köre. İç bir şey yüklenmey.
+update_checking	Tekşerile…
+update_latest	Sizde eñ yañı versiya.
+update_newer	Yañı versiya bar:

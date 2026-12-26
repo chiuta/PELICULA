@@ -10,3 +10,4 @@ m_no_support	Această funcție nu este disponibilă pe acest dispozitiv.
 m_rec_hint	Apasă „Pornește înregistrarea”; ecranul se înregistrează până o oprești din notificare.
 m_ios_broadcast	Înregistrează tot sistemul (extensie de difuzare)
 m_open_settings	Deschide setările
+m_update_note	Deschide în browser pagina de lansări de pe github.com, care vede adresa ta IP.

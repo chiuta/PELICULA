@@ -11,7 +11,7 @@ ferramentas do género «grava o meu ecrã e envia já uma ligação». A difere
 essencial: a ligação aponta para **o seu próprio computador ou servidor**, e não
 para a nuvem de outra pessoa.
 
-> Estado: `0.1.0-alpha.10`. Verificado de ponta a ponta em Linux/X11. O código
+> Estado: `0.1.0-alpha.11`. Verificado de ponta a ponta em Linux/X11. O código
 > para Windows e macOS está escrito e testado com testes unitários, mas **ainda
 > não foi executado em máquinas reais**; veja [Limitações conhecidas](#limitações-conhecidas).
 
@@ -85,6 +85,8 @@ Grave um procedimento uma só vez. O PELICULA transforma-o em guia passo a passo
 🔒 A versão 0.1.0-alpha.8 segue-se a uma auditoria de segurança adversarial: verificação rigorosa de assinaturas nas cossignaturas, novo sal de chave em cada transferência com bilhete, limites no relay, proteção contra força bruta nos links partilhados e ocultação mais completa de IBANs e palavras-passe.
 
 ⬇️ [Baixar PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nova versão:** `pelicula check-update` ou o botão «Procurar nova versão» em Definições. Contacta `api.github.com` (que vê o seu endereço IP) apenas quando o pede, nunca no arranque; não transfere nem instala nada. No telemóvel, o botão só abre a página de versões no navegador.
 
 ### Idiomas (alpha.5)
 

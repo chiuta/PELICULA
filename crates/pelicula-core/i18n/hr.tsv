@@ -260,3 +260,8 @@ mk_copied	Kopirano u međuspremnik
 mk_printing	Poslano pisaču
 mk_error	Pogreška
 mk_type	Tipkajte, Enter potvrđuje
+update_check	Provjeri novu verziju
+update_note	— poslužitelj s kojim se povezujemo; vidi vašu IP adresu. Ništa se ne preuzima.
+update_checking	Provjera…
+update_latest	Imate najnoviju verziju.
+update_newer	Dostupna je nova verzija:

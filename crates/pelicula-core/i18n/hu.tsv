@@ -260,3 +260,8 @@ mk_copied	A vágólapra másolva
 mk_printing	Elküldve a nyomtatóra
 mk_error	Hiba
 mk_type	Írjon, az Enter megerősíti
+update_check	Új verzió keresése
+update_note	— a megkérdezett kiszolgáló; látja az Ön IP-címét. Semmit nem tölt le.
+update_checking	Ellenőrzés…
+update_latest	A legújabb verziót használja.
+update_newer	Új verzió érhető el:

@@ -309,8 +309,15 @@ private fun SettingsScreen(activity: MainActivity) {
         Text(stringResource(R.string.tab_about), style = MaterialTheme.typography.titleSmall)
         Text(stringResource(R.string.about_text))
         Text(stringResource(R.string.m_version) + ": " + BuildConfigVersion.name(ctx))
+        // Aplicația nu are permisiunea INTERNET: doar deschide pagina de lansări în browser, și numai la apăsare.
+        OutlinedButton(onClick = {
+            try { ctx.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(RELEASES_PAGE))) } catch (_: android.content.ActivityNotFoundException) {}
+        }) { Text(stringResource(R.string.update_check)) }
+        Text(stringResource(R.string.m_update_note), style = MaterialTheme.typography.bodySmall)
     }
 }
+
+private const val RELEASES_PAGE = "https://github.com/chiuta/PELICULA/releases"
 
 object BuildConfigVersion {
     fun name(ctx: Context): String = try { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "?" } catch (_: Exception) { "?" }

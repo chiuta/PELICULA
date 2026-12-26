@@ -57,6 +57,7 @@
     <string name="save">Enregistrer</string>
     <string name="color">Couleur</string>
     <string name="thickness">Épaisseur</string>
+    <string name="update_check">Rechercher une nouvelle version</string>
     <string name="m_perm_screen">Autorisez la capture d\'écran lorsque cela vous est demandé.</string>
     <string name="m_perm_mic">Pour le son, autorisez l\'accès au microphone.</string>
     <string name="m_notif_title">PELICULA enregistre l\'écran</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Appuyez sur « Démarrer l\'enregistrement » ; l\'écran est enregistré jusqu\'à ce que vous l\'arrêtiez depuis la notification.</string>
     <string name="m_ios_broadcast">Enregistrer tout le système (extension de diffusion)</string>
     <string name="m_open_settings">Ouvrir les réglages</string>
+    <string name="m_update_note">Ouvre la page des versions sur github.com dans le navigateur ; GitHub voit votre adresse IP.</string>
 </resources>

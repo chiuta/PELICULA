@@ -260,3 +260,8 @@ mk_copied	Պատճենվեց clipboard-ում
 mk_printing	Ուղարկվեց տպիչին
 mk_error	Սխալ
 mk_type	Գրեք, Enter-ը հաստատում է
+update_check	Ստուգել նոր տարբերակը
+update_note	— սերվերը, որին դիմում ենք․ այն տեսնում է ձեր IP հասցեն։ Ոչինչ չի ներբեռնվում։
+update_checking	Ստուգվում է…
+update_latest	Դուք ունեք վերջին տարբերակը։
+update_newer	Առկա է նոր տարբերակ՝

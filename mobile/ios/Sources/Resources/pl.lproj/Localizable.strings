@@ -55,6 +55,7 @@
 "save" = "Zapisz";
 "color" = "Kolor";
 "thickness" = "Grubość";
+"update_check" = "Sprawdź nową wersję";
 "m_perm_screen" = "Zezwól na przechwytywanie ekranu, gdy pojawi się prośba.";
 "m_perm_mic" = "Aby nagrywać dźwięk, zezwól na dostęp do mikrofonu.";
 "m_notif_title" = "PELICULA nagrywa ekran";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Naciśnij „Rozpocznij nagrywanie”; ekran jest nagrywany, dopóki nie zatrzymasz nagrywania w powiadomieniu.";
 "m_ios_broadcast" = "Nagrywaj cały system (rozszerzenie transmisji)";
 "m_open_settings" = "Otwórz ustawienia";
+"m_update_note" = "Otwiera w przeglądarce stronę wydań na github.com; GitHub widzi twój adres IP.";

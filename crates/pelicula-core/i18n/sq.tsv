@@ -260,3 +260,8 @@ mk_copied	U kopjua në kujtesën e fragmenteve
 mk_printing	U dërgua te printeri
 mk_error	Gabim
 mk_type	Shkruaj, Enter konfirmon
+update_check	Kontrollo për version të ri
+update_note	— serveri që kontaktohet; e sheh adresën tuaj IP. Asgjë nuk shkarkohet.
+update_checking	Po kontrollohet…
+update_latest	Keni versionin më të ri.
+update_newer	Ka një version të ri:

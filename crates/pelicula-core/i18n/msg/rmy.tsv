@@ -842,3 +842,8 @@ Imaginea de bază (PNG sau JPEG)	I fotografia vaš o temelo (PNG vaj JPEG)
 Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	O file e adnotacijenqo (JSON, sar les kerel `pelicula_marker::Document`)
 Imaginea rezultată (PNG)	I fotografia so avilo (PNG)
 nu pot porni interfața grafică ({})	našti startuiv i grafiko interfaca ({})
+Caută manual o versiune nouă (contactează api.github.com, care vede adresa ta IP; nu descarcă nimic)	Rod korkoro jekh nevi versie (phuchel api.github.com, savo dikhel tiri IP adresa; khanči či ladel)
+Se contactează {}; serverul vede adresa ta IP. Nu se descarcă și nu se instalează nimic.	Phuchas {}; o servero dikhel tiri IP adresa. Khanči či ladel pes thaj či instalil pes.
+nu am putut contacta {} (fără conexiune la internet?): {}	našti phučlam {} (nane internet?): {}
+nu am găsit nicio versiune publicată	či arakhlam publikimi versie
+răspuns neașteptat de la {}	na-ažukerdo del-angle katar {}

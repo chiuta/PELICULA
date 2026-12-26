@@ -55,6 +55,7 @@
 "save" = "Salva";
 "color" = "Colore";
 "thickness" = "Spessore";
+"update_check" = "Cerca una nuova versione";
 "m_perm_screen" = "Consenti l'acquisizione dello schermo quando richiesto.";
 "m_perm_mic" = "Per l'audio, consenti l'accesso al microfono.";
 "m_notif_title" = "PELICULA sta registrando lo schermo";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Premi «Avvia registrazione»; lo schermo viene registrato finché non lo interrompi dalla notifica.";
 "m_ios_broadcast" = "Registra tutto il sistema (estensione di trasmissione)";
 "m_open_settings" = "Apri impostazioni";
+"m_update_note" = "Apre nel browser la pagina delle versioni su github.com; GitHub vede il tuo indirizzo IP.";

@@ -10,7 +10,7 @@ PELICULA estas "clean-room" realigo de nulo de la kategorio da iloj "registru
 mian ekranon kaj tuj sendu ligilon". La ŝlosila diferenco: la ligilo montras
 al **via propra komputilo aŭ servilo**, ne al nubo de iu alia.
 
-> Stato: `0.1.0-alpha.10`. Kontrolita de komenco ĝis fino en Linux/X11. La
+> Stato: `0.1.0-alpha.11`. Kontrolita de komenco ĝis fino en Linux/X11. La
 > kodvojoj por Windows kaj macOS estas skribitaj kaj unuotestitaj, sed **ankoraŭ
 > ne funkciis en realaj maŝinoj** — vidu [Konataj limigoj](#konataj-limigoj).
 
@@ -80,6 +80,8 @@ Registru proceduron nur unufoje. PELICULA igas ĝin paŝ-post-paŝa gvidilo, kvi
 🔒 Versio 0.1.0-alpha.8 sekvas post kontraŭula sekureca revizio: severa kontrolo de subskriboj ĉe kunsubskriboj, nova ŝlosila salo ĉe ĉiu transdono per bileto, limigoj ĉe la relajso, protekto kontraŭ diveno de pasvorto por komunigitaj ligiloj kaj pli plena kaŝado de IBAN-oj kaj pasvortoj.
 
 ⬇️ [Elŝuti PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nova versio:** `pelicula check-update` aŭ la butono „Serĉi novan version“ en Agordoj. `api.github.com` (kiu vidas vian IP-adreson) estas kontaktata nur laŭ via peto, neniam dum la lanĉo; nenio estas elŝutata nek instalata. Sur telefono la butono nur malfermas la paĝon de eldonoj en la retumilo.
 
 ### Lingvoj (alpha.5)
 

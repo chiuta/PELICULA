@@ -55,6 +55,7 @@
 "save" = "Zapisar";
 "color" = "Ranga";
 "thickness" = "Gustimos";
+"update_check" = "Rod nevi versie";
 "m_perm_screen" = "Mukh ekrani te len te zapisarel kana phučel tut.";
 "m_perm_mic" = "Vaš glaso, mukh o pristupo ko mikrofono.";
 "m_notif_title" = "PELICULA zapisarel e ekrani";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Pritisn „Startuin o zapisaripe”; o ekrani zapisarel dži kaj ačhares les andar e notifikacija.";
 "m_ios_broadcast" = "Zapisar sa o sistemo (extensija vaš emisija)";
 "m_open_settings" = "Putar e alosaripe";
+"m_update_note" = "Phagel ando browseri i pagina le versiengi pe github.com; o GitHub dikhel tiri IP adresa.";

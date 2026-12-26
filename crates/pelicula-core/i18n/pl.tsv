@@ -260,3 +260,8 @@ mk_copied	Skopiowano do schowka
 mk_printing	Wysłano do drukarki
 mk_error	Błąd
 mk_type	Pisz, Enter zatwierdza
+update_check	Sprawdź nową wersję
+update_note	— serwer, z którym się łączymy; widzi twój adres IP. Nic nie jest pobierane.
+update_checking	Sprawdzanie…
+update_latest	Masz najnowszą wersję.
+update_newer	Dostępna jest nowa wersja:

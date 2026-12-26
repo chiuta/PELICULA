@@ -57,6 +57,7 @@
     <string name="save">Save</string>
     <string name="color">Colour</string>
     <string name="thickness">Thickness</string>
+    <string name="update_check">Check for a new version</string>
     <string name="m_perm_screen">Allow screen capture when asked.</string>
     <string name="m_perm_mic">For sound, allow microphone access.</string>
     <string name="m_notif_title">PELICULA is recording the screen</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Press “Start recording”; the screen is recorded until you stop it from the notification.</string>
     <string name="m_ios_broadcast">Record the whole system (broadcast extension)</string>
     <string name="m_open_settings">Open settings</string>
+    <string name="m_update_note">Opens the releases page on github.com in your browser; GitHub sees your IP address.</string>
 </resources>

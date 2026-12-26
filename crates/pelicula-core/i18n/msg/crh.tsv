@@ -842,3 +842,8 @@ Imaginea de bază (PNG sau JPEG)	Esas resim (PNG yaki JPEG)
 Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	Añlatmalar dosyası (JSON, `pelicula_marker::Document` yaratqanı kibi)
 Imaginea rezultată (PNG)	Ortaya çıqqan resim (PNG)
 nu pot porni interfața grafică ({})	grafik arayüznü açalmayman ({})
+Caută manual o versiune nouă (contactează api.github.com, care vede adresa ta IP; nu descarcă nimic)	Yañı versiyanı elden qıdırmaq (api.github.com ile bağlana, o IP adresiñizni köre; iç bir şey yüklemey)
+Se contactează {}; serverul vede adresa ta IP. Nu se descarcă și nu se instalează nimic.	{} ile bağlanıla; server IP adresiñizni köre. İç bir şey yüklenmey ve qurulmay.
+nu am putut contacta {} (fără conexiune la internet?): {}	{} ile bağlanıp olmadı (internet yoqmı?): {}
+nu am găsit nicio versiune publicată	neşir etilgen versiya tapılmadı
+răspuns neașteptat de la {}	{} tarafından beklenmegen cevap

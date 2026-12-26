@@ -14,7 +14,7 @@ use pelicula_core::ffmpeg::{self, Mode, Rect, Target};
 use pelicula_core::library::{Kind as ItemKind, Library};
 use pelicula_core::recorder::{self, Kind, Recorder, Request, State};
 use pelicula_core::tr;
-use pelicula_core::{control, crypto, devices, i18n, post, screens, screenshot, share, upload, Os};
+use pelicula_core::{control, crypto, devices, i18n, post, screens, screenshot, share, update, upload, Os};
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver};
 use std::sync::{Arc, Mutex};
@@ -151,6 +151,9 @@ struct App {
     job: Option<Receiver<Result<String, String>>>,
     /// Înregistrarea cu acoperire la sursă în curs (steagul de oprire).
     safe_stop: Option<Arc<std::sync::atomic::AtomicBool>>,
+    /// Verificarea de versiune pornită din Setări: răspunsul așteptat și ultimul rezultat.
+    update_rx: Option<Receiver<Result<update::Outcome, String>>>,
+    update_result: Option<Result<update::Outcome, String>>,
 }
 
 fn load_texture(ctx: &egui::Context, name: &str, img: &image::RgbaImage) -> egui::TextureHandle {
@@ -285,6 +288,8 @@ impl App {
             open_link: None,
             job: None,
             safe_stop: None,
+            update_rx: None,
+            update_result: None,
             s,
         }
     }
@@ -1775,6 +1780,48 @@ impl App {
         }
     }
 
+    /// Verificarea manuală a versiunii: doar la apăsarea butonului se contactează `api.github.com`.
+    fn update_check_ui(&mut self, ui: &mut egui::Ui) {
+        let lang = self.s.language.clone();
+        let t = |k: &'static str| i18n::t_ui(&lang, k);
+        if let Some(Ok(result)) = self.update_rx.as_ref().map(Receiver::try_recv) {
+            self.update_result = Some(result);
+            self.update_rx = None;
+        }
+        ui.horizontal_wrapped(|ui| {
+            if ui.add_enabled(self.update_rx.is_none(), egui::Button::new(t("update_check"))).clicked() {
+                let (tx, rx) = channel();
+                let ctx = ui.ctx().clone();
+                std::thread::spawn(move || {
+                    let _ = tx.send(update::check(pelicula_core::VERSION).map_err(|e| e.to_string()));
+                    ctx.request_repaint();
+                });
+                self.update_rx = Some(rx);
+                self.update_result = None;
+            }
+            ui.weak(update::HOST);
+            ui.weak(t("update_note"));
+        });
+        if self.update_rx.is_some() {
+            ui.label(t("update_checking"));
+        }
+        match &self.update_result {
+            Some(Ok(update::Outcome::Latest)) => {
+                ui.label(t("update_latest"));
+            }
+            Some(Ok(update::Outcome::Newer(version))) => {
+                ui.label(t("update_newer"));
+                ui.strong(version);
+                ui.hyperlink(update::RELEASES_PAGE);
+            }
+            Some(Err(e)) => {
+                let e = if i18n::is_rtl(&lang) { i18n::visual_rtl(e) } else { e.clone() };
+                ui.colored_label(egui::Color32::from_rgb(229, 57, 53), e);
+            }
+            None => {}
+        }
+    }
+
     fn settings_ui(&mut self, ui: &mut egui::Ui) {
         let lang = self.s.language.clone();
         let t = |k: &'static str| i18n::t_ui(&lang, k);
@@ -1936,6 +1983,8 @@ impl App {
             ui.checkbox(&mut self.s.global_hotkeys, t("hotkeys_global"));
             ui.checkbox(&mut self.s.pip.circle, t("pip_circle"));
             ui.checkbox(&mut self.s.screenshot_jpeg, "JPEG");
+            ui.separator();
+            self.update_check_ui(ui);
         });
         if self.s != before {
             self.settings_dirty = Some(Instant::now());

@@ -55,6 +55,7 @@
 "save" = "Speichern";
 "color" = "Farbe";
 "thickness" = "Stärke";
+"update_check" = "Nach neuer Version suchen";
 "m_perm_screen" = "Erlauben Sie die Bildschirmaufnahme, wenn Sie danach gefragt werden.";
 "m_perm_mic" = "Erlauben Sie für den Ton den Zugriff auf das Mikrofon.";
 "m_notif_title" = "PELICULA nimmt den Bildschirm auf";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Tippen Sie auf „Aufnahme starten“; der Bildschirm wird aufgenommen, bis Sie die Aufnahme über die Benachrichtigung beenden.";
 "m_ios_broadcast" = "Gesamtes System aufnehmen (Broadcast-Erweiterung)";
 "m_open_settings" = "Einstellungen öffnen";
+"m_update_note" = "Öffnet die Versionsseite auf github.com im Browser; GitHub sieht Ihre IP-Adresse.";

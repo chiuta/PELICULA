@@ -57,6 +57,7 @@
     <string name="save">Salvează</string>
     <string name="color">Culoare</string>
     <string name="thickness">Grosime</string>
+    <string name="update_check">Caută versiune nouă</string>
     <string name="m_perm_screen">Permite captura ecranului când ți se cere.</string>
     <string name="m_perm_mic">Pentru sunet, permite accesul la microfon.</string>
     <string name="m_notif_title">PELICULA înregistrează ecranul</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Apasă „Pornește înregistrarea”; ecranul se înregistrează până o oprești din notificare.</string>
     <string name="m_ios_broadcast">Înregistrează tot sistemul (extensie de difuzare)</string>
     <string name="m_open_settings">Deschide setările</string>
+    <string name="m_update_note">Deschide în browser pagina de lansări de pe github.com, care vede adresa ta IP.</string>
 </resources>

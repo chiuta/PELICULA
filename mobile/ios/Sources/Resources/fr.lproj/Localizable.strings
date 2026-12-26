@@ -55,6 +55,7 @@
 "save" = "Enregistrer";
 "color" = "Couleur";
 "thickness" = "Épaisseur";
+"update_check" = "Rechercher une nouvelle version";
 "m_perm_screen" = "Autorisez la capture d'écran lorsque cela vous est demandé.";
 "m_perm_mic" = "Pour le son, autorisez l'accès au microphone.";
 "m_notif_title" = "PELICULA enregistre l'écran";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Appuyez sur « Démarrer l'enregistrement » ; l'écran est enregistré jusqu'à ce que vous l'arrêtiez depuis la notification.";
 "m_ios_broadcast" = "Enregistrer tout le système (extension de diffusion)";
 "m_open_settings" = "Ouvrir les réglages";
+"m_update_note" = "Ouvre la page des versions sur github.com dans le navigateur ; GitHub voit votre adresse IP.";

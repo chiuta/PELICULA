@@ -260,3 +260,8 @@ mk_copied	Copiado al portapapeles
 mk_printing	Enviado a la impresora
 mk_error	Error
 mk_type	Escribir, Intro para confirmar
+update_check	Buscar una nueva versión
+update_note	— servidor contactado; ve tu dirección IP. No se descarga nada.
+update_checking	Comprobando…
+update_latest	Tienes la versión más reciente.
+update_newer	Hay una nueva versión disponible:

@@ -260,3 +260,8 @@ mk_copied	Panoya kopyalandı
 mk_printing	Yazıcıya gönderildi
 mk_error	Hata
 mk_type	Yazın, Enter onaylar
+update_check	Yeni sürümü denetle
+update_note	— bağlanılan sunucu; IP adresinizi görür. Hiçbir şey indirilmez.
+update_checking	Denetleniyor…
+update_latest	En yeni sürümü kullanıyorsunuz.
+update_newer	Yeni bir sürüm var:

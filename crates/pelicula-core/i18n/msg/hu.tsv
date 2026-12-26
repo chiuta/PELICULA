@@ -842,3 +842,8 @@ Imaginea de bază (PNG sau JPEG)	Az alapkép (PNG vagy JPEG)
 Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	A jegyzetfájl (JSON, ahogy a `pelicula_marker::Document` előállítja)
 Imaginea rezultată (PNG)	Az eredményül kapott kép (PNG)
 nu pot porni interfața grafică ({})	a grafikus felület nem indítható ({})
+Caută manual o versiune nouă (contactează api.github.com, care vede adresa ta IP; nu descarcă nimic)	Új verzió kézi keresése (az api.github.com címhez kapcsolódik, amely látja az IP-címét; semmit nem tölt le)
+Se contactează {}; serverul vede adresa ta IP. Nu se descarcă și nu se instalează nimic.	Kapcsolódás ide: {}; a kiszolgáló látja az IP-címét. Semmit nem tölt le és nem telepít.
+nu am putut contacta {} (fără conexiune la internet?): {}	nem sikerült elérni: {} (nincs internetkapcsolat?): {}
+nu am găsit nicio versiune publicată	nem található közzétett verzió
+răspuns neașteptat de la {}	váratlan válasz innen: {}

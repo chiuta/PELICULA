@@ -60,6 +60,7 @@ pub mod search;
 pub mod share;
 pub mod textedit;
 pub mod ticket;
+pub mod update;
 pub mod upload;
 pub mod vault;
 pub mod zoom;

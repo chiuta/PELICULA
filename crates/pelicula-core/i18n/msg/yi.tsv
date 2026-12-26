@@ -842,3 +842,8 @@ Imaginea de bază (PNG sau JPEG)	דאָס גרונט־בילד (PNG אָדער J
 Fișierul de adnotări (JSON, cum îl produce `pelicula_marker::Document`)	די טעקע מיט הערות (JSON, ווי `pelicula_marker::Document` שאַפֿט עס)
 Imaginea rezultată (PNG)	דאָס רעזולטירנדיקע בילד (PNG)
 nu pot porni interfața grafică ({})	איך קען נישט עפֿענען דעם גראַפֿישן אינטערפֿייס ({})
+Caută manual o versiune nouă (contactează api.github.com, care vede adresa ta IP; nu descarcă nimic)	זוך מאַנועל אַ נײַע ווערסיע (פֿאַרבינדט זיך מיט api.github.com, וואָס זעט אײַער IP־אַדרעס; לאָדט גאָרנישט אַראָפּ)
+Se contactează {}; serverul vede adresa ta IP. Nu se descarcă și nu se instalează nimic.	מען פֿאַרבינדט זיך מיט {}; דער סערווער זעט אײַער IP־אַדרעס. גאָרנישט ווערט נישט אַראָפּגעלאָדן אָדער אינסטאַלירט.
+nu am putut contacta {} (fără conexiune la internet?): {}	מען האָט זיך נישט געקענט פֿאַרבינדן מיט {} (קיין אינטערנעץ נישט?): {}
+nu am găsit nicio versiune publicată	מען האָט נישט געפֿונען קיין פֿאַרעפֿנטלעכטע ווערסיע
+răspuns neașteptat de la {}	אומגעריכטער ענטפֿער פֿון {}

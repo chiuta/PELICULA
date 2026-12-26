@@ -8,7 +8,7 @@
 
 A PELICULA a „rögzítsd a képernyőm, és azonnal küldj egy linket” típusú eszközök tiszta szobás (clean-room), nulláról írt megvalósítása. A lényeges különbség: a link **a saját számítógépedre vagy szerveredre** mutat, nem valaki más felhőjébe.
 
-> Állapot: `0.1.0-alpha.10`. Linux/X11 alatt végponttól végpontig ellenőrizve. A Windows és macOS kódútvonalak megvannak és egységtesztekkel ellenőrzöttek, de **valódi gépen még nem futtattuk őket** – lásd az [Ismert korlátozások](#ismert-korlátozások) részt.
+> Állapot: `0.1.0-alpha.11`. Linux/X11 alatt végponttól végpontig ellenőrizve. A Windows és macOS kódútvonalak megvannak és egységtesztekkel ellenőrzöttek, de **valódi gépen még nem futtattuk őket** – lásd az [Ismert korlátozások](#ismert-korlátozások) részt.
 
 ## Funkciók
 
@@ -51,6 +51,8 @@ Vegyen fel egy eljárást egyszer. A PELICULA lépésről lépésre útmutatóv�
 🔒 A 0.1.0-alpha.8 verzió egy ellenséges szemléletű biztonsági audit nyomán készült: szigorú aláírás-ellenőrzés az együttes aláírásoknál, új kulcssó minden jegyes átvitelnél, korlátok a közvetítőn, nyers erő elleni védelem a megosztott hivatkozásoknál, valamint az IBAN-ok és jelszavak teljesebb kitakarása.
 
 ⬇️ [PELICULA letöltése](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Új verzió:** `pelicula check-update` vagy a(z) „Új verzió keresése” gomb itt: Beállítások. Az `api.github.com` címhez (amely látja az IP-címét) csak kérésre kapcsolódik, indításkor soha; semmit nem tölt le és nem telepít. Telefonon a gomb csak a kiadási oldalt nyitja meg a böngészőben.
 
 ### Nyelvek (alpha.5)
 

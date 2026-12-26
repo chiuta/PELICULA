@@ -57,6 +57,7 @@
     <string name="save">Mentés</string>
     <string name="color">Szín</string>
     <string name="thickness">Vastagság</string>
+    <string name="update_check">Új verzió keresése</string>
     <string name="m_perm_screen">Kérésre engedélyezze a képernyő rögzítését.</string>
     <string name="m_perm_mic">A hanghoz engedélyezze a mikrofon használatát.</string>
     <string name="m_notif_title">A PELICULA rögzíti a képernyőt</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Koppintson a „Felvétel indítása” gombra; a képernyőt addig rögzíti, amíg le nem állítja az értesítésből.</string>
     <string name="m_ios_broadcast">A teljes rendszer rögzítése (közvetítési bővítmény)</string>
     <string name="m_open_settings">Beállítások megnyitása</string>
+    <string name="m_update_note">A böngészőben megnyitja a github.com kiadási oldalát; a GitHub látja az IP-címét.</string>
 </resources>

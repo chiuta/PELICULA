@@ -10,3 +10,4 @@ m_no_support	Esta funcionalidade não está disponível neste dispositivo.
 m_rec_hint	Prima «Iniciar gravação»; o ecrã é gravado até o parar a partir da notificação.
 m_ios_broadcast	Gravar todo o sistema (extensão de transmissão)
 m_open_settings	Abrir definições
+m_update_note	Abre no navegador a página de versões do github.com; o GitHub vê o seu endereço IP.

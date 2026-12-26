@@ -57,6 +57,7 @@
     <string name="save">Uložit</string>
     <string name="color">Barva</string>
     <string name="thickness">Tloušťka</string>
+    <string name="update_check">Zkontrolovat novou verzi</string>
     <string name="m_perm_screen">Na požádání povolte zachytávání obrazovky.</string>
     <string name="m_perm_mic">Pro zvuk povolte přístup k mikrofonu.</string>
     <string name="m_notif_title">PELICULA nahrává obrazovku</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Stiskněte „Spustit nahrávání“; obrazovka se nahrává, dokud ji nezastavíte z oznámení.</string>
     <string name="m_ios_broadcast">Nahrávat celý systém (rozšíření pro vysílání)</string>
     <string name="m_open_settings">Otevřít nastavení</string>
+    <string name="m_update_note">Otevře v prohlížeči stránku vydání na github.com; GitHub vidí vaši IP adresu.</string>
 </resources>

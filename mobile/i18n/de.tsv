@@ -10,3 +10,4 @@ m_no_support	Diese Funktion ist auf diesem Gerät nicht verfügbar.
 m_rec_hint	Tippen Sie auf „Aufnahme starten“; der Bildschirm wird aufgenommen, bis Sie die Aufnahme über die Benachrichtigung beenden.
 m_ios_broadcast	Gesamtes System aufnehmen (Broadcast-Erweiterung)
 m_open_settings	Einstellungen öffnen
+m_update_note	Öffnet die Versionsseite auf github.com im Browser; GitHub sieht Ihre IP-Adresse.

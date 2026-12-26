@@ -260,3 +260,8 @@ mk_copied	Copied to the clipboard
 mk_printing	Sent to the printer
 mk_error	Error
 mk_type	Type, Enter to confirm
+update_check	Check for a new version
+update_note	— the server contacted; it sees your IP address. Nothing is downloaded.
+update_checking	Checking…
+update_latest	You have the latest version.
+update_newer	A new version is available:

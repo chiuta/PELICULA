@@ -10,7 +10,7 @@ PELICULA është një zbatim "clean-room", i shkruar nga e para, i kategorisë s
 mjeteve "regjistro ekranin tim dhe dërgo menjëherë një lidhje". Dallimi kryesor:
 lidhja çon te **kompjuteri ose serveri juaj**, jo te reja kompjuterike e dikujt tjetër.
 
-> Gjendja: `0.1.0-alpha.10`. E verifikuar nga fillimi në fund në Linux/X11. Rrugët e
+> Gjendja: `0.1.0-alpha.11`. E verifikuar nga fillimi në fund në Linux/X11. Rrugët e
 > kodit për Windows dhe macOS janë shkruar dhe testuar njësi për njësi, por **nuk
 > janë ekzekutuar ende në makina reale** — shihni [Kufizime të njohura](#kufizime-të-njohura).
 
@@ -79,6 +79,8 @@ Regjistroni një procedurë vetëm një herë. PELICULA e kthen në udhëzues ha
 🔒 Versioni 0.1.0-alpha.8 vjen pas një auditimi sigurie kundërshtar: verifikim i rreptë i nënshkrimeve te bashkënënshkrimet, kripë e re çelësi për çdo transferim me biletë, kufizime në rele, mbrojtje nga hamendësimi i fjalëkalimit për lidhjet e ndara dhe fshehje më e plotë e IBAN-eve dhe fjalëkalimeve.
 
 ⬇️ [Shkarko PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Version i ri:** `pelicula check-update` ose butoni «Kontrollo për version të ri» te Cilësime. `api.github.com` (që sheh adresën tuaj IP) kontaktohet vetëm kur e kërkoni ju, kurrë në nisje; asgjë nuk shkarkohet dhe nuk instalohet. Në telefon butoni vetëm hap faqen e versioneve në shfletues.
 
 ### Gjuhët (alpha.5)
 

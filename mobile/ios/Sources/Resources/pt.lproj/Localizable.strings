@@ -55,6 +55,7 @@
 "save" = "Guardar";
 "color" = "Cor";
 "thickness" = "Espessura";
+"update_check" = "Procurar nova versão";
 "m_perm_screen" = "Permita a captura de ecrã quando for solicitado.";
 "m_perm_mic" = "Para o som, permita o acesso ao microfone.";
 "m_notif_title" = "A PELICULA está a gravar o ecrã";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Prima «Iniciar gravação»; o ecrã é gravado até o parar a partir da notificação.";
 "m_ios_broadcast" = "Gravar todo o sistema (extensão de transmissão)";
 "m_open_settings" = "Abrir definições";
+"m_update_note" = "Abre no navegador a página de versões do github.com; o GitHub vê o seu endereço IP.";

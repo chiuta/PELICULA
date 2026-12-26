@@ -57,6 +57,7 @@
     <string name="save">Αποθήκευση</string>
     <string name="color">Χρώμα</string>
     <string name="thickness">Πάχος</string>
+    <string name="update_check">Έλεγχος για νέα έκδοση</string>
     <string name="m_perm_screen">Επιτρέψτε τη λήψη οθόνης όταν σας ζητηθεί.</string>
     <string name="m_perm_mic">Για ήχο, επιτρέψτε την πρόσβαση στο μικρόφωνο.</string>
     <string name="m_notif_title">Το PELICULA εγγράφει την οθόνη</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Πατήστε «Έναρξη εγγραφής»· η οθόνη εγγράφεται μέχρι να τη σταματήσετε από την ειδοποίηση.</string>
     <string name="m_ios_broadcast">Εγγραφή όλου του συστήματος (επέκταση μετάδοσης)</string>
     <string name="m_open_settings">Άνοιγμα ρυθμίσεων</string>
+    <string name="m_update_note">Ανοίγει στον περιηγητή τη σελίδα εκδόσεων στο github.com· το GitHub βλέπει τη διεύθυνση IP σας.</string>
 </resources>

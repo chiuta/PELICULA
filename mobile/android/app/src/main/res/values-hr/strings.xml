@@ -57,6 +57,7 @@
     <string name="save">Spremi</string>
     <string name="color">Boja</string>
     <string name="thickness">Debljina</string>
+    <string name="update_check">Provjeri novu verziju</string>
     <string name="m_perm_screen">Dopustite snimanje zaslona kada se zatraži.</string>
     <string name="m_perm_mic">Za zvuk dopustite pristup mikrofonu.</string>
     <string name="m_notif_title">PELICULA snima zaslon</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Pritisnite „Pokreni snimanje”; zaslon se snima dok ga ne zaustavite iz obavijesti.</string>
     <string name="m_ios_broadcast">Snimaj cijeli sustav (proširenje za emitiranje)</string>
     <string name="m_open_settings">Otvori postavke</string>
+    <string name="m_update_note">Otvara stranicu izdanja na github.com u pregledniku; GitHub vidi vašu IP adresu.</string>
 </resources>

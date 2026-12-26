@@ -260,3 +260,8 @@ mk_copied	Copié dans le presse-papiers
 mk_printing	Envoyé à l'imprimante
 mk_error	Erreur
 mk_type	Saisir, Entrée valide
+update_check	Rechercher une nouvelle version
+update_note	— serveur contacté ; il voit votre adresse IP. Rien n'est téléchargé.
+update_checking	Vérification…
+update_latest	Vous avez la dernière version.
+update_newer	Une nouvelle version est disponible :

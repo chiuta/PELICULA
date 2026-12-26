@@ -13,7 +13,7 @@ ANDROID["en"] = "values"
 KEEP = """tab_record tab_capture tab_library tab_settings tab_about start stop pause resume cancel recording paused ready saved
 shot_now shot_delay no_image search open share delete confirm_delete empty_library language fps quality q_low q_medium q_high
 countdown max_duration mic off about_text save_settings low_disk mode mode_screen mode_audio folder copy_link link_copied
-default_dev t_arrow t_line t_rect t_ellipse t_highlight t_blur t_pen t_text undo redo clear save color thickness""".split()
+default_dev t_arrow t_line t_rect t_ellipse t_highlight t_blur t_pen t_text undo redo clear save color thickness update_check""".split()
 
 def load(p):
     d = {}

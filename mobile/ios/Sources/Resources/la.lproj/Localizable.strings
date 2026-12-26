@@ -55,6 +55,7 @@
 "save" = "Serva";
 "color" = "Color";
 "thickness" = "Crassitudo";
+"update_check" = "Versionem novam quaere";
 "m_perm_screen" = "Permitte captionem tabulae cum petitur.";
 "m_perm_mic" = "Ad sonum, permitte aditum ad microphonum.";
 "m_notif_title" = "PELICULA tabulam recordatur";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Preme „Recordationem incipe”; tabula recordatur donec ex notificatione sistas.";
 "m_ios_broadcast" = "Totum systema recordare (extensio emissionis)";
 "m_open_settings" = "Aperi optiones";
+"m_update_note" = "Paginam editionum in github.com in navigatro aperit; GitHub locum IP tuum videt.";

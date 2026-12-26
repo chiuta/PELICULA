@@ -57,6 +57,7 @@
     <string name="save">Պահել</string>
     <string name="color">Գույն</string>
     <string name="thickness">Հաստություն</string>
+    <string name="update_check">Ստուգել նոր տարբերակը</string>
     <string name="m_perm_screen">Թույլատրեք էկրանի գրանցումը, երբ հարցվի։</string>
     <string name="m_perm_mic">Ձայնի համար թույլատրեք խոսափողի հասանելիությունը։</string>
     <string name="m_notif_title">PELICULA-ն տեսագրում է էկրանը</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Սեղմեք «Սկսել տեսագրումը»․ էկրանը տեսագրվում է, մինչև կանգնեցնեք ծանուցումից։</string>
     <string name="m_ios_broadcast">Տեսագրել ամբողջ համակարգը (հեռարձակման ընդլայնում)</string>
     <string name="m_open_settings">Բացել կարգավորումները</string>
+    <string name="m_update_note">Բրաուզերում բացում է github.com-ի թողարկումների էջը․ GitHub-ը տեսնում է ձեր IP հասցեն։</string>
 </resources>

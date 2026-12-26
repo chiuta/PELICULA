@@ -11,7 +11,7 @@ strumenti del tipo «registro lo schermo e invio subito un link». La differenza
 fondamentale: il link punta al **tuo computer o al tuo server**, non al cloud di
 qualcun altro.
 
-> Stato: `0.1.0-alpha.10`. Verificato end to end su Linux/X11. I percorsi di
+> Stato: `0.1.0-alpha.11`. Verificato end to end su Linux/X11. I percorsi di
 > codice per Windows e macOS sono scritti e testati con unit test, ma **non sono
 > ancora stati eseguiti su macchine reali** — vedi
 > [Limitazioni note](#limitazioni-note).
@@ -83,6 +83,8 @@ Registrate una procedura una sola volta. PELICULA la trasforma in guida passo pa
 🔒 La versione 0.1.0-alpha.8 segue un audit di sicurezza avversariale: verifica rigorosa delle firme per le cofirme, un nuovo salt della chiave a ogni trasferimento con ticket, limiti sul relay, protezione dagli attacchi a forza bruta per i link condivisi e oscuramento più completo di IBAN e password.
 
 ⬇️ [Scarica PELICULA](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Nuova versione:** `pelicula check-update` oppure il pulsante «Cerca una nuova versione» in Impostazioni. Contatta `api.github.com` (che vede il tuo indirizzo IP) solo quando lo chiedi, mai all'avvio; non scarica né installa nulla. Sul telefono il pulsante apre soltanto la pagina delle versioni nel browser.
 
 ### Lingue (alpha.5)
 

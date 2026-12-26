@@ -55,6 +55,7 @@
 "save" = "Uložit";
 "color" = "Barva";
 "thickness" = "Tloušťka";
+"update_check" = "Zkontrolovat novou verzi";
 "m_perm_screen" = "Na požádání povolte zachytávání obrazovky.";
 "m_perm_mic" = "Pro zvuk povolte přístup k mikrofonu.";
 "m_notif_title" = "PELICULA nahrává obrazovku";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Stiskněte „Spustit nahrávání“; obrazovka se nahrává, dokud ji nezastavíte z oznámení.";
 "m_ios_broadcast" = "Nahrávat celý systém (rozšíření pro vysílání)";
 "m_open_settings" = "Otevřít nastavení";
+"m_update_note" = "Otevře v prohlížeči stránku vydání na github.com; GitHub vidí vaši IP adresu.";

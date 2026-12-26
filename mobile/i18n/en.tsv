@@ -10,3 +10,4 @@ m_no_support	This feature is not available on this device.
 m_rec_hint	Press “Start recording”; the screen is recorded until you stop it from the notification.
 m_ios_broadcast	Record the whole system (broadcast extension)
 m_open_settings	Open settings
+m_update_note	Opens the releases page on github.com in your browser; GitHub sees your IP address.

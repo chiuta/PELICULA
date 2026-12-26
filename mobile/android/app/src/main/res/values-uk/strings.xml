@@ -57,6 +57,7 @@
     <string name="save">Зберегти</string>
     <string name="color">Колір</string>
     <string name="thickness">Товщина</string>
+    <string name="update_check">Перевірити наявність нової версії</string>
     <string name="m_perm_screen">Дозвольте захоплення екрана, коли з’явиться запит.</string>
     <string name="m_perm_mic">Щоб записувати звук, дозвольте доступ до мікрофона.</string>
     <string name="m_notif_title">PELICULA записує екран</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Натисніть «Почати запис»; екран записується, доки ви не зупините запис у сповіщенні.</string>
     <string name="m_ios_broadcast">Записувати всю систему (розширення трансляції)</string>
     <string name="m_open_settings">Відкрити налаштування</string>
+    <string name="m_update_note">Відкриває в браузері сторінку випусків на github.com; GitHub бачить вашу IP-адресу.</string>
 </resources>

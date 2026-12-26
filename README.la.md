@@ -10,7 +10,7 @@ PELICULA est implementatio *clean-room*, ab initio scripta, generis instrumentor
 quae «tabulam meam recordant et statim nexum mittunt». Differentia praecipua: nexus
 ad **computatrum vel servitorem tuum** ducit, non ad nubem alienam.
 
-> Status: `0.1.0-alpha.10`. Ab initio ad finem in Linux/X11 probatum. Itinera codicis
+> Status: `0.1.0-alpha.11`. Ab initio ad finem in Linux/X11 probatum. Itinera codicis
 > pro Windows et macOS scripta et per probationes unitarias temptata sunt, sed
 > **in machinis veris nondum cucurrerunt** — vide [Limitationes notae](#limitationes-notae).
 
@@ -78,6 +78,8 @@ Proceduram semel inscribe. PELICULA eam in ductorem gradatim, quaestionarium, de
 🔒 Versio 0.1.0-alpha.8 sequitur auditum securitatis adversarium: severa subscriptionum probatio in cosubscriptionibus, novus clavis sal in omni translatione per tesseram, limites in relais, tutela contra coniecturam tesserae verbi pro nexibus communicatis, et plenior IBAN et tesserarum verborum occultatio.
 
 ⬇️ [PELICULA depone](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Versio nova:** `pelicula check-update` vel globulus «Versionem novam quaere» in Optiones. `api.github.com` (quod locum IP tuum videt) tantum te petente appellatur, numquam in initio; nihil descarcatur neque instituitur. In telephono globulus solum paginam editionum in navigatro aperit.
 
 ### Linguae (alpha.5)
 

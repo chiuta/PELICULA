@@ -260,3 +260,8 @@ mk_copied	In die Zwischenablage kopiert
 mk_printing	An den Drucker gesendet
 mk_error	Fehler
 mk_type	Tippen, Enter bestätigt
+update_check	Nach neuer Version suchen
+update_note	— der kontaktierte Server; er sieht Ihre IP-Adresse. Es wird nichts heruntergeladen.
+update_checking	Wird geprüft…
+update_latest	Sie haben die neueste Version.
+update_newer	Eine neue Version ist verfügbar:

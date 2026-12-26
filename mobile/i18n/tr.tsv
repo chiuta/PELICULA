@@ -10,3 +10,4 @@ m_no_support	Bu özellik bu aygıtta kullanılamıyor.
 m_rec_hint	“Kaydı başlat”a basın; ekran, bildirimden durdurana kadar kaydedilir.
 m_ios_broadcast	Tüm sistemi kaydet (yayın uzantısı)
 m_open_settings	Ayarları aç
+m_update_note	Tarayıcıda github.com sürümler sayfasını açar; GitHub IP adresinizi görür.

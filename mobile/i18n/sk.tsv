@@ -10,3 +10,4 @@ m_no_support	Táto funkcia nie je na tomto zariadení dostupná.
 m_rec_hint	Stlačte „Spustiť nahrávanie“; obrazovka sa nahráva, kým ju nezastavíte z oznámenia.
 m_ios_broadcast	Nahrávať celý systém (rozšírenie na vysielanie)
 m_open_settings	Otvoriť nastavenia
+m_update_note	Otvorí v prehliadači stránku vydaní na github.com; GitHub vidí vašu IP adresu.

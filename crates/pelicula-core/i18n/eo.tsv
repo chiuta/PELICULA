@@ -260,3 +260,8 @@ mk_copied	Kopiita al la poŝo
 mk_printing	Sendita al la presilo
 mk_error	Eraro
 mk_type	Tajpu, Enter konfirmas
+update_check	Serĉi novan version
+update_note	— la kontaktata servilo; ĝi vidas vian IP-adreson. Nenio estas elŝutata.
+update_checking	Kontrolado…
+update_latest	Vi havas la plej novan version.
+update_newer	Disponeblas nova versio:

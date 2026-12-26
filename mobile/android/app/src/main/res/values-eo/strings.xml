@@ -57,6 +57,7 @@
     <string name="save">Konservi</string>
     <string name="color">Koloro</string>
     <string name="thickness">Dikeco</string>
+    <string name="update_check">Serĉi novan version</string>
     <string name="m_perm_screen">Permesu ekranan kapton kiam oni petas.</string>
     <string name="m_perm_mic">Por sono, permesu aliron al la mikrofono.</string>
     <string name="m_notif_title">PELICULA registras la ekranon</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Premu „Komenci registradon”; la ekrano registriĝas ĝis vi haltigos ĝin per la sciigo.</string>
     <string name="m_ios_broadcast">Registri la tutan sistemon (elsenda etendaĵo)</string>
     <string name="m_open_settings">Malfermi agordojn</string>
+    <string name="m_update_note">Malfermas en la retumilo la paĝon de eldonoj ĉe github.com; GitHub vidas vian IP-adreson.</string>
 </resources>

@@ -11,7 +11,7 @@ temiz oda (clean-room) yöntemiyle, sıfırdan yazılmış bir uygulamasıdır. 
 fark: bağlantı, başkasının bulutuna değil **sizin kendi bilgisayarınıza veya
 sunucunuza** işaret eder.
 
-> Durum: `0.1.0-alpha.10`. Linux/X11 üzerinde uçtan uca doğrulandı. Windows ve
+> Durum: `0.1.0-alpha.11`. Linux/X11 üzerinde uçtan uca doğrulandı. Windows ve
 > macOS kod yolları yazıldı ve birim testlerinden geçti ancak **henüz gerçek
 > makinelerde çalıştırılmadı** — bkz. [Bilinen sınırlamalar](#bilinen-sınırlamalar).
 
@@ -81,6 +81,8 @@ Bir işlemi bir kez kaydedin. PELICULA onu adım adım rehbere, sınava, etkile�
 🔒 Sürüm 0.1.0-alpha.8, hasımsal bir güvenlik denetiminin ardından geliyor: ortak imzalarda sıkı imza doğrulaması, her bilet aktarımında yeni bir anahtar tuzu, aktarıcıda sınırlar, paylaşılan bağlantılar için kaba kuvvet koruması ve IBAN numaralarının ile parolaların daha eksiksiz maskelenmesi.
 
 ⬇️ [PELICULA'yı indir](https://github.com/chiuta/PELICULA/releases/latest) · Linux · Windows · macOS · Android
+
+🔎 **Yeni sürüm:** `pelicula check-update` veya Ayarlar içindeki “Yeni sürümü denetle” düğmesi. `api.github.com` adresine (IP adresinizi görür) yalnızca siz istediğinizde bağlanılır, açılışta asla; hiçbir şey indirilmez veya kurulmaz. Telefonda düğme yalnızca sürümler sayfasını tarayıcıda açar.
 
 ### Diller (alpha.5)
 

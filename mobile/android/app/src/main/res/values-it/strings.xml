@@ -57,6 +57,7 @@
     <string name="save">Salva</string>
     <string name="color">Colore</string>
     <string name="thickness">Spessore</string>
+    <string name="update_check">Cerca una nuova versione</string>
     <string name="m_perm_screen">Consenti l\'acquisizione dello schermo quando richiesto.</string>
     <string name="m_perm_mic">Per l\'audio, consenti l\'accesso al microfono.</string>
     <string name="m_notif_title">PELICULA sta registrando lo schermo</string>
@@ -69,4 +70,5 @@
     <string name="m_rec_hint">Premi «Avvia registrazione»; lo schermo viene registrato finché non lo interrompi dalla notifica.</string>
     <string name="m_ios_broadcast">Registra tutto il sistema (estensione di trasmissione)</string>
     <string name="m_open_settings">Apri impostazioni</string>
+    <string name="m_update_note">Apre nel browser la pagina delle versioni su github.com; GitHub vede il tuo indirizzo IP.</string>
 </resources>

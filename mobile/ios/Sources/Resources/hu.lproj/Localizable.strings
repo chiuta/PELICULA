@@ -55,6 +55,7 @@
 "save" = "Mentés";
 "color" = "Szín";
 "thickness" = "Vastagság";
+"update_check" = "Új verzió keresése";
 "m_perm_screen" = "Kérésre engedélyezze a képernyő rögzítését.";
 "m_perm_mic" = "A hanghoz engedélyezze a mikrofon használatát.";
 "m_notif_title" = "A PELICULA rögzíti a képernyőt";
@@ -67,3 +68,4 @@
 "m_rec_hint" = "Koppintson a „Felvétel indítása” gombra; a képernyőt addig rögzíti, amíg le nem állítja az értesítésből.";
 "m_ios_broadcast" = "A teljes rendszer rögzítése (közvetítési bővítmény)";
 "m_open_settings" = "Beállítások megnyitása";
+"m_update_note" = "A böngészőben megnyitja a github.com kiadási oldalát; a GitHub látja az IP-címét.";
