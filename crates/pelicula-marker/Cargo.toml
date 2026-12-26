@@ -20,5 +20,5 @@ image.workspace = true
 tiny-skia = "0.11"
 ab_glyph = "0.2"
 epaint_default_fonts = "0.31"
-eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"], optional = true }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"], optional = true }
 arboard = { version = "3", optional = true }
