@@ -139,7 +139,7 @@ pub fn detect(tess: &Path, lang: &str, w: u32, h: u32, rgb: &[u8]) -> Result<Vec
     let img = image::RgbImage::from_raw(w, h, rgb.to_vec()).ok_or_else(|| anyhow!("{}", tr!("cadru de dimensiune greșită")))?;
     let mut png = Vec::new();
     img.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)?;
-    let mut c = quiet_command(tess)
+    let mut c = own_group(&mut quiet_command(tess))
         .args(["stdin", "stdout", "-l", lang, "--psm", "11", "tsv"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -155,6 +155,13 @@ pub fn detect(tess: &Path, lang: &str, w: u32, h: u32, rgb: &[u8]) -> Result<Vec
     let words = parse_tsv(&String::from_utf8_lossy(&o.stdout));
     let pad = 6;
     Ok(sensitive(&words).into_iter().map(|k| Rect { x: words[k].x - pad, y: words[k].y - pad, w: words[k].w + 2 * pad, h: words[k].h + 2 * pad }).collect())
+}
+
+/// Alt grup de procese pe Unix: Ctrl+C din terminal ajunge doar la PELICULA, care oprește ordonat copiii.
+fn own_group(c: &mut std::process::Command) -> &mut std::process::Command {
+    #[cfg(unix)]
+    std::os::unix::process::CommandExt::process_group(c, 0);
+    c
 }
 
 pub struct Options {
@@ -212,7 +219,7 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
     };
     let lang = if o.langs.is_empty() { "eng".to_string() } else { o.langs.join("+") };
     let size = format!("{w}x{h}");
-    let mut grab = quiet_command(ffmpeg)
+    let mut grab = own_group(&mut quiet_command(ffmpeg))
         .args(["-hide_banner", "-loglevel", "error", "-f", "x11grab", "-draw_mouse", "0", "-framerate", &o.fps.to_string(), "-video_size", &size, "-i"])
         .arg(format!("{}+{},{}", o.display, o.origin.0, o.origin.1))
         .args(["-t", &o.seconds.to_string(), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
@@ -220,7 +227,7 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
         .stdout(Stdio::piped())
         .stderr(Stdio::inherit())
         .spawn()?;
-    let mut enc = quiet_command(ffmpeg)
+    let mut enc = own_group(&mut quiet_command(ffmpeg))
         .args([
             "-hide_banner",
             "-loglevel",
@@ -281,6 +288,8 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
         }
         Ok(())
     };
+    // o eroare de scriere nu are voie să sară peste închiderea seifului: se reține și se iese din buclă
+    let mut failed: Option<anyhow::Error> = None;
     loop {
         if stop.load(Ordering::SeqCst) {
             let _ = grab.kill();
@@ -301,11 +310,19 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
             pipe.add_sample(i, r);
         }
         let out = pipe.drain(false);
-        write_all(out, &mut written, &mut blacked, &mut enc_in)?;
+        if let Err(e) = write_all(out, &mut written, &mut blacked, &mut enc_in) {
+            failed = Some(e);
+        }
         if let Some(v) = vault.as_mut() {
             for c in pipe.take_crops() {
-                v.add(&c)?;
+                if let Err(e) = v.add(&c) {
+                    failed = Some(e);
+                }
             }
+        }
+        if failed.is_some() {
+            let _ = grab.kill();
+            break;
         }
         idx += 1;
     }
@@ -320,16 +337,20 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
         pipe.add_sample(i, r);
     }
     let out = pipe.drain(true);
-    write_all(out, &mut written, &mut blacked, &mut enc_in)?;
+    if failed.is_none() {
+        failed = write_all(out, &mut written, &mut blacked, &mut enc_in).err();
+    }
     if let Some(v) = vault.as_mut() {
         for c in pipe.take_crops() {
-            v.add(&c)?;
+            if let Err(e) = v.add(&c) {
+                failed = Some(e);
+            }
         }
     }
     drop(enc_in);
     let _ = grab.wait();
     let st = enc.wait()?;
-    if !st.success() || written == 0 {
+    if written == 0 {
         let _ = std::fs::remove_file(dst);
         bail!("{}", tr!("codificarea a eșuat sau nu s-a captat niciun cadru"));
     }
@@ -338,6 +359,10 @@ pub fn record(ffmpeg: &Path, dst: &Path, o: &Options, stop: &std::sync::atomic::
         Some(v) => Some(v.finish()?),
         None => None,
     };
+    if failed.is_some() || !st.success() {
+        let why = failed.map(|e| e.to_string()).unwrap_or_else(|| st.to_string());
+        eprintln!("{}", tr!("FFmpeg: {}", why));
+    }
     Ok(Report { dst: dst.to_path_buf(), frames: written, zones, blacked_frames: blacked, vault })
 }
 

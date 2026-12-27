@@ -407,16 +407,16 @@ fn ext_of(src: &Path) -> &str {
     src.extension().and_then(|e| e.to_str()).unwrap_or("mp4")
 }
 
-/// Estompează definitiv o zonă pe toată durata clipului (o parolă, un e-mail, o față).
+/// Acoperă definitiv (negru opac) o zonă pe toată durata clipului (o parolă, un e-mail, o față).
 pub fn blur_region(ffmpeg: &Path, src: &Path, r: crate::ffmpeg::Rect) -> Result<PathBuf> {
     let (Some((vw, vh)), _) = probe_streams(ffmpeg, src) else { bail!("{}", tr!("nu pot afla dimensiunea clipului")) };
     let x = (r.x.max(0) as u32).min(vw.saturating_sub(4));
     let y = (r.y.max(0) as u32).min(vh.saturating_sub(4));
-    let w = r.w.min(vw - x).max(4) & !1;
-    let h = r.h.min(vh - y).max(4) & !1;
+    let w = r.w.min(vw - x).max(4);
+    let h = r.h.min(vh - y).max(4);
     let dst = derived(src, "estompat", ext_of(src));
-    // Culoarea medie a zonei, mărită la loc: nu rămâne niciun detaliu de reconstituit.
-    let fc = format!("[0:v]crop={w}:{h}:{x}:{y},scale=8:8:flags=area,scale={w}:{h}:flags=bilinear,boxblur=4:1[b];[0:v][b]overlay={x}:{y}[v]");
+    // Umplere opacă: un mozaic sau o estompare ar lăsa informație din care textul se poate reconstitui.
+    let fc = format!("[0:v]drawbox=x={x}:y={y}:w={w}:h={h}:color=black:t=fill[v]");
     let mut a: Vec<String> = vec!["-i".into(), p(src), "-filter_complex".into(), fc, "-map".into(), "[v]".into(), "-map".into(), "0:a?".into()];
     a.extend(video_codec_for(ext_of(src)));
     a.extend(["-c:a".to_string(), "copy".to_string(), p(&dst)]);

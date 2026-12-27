@@ -147,6 +147,8 @@ separat, și au fost apoi legate în aplicație și verificate împreună.
 
 ## R2.1 Corectate
 
+> Actualizare la #27: `redact` și «estompează zona» folosesc acum umplere neagră opacă; mozaicul 8×8 anterior era reversibil.
+
 | # | Gravitate | Problemă | Corectură |
 |---|---|---|---|
 | 26 | Mare | Înregistrările, capturile, fișierele derivate și cele decriptate erau citibile de orice utilizator al calculatorului (0644), deși conțin adesea parole și mesaje. | Tot ce produce PELICULA este 0600, iar dosarul de lucru 0700. **Măsurat.** |

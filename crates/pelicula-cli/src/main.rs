@@ -1707,6 +1707,7 @@ fn run() -> Result<()> {
             }
         }
         Cmd::RecordSafe { seconds, fps, display, size, at, sample_every, langs, seif } => {
+            control::ensure_free()?;
             let display =
                 display.or_else(|| std::env::var("DISPLAY").ok()).ok_or_else(|| anyhow!("{}", tr!("lipsește afișajul X11 (--display sau $DISPLAY)")))?;
             let pair = |s: &str, sep: char| -> Option<(u32, u32)> {
@@ -1735,7 +1736,24 @@ fn run() -> Result<()> {
                 None
             };
             let o = pelicula_core::redactlive::Options { display, origin, size, fps, seconds, sample_every, langs, vault };
-            let r = pelicula_core::redactlive::record(&ffmpeg::locate(&settings)?, &dst, &o, &stop)?;
+            let ffmpeg = ffmpeg::locate(&settings)?;
+            control::announce("record-safe")?;
+            {
+                // `pelicula stop` din alt proces oprește și această înregistrare.
+                let flag = stop.clone();
+                std::thread::spawn(move || {
+                    while !flag.load(Ordering::SeqCst) {
+                        if matches!(control::take(), Some(control::Command::Stop | control::Command::Cancel)) {
+                            flag.store(true, Ordering::SeqCst);
+                        }
+                        std::thread::sleep(Duration::from_millis(200));
+                    }
+                });
+            }
+            let r = pelicula_core::redactlive::record(&ffmpeg, &dst, &o, &stop);
+            stop.store(true, Ordering::SeqCst);
+            control::clear();
+            let r = r?;
             eprintln!("{}", tr!("{} cadre, {} zone acoperite, {} cadre complet negre", r.frames, r.zones, r.blacked_frames));
             if let Some(v) = &r.vault {
                 eprintln!("{}", tr!("seif: {}", v.display()));

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //! Estompare automată a datelor sensibile dintr-un clip: se extrage câte un cadru pe secundă, tesseract
 //! citește cuvintele cu pozițiile lor, iar adresele de e-mail, numerele lungi (carduri), IBAN-urile, cheile/token-urile
-//! și cuvintele de după „parola:” sunt acoperite (culoare medie + estompare) doar cât sunt vizibile.
+//! și cuvintele de după „parola:” sunt acoperite (negru opac) doar cât sunt vizibile.
 //! Detectarea e euristică: nu garantează că a prins tot, deci clipul rezultat trebuie verificat.
 
 use crate::quiet_command;
@@ -188,20 +188,18 @@ pub fn merge(boxes: Vec<Box>) -> Vec<Box> {
     out
 }
 
-/// Lanțul de filtre: pentru fiecare zonă, o copie a imaginii se ia la culoarea medie, se estompează și se pune la loc doar în intervalul ei.
+/// Lanțul de filtre: fiecare zonă e acoperită cu un dreptunghi negru opac doar în intervalul ei. Fără estompare sau
+/// mozaic: acelea păstrează informație din care codurile scurte se pot recupera.
 pub fn filter_graph(boxes: &[Box], vw: i32, vh: i32) -> String {
     let mut g = String::new();
     let mut cur = "0:v".to_string();
     for (i, b) in boxes.iter().enumerate() {
         let x = b.x.min(vw - 4).max(0);
         let y = b.y.min(vh - 4).max(0);
-        let w = (b.w.min(vw - x)).max(4) & !1;
-        let h = (b.h.min(vh - y)).max(4) & !1;
+        let w = b.w.min(vw - x).max(4);
+        let h = b.h.min(vh - y).max(4);
         let next = format!("v{i}");
-        g.push_str(&format!(
-            "[{cur}]split[a{i}][c{i}];[c{i}]crop={w}:{h}:{x}:{y},scale=8:8:flags=area,scale={w}:{h}:flags=bilinear,boxblur=4:1[b{i}];[a{i}][b{i}]overlay={x}:{y}:enable='between(t,{:.2},{:.2})'[{next}];",
-            b.t0, b.t1
-        ));
+        g.push_str(&format!("[{cur}]drawbox=x={x}:y={y}:w={w}:h={h}:color=black:t=fill:enable='between(t,{:.2},{:.2})'[{next}];", b.t0, b.t1));
         cur = next;
     }
     g.pop();
@@ -361,7 +359,7 @@ mod tests {
     fn tiny_frames_do_not_panic() {
         let b = Box { x: 50, y: 50, w: 10, h: 10, t0: 0.0, t1: 1.0 };
         let g = filter_graph(&[b], 2, 2);
-        assert!(g.contains("[0:v]split"));
+        assert!(g.contains("[0:v]drawbox"));
     }
 
     #[test]
@@ -371,8 +369,26 @@ mod tests {
         assert_eq!(m.len(), 2);
         assert_eq!((m[0].t0, m[0].t1), (0.0, 3.0));
         let g = filter_graph(&m, 1280, 720);
-        assert!(g.contains("[0:v]split") && g.contains("[v0]split") && g.ends_with("[v1]"));
+        assert!(g.contains("[0:v]drawbox") && g.contains("[v0]drawbox") && g.ends_with("[v1]"));
         assert!(g.contains("enable='between(t,0.00,3.00)'"));
+    }
+
+    /// Două cadre care diferă doar prin textul din zonă trebuie să iasă identice după acoperire.
+    #[test]
+    fn covered_area_keeps_nothing_of_the_original() {
+        let Some(ff) = have("ffmpeg") else { return };
+        let g = filter_graph(&[Box { x: 11, y: 13, w: 101, h: 31, t0: 0.0, t1: 1.0 }], 160, 64);
+        let frame = |bar: &str| {
+            let src = format!("color=c=white:s=160x64:d=0.04,format=yuv420p,drawbox={bar}:color=red:t=fill");
+            let o = std::process::Command::new(&ff)
+                .args(["-loglevel", "error", "-f", "lavfi", "-i", &src, "-filter_complex", &g, "-map", "[v0]"])
+                .args(["-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-"])
+                .output()
+                .unwrap();
+            assert!(o.status.success() && !o.stdout.is_empty());
+            o.stdout
+        };
+        assert_eq!(frame("x=20:y=20:w=10:h=10"), frame("x=60:y=18:w=30:h=14"));
     }
 
     fn have(cmd: &str) -> Option<PathBuf> {
