@@ -386,6 +386,12 @@ pub fn with_lock<R>(target: &Path, f: impl FnOnce() -> Result<R>) -> Result<R> {
                     std::thread::sleep(std::time::Duration::from_millis(15));
                 }
             }
+            // Pe Windows, un zăvor șters care mai are un mâner deschis (ex. `metadata` din alt fir)
+            // răspunde la creare cu „Access is denied”, nu cu „există deja”: tot concurență este.
+            // După 5 secunde se întoarce eroarea originală, ca o lipsă reală de drepturi să se vadă.
+            Err(e) if cfg!(windows) && e.kind() == std::io::ErrorKind::PermissionDenied && start.elapsed().as_secs() < 5 => {
+                std::thread::sleep(std::time::Duration::from_millis(15));
+            }
             Err(e) => return Err(e.into()),
         }
     }
