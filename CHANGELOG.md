@@ -1,11 +1,8 @@
 # Jurnal de modificări
 
-## Nelansat
-
-- Windows: două operații simultane pe aceeași bibliotecă sau pe lista de linkuri (ex. interfața grafică și linia de comandă) puteau da „Access is denied” când una tocmai elibera zăvorul; acum se reîncearcă (găsit de CI).
-
 ## 0.1.0-alpha.11 — 2026-12-26
 
+- Windows: două operații simultane pe aceeași bibliotecă sau pe lista de linkuri (ex. interfața grafică și linia de comandă) puteau da „Access is denied” când una tocmai elibera zăvorul; acum se reîncearcă (găsit de CI).
 - Verificare manuală a versiunii noi: `pelicula check-update` și butonul „Caută versiune nouă” din Setări. Contactează `api.github.com` (care vede adresa IP) numai la cerere, niciodată la pornire sau în fundal; nu descarcă și nu instalează nimic. Spune „ai cea mai nouă versiune”, „există versiunea X” cu legătura spre lansări sau de ce nu a putut verifica. Ciornele de lansare nu se iau în seamă; dacă nu există lansări publicate, se folosesc etichetele.
 - Android și iOS: în Setări, butonul „Caută versiune nouă” doar deschide pagina de lansări în browser (aplicațiile nu au nevoie de permisiunea de internet). Versiunea afișată pe Android este aceeași cu a aplicației de calculator.
 - Pagina de prezentare (`site/build.py`): adresă canonică, variantele pe limbi (`hreflang`, fiecare limbă are adresa ei), Open Graph cu captura de ecran a limbii, `twitter:card`, politică de referrer și date structurate `SoftwareApplication`; `robots.txt` și `sitemap.xml` generate odată cu paginile.
